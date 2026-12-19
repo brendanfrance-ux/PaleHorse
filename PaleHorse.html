@@ -161,7 +161,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .lcd-seek::-webkit-slider-thumb{margin-top:-4.5px}
 
 /* phone tab bar + mini player */
-.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px calc(env(safe-area-inset-bottom) + 4px);background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--sep)}
+.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(5,1fr);padding:6px 4px calc(env(safe-area-inset-bottom) + 4px);background:var(--mat);-webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);border-top:1px solid var(--sep)}
 .tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:10.5px;font-weight:500;color:var(--ink2);padding:2px 0}
 .tabs a .i{width:26px;height:26px}
 .tabs a.on{color:var(--accent)}
@@ -340,15 +340,26 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .gh p{margin:8px 0 0;color:rgba(255,255,255,.72)}
 
 /* PaleHorse DJ */
-.djc{position:relative;margin:0 0 32px;border-radius:16px;overflow:hidden;color:#ece5d6;background:radial-gradient(120% 140% at 100% 0,#1f5f6e,transparent 62%),linear-gradient(150deg,#24304a,#141a28)}
-.djc-in{padding:22px 20px 20px}
-.djc-k{display:flex;align-items:center;gap:10px;font-family:var(--mark);font-size:36px;line-height:1}
-.djc-k .eq{height:18px}.djc-k .eq i{background:#e09872;animation:eq .9s ease-in-out infinite}
-.djc-t{margin:8px 0 16px;color:rgba(236,229,214,.78);font-size:15px}
-.djc-b{display:flex;gap:10px;flex-wrap:wrap}
-.djc .pill{flex:none;padding:0 20px;height:44px;border-radius:12px;background:rgba(236,229,214,.14);color:#ece5d6;font-size:15px}
+.djc{position:relative;overflow:hidden;min-height:236px;margin:0 0 32px;border-radius:18px;color:#ece5d6;background:radial-gradient(85% 120% at 100% 0%,rgba(31,95,110,.6),transparent 62%),linear-gradient(160deg,#24304a 0%,#161c2b 58%,#0f131e 100%);box-shadow:inset 0 0 0 1px rgba(236,229,214,.08)}
+.djc::before{content:"";position:absolute;right:-90px;top:50%;width:380px;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle,rgba(236,229,214,.07) 0 1px,transparent 1.5px 17px)}
+.djc-horse{position:absolute;z-index:1;right:-14px;bottom:-30px;width:min(50%,248px);height:auto}
+.djc-in{position:relative;z-index:2;max-width:76%;padding:20px 20px 52px}
+.djc-tag{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:999px;background:rgba(236,229,214,.12);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:rgba(236,229,214,.85)}
+.djc-tag i{width:8px;height:8px;border-radius:50%;background:#e5523f}
+.djc.on .djc-tag{background:rgba(229,82,63,.18);color:#f3b8a6}
+.djc.on .djc-tag i{animation:onair 1.6s ease-out infinite}
+@keyframes onair{0%{box-shadow:0 0 0 0 rgba(229,82,63,.6)}70%{box-shadow:0 0 0 9px rgba(229,82,63,0)}100%{box-shadow:0 0 0 0 rgba(229,82,63,0)}}
+.djc-k{margin:12px 0 8px;font-family:var(--mark);font-size:clamp(40px,11vw,54px);line-height:.92}
+.djc-t{max-width:15.5em;margin:0 0 16px;color:rgba(236,229,214,.8);font-size:14px;line-height:1.35}
+.djc-t b{display:block;color:#ece5d6;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.djc-b{display:flex;gap:10px;flex-wrap:nowrap}
+.djc .pill{flex:none;padding:0 16px;height:44px;border-radius:12px;background:rgba(236,229,214,.14);color:#ece5d6;font-size:15px}
 .djc .pill.pri{background:var(--accent-bg);color:#fff}
-.djc-n{margin:10px 0 0;font-size:13px;color:rgba(236,229,214,.72)}
+.djc-wave{position:absolute;z-index:0;left:0;right:0;bottom:0;height:40px;display:flex;align-items:flex-end;gap:3px;padding:0 18px 12px}
+.djc-wave i{flex:1;max-width:5px;height:var(--h);border-radius:2px;background:linear-gradient(#e09872,#a24f38);opacity:.45;transform-origin:bottom}
+.djc.on .djc-wave i{opacity:.95;animation:djwave 1.1s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes djwave{0%,100%{transform:scaleY(.3)}50%{transform:scaleY(1)}}
+@media(min-width:900px){.djc{min-height:260px}.djc-in{padding:28px 30px 58px;max-width:58%}.djc-horse{width:270px;right:20px}}
 .djcap{position:fixed;left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:75;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(36,48,74,.97);color:#ece5d6;font-size:15px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
 .djcap.show{opacity:1;transform:none}
 .djcap-k{flex:none;font-family:var(--mark);font-size:19px;color:#e09872;line-height:1.1}
@@ -366,6 +377,11 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .djs .chip{height:40px;padding:0 14px;border-radius:999px;background:var(--bg2);border:1px solid var(--sep);font-size:14px}
 .djs .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 .djs .pill{flex:none;justify-self:start;padding:0 20px}
+
+.dj-page{padding-top:16px}
+.djs-page{padding:0;max-width:540px}
+.dj-foot{max-width:540px;margin:-8px 0 30px}
+@media(min-width:900px){.dj-page{padding-top:24px}}
 
 /* now playing */
 .np{position:fixed;inset:0;z-index:50;color:#fff;background:#2c2c2e;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s;overflow:hidden}
@@ -485,6 +501,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
     <nav>
       <a href="#home" data-nav="home"><i data-i="home"></i><span>Home</span></a>
       <a href="#explore" data-nav="explore"><i data-i="bolt"></i><span>Explore Metal</span></a>
+      <a href="#dj" data-nav="dj"><i data-i="horse"></i><span>PaleHorse DJ</span></a>
       <a href="#search" data-nav="search"><i data-i="search"></i><span>Search</span></a>
     </nav>
     <h6>Library</h6>
@@ -535,6 +552,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
   <nav class="tabs">
     <a href="#home" data-tab="home"><i data-i="home"></i>Home</a>
     <a href="#explore" data-tab="explore"><i data-i="bolt"></i>Explore</a>
+    <a href="#dj" data-tab="dj"><i data-i="horse"></i>DJ</a>
     <a href="#library" data-tab="library"><i data-i="lib"></i>Library</a>
     <a href="#search" data-tab="search"><i data-i="search"></i>Search</a>
   </nav>
@@ -638,6 +656,7 @@ const I = {
   plist: S('<path d="M3 6h12M3 11h12M3 16h6"/><path d="M17 17.5V8.5l4-1.2"/>') + '<circle cx="15" cy="17.5" r="2.2"/>',
   out: S('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
   close: S('<path d="M6 6l12 12M18 6L6 18"/>'),
+  horse: '<g transform="translate(-1.2 -0.6) scale(.125)"><path d="M133 36 L150 20 L147 40 L168 32 L157 52 L181 50 L165 66 L190 70 L171 83 L194 95 L174 101 L196 120 L176 124 L194 146 L177 146 L190 172 L176 170 L170 112 Z"/><path d="M126 10 L133 36 C152 52 164 78 170 112 L178 200 L120 200 C118 178 112 160 104 148 C100 141 94 136 86 136 C76 136 64 144 52 150 C44 154 34 152 30 146 C26 141 28 136 30 133 C24 130 20 124 22 118 C26 106 46 86 72 62 C88 47 104 36 117 32 Z"/><path d="M139 14 L135 37 L146 40 Z"/></g>',
   bolt: S('<path d="M13.5 2.5L5 13.5h6.2l-1.2 8 8.5-11.2h-6.3z"/>'),
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (I[n] || '') + '</svg>';
@@ -868,7 +887,6 @@ async function viewHome() {
   const ok = i => res[i].status === 'fulfilled' ? res[i].value : null;
   if (res.every(r => r.status === 'rejected')) throw res[0].reason;
   let h = head('Home', `<button data-act="account" aria-label="Account">${avatar()}</button>`);
-  h += djCard();
   const top = ((ok(0) || {}).items || []).filter(t => t && t.uri);
   if (top.length) h += section('Your Top Songs', songGrid(top, regCtx({ uris: top.map(t => t.uri) })));
   const heavy = heavyGenres((ok(2) || {}).items);
@@ -1103,6 +1121,7 @@ const routes = [
   [/^home$/, () => viewHome()],
   [/^search$/, () => viewSearch()],
   [/^explore$/, () => viewExplore()],
+  [/^dj$/, () => viewDJ()],
   [/^genre\/(.+)$/, m => viewGenre(m[1])],
   [/^library$/, () => viewLibrary()],
   [/^library\/(playlists|artists|albums|songs)$/, m => viewLib(m[1])],
@@ -1112,7 +1131,7 @@ const routes = [
 ];
 let renderSeq = 0, navCount = 0, lastTab = 'home';
 function updateNav(h) {
-  const tab = h.startsWith('search') ? 'search' : h.startsWith('library') ? 'library' : (h === 'explore' || h.startsWith('genre/')) ? 'explore' : h === 'home' ? 'home' : lastTab;
+  const tab = h === 'dj' ? 'dj' : h.startsWith('search') ? 'search' : h.startsWith('library') ? 'library' : (h === 'explore' || h.startsWith('genre/')) ? 'explore' : h === 'home' ? 'home' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -1193,7 +1212,7 @@ const sdkActive = () => !!(sdkPlayer && sdkId && ps && ps.device && ps.device.id
 function setState(n) {
   const prev = ps && ps.uri;
   ps = n;
-  if (dj.on && ps && ps.uri && ps.uri !== prev) djOnTrack(prev);
+  if (dj.on && ps && ps.uri && ps.uri !== prev) { djOnTrack(prev); renderDJ(); }
   if (!ps || ps.uri !== prev) {
     endPolled = false; liked = false;
     if (ps && ps.uri) checkLiked();
@@ -1460,12 +1479,27 @@ async function djBuild() {
   }
   return out;
 }
-function djCard() {
-  const state = dj.building ? 'Building your set from your listening…' : dj.talking ? 'On the mic…' : dj.on ? `On air · ${dj.list.length} songs in this set` : 'A heavy set from your own listening, introduced between songs.';
-  return `<section class="djc" id="djcard"><div class="djc-in"><div class="djc-k">PaleHorse DJ${dj.on ? EQ : ''}</div><div class="djc-t">${esc(state)}</div><div class="djc-b">${dj.on ? `<button class="pill" data-act="dj-stop">Stop DJ</button>` : `<button class="pill pri" data-act="dj-start"${dj.building ? ' disabled' : ''}>${ic('play')}Start DJ</button>`}<button class="pill" data-act="dj-settings">Voice</button></div></div></section>`;
+const DJ_HORSE = '<svg class="djc-horse" viewBox="0 0 200 200" aria-hidden="true"><path d="M133 36 L150 20 L147 40 L168 32 L157 52 L181 50 L165 66 L190 70 L171 83 L194 95 L174 101 L196 120 L176 124 L194 146 L177 146 L190 172 L176 170 L170 112 C164 78 152 52 133 36 Z" fill="#a24f38"/><path d="M139 14 L135 37 L146 40 Z" fill="#d5cdbe" stroke="#c0643f" stroke-width="2.4" stroke-linejoin="round"/><path d="M126 10 L133 36 C152 52 164 78 170 112 L178 200 L120 200 C118 178 112 160 104 148 C100 141 94 136 86 136 C76 136 64 144 52 150 C44 154 34 152 30 146 C26 141 28 136 30 133 C24 130 20 124 22 118 C26 106 46 86 72 62 C88 47 104 36 117 32 Z" fill="#ece5d6" stroke="#c0643f" stroke-width="3" stroke-linejoin="round"/><path d="M82 92 C99 100 107 119 101 141" fill="none" stroke="#c0643f" stroke-width="2.2" stroke-linecap="round"/><path d="M88 58 L110 54" fill="none" stroke="#c0643f" stroke-width="2" stroke-linecap="round"/><path d="M91 63 L109 59 L104 67 Z" fill="#2b2b2d"/><path d="M27 118 L38 125" fill="none" stroke="#2b2b2d" stroke-width="2.6" stroke-linecap="round"/><path d="M29 139 L46 141" fill="none" stroke="#c0643f" stroke-width="2" stroke-linecap="round"/><path d="M48 100 L66 84 M56 104 L74 88" fill="none" stroke="#c0643f" stroke-width="1.4" stroke-linecap="round" opacity=".6"/></svg>';
+const DJ_WAVE = '<div class="djc-wave" aria-hidden="true">' + Array.from({ length: 64 }, (_, i) => {
+  const h = 18 + Math.round(Math.abs(Math.sin(i * 0.55) * 0.6 + Math.sin(i * 1.7) * 0.4) * 82);
+  return `<i style="--h:${h}%;--d:${-(i * 0.07 % 1.1).toFixed(2)}s"></i>`;
+}).join('') + '</div>';
+function djCard(onPage) {
+  const cur = dj.on && ps && ps.uri && dj.idx.has(ps.uri) ? dj.list[dj.idx.get(ps.uri)] : null;
+  const tag = dj.on ? '<span class="djc-tag"><i></i>On air</span>' : '<span class="djc-tag">Your DJ</span>';
+  const text = dj.building ? 'Building a heavy set from your listening…'
+    : dj.talking ? 'On the mic…'
+    : cur ? `<b>${esc(cur.name)}</b>${esc(names(cur.artists))}`
+    : dj.on ? `${dj.list.length} songs in this set`
+    : 'A heavy set from your own listening, introduced between songs.';
+  const btns = dj.on ? `<button class="pill" data-act="dj-stop">Stop DJ</button>`
+    : `<button class="pill pri" data-act="dj-start"${dj.building ? ' disabled' : ''}>${ic('play')}Start DJ</button>`;
+  return `<section class="djc${dj.on ? ' on' : ''}" id="djcard">${DJ_WAVE}${DJ_HORSE}<div class="djc-in">${tag}<div class="djc-k">PaleHorse<br>DJ</div><p class="djc-t">${text}</p><div class="djc-b">${btns}${onPage ? '' : '<button class="pill" data-act="dj-settings">Voice</button>'}</div></div></section>`;
 }
 function renderDJ() {
-  const c = $('#djcard'); if (c) c.outerHTML = djCard();
+  const onPage = curHash() === 'dj';
+  const c = $('#djcard'); if (c) c.outerHTML = djCard(onPage);
+  const n = $('#dj-next'); if (n) { n.outerHTML = djNextHtml(); highlightRows(); }
   const b = $('#mini-dj'); if (b) b.hidden = !dj.on;
 }
 async function djStart() {
@@ -1520,7 +1554,7 @@ async function djBreak(i, next) {
     dj.talking = false; renderDJ(); pollSoon();
   } else { dj.talking = false; djStop(); }
 }
-function djSettings() {
+function djSettingsBody() {
   loadVoices();
   const de = germanVoices(), cur = djVoice();
   const opts = de.map(v => `<option value="${esc(v.voiceURI)}"${cur && v.voiceURI === cur.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
@@ -1528,13 +1562,26 @@ function djSettings() {
   const pct = (val, lo, hi) => ((val - lo) / (hi - lo) * 100).toFixed(1) + '%';
   const voiceBlock = !hasTTS ? `<p class="djs-n">This browser can’t speak, so the DJ will show captions only.</p>`
     : de.length ? `<label class="djs-l">Voice <span>German voices give the accent</span><select id="dj-voice">${opts}</select></label>`
-    : `<p class="djs-n">No German voice is installed, so the accent won’t come through yet. On iPhone, open Settings, then Accessibility, Spoken Content, Voices, German, and download a male voice. Then come back here.</p>`;
-  openSheet(`<div class="sh-h">DJ Voice</div><div class="djs">${voiceBlock}
+    : `<p class="djs-n">No German voice is available to this browser, so the accent won’t come through.</p>`;
+  return `${voiceBlock}
     <label class="djs-l">Depth <span>lower is deeper</span><input type="range" id="dj-pitch" min="0.1" max="1.2" step="0.05" value="${djSet.pitch}" style="--p:${pct(djSet.pitch, .1, 1.2)}"></label>
     <label class="djs-l">Speed<input type="range" id="dj-rate" min="0.7" max="1.15" step="0.05" value="${djSet.rate}" style="--p:${pct(djSet.rate, .7, 1.15)}"></label>
     <div class="djs-l">How often he talks<div class="chips">${every.map(([n, l]) => `<button class="chip${djSet.every === n ? ' on' : ''}" data-act="dj-every" data-n="${n}">${l}</button>`).join('')}</div></div>
-    <button class="pill" data-act="dj-preview">${ic('play')}Preview Voice</button></div>
-    <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+    <button class="pill" data-act="dj-preview">${ic('play')}Preview Voice</button>`;
+}
+function djSettings() {
+  openSheet(`<div class="sh-h">DJ Voice</div><div class="djs">${djSettingsBody()}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+function djNextHtml() {
+  if (!dj.on || !dj.list.length) return '<div id="dj-next"></div>';
+  const i = ps && dj.idx.has(ps.uri) ? dj.idx.get(ps.uri) : -1;
+  const next = dj.list.slice(i + 1, i + 9);
+  if (!next.length) return '<div id="dj-next"></div>';
+  const cid = regCtx({ uris: dj.list.map(t => t.uri) });
+  return `<div id="dj-next"><section class="sec"><h2>Up Next in Your Set</h2><div class="tlist">${next.map((t, k) => trackRow(t, i + 1 + k, cid)).join('')}</div></section></div>`;
+}
+async function viewDJ() {
+  return `<div class="dj-page">${djCard(true)}${djNextHtml()}<section class="sec"><h2>Voice &amp; Style</h2><div class="djs djs-page">${djSettingsBody()}</div></section><p class="djs-n dj-foot">He talks while PaleHorse is open on your screen. If you lock your phone or switch apps, the music keeps playing through the set without him.</p></div>`;
 }
 
 /* ---------- sheets ---------- */
