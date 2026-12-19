@@ -1386,7 +1386,7 @@ async function loadQueue() {
    Spotify's own DJ can't be started or re-voiced by outside apps, so PaleHorse has its own:
    it builds a heavy set from your listening and talks between songs using the device's
    built-in speech voices. A German voice reading English gives the accent. */
-const DJ_DEFAULT = { voice: '', pitch: 0.55, rate: 0.9, every: 2 };
+const DJ_DEFAULT = { voice: '', accent: 'en', pitch: 0.55, rate: 0.9, every: 2 };
 let djSet = (() => { try { return { ...DJ_DEFAULT, ...JSON.parse(store.get('dj') || '{}') }; } catch { return { ...DJ_DEFAULT }; } })();
 const djSave = () => store.set('dj', JSON.stringify(djSet));
 const dj = { on: false, building: false, talking: false, list: [], idx: new Map(), since: 0, nextBreak: 2, noCount: false, outro: false, top: new Set(), liked: new Set(), genre: new Map() };
@@ -1394,11 +1394,15 @@ const hasTTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !=
 let voices = [];
 function loadVoices() { if (hasTTS) { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } } }
 if (hasTTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch {} }
-const germanVoices = () => voices.filter(v => /^de([-_]|$)/i.test(v.lang || ''));
+const uniqVoices = list => { const seen = new Set(); return list.filter(v => { const k = v.name + '|' + v.lang; if (seen.has(k)) return false; seen.add(k); return true; }); };
+const germanVoices = () => uniqVoices(voices.filter(v => /^de([-_]|$)/i.test(v.lang || '')));
+const englishVoices = () => uniqVoices(voices.filter(v => /^en([-_]|$)/i.test(v.lang || '')));
 const MALE_DE = /martin|markus|yannick|reed|rocko|eddy|grandpa|viktor|hans|stefan|conrad|klaus|jonas|felix|florian|thomas|ralf|male|mann/i;
+const MALE_EN = /grandpa|rocko|reed|eddy|fred|daniel|alex|aaron|arthur|gordon|oliver|rishi|tom|nathan|evan|male/i;
+const djVoices = () => djSet.accent === 'en' ? englishVoices() : germanVoices();
 function djVoice() {
-  const de = germanVoices();
-  return de.find(v => v.voiceURI === djSet.voice) || de.find(v => MALE_DE.test(v.name)) || de[0] || null;
+  const list = djVoices(), male = djSet.accent === 'en' ? MALE_EN : MALE_DE;
+  return list.find(v => v.voiceURI === djSet.voice) || list.find(v => male.test(v.name) && (djSet.accent !== 'en' || /en[-_]US/i.test(v.lang))) || list.find(v => male.test(v.name)) || list[0] || null;
 }
 function showCap(text) { const c = $('#djcap'); $('#djcap-t').textContent = text; c.hidden = false; requestAnimationFrame(() => c.classList.add('show')); }
 function hideCap() { const c = $('#djcap'); c.classList.remove('show'); setTimeout(() => { if (!c.classList.contains('show')) c.hidden = true; }, 300); }
@@ -1410,7 +1414,7 @@ function speak(text) {
     const fin = () => { if (done) return; done = true; clearTimeout(timer); hideCap(); res(); };
     const u = new SpeechSynthesisUtterance(text);
     const v = djVoice();
-    u.lang = (v && v.lang) || 'de-DE';
+    u.lang = (v && v.lang) || (djSet.accent === 'en' ? 'en-US' : 'de-DE');
     if (v) { try { u.voice = v; } catch {} }
     u.pitch = djSet.pitch; u.rate = djSet.rate; u.volume = 1;
     u.onend = fin; u.onerror = fin;
@@ -1556,21 +1560,23 @@ async function djBreak(i, next) {
 }
 function djSettingsBody() {
   loadVoices();
-  const de = germanVoices(), cur = djVoice();
+  const de = djVoices(), cur = djVoice();
   const opts = de.map(v => `<option value="${esc(v.voiceURI)}"${cur && v.voiceURI === cur.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
   const every = [[1, 'Every song'], [2, 'Every few songs'], [5, 'Now and then']];
   const pct = (val, lo, hi) => ((val - lo) / (hi - lo) * 100).toFixed(1) + '%';
+  const accents = [['en', 'No accent'], ['de', 'German accent']];
+  const accentBlock = `<div class="djs-l">Accent<div class="chips">${accents.map(([k, l]) => `<button class="chip${djSet.accent === k ? ' on' : ''}" data-act="dj-accent" data-k="${k}">${l}</button>`).join('')}</div></div>`;
   const voiceBlock = !hasTTS ? `<p class="djs-n">This browser can’t speak, so the DJ will show captions only.</p>`
-    : de.length ? `<label class="djs-l">Voice <span>German voices give the accent</span><select id="dj-voice">${opts}</select></label>`
-    : `<p class="djs-n">No German voice is available to this browser, so the accent won’t come through.</p>`;
-  return `${voiceBlock}
+    : de.length ? `<label class="djs-l">Voice <span>${djSet.accent === 'en' ? 'English voices on this device' : 'German voices give the accent'}</span><select id="dj-voice">${opts}</select></label>`
+    : `<p class="djs-n">No ${djSet.accent === 'en' ? 'English' : 'German'} voice is available to this browser.</p>`;
+  return `${accentBlock}${voiceBlock}
     <label class="djs-l">Depth <span>lower is deeper</span><input type="range" id="dj-pitch" min="0.1" max="1.2" step="0.05" value="${djSet.pitch}" style="--p:${pct(djSet.pitch, .1, 1.2)}"></label>
     <label class="djs-l">Speed<input type="range" id="dj-rate" min="0.7" max="1.15" step="0.05" value="${djSet.rate}" style="--p:${pct(djSet.rate, .7, 1.15)}"></label>
     <div class="djs-l">How often he talks<div class="chips">${every.map(([n, l]) => `<button class="chip${djSet.every === n ? ' on' : ''}" data-act="dj-every" data-n="${n}">${l}</button>`).join('')}</div></div>
     <button class="pill" data-act="dj-preview">${ic('play')}Preview Voice</button>`;
 }
 function djSettings() {
-  openSheet(`<div class="sh-h">DJ Voice</div><div class="djs">${djSettingsBody()}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+  openSheet(`<div class="sh-h">DJ Voice</div><div class="djs" id="djs-box">${djSettingsBody()}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
 }
 function djNextHtml() {
   if (!dj.on || !dj.list.length) return '<div id="dj-next"></div>';
@@ -1581,7 +1587,7 @@ function djNextHtml() {
   return `<div id="dj-next"><section class="sec"><h2>Up Next in Your Set</h2><div class="tlist">${next.map((t, k) => trackRow(t, i + 1 + k, cid)).join('')}</div></section></div>`;
 }
 async function viewDJ() {
-  return `<div class="dj-page">${djCard(true)}${djNextHtml()}<section class="sec"><h2>Voice &amp; Style</h2><div class="djs djs-page">${djSettingsBody()}</div></section><p class="djs-n dj-foot">He talks while PaleHorse is open on your screen. If you lock your phone or switch apps, the music keeps playing through the set without him.</p></div>`;
+  return `<div class="dj-page">${djCard(true)}${djNextHtml()}<section class="sec"><h2>Voice &amp; Style</h2><div class="djs djs-page" id="djs-box">${djSettingsBody()}</div></section><p class="djs-n dj-foot">He talks while PaleHorse is open on your screen. If you lock your phone or switch apps, the music keeps playing through the set without him.</p></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -1641,6 +1647,7 @@ const acts = {
   'dj-stop'() { djStop(); },
   'dj-settings'() { djSettings(); },
   'dj-preview'() { speak(`${greet()} This is your PaleHorse DJ. ${when()} we ride heavy.`); },
+  'dj-accent'(b) { djSet.accent = b.dataset.k; djSet.voice = ''; djSave(); const box = $('#djs-box'); if (box) box.innerHTML = djSettingsBody(); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); dj.nextBreak = djEvery(); },
   toggle() {
     if (!ps || !ps.device) {
