@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse">
-<meta name="ph-version" content="2026.12.19-3">
+<meta name="ph-version" content="2026.12.19-4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse">
@@ -282,8 +282,9 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .ph h1{font-size:34px;line-height:1.08;margin:0;text-wrap:balance}
 .acct{width:36px;height:36px}
 .back{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:12;display:inline-flex;align-items:center;gap:2px;height:44px;margin:2px 0 6px -2px;padding:0 16px 0 9px;border-radius:22px;color:var(--ink);font-size:16px;font-weight:500}
-.back.over{margin-bottom:-52px}
-@media(min-width:900px){.back{top:76px}}
+.back-float{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:12;height:0}
+.back-float .back{position:relative;top:0;margin:2px 0 0 -2px}
+@media(min-width:900px){.back,.back-float{top:76px}.back-float .back{top:0}}
 .back .i{width:22px;height:22px;color:var(--accent)}
 .sec{margin:0 0 24px}
 .sec h2{font-size:22px;line-height:28px;font-weight:700;letter-spacing:-.01em;margin:0 0 12px;display:flex}
@@ -388,7 +389,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .hero::after{content:"";position:absolute;z-index:1;left:0;right:0;bottom:0;height:45%;pointer-events:none;
   background:linear-gradient(to bottom,transparent,var(--hero-tint));
   background:linear-gradient(to bottom in oklab,transparent 0%,color-mix(in oklab,var(--hero-tint) 19%,transparent) 19%,color-mix(in oklab,var(--hero-tint) 34%,transparent) 34%,color-mix(in oklab,var(--hero-tint) 47%,transparent) 47%,color-mix(in oklab,var(--hero-tint) 65%,transparent) 65%,color-mix(in oklab,var(--hero-tint) 80%,transparent) 80.2%,color-mix(in oklab,var(--hero-tint) 91%,transparent) 91%,var(--hero-tint) 100%)}
-.hero-scrim{position:absolute;z-index:1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 72px);pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,.32) 0%,rgba(0,0,0,.236) 19%,rgba(0,0,0,.173) 34%,rgba(0,0,0,.122) 47%,rgba(0,0,0,.062) 65%,rgba(0,0,0,.024) 80.2%,rgba(0,0,0,.007) 91%,transparent 100%)}
+.hero-scrim{position:absolute;z-index:1;left:0;right:0;top:0;height:calc(env(safe-area-inset-top) + 120px);pointer-events:none;background:linear-gradient(to bottom,var(--bg),transparent);background:linear-gradient(to bottom in oklab,var(--bg) 0%,color-mix(in oklab,var(--bg) 74%,transparent) 19%,color-mix(in oklab,var(--bg) 54%,transparent) 34%,color-mix(in oklab,var(--bg) 38%,transparent) 47%,color-mix(in oklab,var(--bg) 19%,transparent) 65%,color-mix(in oklab,var(--bg) 7.5%,transparent) 80.2%,color-mix(in oklab,var(--bg) 2%,transparent) 91%,transparent 100%)}
 /* fine grain dithers 8-bit banding out of the long dark fade */
 .hero::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.035;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.5'/%3E%3C/svg%3E")}
 .hero-in{position:absolute;z-index:3;left:16px;right:16px;bottom:16px;display:flex;align-items:flex-end;justify-content:space-between;gap:12px}
@@ -452,7 +453,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 @media(hover:hover){.tile:hover{filter:brightness(1.12)}}
 .tshelf{grid-auto-columns:clamp(160px,46vw,230px)}
 @media(min-width:900px){.tshelf{grid-auto-columns:230px}}
-.gh{margin:0 -16px 24px;padding:64px 16px 24px;background:linear-gradient(160deg,var(--c1),var(--c2));background:linear-gradient(160deg in oklab,var(--c1) 0%,color-mix(in oklab,var(--c1) 40%,var(--c2)) 55%,var(--c2) 100%);color:#fbf7f0}
+.gh{margin:calc(-1 * (env(safe-area-inset-top) + 8px)) -16px 24px;padding:calc(env(safe-area-inset-top) + 64px) 16px 24px;background:linear-gradient(160deg,var(--c1),var(--c2));background:linear-gradient(160deg in oklab,var(--c1) 0%,color-mix(in oklab,var(--c1) 40%,var(--c2)) 55%,var(--c2) 100%);color:#fbf7f0}
 @media(min-width:900px){.gh{margin:0 -40px 22px;padding:84px 40px 30px}}
 .gh h1{font-size:clamp(36px,9vw,66px);line-height:1.08;margin:0;text-wrap:balance}
 .gh p{margin:8px 0 0;color:rgba(255,255,255,.72)}
@@ -957,7 +958,7 @@ const regCtx = c => { const id = 'c' + (++ctxSeq); ctxs.set(id, c); return id; }
 
 /* ---------- building blocks ---------- */
 const head = (title, right = '') => `<header class="ph"><h1>${esc(title)}</h1>${right}</header>`;
-const backBtn = over => `<button class="back${over ? ' over' : ''}" data-act="back">${ic('chevL')}<span>Back</span></button>`;
+const backBtn = over => over ? `<div class="back-float"><button class="back over" data-act="back">${ic('chevL')}<span>Back</span></button></div>` : `<button class="back" data-act="back">${ic('chevL')}<span>Back</span></button>`;
 const section = (title, body, link) => `<section class="sec"><h2>${link ? `<a href="${link}">${esc(title)}${ic('chevR')}</a>` : esc(title)}</h2>${body}</section>`;
 const shelf = cards => `<div class="shelf">${cards.join('')}</div>`;
 const emptyMsg = (t, s = '') => `<div class="empty"><div class="empty-t">${esc(t)}</div>${s ? `<p>${esc(s)}</p>` : ''}</div>`;
@@ -1099,7 +1100,7 @@ let searchQ = '', sTimer = null, sSeq = 0;
 /* ---------- Trending in metal (shown under the search bar) ----------
    Spotify doesn't give apps its charts, so PaleHorse asks Spotify search for the most popular metal
    songs released this year, led by the subgenres you play, and ranks the bands behind them. */
-let trend = (() => { try { const c = JSON.parse(store.get('trend') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+let trend = (() => { try { store.set('trend', null); const c = JSON.parse(store.get('trend2') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
 let trendLoading = false;
 const slimTrack = t => ({ id: t.id, uri: t.uri, name: t.name, duration_ms: t.duration_ms, explicit: t.explicit, external_urls: t.external_urls,
   artists: (t.artists || []).map(a => ({ id: a.id, name: a.name })), album: t.album ? { id: t.album.id, name: t.album.name, uri: t.album.uri, images: (t.album.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) } : null });
@@ -1115,35 +1116,48 @@ async function loadTrending() {
   if (trend || trendLoading) return;
   trendLoading = true;
   try {
-    const now = new Date(), y = now.getFullYear(), yr = now.getMonth() < 2 ? `${y - 1}-${y}` : String(y);
+    const now = new Date(), y = now.getFullYear(), yr = now.getMonth() < 2 ? `${y - 1}-${y}` : String(y), wide = `${y - 1}-${y}`;
     let genres = DEFAULT_GENRES;
     try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); genres = heavyGenres(A && A.items).all; } catch {}
-    genres = genres.slice(0, 5);
-    const res = await Promise.allSettled(genres.map(g => get('/search?type=track&limit=10&q=' + encodeURIComponent(`genre:"${g}" year:${yr}`), 3600e3)));
-    let lists = res.map(r => r.status === 'fulfilled' ? ((((r.value || {}).tracks) || {}).items || []).filter(t => t && t.uri && !t.is_local) : []);
-    if (!lists.some(l => l.length)) {
-      try { const r = await get('/search?type=track&limit=10&q=' + encodeURIComponent(`genre:metal year:${yr}`), 3600e3); lists = [(((r || {}).tracks || {}).items || []).filter(t => t && t.uri)]; } catch {}
-    }
-    // blend the subgenres round-robin, no repeats, at most two songs per band
-    const order = [], seen = new Set(), per = new Map();
-    for (let i = 0; i < 10; i++) for (const l of lists) {
-      const t = l[i]; if (!t) continue;
-      const k = (t.name + '|' + names(t.artists)).toLowerCase();
-      if (seen.has(t.uri) || seen.has(k)) continue;
-      seen.add(t.uri); seen.add(k); order.push(t);
-    }
-    const songs = [];
+    genres = genres.slice(0, 8);
+    const q = (g, when, off) => get('/search?type=track&limit=10&offset=' + off + '&q=' + encodeURIComponent(`genre:"${g}" year:${when}`), 3600e3).then(r => (((r || {}).tracks || {}).items || [])).catch(() => []);
+    const order = [], seen = new Set();
+    const add = lists => {   // blend the subgenres round-robin, no repeats
+      for (let i = 0; i < 10; i++) for (const l of lists) {
+        const t = l[i]; if (!t || !t.uri || t.is_local) continue;
+        const k = (t.name + '|' + names(t.artists)).toLowerCase();
+        if (seen.has(t.uri) || seen.has(k)) continue;
+        seen.add(t.uri); seen.add(k); order.push(t);
+      }
+    };
+    const leadIds = () => [...new Set(order.map(t => ((t.artists || [])[0] || {}).id).filter(Boolean))];
+    const enough = () => order.length >= 16 && leadIds().length >= 12;
+    add(await Promise.all(genres.slice(0, 5).map(g => q(g, yr, 0))));
+    if (!enough()) add(await Promise.all([...genres.slice(0, 5).map(g => q(g, yr, 10)), ...genres.slice(5, 8).map(g => q(g, yr, 0))]));
+    if (!enough() && wide !== yr) add(await Promise.all(genres.slice(0, 5).map(g => q(g, wide, 0))));
+    if (order.length < 10) add([await q('metal', wide, 0), await q('metalcore', wide, 10)]);
+    // top 10 songs: one per band for the top spots, then up to two
+    const songs = [], per = new Map();
     for (const t of order) { const a = ((t.artists || [])[0] || {}).id; if ((per.get(a) || 0) >= (songs.length < 6 ? 1 : 2)) continue; per.set(a, (per.get(a) || 0) + 1); songs.push(t); if (songs.length === 10) break; }
     for (const t of order) { if (songs.length >= 10) break; if (!songs.includes(t)) songs.push(t); }
-    const ids = [...new Set(order.map(t => ((t.artists || [])[0] || {}).id).filter(Boolean))].slice(0, 10);
+    // top 10 artists: the bands behind the trending songs, topped up with the genres' biggest bands
+    let ids = leadIds().slice(0, 10);
+    const extra = [];
+    for (const g of genres.slice(0, 4)) {
+      if (ids.length + extra.length >= 10) break;
+      try { const r = await get('/search?type=artist&limit=10&q=' + encodeURIComponent(`genre:"${g}"`), 3600e3); for (const a of ((r || {}).artists || {}).items || []) if (a && a.id && !ids.includes(a.id) && !extra.some(x => x.id === a.id) && ids.length + extra.length < 10) extra.push(a); } catch {}
+    }
     let artists = [];
     if (ids.length) {
-      try { const r = await get('/artists?ids=' + ids.join(','), 3600e3); artists = ((r && r.artists) || []).filter(Boolean); }
-      catch { const rs = await Promise.allSettled(ids.map(id => get('/artists/' + id, 3600e3))); artists = rs.filter(r => r.status === 'fulfilled' && r.value).map(r => r.value); }
+      try { const r = await get('/artists?ids=' + ids.join(','), 3600e3); artists = ((r && r.artists) || []).filter(Boolean); } catch {}
+      const have = new Set(artists.map(a => a.id)), missing = ids.filter(id => !have.has(id));
+      if (missing.length) { const rs = await Promise.allSettled(missing.map(id => get('/artists/' + id, 3600e3))); rs.forEach(r => { if (r.status === 'fulfilled' && r.value) artists.push(r.value); }); }
+      artists.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
     }
+    artists = [...artists, ...extra].slice(0, 10);
     trend = { t: Date.now(), songs: songs.map(slimTrack),
       artists: artists.map(a => ({ id: a.id, name: a.name, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
-    if (trend.songs.length) store.set('trend', JSON.stringify(trend));
+    if (trend.songs.length >= 10 && trend.artists.length >= 10) store.set('trend2', JSON.stringify(trend));
   } catch { trend = { t: Date.now(), songs: [], artists: [] }; }
   trendLoading = false;
   const box = $('#trend');
