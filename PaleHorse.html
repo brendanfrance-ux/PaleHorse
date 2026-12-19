@@ -339,6 +339,34 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .gh h1{font-size:clamp(36px,8vw,66px);line-height:1;letter-spacing:-.035em;margin:0}
 .gh p{margin:8px 0 0;color:rgba(255,255,255,.72)}
 
+/* PaleHorse DJ */
+.djc{position:relative;margin:0 0 32px;border-radius:16px;overflow:hidden;color:#ece5d6;background:radial-gradient(120% 140% at 100% 0,#1f5f6e,transparent 62%),linear-gradient(150deg,#24304a,#141a28)}
+.djc-in{padding:22px 20px 20px}
+.djc-k{display:flex;align-items:center;gap:10px;font-family:var(--mark);font-size:36px;line-height:1}
+.djc-k .eq{height:18px}.djc-k .eq i{background:#e09872;animation:eq .9s ease-in-out infinite}
+.djc-t{margin:8px 0 16px;color:rgba(236,229,214,.78);font-size:15px}
+.djc-b{display:flex;gap:10px;flex-wrap:wrap}
+.djc .pill{flex:none;padding:0 20px;height:44px;border-radius:12px;background:rgba(236,229,214,.14);color:#ece5d6;font-size:15px}
+.djc .pill.pri{background:var(--accent-bg);color:#fff}
+.djc-n{margin:10px 0 0;font-size:13px;color:rgba(236,229,214,.72)}
+.djcap{position:fixed;left:12px;right:12px;bottom:calc(132px + env(safe-area-inset-bottom));z-index:75;display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(36,48,74,.97);color:#ece5d6;font-size:15px;line-height:1.35;box-shadow:0 10px 30px rgba(0,0,0,.4);opacity:0;transform:translateY(10px);transition:opacity .25s,transform .25s}
+.djcap.show{opacity:1;transform:none}
+.djcap-k{flex:none;font-family:var(--mark);font-size:19px;color:#e09872;line-height:1.1}
+@media(min-width:900px){.djcap{left:calc(var(--side) + 24px);right:24px;bottom:24px;max-width:640px;margin:0 auto}}
+.mini-dj{flex:none;font-family:var(--mark);font-size:19px;color:var(--accent)}
+.djs{display:grid;gap:18px;padding:4px 18px 18px}
+.djs-l{display:block;font-size:14px;font-weight:600}
+.djs-l span{font-weight:400;color:var(--ink2);font-size:12px;margin-left:6px}
+.djs-n{margin:0;font-size:14px;color:var(--ink2)}
+.djs select{display:block;width:100%;height:44px;margin-top:6px;padding:0 10px;border-radius:10px;border:1px solid var(--sep);background:var(--bg2);color:var(--ink);font-size:16px}
+.djs input[type=range]{margin-top:8px;height:28px;--fill:var(--accent);--track:var(--ink3)}
+.djs input[type=range]::-webkit-slider-thumb{opacity:1;width:20px;height:20px;margin-top:-8px;background:var(--ink)}
+.djs input[type=range]::-moz-range-thumb{opacity:1;width:20px;height:20px;background:var(--ink)}
+.djs .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.djs .chip{height:40px;padding:0 14px;border-radius:999px;background:var(--bg2);border:1px solid var(--sep);font-size:14px}
+.djs .chip.on{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+.djs .pill{flex:none;justify-self:start;padding:0 20px}
+
 /* now playing */
 .np{position:fixed;inset:0;z-index:50;color:#fff;background:#2c2c2e;transform:translateY(100%);visibility:hidden;transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s .5s;overflow:hidden}
 .np.open{transform:none;visibility:visible;transition:transform .5s cubic-bezier(.32,.72,0,1),visibility 0s}
@@ -499,7 +527,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 
   <div class="mini" data-act="np-open" role="button" aria-label="Open Now Playing">
     <span class="mini-art"><img id="mini-art" alt="" hidden></span>
-    <span class="mini-t" id="mini-t">Not Playing</span>
+    <span class="mini-dj" id="mini-dj" hidden>DJ</span><span class="mini-t" id="mini-t">Not Playing</span>
     <button class="mini-b" data-act="toggle" aria-label="Play"><i data-i="play"></i></button>
     <button class="mini-b" data-act="next" aria-label="Next"><i data-i="next"></i></button>
   </div>
@@ -548,6 +576,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 
 <div id="sheet" class="sheet" hidden><div class="sheet-body" id="sheet-body" role="dialog"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
+<div id="djcap" class="djcap" hidden aria-live="polite"><span class="djcap-k">DJ</span><span id="djcap-t"></span></div>
 
 <script>
 (() => {
@@ -839,6 +868,7 @@ async function viewHome() {
   const ok = i => res[i].status === 'fulfilled' ? res[i].value : null;
   if (res.every(r => r.status === 'rejected')) throw res[0].reason;
   let h = head('Home', `<button data-act="account" aria-label="Account">${avatar()}</button>`);
+  h += djCard();
   const top = ((ok(0) || {}).items || []).filter(t => t && t.uri);
   if (top.length) h += section('Your Top Songs', songGrid(top, regCtx({ uris: top.map(t => t.uri) })));
   const heavy = heavyGenres((ok(2) || {}).items);
@@ -1163,6 +1193,7 @@ const sdkActive = () => !!(sdkPlayer && sdkId && ps && ps.device && ps.device.id
 function setState(n) {
   const prev = ps && ps.uri;
   ps = n;
+  if (dj.on && ps && ps.uri && ps.uri !== prev) djOnTrack(prev);
   if (!ps || ps.uri !== prev) {
     endPolled = false; liked = false;
     if (ps && ps.uri) checkLiked();
@@ -1254,6 +1285,7 @@ function updateMediaSession() {
 setInterval(() => {
   if (!ps || !ps.playing || scrubbing) return;
   paintProgress();
+  djTick();
   if (ps.duration && curProgress() >= ps.duration - 250 && !endPolled) { endPolled = true; setTimeout(poll, 900); }
 }, 500);
 
@@ -1331,6 +1363,180 @@ async function loadQueue() {
   } catch (e) { box.innerHTML = `<p class="note">${esc(e.status === 404 ? 'Start playing something to see what’s next.' : e.message)}</p>`; }
 }
 
+/* ---------- PaleHorse DJ ----------
+   Spotify's own DJ can't be started or re-voiced by outside apps, so PaleHorse has its own:
+   it builds a heavy set from your listening and talks between songs using the device's
+   built-in speech voices. A German voice reading English gives the accent. */
+const DJ_DEFAULT = { voice: '', pitch: 0.55, rate: 0.9, every: 2 };
+let djSet = (() => { try { return { ...DJ_DEFAULT, ...JSON.parse(store.get('dj') || '{}') }; } catch { return { ...DJ_DEFAULT }; } })();
+const djSave = () => store.set('dj', JSON.stringify(djSet));
+const dj = { on: false, building: false, talking: false, list: [], idx: new Map(), since: 0, nextBreak: 2, noCount: false, outro: false, top: new Set(), liked: new Set(), genre: new Map() };
+const hasTTS = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance !== 'undefined';
+let voices = [];
+function loadVoices() { if (hasTTS) { try { voices = speechSynthesis.getVoices() || []; } catch { voices = []; } } }
+if (hasTTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch {} }
+const germanVoices = () => voices.filter(v => /^de([-_]|$)/i.test(v.lang || ''));
+const MALE_DE = /martin|markus|yannick|reed|rocko|eddy|grandpa|viktor|hans|stefan|conrad|klaus|jonas|felix|florian|thomas|ralf|male|mann/i;
+function djVoice() {
+  const de = germanVoices();
+  return de.find(v => v.voiceURI === djSet.voice) || de.find(v => MALE_DE.test(v.name)) || de[0] || null;
+}
+function showCap(text) { const c = $('#djcap'); $('#djcap-t').textContent = text; c.hidden = false; requestAnimationFrame(() => c.classList.add('show')); }
+function hideCap() { const c = $('#djcap'); c.classList.remove('show'); setTimeout(() => { if (!c.classList.contains('show')) c.hidden = true; }, 300); }
+function speak(text) {
+  return new Promise(res => {
+    showCap(text);
+    if (!hasTTS) { setTimeout(() => { hideCap(); res(); }, Math.min(8000, 1500 + text.length * 45)); return; }
+    let done = false, timer = null;
+    const fin = () => { if (done) return; done = true; clearTimeout(timer); hideCap(); res(); };
+    const u = new SpeechSynthesisUtterance(text);
+    const v = djVoice();
+    u.lang = (v && v.lang) || 'de-DE';
+    if (v) { try { u.voice = v; } catch {} }
+    u.pitch = djSet.pitch; u.rate = djSet.rate; u.volume = 1;
+    u.onend = fin; u.onerror = fin;
+    timer = setTimeout(fin, Math.min(30000, 3000 + text.length * 110));
+    try { if (speechSynthesis.speaking || speechSynthesis.pending) speechSynthesis.cancel(); setTimeout(() => { try { speechSynthesis.speak(u); } catch { fin(); } }, 60); } catch { fin(); }
+  });
+}
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const yearOf = t => ((t.album && t.album.release_date) || '').slice(0, 4);
+const greet = () => { const h = new Date().getHours(); return h < 5 ? 'Still awake? Good.' : h < 12 ? 'Good morning.' : h < 17 ? 'Good afternoon.' : 'Good evening.'; };
+const when = () => new Date().getHours() < 17 ? 'Today' : 'Tonight';
+const djGenre = t => { for (const a of t.artists || []) { const g = a && dj.genre.get(a.id); if (g) return g; } return ''; };
+function lineIntro(t) {
+  const by = names(t.artists);
+  return pick([
+    `${greet()} This is your PaleHorse DJ. ${when()} we ride heavy. First up, ${t.name}, by ${by}.`,
+    `${greet()} PaleHorse DJ here. I have built you a heavy set from your own listening. We start with ${by}. ${t.name}.`,
+    `${greet()} Welcome to the PaleHorse. Turn it up. Here is ${by}, with ${t.name}.`,
+  ]);
+}
+function lineNext(prev, t) {
+  const by = names(t.artists), y = yearOf(t), al = t.album && t.album.name, g = djGenre(t);
+  const o = [
+    `That was ${prev.name}, by ${names(prev.artists)}. Next up, ${by}, with ${t.name}.`,
+    `${by} is next. This is ${t.name}.`,
+    `Still with me? Good. Here is ${t.name}, by ${by}.`,
+    `Keep it loud. ${by}. ${t.name}.`,
+  ];
+  if (dj.top.has(t.uri)) o.push(`You have had this one on repeat lately. ${t.name}, by ${by}.`, `One of your most played right now. ${by}, ${t.name}.`);
+  if (dj.liked.has(t.uri) && !dj.top.has(t.uri)) o.push(`A deep cut from your liked songs. ${by}. ${t.name}.`);
+  if (al && y && al !== t.name) o.push(`From the album ${al}, out in ${y}. This is ${by}, with ${t.name}.`);
+  if (g) o.push(`Some ${g} for you now. ${by}, ${t.name}.`);
+  return pick(o);
+}
+const lineOutro = () => pick(['That is the end of this set. Thank you for riding with the PaleHorse.', 'That is all from me for now. Stay heavy.']);
+const djEvery = () => djSet.every === 1 ? 1 : djSet.every === 5 ? 4 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 2);
+function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+async function djBuild() {
+  const res = await Promise.allSettled([
+    getPage('/me/top/tracks?time_range=short_term', 20),
+    getPage('/me/top/tracks?time_range=medium_term', 20),
+    getPage('/me/tracks', 50),
+    get('/me/player/recently-played?limit=30', 30000),
+  ]);
+  const v = i => res[i].status === 'fulfilled' ? (res[i].value || {}) : {};
+  const ok = t => t && t.uri && t.uri.startsWith('spotify:track:') && !t.is_local;
+  const short = (v(0).items || []).filter(ok), med = (v(1).items || []).filter(ok);
+  const liked = (v(2).items || []).map(x => x && x.track).filter(ok);
+  const recent = (v(3).items || []).map(x => x && x.track).filter(ok);
+  dj.top = new Set(short.map(t => t.uri)); dj.liked = new Set(liked.map(t => t.uri));
+  const seen = new Set(), all = [];
+  for (const t of [...short, ...med, ...liked, ...recent]) if (!seen.has(t.uri)) { seen.add(t.uri); all.push(t); }
+  dj.genre = new Map();
+  const ids = [...new Set(all.flatMap(t => (t.artists || []).map(a => a && a.id)).filter(Boolean))].slice(0, 100);
+  for (let i = 0; i < ids.length; i += 50) {
+    try { const r = await get('/artists?ids=' + ids.slice(i, i + 50).join(','), 3600000); for (const a of (r && r.artists) || []) { const g = a && (a.genres || []).find(x => HEAVY.test(x)); if (g) dj.genre.set(a.id, g); } } catch {}
+  }
+  const heavy = all.filter(t => (t.artists || []).some(a => a && dj.genre.has(a.id)));
+  const pool = shuffleArr((heavy.length >= 12 ? heavy : all).slice());
+  const out = [];
+  while (pool.length && out.length < 60) {
+    const last = out[out.length - 1];
+    let k = pool.findIndex(t => !last || names(t.artists) !== names(last.artists));
+    if (k < 0) k = 0;
+    out.push(pool.splice(k, 1)[0]);
+  }
+  return out;
+}
+function djCard() {
+  const state = dj.building ? 'Building your set from your listening…' : dj.talking ? 'On the mic…' : dj.on ? `On air · ${dj.list.length} songs in this set` : 'A heavy set from your own listening, introduced between songs.';
+  return `<section class="djc" id="djcard"><div class="djc-in"><div class="djc-k">PaleHorse DJ${dj.on ? EQ : ''}</div><div class="djc-t">${esc(state)}</div><div class="djc-b">${dj.on ? `<button class="pill" data-act="dj-stop">Stop DJ</button>` : `<button class="pill pri" data-act="dj-start"${dj.building ? ' disabled' : ''}>${ic('play')}Start DJ</button>`}<button class="pill" data-act="dj-settings">Voice</button></div></div></section>`;
+}
+function renderDJ() {
+  const c = $('#djcard'); if (c) c.outerHTML = djCard();
+  const b = $('#mini-dj'); if (b) b.hidden = !dj.on;
+}
+async function djStart() {
+  if (dj.building || dj.on) return;
+  if (hasTTS) { try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch {} }
+  activateSdk();
+  dj.building = true; renderDJ();
+  let list = [];
+  try { list = await djBuild(); } catch {}
+  dj.building = false;
+  if (!list.length) { renderDJ(); toast('Play some music on Spotify first, so the DJ knows your taste.'); return; }
+  Object.assign(dj, { on: true, list, idx: new Map(list.map((t, i) => [t.uri, i])), since: 0, nextBreak: djEvery(), noCount: true, outro: false, talking: true });
+  renderDJ();
+  if (ps && ps.playing) { try { await api('/me/player/pause', { method: 'PUT' }); } catch {} }
+  await speak(lineIntro(list[0]));
+  dj.talking = false;
+  if (!dj.on) return;
+  await playCtx({ uris: list.map(t => t.uri), offset: { position: 0 } }, false);
+  setTimeout(() => api('/me/player/repeat?state=off', { method: 'PUT' }).catch(() => {}), 900);
+  renderDJ();
+}
+function djStop(msg) {
+  if (!dj.on && !dj.talking) return;
+  dj.on = false; dj.talking = false;
+  if (hasTTS) { try { speechSynthesis.cancel(); } catch {} }
+  hideCap(); renderDJ();
+  if (msg) toast(msg);
+}
+function djOnTrack(prev) {
+  if (!dj.idx.has(ps.uri)) { djStop('The DJ stepped out because something else started playing.'); return; }
+  if (dj.noCount) dj.noCount = false; else if (prev) dj.since++;
+}
+function djTick() {
+  if (!dj.on || dj.talking || !ps || !ps.playing || !ps.duration) return;
+  const i = dj.idx.get(ps.uri); if (i == null) return;
+  const left = ps.duration - curProgress();
+  if (left > 1200) return;
+  const next = dj.list[i + 1];
+  if (!next) { if (!dj.outro) { dj.outro = true; djBreak(i, null); } return; }
+  if (dj.since + 1 >= dj.nextBreak) djBreak(i, next);
+}
+async function djBreak(i, next) {
+  dj.talking = true; renderDJ();
+  try { await api('/me/player/pause', { method: 'PUT' }); } catch {}
+  if (ps) { ps.playing = false; renderPlayer(); }
+  await speak(next ? lineNext(dj.list[i], next) : lineOutro());
+  if (!dj.on) { dj.talking = false; return; }
+  if (next) {
+    dj.since = 0; dj.nextBreak = djEvery(); dj.noCount = true;
+    try { await api('/me/player/play', { method: 'PUT', body: { uris: dj.list.map(t => t.uri), offset: { position: dj.idx.get(next.uri) } } }); }
+    catch (e) { handlePlayErr(e); }
+    dj.talking = false; renderDJ(); pollSoon();
+  } else { dj.talking = false; djStop(); }
+}
+function djSettings() {
+  loadVoices();
+  const de = germanVoices(), cur = djVoice();
+  const opts = de.map(v => `<option value="${esc(v.voiceURI)}"${cur && v.voiceURI === cur.voiceURI ? ' selected' : ''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('');
+  const every = [[1, 'Every song'], [2, 'Every few songs'], [5, 'Now and then']];
+  const pct = (val, lo, hi) => ((val - lo) / (hi - lo) * 100).toFixed(1) + '%';
+  const voiceBlock = !hasTTS ? `<p class="djs-n">This browser can’t speak, so the DJ will show captions only.</p>`
+    : de.length ? `<label class="djs-l">Voice <span>German voices give the accent</span><select id="dj-voice">${opts}</select></label>`
+    : `<p class="djs-n">No German voice is installed, so the accent won’t come through yet. On iPhone, open Settings, then Accessibility, Spoken Content, Voices, German, and download a male voice. Then come back here.</p>`;
+  openSheet(`<div class="sh-h">DJ Voice</div><div class="djs">${voiceBlock}
+    <label class="djs-l">Depth <span>lower is deeper</span><input type="range" id="dj-pitch" min="0.1" max="1.2" step="0.05" value="${djSet.pitch}" style="--p:${pct(djSet.pitch, .1, 1.2)}"></label>
+    <label class="djs-l">Speed<input type="range" id="dj-rate" min="0.7" max="1.15" step="0.05" value="${djSet.rate}" style="--p:${pct(djSet.rate, .7, 1.15)}"></label>
+    <div class="djs-l">How often he talks<div class="chips">${every.map(([n, l]) => `<button class="chip${djSet.every === n ? ' on' : ''}" data-act="dj-every" data-n="${n}">${l}</button>`).join('')}</div></div>
+    <button class="pill" data-act="dj-preview">${ic('play')}Preview Voice</button></div>
+    <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+
 /* ---------- sheets ---------- */
 function openSheet(html) {
   const s = $('#sheet'); $('#sheet-body').innerHTML = html; s.hidden = false;
@@ -1384,6 +1590,11 @@ function openMore(d) {
 
 /* ---------- actions ---------- */
 const acts = {
+  'dj-start'() { djStart(); },
+  'dj-stop'() { djStop(); },
+  'dj-settings'() { djSettings(); },
+  'dj-preview'() { speak(`${greet()} This is your PaleHorse DJ. ${when()} we ride heavy.`); },
+  'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); dj.nextBreak = djEvery(); },
   toggle() {
     if (!ps || !ps.device) {
       if (sdkId) return cmd(() => api('/me/player', { method: 'PUT', body: { device_ids: [sdkId], play: true } }));
@@ -1595,6 +1806,9 @@ function bind() {
       volDrag = true; setRangeP(t, t.value);
       $$('.volr').forEach(o => { if (o !== t) { o.value = t.value; setRangeP(o, t.value); } });
       setVol(+t.value);
+    } else if (t.id === 'dj-pitch' || t.id === 'dj-rate') {
+      const lo = +t.min, hi = +t.max; t.style.setProperty('--p', ((t.value - lo) / (hi - lo) * 100) + '%');
+      djSet[t.id === 'dj-pitch' ? 'pitch' : 'rate'] = +t.value; djSave();
     } else if (t.id === 'q' || t.id === 'sq') {
       searchQ = t.value;
       $$('#q,#sq').forEach(o => { if (o !== t) o.value = t.value; });
@@ -1606,6 +1820,7 @@ function bind() {
     const t = e.target;
     if (t.matches('.seek')) { scrubbing = false; if (ps && ps.duration) seek(t.value / 1000 * ps.duration); }
     else if (t.matches('.volr')) { setTimeout(() => { volDrag = false; }, 1500); }
+    else if (t.id === 'dj-voice') { djSet.voice = t.value; djSave(); }
   });
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') { if (!$('#sheet').hidden) closeSheet(); else closeNP(); return; }
