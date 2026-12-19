@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse">
-<meta name="ph-version" content="2026.12.19-2">
+<meta name="ph-version" content="2026.12.19-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse">
@@ -101,6 +101,7 @@
 .ranked{counter-reset:r}
 .ranked .trow{counter-increment:r}
 .ranked .trow::before{content:counter(r);flex:none;width:24px;text-align:right;margin-right:8px;font-size:15px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.t2.trend-n{margin:-6px 0 6px;font-size:14px;line-height:19px;white-space:normal;overflow:visible}
 .gbars{display:flex;flex-direction:column;gap:12px}
 .gbar{display:grid;grid-template-columns:minmax(0,10em) 1fr;align-items:center;gap:12px;font-size:15px}
 .gbar-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1095,14 +1096,68 @@ async function viewHome() {
 }
 
 let searchQ = '', sTimer = null, sSeq = 0;
+/* ---------- Trending in metal (shown under the search bar) ----------
+   Spotify doesn't give apps its charts, so PaleHorse asks Spotify search for the most popular metal
+   songs released this year, led by the subgenres you play, and ranks the bands behind them. */
+let trend = (() => { try { const c = JSON.parse(store.get('trend') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+let trendLoading = false;
+const slimTrack = t => ({ id: t.id, uri: t.uri, name: t.name, duration_ms: t.duration_ms, explicit: t.explicit, external_urls: t.external_urls,
+  artists: (t.artists || []).map(a => ({ id: a.id, name: a.name })), album: t.album ? { id: t.album.id, name: t.album.name, uri: t.album.uri, images: (t.album.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) } : null });
+function trendHtml() {
+  if (!trend) return `<div id="trend"><p class="t2">Loading what’s trending in metal…</p></div>`;
+  if (!trend.songs.length) return `<div id="trend">${emptyMsg('Trending isn’t available right now', 'Search Spotify for songs, artists, albums and playlists.')}</div>`;
+  const cid = regCtx({ uris: trend.songs.map(t => t.uri) });
+  let h = section('Trending Songs', `<p class="t2 trend-n">The hottest metal on Spotify this year, led by your subgenres.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid)).join('')}</div>`);
+  if (trend.artists.length) h += section('Trending Artists', `<ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-n">${esc(a.name)}</span>${ic('chevR')}</a></li>`).join('')}</ol>`);
+  return `<div id="trend">${h}</div>`;
+}
+async function loadTrending() {
+  if (trend || trendLoading) return;
+  trendLoading = true;
+  try {
+    const now = new Date(), y = now.getFullYear(), yr = now.getMonth() < 2 ? `${y - 1}-${y}` : String(y);
+    let genres = DEFAULT_GENRES;
+    try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); genres = heavyGenres(A && A.items).all; } catch {}
+    genres = genres.slice(0, 5);
+    const res = await Promise.allSettled(genres.map(g => get('/search?type=track&limit=10&q=' + encodeURIComponent(`genre:"${g}" year:${yr}`), 3600e3)));
+    let lists = res.map(r => r.status === 'fulfilled' ? ((((r.value || {}).tracks) || {}).items || []).filter(t => t && t.uri && !t.is_local) : []);
+    if (!lists.some(l => l.length)) {
+      try { const r = await get('/search?type=track&limit=10&q=' + encodeURIComponent(`genre:metal year:${yr}`), 3600e3); lists = [(((r || {}).tracks || {}).items || []).filter(t => t && t.uri)]; } catch {}
+    }
+    // blend the subgenres round-robin, no repeats, at most two songs per band
+    const order = [], seen = new Set(), per = new Map();
+    for (let i = 0; i < 10; i++) for (const l of lists) {
+      const t = l[i]; if (!t) continue;
+      const k = (t.name + '|' + names(t.artists)).toLowerCase();
+      if (seen.has(t.uri) || seen.has(k)) continue;
+      seen.add(t.uri); seen.add(k); order.push(t);
+    }
+    const songs = [];
+    for (const t of order) { const a = ((t.artists || [])[0] || {}).id; if ((per.get(a) || 0) >= (songs.length < 6 ? 1 : 2)) continue; per.set(a, (per.get(a) || 0) + 1); songs.push(t); if (songs.length === 10) break; }
+    for (const t of order) { if (songs.length >= 10) break; if (!songs.includes(t)) songs.push(t); }
+    const ids = [...new Set(order.map(t => ((t.artists || [])[0] || {}).id).filter(Boolean))].slice(0, 10);
+    let artists = [];
+    if (ids.length) {
+      try { const r = await get('/artists?ids=' + ids.join(','), 3600e3); artists = ((r && r.artists) || []).filter(Boolean); }
+      catch { const rs = await Promise.allSettled(ids.map(id => get('/artists/' + id, 3600e3))); artists = rs.filter(r => r.status === 'fulfilled' && r.value).map(r => r.value); }
+    }
+    trend = { t: Date.now(), songs: songs.map(slimTrack),
+      artists: artists.map(a => ({ id: a.id, name: a.name, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
+    if (trend.songs.length) store.set('trend', JSON.stringify(trend));
+  } catch { trend = { t: Date.now(), songs: [], artists: [] }; }
+  trendLoading = false;
+  const box = $('#trend');
+  if (box && !searchQ.trim()) { box.outerHTML = trendHtml(); afterRender(); }
+}
+
 async function viewSearch() {
-  setTimeout(() => { if (searchQ) runSearch(searchQ); else if (!matchMedia('(min-width:900px)').matches) { const q = $('#q'); if (q) q.focus(); } }, 0);
-  return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Artists, Songs, Albums" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search Spotify"></label><div id="sres"><p class="t2">Search Spotify for songs, artists, albums and playlists.</p></div>`;
+  setTimeout(() => { if (searchQ) runSearch(searchQ); else { loadTrending(); if (!matchMedia('(min-width:900px)').matches) { const q = $('#q'); if (q) q.focus(); } } }, 0);
+  return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Artists, Songs, Albums" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search Spotify"></label><div id="sres">${trendHtml()}</div>`;
 }
 async function runSearch(q) {
   const box = $('#sres'); if (!box) return;
   q = (q || '').trim();
-  if (!q) { box.innerHTML = '<p class="t2">Search Spotify for songs, artists, albums and playlists.</p>'; return; }
+  if (!q) { ++sSeq; box.innerHTML = trendHtml(); afterRender(); if (!trend) loadTrending(); return; }
   const seq = ++sSeq;
   const base = '/search?type=track,artist,album,playlist&limit=10&q=' + encodeURIComponent(q);
   try {
