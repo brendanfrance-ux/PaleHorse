@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse">
-<meta name="ph-version" content="2026.12.19-5">
+<meta name="ph-version" content="2026.12.19-6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse">
@@ -111,6 +111,18 @@
 .lead.hq .i{width:22px;height:22px}
 .hdel{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--ink3)}
 .hdel .i{width:15px;height:15px}
+.lfm-card{padding:16px;border-radius:16px;background:var(--bg2);margin:0 0 24px}
+.lfm-card b{font-size:17px;font-weight:600}
+.lfm-card p{margin:6px 0 14px;color:var(--ink2);font-size:15px;line-height:1.4}
+.lfm-card .pill,.pill.lfm-save{background:var(--accent-bg);color:var(--on-accent);height:44px;padding:0 20px;font-weight:600}
+.lfm-b{padding:4px 18px 8px}
+.lfm-b>p{margin:0 0 14px;color:var(--ink2);font-size:15px;line-height:1.4}
+.lfm-b .steps{margin-bottom:14px}
+.lfm-in{display:block;width:100%;height:48px;margin:0 0 12px;padding:0 14px;border-radius:12px;border:1px solid var(--sep);background:var(--bg);color:var(--ink);font:15px ui-monospace,SFMono-Regular,Menlo,monospace}
+.pill.lfm-save{display:flex;justify-content:center;width:100%;margin:0 0 6px}
+.rk-t{flex:1;min-width:0;display:flex;flex-direction:column}
+.rk-t small{font-size:13px;color:var(--ink2)}
+.hero-l{margin:2px 0 0;font-size:13px;font-weight:600;color:rgba(243,237,226,.74)}
 .t2.trend-n{margin:-6px 0 6px;font-size:14px;line-height:19px;white-space:normal;overflow:visible}
 .gbars{display:flex;flex-direction:column;gap:12px}
 .gbar{display:grid;grid-template-columns:minmax(0,10em) 1fr;align-items:center;gap:12px;font-size:15px}
@@ -1108,56 +1120,131 @@ async function viewHome() {
 
 let searchQ = '', sTimer = null, sSeq = 0;
 /* ---------- Trending in metal (shown under the search bar) ----------
-   Spotify doesn't give apps its charts or listener counts. Searching for songs by genre turned up
-   tiny artists, so PaleHorse now starts from the bands Spotify ranks highest in your subgenres
-   (its artist search is ordered by popularity) and takes each band's biggest song from this year. */
-let trend = (() => { try { store.set('trend', null); store.set('trend2', null); const c = JSON.parse(store.get('trend3') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+   Spotify no longer tells apps how popular a band is, and its genre search isn't sorted by popularity,
+   so PaleHorse ranks with Last.fm: the most-listened bands tagged with your subgenres, then each
+   band's newest song (the one Last.fm listeners play most from its latest release). */
+let trend = (() => { try { ['trend', 'trend2', 'trend3'].forEach(k => store.set(k, null)); const c = JSON.parse(store.get('trend4') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
 let trendLoading = false;
 const slimTrack = t => ({ id: t.id, uri: t.uri, name: t.name, duration_ms: t.duration_ms, explicit: t.explicit, external_urls: t.external_urls,
   artists: (t.artists || []).map(a => ({ id: a.id, name: a.name })), album: t.album ? { id: t.album.id, name: t.album.name, uri: t.album.uri, images: (t.album.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) } : null });
 function trendHtml() {
+  if (!lfmKey()) return `<div id="trend"><div class="lfm-card"><b>Make Trending accurate</b><p>Spotify no longer shares how popular bands are. Connect a free Last.fm key and PaleHorse ranks bands by real listener numbers.</p><button class="pill" data-act="lfm-setup">Connect Last.fm</button></div></div>`;
   if (!trend) return `<div id="trend"><p class="t2">Loading what’s trending in metal…</p></div>`;
-  if (!trend.songs.length) return `<div id="trend">${emptyMsg('Trending isn’t available right now', 'Search Spotify for songs, artists, albums and playlists.')}</div>`;
-  const cid = regCtx({ uris: trend.songs.map(t => t.uri) });
-  let h = section('Trending Songs', `<p class="t2 trend-n">This year’s biggest songs from the biggest bands in your subgenres.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid)).join('')}</div>`);
-  if (trend.artists.length) h += section('Top Artists', `<ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-n">${esc(a.name)}</span>${ic('chevR')}</a></li>`).join('')}</ol>`);
+  if (!trend.songs.length && !trend.artists.length) return `<div id="trend">${emptyMsg('Trending isn’t available right now', trend.err || 'Try again in a little while.')}</div>`;
+  let h = '';
+  if (trend.songs.length) { const cid = regCtx({ uris: trend.songs.map(t => t.uri) }); h += section('Trending Songs', `<p class="t2 trend-n">New songs from the most-listened bands in your subgenres.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid)).join('')}</div>`); }
+  if (trend.artists.length) h += section('Top Artists', `<p class="t2 trend-n">Ranked by Last.fm listeners.</p><ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-t"><span class="rk-n">${esc(a.name)}</span>${a.listeners ? `<small>${fmtN(a.listeners)} listeners</small>` : ''}</span>${ic('chevR')}</a></li>`).join('')}</ol>`);
   return `<div id="trend">${h}</div>`;
 }
 async function loadTrending() {
-  if (trend || trendLoading) return;
+  if (trend || trendLoading || !lfmKey()) return;
   trendLoading = true;
+  const norm = v => String(v || '').toLowerCase().replace(/\s*[(\[].*?[)\]]\s*/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   try {
-    const now = new Date(), y = now.getFullYear(), yr = now.getMonth() < 2 ? `${y - 1}-${y}` : String(y), wide = `${y - 1}-${y}`;
-    let mineArtists = [], genres = DEFAULT_GENRES;
-    try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); mineArtists = ((A && A.items) || []).filter(a => a && a.id); genres = heavyGenres(mineArtists).all; } catch {}
+    let genres = DEFAULT_GENRES;
+    try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); genres = heavyGenres(A && A.items).all; } catch {}
     genres = genres.slice(0, 5);
-    // 1) the biggest bands in each subgenre (Spotify ranks artist search by popularity); bands that top several of your subgenres rank highest
-    const lists = await Promise.all(genres.map(g => get('/search?type=artist&limit=10&q=' + encodeURIComponent(`genre:"${g}"`), 6 * 3600e3)
-      .then(r => ((((r || {}).artists) || {}).items || []).filter(a => a && a.id && (a.images || []).length)).catch(() => [])));
-    const score = new Map(), byId = new Map();
-    lists.forEach((l, gi) => l.forEach((a, i) => { byId.set(a.id, a); score.set(a.id, (score.get(a.id) || 0) + (10 - i) * (gi < 2 ? 1.25 : 1)); }));
-    let ranked = [...score].sort((a, b) => b[1] - a[1]).map(([id]) => byId.get(id));
-    if (ranked.length < 10) for (const a of mineArtists) if (!ranked.some(x => x.id === a.id)) ranked.push(a);
-    // 2) each band's biggest song this year, in band order
-    const songs = [], used = new Set();
-    const songOf = (a, when) => get('/search?type=track&limit=5&q=' + encodeURIComponent(`artist:"${a.name}" year:${when}`), 6 * 3600e3)
-      .then(r => ((((r || {}).tracks) || {}).items || []).find(t => t && t.uri && !t.is_local && (t.artists || []).some(x => x && x.id === a.id))).catch(() => null);
-    for (const when of wide === yr ? [yr] : [yr, wide]) {
-      for (let i = 0; i < Math.min(ranked.length, 20) && songs.length < 10; i += 4) {
-        const batch = ranked.slice(i, i + 4).filter(a => !used.has(a.id));
-        const found = await Promise.all(batch.map(a => songOf(a, when)));
-        batch.forEach((a, k) => { const t = found[k]; if (t && songs.length < 10 && !songs.some(x => x.uri === t.uri)) { used.add(a.id); songs.push({ t, rank: ranked.indexOf(a) }); } });
-      }
-      if (songs.length >= 10) break;
-    }
-    songs.sort((a, b) => a.rank - b.rank);
-    trend = { t: Date.now(), songs: songs.map(x => slimTrack(x.t)),
-      artists: ranked.slice(0, 10).map(a => ({ id: a.id, name: a.name, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
-    if (trend.songs.length && trend.artists.length) store.set('trend3', JSON.stringify(trend));
-  } catch { trend = { t: Date.now(), songs: [], artists: [] }; }
+    // 1) the bands Last.fm listeners tag most with your subgenres
+    const tagLists = await Promise.all(genres.map(g => lfm('tag.gettopartists', { tag: g, limit: 20 }).then(j => ((((j || {}).topartists) || {}).artist || []).map(a => a.name)).catch(e => { if (e.code === 10 || e.code === 26) throw e; return []; })));
+    const cand = [], seenN = new Set();
+    for (let i = 0; i < 20; i++) for (const l of tagLists) { const n = l[i]; if (n && !seenN.has(norm(n))) { seenN.add(norm(n)); cand.push(n); } }
+    // 2) rank them by Last.fm listeners
+    const infos = [];
+    for (let i = 0; i < Math.min(cand.length, 18); i += 6) { infos.push(...(await Promise.all(cand.slice(i, i + 6).map(lfmArtist)))); }
+    const ranked = infos.filter(a => a && a.listeners).sort((a, b) => b.listeners - a.listeners);
+    // 3) find each band on Spotify
+    const onSpotify = async a => {
+      try {
+        const r = await get('/search?type=artist&limit=5&q=' + encodeURIComponent(a.name), 6 * 3600e3);
+        const list = (((r || {}).artists) || {}).items || [];
+        const hit = list.find(x => x && norm(x.name) === norm(a.name));
+        return hit ? { ...a, id: hit.id, uri: hit.uri, images: hit.images || [] } : null;
+      } catch { return null; }
+    };
+    const top = [];
+    for (let i = 0; i < ranked.length && top.length < 10; i += 5) { (await Promise.all(ranked.slice(i, i + 5).map(onSpotify))).forEach(x => { if (x && top.length < 10 && !top.some(y => y.id === x.id)) top.push(x); }); }
+    // 4) each band's newest song from the past year: a single, or the album track Last.fm listeners play most
+    const yearAgo = Date.now() - 365 * 864e5;
+    const newest = async a => {
+      try {
+        const r = await get('/artists/' + a.id + '/albums?include_groups=album,single&limit=10', 6 * 3600e3);
+        const rel = ((r && r.items) || []).filter(x => x && relTime(x) >= yearAgo).sort((x, y) => relTime(y) - relTime(x))[0];
+        if (!rel) return null;
+        const tr = ((await get('/albums/' + rel.id + '/tracks?limit=50', 6 * 3600e3)) || {}).items || [];
+        if (!tr.length) return null;
+        let pickT = tr[0];
+        if (tr.length > 3) {
+          try {
+            const tt = ((((await lfm('artist.gettoptracks', { artist: a.name, autocorrect: 1, limit: 50 })) || {}).toptracks) || {}).track || [];
+            for (const x of tt) { const m = tr.find(t => norm(t.name) === norm(x.name)); if (m) { pickT = m; break; } }
+          } catch {}
+        }
+        return { ...pickT, album: { id: rel.id, name: rel.name, uri: rel.uri, images: rel.images || [] } };
+      } catch { return null; }
+    };
+    const songs = [];
+    for (let i = 0; i < top.length; i += 5) songs.push(...(await Promise.all(top.slice(i, i + 5).map(newest))).filter(Boolean));
+    trend = { t: Date.now(), songs: songs.slice(0, 10).map(slimTrack),
+      artists: top.map(a => ({ id: a.id, name: a.name, listeners: a.listeners, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
+    if (trend.artists.length) store.set('trend4', JSON.stringify(trend));
+  } catch (e) {
+    trend = { t: Date.now(), songs: [], artists: [], err: e && (e.code === 10 || e.code === 26) ? 'Last.fm didn’t accept your API key. Check it in your account menu (tap your photo on Home).' : 'Couldn’t reach Last.fm. Try again in a little while.' };
+  }
   trendLoading = false;
   const box = $('#trend');
   if (box && !searchQ.trim()) { box.outerHTML = trendHtml(); afterRender(); }
+}
+
+/* ---------- Last.fm (real listener numbers; needs the user's own free API key) ---------- */
+const LFM = 'https://ws.audioscrobbler.com/2.0/';
+const lfmKey = () => store.get('lfm') || '';
+const fmtN = n => { try { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch { return String(n); } };
+let lfmJsonp = false;
+function lfmViaScript(params) {   // fallback if the browser blocks the direct request
+  return new Promise((res, rej) => {
+    const cb = '__lfm' + Math.random().toString(36).slice(2), sc = document.createElement('script');
+    const done = () => { clearTimeout(t); try { delete window[cb]; } catch {} sc.remove(); };
+    const t = setTimeout(() => { done(); rej(new Error('Last.fm didn’t answer')); }, 9000);
+    window[cb] = d => { done(); res(d); };
+    sc.onerror = () => { done(); rej(new Error('Couldn’t reach Last.fm')); };
+    sc.src = LFM + '?' + new URLSearchParams({ ...params, callback: cb });
+    document.head.appendChild(sc);
+  });
+}
+async function lfm(method, params = {}, key = lfmKey()) {
+  const p = { method, ...params, api_key: key, format: 'json' };
+  let j = null;
+  if (!lfmJsonp) { try { const r = await fetch(LFM + '?' + new URLSearchParams(p)); j = await r.json(); } catch (e) { if (e instanceof TypeError) lfmJsonp = true; else throw e; } }
+  if (lfmJsonp) j = await lfmViaScript(p);
+  if (j && j.error) { const e = new Error(j.message || 'Last.fm error'); e.code = j.error; throw e; }
+  return j;
+}
+const lfmCache = new Map();
+async function lfmArtist(name) {
+  if (!lfmKey()) return null;
+  const k = name.toLowerCase();
+  if (lfmCache.has(k)) return lfmCache.get(k);
+  let out = null;
+  try {
+    const a = ((await lfm('artist.getinfo', { artist: name, autocorrect: 1 })) || {}).artist;
+    if (a) {
+      const tmp = document.createElement('div'); tmp.innerHTML = String((a.bio && a.bio.summary) || '').replace(/<a [^>]*>Read more on Last\.fm<\/a>\.?/i, '');
+      const bio = tmp.textContent.replace(/\s+/g, ' ').trim();
+      out = { name: a.name, listeners: +((a.stats && a.stats.listeners) || 0), url: a.url, bio: bio.length > 60 ? bio : '' };
+    }
+  } catch {}
+  lfmCache.set(k, out);
+  return out;
+}
+function openLfm() {
+  const on = !!lfmKey();
+  openSheet(`<div class="sh-h">Last.fm</div><div class="lfm-b">
+    <p>PaleHorse uses Last.fm’s listener numbers to rank Trending and to show listener counts on artist pages. It needs a free Last.fm API key, which takes about two minutes.</p>
+    <ol class="steps"><li>Open <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a> and sign in, or make a free account.</li><li>Enter your email and <b>PaleHorse</b> as the application name. Leave the rest blank and submit.</li><li>Copy the <b>API key</b> (not the shared secret) and paste it here.</li></ol>
+    <input id="lfm-key" class="lfm-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your Last.fm API key" value="${esc(lfmKey())}">
+    <button class="pill lfm-save" data-act="lfm-save">${on ? 'Save Key' : 'Connect Last.fm'}</button>
+    ${on ? `<button class="sh-i" data-act="lfm-remove">${ic('close')}<span>Remove Key</span></button>` : ''}
+  </div><button class="sh-i cancel" data-act="close-sheet">${on ? 'Done' : 'Cancel'}</button>`);
 }
 
 /* ---------- search history ---------- */
@@ -1448,7 +1535,7 @@ async function wikiBio(name) {
       const su = await fetch('https://en.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(hit.title.replace(/ /g, '_'))).then(r => r.ok ? r.json() : null);
       if (!su || su.type === 'disambiguation' || !su.extract) continue;
       if (!/\b(band|musician|singer|rapper|group|duo|trio|project|producer|vocalist|guitarist|metal|rock|hardcore|deathcore|metalcore)\b/i.test((su.description || '') + ' ' + su.extract.slice(0, 300))) continue;
-      out = { text: su.extract, url: (su.content_urls && su.content_urls.mobile && su.content_urls.mobile.page) || 'https://en.wikipedia.org/wiki/' + encodeURIComponent(hit.title.replace(/ /g, '_')) };
+      out = { src: 'Wikipedia', text: su.extract, url: (su.content_urls && su.content_urls.mobile && su.content_urls.mobile.page) || 'https://en.wikipedia.org/wiki/' + encodeURIComponent(hit.title.replace(/ /g, '_')) };
       break;
     }
   } catch {}
@@ -1457,10 +1544,12 @@ async function wikiBio(name) {
 }
 async function loadArtistExtra(box) {
   const name = box.dataset.name;
-  const bio = await wikiBio(name);
+  const [wiki, fm] = await Promise.all([wikiBio(name), lfmArtist(name)]);
   if (!box.isConnected) return;
+  if (fm && fm.listeners) { const tx = $('.hero-tx'); if (tx && !tx.querySelector('.hero-l')) tx.insertAdjacentHTML('beforeend', `<p class="hero-l">${fmtN(fm.listeners)} listeners on Last.fm</p>`); }
+  const bio = wiki || (fm && fm.bio ? { src: 'Last.fm', text: fm.bio, url: fm.url } : null);
   let h = '';
-  if (bio) h += section('About', `<div class="bio"><p class="bio-t">${esc(bio.text)}</p><button class="bio-more" data-act="bio-more">More</button><a class="bio-src" href="${esc(bio.url)}" target="_blank" rel="noopener">From Wikipedia</a></div>`);
+  if (bio) h += section('About', `<div class="bio"><p class="bio-t">${esc(bio.text)}</p><button class="bio-more" data-act="bio-more">More</button><a class="bio-src" href="${esc(bio.url)}" target="_blank" rel="noopener">From ${bio.src}</a></div>`);
   h += section('On Tour', `<a class="tour" href="https://www.google.com/search?q=${encodeURIComponent(name + ' tour dates')}" target="_blank" rel="noopener">${ic('cal')}<span><b>Upcoming Shows</b><small>See where ${esc(name)} plays next</small></span>${ic('out')}</a>`);
   box.innerHTML = h;
   const t = box.querySelector('.bio-t');
@@ -2361,6 +2450,18 @@ const acts = {
     renderSleep();
   },
   'np-close'() { closeNP(); },
+  'lfm-setup'() { openLfm(); },
+  async 'lfm-save'(b) {
+    const key = (($('#lfm-key') || {}).value || '').trim();
+    if (!/^[0-9a-f]{32}$/i.test(key)) { toast('That doesn’t look like a Last.fm API key. It’s 32 letters and numbers.'); return; }
+    b.disabled = true; b.textContent = 'Checking…';
+    try { await lfm('artist.getinfo', { artist: 'Lorna Shore' }, key); }
+    catch (e) { b.disabled = false; b.textContent = 'Connect Last.fm'; toast(e.code === 10 || e.code === 26 ? 'Last.fm didn’t accept that key. Copy the API key, not the shared secret.' : (e.message || 'Couldn’t reach Last.fm.')); return; }
+    store.set('lfm', key); store.set('trend4', null); trend = null; lfmCache.clear();
+    closeSheet(); toast('Last.fm connected');
+    if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) { box.outerHTML = trendHtml(); loadTrending(); } }
+  },
+  'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); closeSheet(); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
   'hist-q'(b) { const q = b.dataset.q; searchQ = q; $$('#q,#sq').forEach(o => { o.value = q; }); addHist({ q }); runSearch(q); },
   'hist-del'(b) { hist.splice(+b.dataset.i, 1); store.set('hist', JSON.stringify(hist)); renderHist(); },
   'hist-clear'() { hist = []; store.set('hist', null); renderHist(); },
@@ -2409,6 +2510,7 @@ const acts = {
   account() {
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
+      <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · ranks Trending' : 'Add a free key for accurate Trending'}</small></span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
