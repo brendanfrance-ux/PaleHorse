@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse">
-<meta name="ph-version" content="2026.12.19-4">
+<meta name="ph-version" content="2026.12.19-5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse">
@@ -101,6 +101,16 @@
 .ranked{counter-reset:r}
 .ranked .trow{counter-increment:r}
 .ranked .trow::before{content:counter(r);flex:none;width:24px;text-align:right;margin-right:8px;font-size:15px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.sec-h{display:flex;align-items:center;justify-content:space-between;margin:0 0 4px}
+.sec-h h2{margin:0}
+.hclr{height:44px;padding:0 2px 0 12px;color:var(--accent);font-size:15px;font-weight:600}
+.hrow{display:flex;align-items:center;border-bottom:1px solid var(--sep)}
+.hrow-main{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:62px;padding:7px 0;text-align:left;color:inherit}
+.hrow .lead.round{border-radius:50%}
+.lead.hq{display:grid;place-items:center;background:var(--bg2);color:var(--ink2)}
+.lead.hq .i{width:22px;height:22px}
+.hdel{flex:none;width:44px;height:44px;display:grid;place-items:center;color:var(--ink3)}
+.hdel .i{width:15px;height:15px}
 .t2.trend-n{margin:-6px 0 6px;font-size:14px;line-height:19px;white-space:normal;overflow:visible}
 .gbars{display:flex;flex-direction:column;gap:12px}
 .gbar{display:grid;grid-template-columns:minmax(0,10em) 1fr;align-items:center;gap:12px;font-size:15px}
@@ -1098,9 +1108,10 @@ async function viewHome() {
 
 let searchQ = '', sTimer = null, sSeq = 0;
 /* ---------- Trending in metal (shown under the search bar) ----------
-   Spotify doesn't give apps its charts, so PaleHorse asks Spotify search for the most popular metal
-   songs released this year, led by the subgenres you play, and ranks the bands behind them. */
-let trend = (() => { try { store.set('trend', null); const c = JSON.parse(store.get('trend2') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+   Spotify doesn't give apps its charts or listener counts. Searching for songs by genre turned up
+   tiny artists, so PaleHorse now starts from the bands Spotify ranks highest in your subgenres
+   (its artist search is ordered by popularity) and takes each band's biggest song from this year. */
+let trend = (() => { try { store.set('trend', null); store.set('trend2', null); const c = JSON.parse(store.get('trend3') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
 let trendLoading = false;
 const slimTrack = t => ({ id: t.id, uri: t.uri, name: t.name, duration_ms: t.duration_ms, explicit: t.explicit, external_urls: t.external_urls,
   artists: (t.artists || []).map(a => ({ id: a.id, name: a.name })), album: t.album ? { id: t.album.id, name: t.album.name, uri: t.album.uri, images: (t.album.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) } : null });
@@ -1108,8 +1119,8 @@ function trendHtml() {
   if (!trend) return `<div id="trend"><p class="t2">Loading what’s trending in metal…</p></div>`;
   if (!trend.songs.length) return `<div id="trend">${emptyMsg('Trending isn’t available right now', 'Search Spotify for songs, artists, albums and playlists.')}</div>`;
   const cid = regCtx({ uris: trend.songs.map(t => t.uri) });
-  let h = section('Trending Songs', `<p class="t2 trend-n">The hottest metal on Spotify this year, led by your subgenres.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid)).join('')}</div>`);
-  if (trend.artists.length) h += section('Trending Artists', `<ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-n">${esc(a.name)}</span>${ic('chevR')}</a></li>`).join('')}</ol>`);
+  let h = section('Trending Songs', `<p class="t2 trend-n">This year’s biggest songs from the biggest bands in your subgenres.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid)).join('')}</div>`);
+  if (trend.artists.length) h += section('Top Artists', `<ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-n">${esc(a.name)}</span>${ic('chevR')}</a></li>`).join('')}</ol>`);
   return `<div id="trend">${h}</div>`;
 }
 async function loadTrending() {
@@ -1117,61 +1128,88 @@ async function loadTrending() {
   trendLoading = true;
   try {
     const now = new Date(), y = now.getFullYear(), yr = now.getMonth() < 2 ? `${y - 1}-${y}` : String(y), wide = `${y - 1}-${y}`;
-    let genres = DEFAULT_GENRES;
-    try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); genres = heavyGenres(A && A.items).all; } catch {}
-    genres = genres.slice(0, 8);
-    const q = (g, when, off) => get('/search?type=track&limit=10&offset=' + off + '&q=' + encodeURIComponent(`genre:"${g}" year:${when}`), 3600e3).then(r => (((r || {}).tracks || {}).items || [])).catch(() => []);
-    const order = [], seen = new Set();
-    const add = lists => {   // blend the subgenres round-robin, no repeats
-      for (let i = 0; i < 10; i++) for (const l of lists) {
-        const t = l[i]; if (!t || !t.uri || t.is_local) continue;
-        const k = (t.name + '|' + names(t.artists)).toLowerCase();
-        if (seen.has(t.uri) || seen.has(k)) continue;
-        seen.add(t.uri); seen.add(k); order.push(t);
+    let mineArtists = [], genres = DEFAULT_GENRES;
+    try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); mineArtists = ((A && A.items) || []).filter(a => a && a.id); genres = heavyGenres(mineArtists).all; } catch {}
+    genres = genres.slice(0, 5);
+    // 1) the biggest bands in each subgenre (Spotify ranks artist search by popularity); bands that top several of your subgenres rank highest
+    const lists = await Promise.all(genres.map(g => get('/search?type=artist&limit=10&q=' + encodeURIComponent(`genre:"${g}"`), 6 * 3600e3)
+      .then(r => ((((r || {}).artists) || {}).items || []).filter(a => a && a.id && (a.images || []).length)).catch(() => [])));
+    const score = new Map(), byId = new Map();
+    lists.forEach((l, gi) => l.forEach((a, i) => { byId.set(a.id, a); score.set(a.id, (score.get(a.id) || 0) + (10 - i) * (gi < 2 ? 1.25 : 1)); }));
+    let ranked = [...score].sort((a, b) => b[1] - a[1]).map(([id]) => byId.get(id));
+    if (ranked.length < 10) for (const a of mineArtists) if (!ranked.some(x => x.id === a.id)) ranked.push(a);
+    // 2) each band's biggest song this year, in band order
+    const songs = [], used = new Set();
+    const songOf = (a, when) => get('/search?type=track&limit=5&q=' + encodeURIComponent(`artist:"${a.name}" year:${when}`), 6 * 3600e3)
+      .then(r => ((((r || {}).tracks) || {}).items || []).find(t => t && t.uri && !t.is_local && (t.artists || []).some(x => x && x.id === a.id))).catch(() => null);
+    for (const when of wide === yr ? [yr] : [yr, wide]) {
+      for (let i = 0; i < Math.min(ranked.length, 20) && songs.length < 10; i += 4) {
+        const batch = ranked.slice(i, i + 4).filter(a => !used.has(a.id));
+        const found = await Promise.all(batch.map(a => songOf(a, when)));
+        batch.forEach((a, k) => { const t = found[k]; if (t && songs.length < 10 && !songs.some(x => x.uri === t.uri)) { used.add(a.id); songs.push({ t, rank: ranked.indexOf(a) }); } });
       }
-    };
-    const leadIds = () => [...new Set(order.map(t => ((t.artists || [])[0] || {}).id).filter(Boolean))];
-    const enough = () => order.length >= 16 && leadIds().length >= 12;
-    add(await Promise.all(genres.slice(0, 5).map(g => q(g, yr, 0))));
-    if (!enough()) add(await Promise.all([...genres.slice(0, 5).map(g => q(g, yr, 10)), ...genres.slice(5, 8).map(g => q(g, yr, 0))]));
-    if (!enough() && wide !== yr) add(await Promise.all(genres.slice(0, 5).map(g => q(g, wide, 0))));
-    if (order.length < 10) add([await q('metal', wide, 0), await q('metalcore', wide, 10)]);
-    // top 10 songs: one per band for the top spots, then up to two
-    const songs = [], per = new Map();
-    for (const t of order) { const a = ((t.artists || [])[0] || {}).id; if ((per.get(a) || 0) >= (songs.length < 6 ? 1 : 2)) continue; per.set(a, (per.get(a) || 0) + 1); songs.push(t); if (songs.length === 10) break; }
-    for (const t of order) { if (songs.length >= 10) break; if (!songs.includes(t)) songs.push(t); }
-    // top 10 artists: the bands behind the trending songs, topped up with the genres' biggest bands
-    let ids = leadIds().slice(0, 10);
-    const extra = [];
-    for (const g of genres.slice(0, 4)) {
-      if (ids.length + extra.length >= 10) break;
-      try { const r = await get('/search?type=artist&limit=10&q=' + encodeURIComponent(`genre:"${g}"`), 3600e3); for (const a of ((r || {}).artists || {}).items || []) if (a && a.id && !ids.includes(a.id) && !extra.some(x => x.id === a.id) && ids.length + extra.length < 10) extra.push(a); } catch {}
+      if (songs.length >= 10) break;
     }
-    let artists = [];
-    if (ids.length) {
-      try { const r = await get('/artists?ids=' + ids.join(','), 3600e3); artists = ((r && r.artists) || []).filter(Boolean); } catch {}
-      const have = new Set(artists.map(a => a.id)), missing = ids.filter(id => !have.has(id));
-      if (missing.length) { const rs = await Promise.allSettled(missing.map(id => get('/artists/' + id, 3600e3))); rs.forEach(r => { if (r.status === 'fulfilled' && r.value) artists.push(r.value); }); }
-      artists.sort((a, b) => ids.indexOf(a.id) - ids.indexOf(b.id));
-    }
-    artists = [...artists, ...extra].slice(0, 10);
-    trend = { t: Date.now(), songs: songs.map(slimTrack),
-      artists: artists.map(a => ({ id: a.id, name: a.name, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
-    if (trend.songs.length >= 10 && trend.artists.length >= 10) store.set('trend2', JSON.stringify(trend));
+    songs.sort((a, b) => a.rank - b.rank);
+    trend = { t: Date.now(), songs: songs.map(x => slimTrack(x.t)),
+      artists: ranked.slice(0, 10).map(a => ({ id: a.id, name: a.name, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
+    if (trend.songs.length && trend.artists.length) store.set('trend3', JSON.stringify(trend));
   } catch { trend = { t: Date.now(), songs: [], artists: [] }; }
   trendLoading = false;
   const box = $('#trend');
   if (box && !searchQ.trim()) { box.outerHTML = trendHtml(); afterRender(); }
 }
 
+/* ---------- search history ---------- */
+let hist = (() => { try { return JSON.parse(store.get('hist') || '[]') || []; } catch { return []; } })();
+function addHist(e) {
+  const same = x => (e.q && x.q === e.q) || (e.href && x.href === e.href) || (e.uri && x.uri === e.uri);
+  hist = [e, ...hist.filter(x => !same(x))].slice(0, 15);
+  store.set('hist', JSON.stringify(hist));
+}
+function histHtml() {
+  if (!hist.length) return '';
+  const row = (e, i) => {
+    const del = `<button class="hdel" data-act="hist-del" data-i="${i}" aria-label="Remove ${esc(e.q || e.name)}">${ic('close')}</button>`;
+    if (e.q) return `<div class="hrow"><button class="hrow-main" data-act="hist-q" data-q="${esc(e.q)}"><span class="lead hq">${ic('search')}</span><span class="ttxt"><span class="t1">${esc(e.q)}</span></span></button>${del}</div>`;
+    const lead = `<span class="lead${e.round ? ' round' : ''}">${art(e.img)}</span><span class="ttxt"><span class="t1">${esc(e.name)}</span><span class="t2">${esc(e.sub)}</span></span>`;
+    const main = e.href ? `<a class="hrow-main" href="${esc(e.href)}">${lead}</a>`
+      : `<button class="hrow-main" data-act="playtrack" data-uri="${esc(e.uri)}" data-ctx="${esc(e.album ? 'spotify:album:' + e.album : '')}">${lead}</button>`;
+    return `<div class="hrow">${main}${del}</div>`;
+  };
+  return `<section class="sec" id="hist"><div class="sec-h"><h2>Recently Searched</h2><button class="hclr" data-act="hist-clear">Clear</button></div><div class="hlist">${hist.map(row).join('')}</div></section>`;
+}
+function renderHist() { const b = $('#hist'), h = histHtml(); if (b) { if (h) b.outerHTML = h; else b.remove(); } }
+// remember what you tap in the search results
+function noteSearchTap(e) {
+  if (curHash() !== 'search' || !searchQ.trim()) return;
+  const box = $('#sres'); if (!box || !box.contains(e.target) || e.target.closest('.more,.cplay,.top-play')) return;
+  const imgOf = el => { const im = el && el.querySelector('img'); return im ? im.getAttribute('src') : ''; };
+  const card = e.target.closest('a.card,a.top');
+  if (card) {
+    const href = card.getAttribute('href') || '';
+    const name = (card.querySelector('.ct,.top-t') || {}).textContent || '';
+    let sub = (card.querySelector('.cs,.top-s') || {}).textContent || '';
+    if (href.startsWith('#artist/') && !sub) sub = 'Artist';
+    if (href.startsWith('#album/') && card.classList.contains('top') && /^Song/.test(sub)) return;   // song top result plays; noted via its button
+    addHist({ href, name, sub, img: imgOf(card), round: href.startsWith('#artist/') });
+    return;
+  }
+  const row = e.target.closest('.trow');
+  if (row && e.target.closest('.trow-main')) {
+    const more = row.querySelector('.more');
+    addHist({ uri: row.dataset.uri, album: more ? more.dataset.album : '', name: (row.querySelector('.t1') || {}).textContent || '', sub: 'Song · ' + ((row.querySelector('.t2') || {}).textContent || ''), img: imgOf(row.querySelector('.lead')) });
+  }
+}
+
 async function viewSearch() {
   setTimeout(() => { if (searchQ) runSearch(searchQ); else { loadTrending(); if (!matchMedia('(min-width:900px)').matches) { const q = $('#q'); if (q) q.focus(); } } }, 0);
-  return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Artists, Songs, Albums" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search Spotify"></label><div id="sres">${trendHtml()}</div>`;
+  return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Artists, Songs, Albums" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search Spotify"></label><div id="sres">${histHtml()}${trendHtml()}</div>`;
 }
 async function runSearch(q) {
   const box = $('#sres'); if (!box) return;
   q = (q || '').trim();
-  if (!q) { ++sSeq; box.innerHTML = trendHtml(); afterRender(); if (!trend) loadTrending(); return; }
+  if (!q) { ++sSeq; box.innerHTML = histHtml() + trendHtml(); afterRender(); if (!trend) loadTrending(); return; }
   const seq = ++sSeq;
   const base = '/search?type=track,artist,album,playlist&limit=10&q=' + encodeURIComponent(q);
   try {
@@ -2323,6 +2361,9 @@ const acts = {
     renderSleep();
   },
   'np-close'() { closeNP(); },
+  'hist-q'(b) { const q = b.dataset.q; searchQ = q; $$('#q,#sq').forEach(o => { o.value = q; }); addHist({ q }); runSearch(q); },
+  'hist-del'(b) { hist.splice(+b.dataset.i, 1); store.set('hist', JSON.stringify(hist)); renderHist(); },
+  'hist-clear'() { hist = []; store.set('hist', null); renderHist(); },
   'np-lyrics'() {
     const n = $('#np'); n.classList.remove('q');
     if (!n.classList.contains('open')) { n.classList.add('ly'); acts['np-open'](); return; }
@@ -2527,7 +2568,10 @@ function bind() {
       if (!dj.on) acts['dj-preview']();   // hear the new voice right away
     }
   });
+  document.addEventListener('click', noteSearchTap, true);
+  document.addEventListener('focusin', e => { if (e.target.id === 'sq' && curHash() !== 'search') location.hash = '#search'; });
   document.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && (e.target.id === 'q' || e.target.id === 'sq') && e.target.value.trim()) { addHist({ q: e.target.value.trim() }); if (e.target.id === 'q') e.target.blur(); }
     if (e.key === 'Escape') { if (!$('#sheet').hidden) closeSheet(); else closeNP(); return; }
     if (e.key === 'Enter' && e.target.id === 'cid') { acts['save-cid'](); return; }
     if (e.key === 'Enter' && e.target.id === 'sq' && curHash() !== 'search') { location.hash = '#search'; return; }
