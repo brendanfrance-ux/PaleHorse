@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse">
-<meta name="ph-version" content="2026.12.19-6">
+<meta name="ph-version" content="2026.12.19-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse">
@@ -123,6 +123,10 @@
 .rk-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .rk-t small{font-size:13px;color:var(--ink2)}
 .hero-l{margin:2px 0 0;font-size:13px;font-weight:600;color:rgba(243,237,226,.74)}
+.tmk{display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
+.tmk.new{padding:1px 5px;border-radius:5px;background:var(--accent-bg);color:var(--on-accent);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:14px}
+.tmk.up{color:var(--accent)}
+.tmk.up .i{width:13px;height:13px;stroke-width:2.6}
 .t2.trend-n{margin:-6px 0 6px;font-size:14px;line-height:19px;white-space:normal;overflow:visible}
 .gbars{display:flex;flex-direction:column;gap:12px}
 .gbar{display:grid;grid-template-columns:minmax(0,10em) 1fr;align-items:center;gap:12px;font-size:15px}
@@ -833,6 +837,7 @@ const I = {
   bolt: S('<path d="M13.5 2.5L5 13.5h6.2l-1.2 8 8.5-11.2h-6.3z"/>'),
   contrast: S('<circle cx="12" cy="12" r="8.5"/>') + '<path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/>',
   lyrics: S('<path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z"/><path d="M8.5 9.3h7M8.5 12.2h4.5"/>'),
+  arrowUp: S('<path d="M12 19V5M6 11l6-6 6 6"/>'),
   chart: S('<path d="M5.5 19.5v-7M12 19.5v-14M18.5 19.5v-10"/>'),
   moon: S('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
   cal: S('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>'),
@@ -1063,35 +1068,77 @@ function radarCard(a) {
   const kind = a.album_type === 'single' ? 'Single' : 'Album';
   return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}${days < 14 ? '<span class="newb">New</span>' : ''}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(names(a.artists))}</div><div class="cs">${esc(kind + ' · ' + when)}</div></a>`;
 }
-async function loadRadar() {
-  const arts = homeArtists.slice(0, 16);
-  if (!arts.length || !$('#radar')) return;
-  const key = arts.map(a => a.id).join(',');
-  let items = null;
-  try { const c = JSON.parse(store.get('radar') || 'null'); if (c && c.k === key && Date.now() - c.t < 6 * 3600e3) items = c.v; } catch {}
-  if (!items) {
-    const all = [];
-    for (let i = 0; i < arts.length; i += 4) {
-      const rs = await Promise.allSettled(arts.slice(i, i + 4).map(a => get('/artists/' + a.id + '/albums?include_groups=album,single&limit=10', 6 * 3600e3)));
-      rs.forEach(r => { if (r.status === 'fulfilled') all.push(...((r.value && r.value.items) || [])); });
-    }
-    const seen = new Set();
-    items = all.filter(a => { if (!a || !a.id || !a.release_date || seen.has(a.id)) return false; seen.add(a.id); return true; })
-      .sort((a, b) => relTime(b) - relTime(a)).slice(0, 24)
-      .map(a => ({ id: a.id, name: a.name, uri: a.uri, album_type: a.album_type, release_date: a.release_date, release_date_precision: a.release_date_precision,
-        artists: (a.artists || []).map(x => ({ id: x.id, name: x.name })), images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) }));
-    store.set('radar', JSON.stringify({ k: key, t: Date.now(), v: items }));
-  }
-  const box = $('#radar'); if (!box) return;
-  const fresh = items.filter(a => Date.now() - relTime(a) < 120 * 864e5);
-  const show = fresh.length >= 3 ? fresh : items.slice(0, 12);
-  if (!show.length) { box.remove(); return; }
-  box.outerHTML = section(fresh.length >= 3 ? 'New From Your Bands' : 'Latest From Your Bands', shelf(show.map(radarCard)));
+/* New releases: from artists you follow, and from bands in your genres that you play but don't follow.
+   (Spotify no longer shares popularity, so "in your genres" means bands from your own listening.) */
+let rel = (() => { try { store.set('radar', null); const c = JSON.parse(store.get('rel') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+let relLoading = false;
+const slimAlbum = a => ({ id: a.id, name: a.name, uri: a.uri, album_type: a.album_type, release_date: a.release_date, release_date_precision: a.release_date_precision,
+  artists: (a.artists || []).map(x => ({ id: x.id, name: x.name })), images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) });
+const relSkel = title => section(title, `<div class="shelf">${'<div class="card"><div class="cover"></div><div class="ct">&nbsp;</div><div class="cs">&nbsp;</div></div>'.repeat(3)}</div>`);
+function relHtml() {
+  if (!rel) return `<div id="rel">${relSkel('New Releases')}</div>`;
+  let h = '';
+  if (rel.f.length) h += section('New From Artists You Follow', shelf(rel.f.map(radarCard)));
+  if (rel.g.length) h += section('New In Your Genres', shelf(rel.g.map(radarCard)));
+  return `<div id="rel">${h}</div>`;
+}
+async function loadReleases() {
+  if (rel || relLoading) return;
+  relLoading = true;
+  try {
+    const pages = await Promise.allSettled([
+      getPage('/me/following?type=artist', 50),
+      getPage('/me/top/artists?time_range=short_term', 50),
+      getPage('/me/top/artists?time_range=medium_term', 50),
+      getPage('/me/top/artists?time_range=long_term', 50),
+      get('/me/player/recently-played?limit=50', 30000),
+      getPage('/me/tracks', 50),
+    ]);
+    const val = i => pages[i].status === 'fulfilled' ? (pages[i].value || {}) : {};
+    let followed = ((val(0).artists || {}).items || []).filter(a => a && a.id);
+    const nxt = (val(0).artists || {}).next;
+    if (nxt) { try { const r2 = await api(nxt); followed = followed.concat(((r2.artists || {}).items || []).filter(a => a && a.id)); } catch {} }
+    const fIds = new Set(followed.map(a => a.id));
+    // how much you play each band: top-artist ranks plus appearances in recent and liked songs
+    const weight = new Map(), names2 = new Map();
+    const bump = (a, w) => { if (!a || !a.id) return; weight.set(a.id, (weight.get(a.id) || 0) + w); names2.set(a.id, a.name); };
+    [1, 2, 3].forEach(k => ((val(k).items) || []).forEach((a, i) => bump(a, (50 - i) / (k === 1 ? 10 : k === 2 ? 14 : 20))));
+    ((val(4).items) || []).forEach(x => (((x && x.track) || {}).artists || []).slice(0, 1).forEach(a => bump(a, 1)));
+    ((val(5).items) || []).forEach(x => (((x && x.track) || {}).artists || []).slice(0, 1).forEach(a => bump(a, .8)));
+    const byWeight = ids => ids.sort((a, b) => (weight.get(b) || 0) - (weight.get(a) || 0));
+    const fPick = byWeight(followed.map(a => a.id)).slice(0, 30);
+    const gPick = byWeight([...weight.keys()].filter(id => !fIds.has(id))).slice(0, 24);
+    const albumsOf = async ids => {
+      const out = [];
+      for (let i = 0; i < ids.length; i += 5) {
+        const rs = await Promise.allSettled(ids.slice(i, i + 5).map(id => get('/artists/' + id + '/albums?include_groups=album,single&limit=10', 6 * 3600e3)));
+        rs.forEach(r => { if (r.status === 'fulfilled') out.push(...(((r.value || {}).items) || [])); });
+      }
+      return out;
+    };
+    const fresh = (list, ownIds) => {
+      const seen = new Set();
+      const all = list.filter(a => {
+        if (!a || !a.id || !a.release_date || !(a.artists || []).some(x => ownIds.has(x.id))) return false;
+        const k = (a.name + '|' + names(a.artists)).toLowerCase();
+        if (seen.has(a.id) || seen.has(k)) return false;
+        seen.add(a.id); seen.add(k); return true;
+      }).sort((a, b) => relTime(b) - relTime(a));
+      let out = all.filter(a => Date.now() - relTime(a) < 90 * 864e5);
+      if (out.length < 4) out = all.filter(a => Date.now() - relTime(a) < 180 * 864e5);
+      return out.slice(0, 20).map(slimAlbum);
+    };
+    const [fa, ga] = await Promise.all([albumsOf(fPick), albumsOf(gPick)]);
+    rel = { t: Date.now(), f: fresh(fa, new Set(fPick)), g: fresh(ga, new Set(gPick)) };
+    store.set('rel', JSON.stringify(rel));
+  } catch { rel = { t: Date.now(), f: [], g: [] }; }
+  relLoading = false;
+  const box = $('#rel'); if (box) { box.outerHTML = relHtml(); afterRender(); }
 }
 
 async function viewHome() {
   const res = await Promise.allSettled([
-    getPage('/me/top/tracks?time_range=short_term', 20),
+    Promise.resolve({ items: [] }),
     get('/me/player/recently-played?limit=40', 30000),
     getPage('/me/top/artists?time_range=medium_term', 20),
     getPage('/me/albums', 20),
@@ -1100,10 +1147,8 @@ async function viewHome() {
   const ok = i => res[i].status === 'fulfilled' ? res[i].value : null;
   if (res.every(r => r.status === 'rejected')) throw res[0].reason;
   let h = head('Home', `<span class="hbtns"><a class="hbtn" href="#stats" aria-label="Your Stats">${ic('chart')}</a><button data-act="account" aria-label="Account">${avatar()}</button></span>`);
-  const top = ((ok(0) || {}).items || []).filter(t => t && t.uri);
-  if (top.length) h += section('Your Top Songs', songGrid(top, regCtx({ uris: top.map(t => t.uri) })));
-  homeArtists = ((ok(2) || {}).items || []).filter(a => a && a.id);
-  h += '<div id="radar"></div>';
+  const top = [];
+  h += relHtml();
   const heavy = heavyGenres((ok(2) || {}).items);
   h += section('Explore Metal', `<div class="shelf tshelf">${heavy.all.map(g => tile(g, heavy.mine.has(g))).join('')}</div>`, '#explore');
   const recent = dedupeAlbums(((ok(1) || {}).items || []).map(x => x && x.track));
@@ -1119,77 +1164,41 @@ async function viewHome() {
 }
 
 let searchQ = '', sTimer = null, sSeq = 0;
-/* ---------- Trending in metal (shown under the search bar) ----------
-   Spotify no longer tells apps how popular a band is, and its genre search isn't sorted by popularity,
-   so PaleHorse ranks with Last.fm: the most-listened bands tagged with your subgenres, then each
-   band's newest song (the one Last.fm listeners play most from its latest release). */
-let trend = (() => { try { ['trend', 'trend2', 'trend3'].forEach(k => store.set(k, null)); const c = JSON.parse(store.get('trend4') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+/* ---------- Your trending (shown under the search bar) ----------
+   What you've played most in the last 4 weeks, marked when it's climbing compared with the last 6 months. */
+let trend = (() => { try { ['trend', 'trend2', 'trend3', 'trend4'].forEach(k => store.set(k, null)); const c = JSON.parse(store.get('trend5') || 'null'); return c && Date.now() - c.t < 2 * 3600e3 ? c : null; } catch { return null; } })();
 let trendLoading = false;
 const slimTrack = t => ({ id: t.id, uri: t.uri, name: t.name, duration_ms: t.duration_ms, explicit: t.explicit, external_urls: t.external_urls,
   artists: (t.artists || []).map(a => ({ id: a.id, name: a.name })), album: t.album ? { id: t.album.id, name: t.album.name, uri: t.album.uri, images: (t.album.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) } : null });
 function trendHtml() {
-  if (!lfmKey()) return `<div id="trend"><div class="lfm-card"><b>Make Trending accurate</b><p>Spotify no longer shares how popular bands are. Connect a free Last.fm key and PaleHorse ranks bands by real listener numbers.</p><button class="pill" data-act="lfm-setup">Connect Last.fm</button></div></div>`;
-  if (!trend) return `<div id="trend"><p class="t2">Loading what’s trending in metal…</p></div>`;
-  if (!trend.songs.length && !trend.artists.length) return `<div id="trend">${emptyMsg('Trending isn’t available right now', trend.err || 'Try again in a little while.')}</div>`;
+  if (!trend) return `<div id="trend"><p class="t2">Loading your trending…</p></div>`;
+  if (!trend.songs.length && !trend.artists.length) return `<div id="trend">${emptyMsg('Nothing trending yet', 'Play some music on Spotify and what you’re into right now shows up here.')}</div>`;
+  const mark = m => m === 'new' ? '<span class="tmk new">NEW</span>' : m === 'up' ? `<span class="tmk up" aria-label="Climbing">${ic('arrowUp')}</span>` : '';
   let h = '';
-  if (trend.songs.length) { const cid = regCtx({ uris: trend.songs.map(t => t.uri) }); h += section('Trending Songs', `<p class="t2 trend-n">New songs from the most-listened bands in your subgenres.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid)).join('')}</div>`); }
-  if (trend.artists.length) h += section('Top Artists', `<p class="t2 trend-n">Ranked by Last.fm listeners.</p><ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-t"><span class="rk-n">${esc(a.name)}</span>${a.listeners ? `<small>${fmtN(a.listeners)} listeners</small>` : ''}</span>${ic('chevR')}</a></li>`).join('')}</ol>`);
+  if (trend.songs.length) {
+    const cid = regCtx({ uris: trend.songs.map(t => t.uri) });
+    h += section('Your Trending Songs', `<p class="t2 trend-n">What you’ve played most the last 4 weeks.</p><div class="tlist ranked">${trend.songs.map((t, i) => trackRow(t, i, cid).replace('<span class="t1">', '<span class="t1">' + mark(t.mark))).join('')}</div>`);
+  }
+  if (trend.artists.length) h += section('Your Trending Artists', `<ol class="rank">${trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-t"><span class="rk-n">${mark(a.mark)}${esc(a.name)}</span></span>${ic('chevR')}</a></li>`).join('')}</ol>`);
   return `<div id="trend">${h}</div>`;
 }
 async function loadTrending() {
-  if (trend || trendLoading || !lfmKey()) return;
+  if (trend || trendLoading) return;
   trendLoading = true;
-  const norm = v => String(v || '').toLowerCase().replace(/\s*[(\[].*?[)\]]\s*/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim();
   try {
-    let genres = DEFAULT_GENRES;
-    try { const A = await getPage('/me/top/artists?time_range=medium_term', 20); genres = heavyGenres(A && A.items).all; } catch {}
-    genres = genres.slice(0, 5);
-    // 1) the bands Last.fm listeners tag most with your subgenres
-    const tagLists = await Promise.all(genres.map(g => lfm('tag.gettopartists', { tag: g, limit: 20 }).then(j => ((((j || {}).topartists) || {}).artist || []).map(a => a.name)).catch(e => { if (e.code === 10 || e.code === 26) throw e; return []; })));
-    const cand = [], seenN = new Set();
-    for (let i = 0; i < 20; i++) for (const l of tagLists) { const n = l[i]; if (n && !seenN.has(norm(n))) { seenN.add(norm(n)); cand.push(n); } }
-    // 2) rank them by Last.fm listeners
-    const infos = [];
-    for (let i = 0; i < Math.min(cand.length, 18); i += 6) { infos.push(...(await Promise.all(cand.slice(i, i + 6).map(lfmArtist)))); }
-    const ranked = infos.filter(a => a && a.listeners).sort((a, b) => b.listeners - a.listeners);
-    // 3) find each band on Spotify
-    const onSpotify = async a => {
-      try {
-        const r = await get('/search?type=artist&limit=5&q=' + encodeURIComponent(a.name), 6 * 3600e3);
-        const list = (((r || {}).artists) || {}).items || [];
-        const hit = list.find(x => x && norm(x.name) === norm(a.name));
-        return hit ? { ...a, id: hit.id, uri: hit.uri, images: hit.images || [] } : null;
-      } catch { return null; }
-    };
-    const top = [];
-    for (let i = 0; i < ranked.length && top.length < 10; i += 5) { (await Promise.all(ranked.slice(i, i + 5).map(onSpotify))).forEach(x => { if (x && top.length < 10 && !top.some(y => y.id === x.id)) top.push(x); }); }
-    // 4) each band's newest song from the past year: a single, or the album track Last.fm listeners play most
-    const yearAgo = Date.now() - 365 * 864e5;
-    const newest = async a => {
-      try {
-        const r = await get('/artists/' + a.id + '/albums?include_groups=album,single&limit=10', 6 * 3600e3);
-        const rel = ((r && r.items) || []).filter(x => x && relTime(x) >= yearAgo).sort((x, y) => relTime(y) - relTime(x))[0];
-        if (!rel) return null;
-        const tr = ((await get('/albums/' + rel.id + '/tracks?limit=50', 6 * 3600e3)) || {}).items || [];
-        if (!tr.length) return null;
-        let pickT = tr[0];
-        if (tr.length > 3) {
-          try {
-            const tt = ((((await lfm('artist.gettoptracks', { artist: a.name, autocorrect: 1, limit: 50 })) || {}).toptracks) || {}).track || [];
-            for (const x of tt) { const m = tr.find(t => norm(t.name) === norm(x.name)); if (m) { pickT = m; break; } }
-          } catch {}
-        }
-        return { ...pickT, album: { id: rel.id, name: rel.name, uri: rel.uri, images: rel.images || [] } };
-      } catch { return null; }
-    };
-    const songs = [];
-    for (let i = 0; i < top.length; i += 5) songs.push(...(await Promise.all(top.slice(i, i + 5).map(newest))).filter(Boolean));
-    trend = { t: Date.now(), songs: songs.slice(0, 10).map(slimTrack),
-      artists: top.map(a => ({ id: a.id, name: a.name, listeners: a.listeners, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
-    if (trend.artists.length) store.set('trend4', JSON.stringify(trend));
-  } catch (e) {
-    trend = { t: Date.now(), songs: [], artists: [], err: e && (e.code === 10 || e.code === 26) ? 'Last.fm didn’t accept your API key. Check it in your account menu (tap your photo on Home).' : 'Couldn’t reach Last.fm. Try again in a little while.' };
-  }
+    const [st, mt, sa, ma] = await Promise.all([
+      getPage('/me/top/tracks?time_range=short_term', 50), getPage('/me/top/tracks?time_range=medium_term', 50),
+      getPage('/me/top/artists?time_range=short_term', 50), getPage('/me/top/artists?time_range=medium_term', 50),
+    ].map(p => p.catch(() => ({}))));
+    const items = r => ((r && r.items) || []).filter(x => x && x.id);
+    const marker = (list, older) => { const pos = new Map(items(older).map((x, i) => [x.id, i])); return x => { const i = list.indexOf(x), o = pos.get(x.id); return o == null ? 'new' : o - i >= 5 ? 'up' : ''; }; };
+    const songs = items(st).filter(t => t.uri && !t.is_local), artists = items(sa);
+    const ms = marker(songs, mt), ma2 = marker(artists, ma);
+    trend = { t: Date.now(),
+      songs: songs.slice(0, 10).map(t => ({ ...slimTrack(t), mark: ms(t) })),
+      artists: artists.slice(0, 10).map(a => ({ id: a.id, name: a.name, mark: ma2(a), images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
+    if (trend.songs.length || trend.artists.length) store.set('trend5', JSON.stringify(trend));
+  } catch { trend = { t: Date.now(), songs: [], artists: [] }; }
   trendLoading = false;
   const box = $('#trend');
   if (box && !searchQ.trim()) { box.outerHTML = trendHtml(); afterRender(); }
@@ -1664,7 +1673,7 @@ function afterRender() {
   highlightRows(); refreshSaveButtons();
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
-  if ($('#radar')) loadRadar();
+  if ($('#rel') && !rel) loadReleases();
 }
 
 /* artist header colour: average the bottom of the photo, then keep it dark and muted (oklch L .22–.32, C ≤ .06)
@@ -2510,7 +2519,6 @@ const acts = {
   account() {
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
-      <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · ranks Trending' : 'Add a free key for accurate Trending'}</small></span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
