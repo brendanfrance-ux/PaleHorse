@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse Music">
-<meta name="ph-version" content="2026.12.19-9">
+<meta name="ph-version" content="2026.12.19-10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse Music">
@@ -135,6 +135,9 @@
 .latest-tx small{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--ink2)}
 .latest-tx b{font-size:18px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .latest-tx span{font-size:14px;color:var(--ink2)}
+.rel-empty{padding:16px;border-radius:16px;background:var(--bg2)}
+.rel-empty p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.lnk{color:var(--accent);font-weight:600;font-size:inherit;padding:0}
 .t2.trend-n{margin:-6px 0 6px;font-size:14px;line-height:19px;white-space:normal;overflow:visible}
 .gbars{display:flex;flex-direction:column;gap:12px}
 .gbar{display:grid;grid-template-columns:minmax(0,10em) 1fr;align-items:center;gap:12px;font-size:15px}
@@ -956,7 +959,7 @@ function signOut(msg) {
 
 /* ---------- Web API ---------- */
 class ApiError extends Error { constructor(status, msg, reason) { super(msg || ('Spotify error ' + status)); this.status = status; this.reason = reason; } }
-async function api(path, { method = 'GET', body, retry = true } = {}) {
+async function api(path, { method = 'GET', body, retry = true, waits = 0 } = {}) {
   const url = path.startsWith('http') ? path : API + path;
   const token = await getToken();
   const r = await fetch(url, {
@@ -965,7 +968,7 @@ async function api(path, { method = 'GET', body, retry = true } = {}) {
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
   if (r.status === 401 && retry) { await getToken(true); return api(path, { method, body, retry: false }); }
-  if (r.status === 429 && retry) { await sleep(Math.min(+r.headers.get('Retry-After') || 2, 10) * 1000); return api(path, { method, body, retry: false }); }
+  if (r.status === 429 && waits < 2) { await sleep(Math.min(+r.headers.get('Retry-After') || 2, 20) * 1000); return api(path, { method, body, retry, waits: waits + 1 }); }
   const text = await r.text();
   let data = null;
   if (text) { try { data = JSON.parse(text); } catch { data = null; } }
@@ -1078,7 +1081,7 @@ function radarCard(a) {
 }
 /* New releases: from artists you follow, and from bands in your genres that you play but don't follow.
    (Spotify no longer shares popularity, so "in your genres" means bands from your own listening.) */
-let rel = (() => { try { store.set('radar', null); const c = JSON.parse(store.get('rel') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+let rel = (() => { try { store.set('radar', null); store.set('rel', null); const c = JSON.parse(store.get('rel2') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
 let relLoading = false;
 const slimAlbum = a => ({ id: a.id, name: a.name, uri: a.uri, album_type: a.album_type, release_date: a.release_date, release_date_precision: a.release_date_precision,
   artists: (a.artists || []).map(x => ({ id: x.id, name: x.name })), images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) });
@@ -1088,7 +1091,17 @@ function relHtml() {
   let h = '';
   if (rel.f.length) h += section('New From Artists You Follow', shelf(rel.f.map(radarCard)));
   if (rel.g.length) h += section('New In Your Genres', shelf(rel.g.map(radarCard)));
+  if (!h) h = section('New Releases', `<div class="rel-empty"><p>${rel.err ? 'Couldn’t load new releases from Spotify just now.' : 'No new releases from your artists in the last 6 months.'}</p><button class="pill" data-act="rel-retry">Try Again</button></div>`);
   return `<div id="rel">${h}</div>`;
+}
+// each artist's releases are kept on the phone for 12 hours, so Home doesn't re-ask Spotify every visit
+async function artistReleases(id) {
+  const key = 'ar:' + id;
+  try { const c = JSON.parse(store.get(key) || 'null'); if (c && Date.now() - c.t < 12 * 3600e3) return c.v; } catch {}
+  const r = await get('/artists/' + id + '/albums?include_groups=album,single&limit=10', 6 * 3600e3);
+  const v = (((r || {}).items) || []).filter(a => a && a.id).map(a => ({ ...slimAlbum(a), total_tracks: a.total_tracks }));
+  store.set(key, JSON.stringify({ t: Date.now(), v }));
+  return v;
 }
 async function loadReleases() {
   if (rel || relLoading) return;
@@ -1114,13 +1127,15 @@ async function loadReleases() {
     ((val(4).items) || []).forEach(x => (((x && x.track) || {}).artists || []).slice(0, 1).forEach(a => bump(a, 1)));
     ((val(5).items) || []).forEach(x => (((x && x.track) || {}).artists || []).slice(0, 1).forEach(a => bump(a, .8)));
     const byWeight = ids => ids.sort((a, b) => (weight.get(b) || 0) - (weight.get(a) || 0));
-    const fPick = byWeight(followed.map(a => a.id)).slice(0, 30);
-    const gPick = byWeight([...weight.keys()].filter(id => !fIds.has(id))).slice(0, 24);
-    const albumsOf = async ids => {
+    const fPick = byWeight(followed.map(a => a.id)).slice(0, 18);
+    const gPick = byWeight([...weight.keys()].filter(id => !fIds.has(id))).slice(0, 12);
+    let fails = 0;
+    const albumsOf = async ids => {   // gently: 3 at a time, so Spotify doesn't throttle the app
       const out = [];
-      for (let i = 0; i < ids.length; i += 5) {
-        const rs = await Promise.allSettled(ids.slice(i, i + 5).map(id => get('/artists/' + id + '/albums?include_groups=album,single&limit=10', 6 * 3600e3)));
-        rs.forEach(r => { if (r.status === 'fulfilled') out.push(...(((r.value || {}).items) || [])); });
+      for (let i = 0; i < ids.length; i += 3) {
+        const rs = await Promise.allSettled(ids.slice(i, i + 3).map(artistReleases));
+        rs.forEach(r => { if (r.status === 'fulfilled') out.push(...r.value); else fails++; });
+        if (i + 3 < ids.length) await sleep(150);
       }
       return out;
     };
@@ -1136,10 +1151,14 @@ async function loadReleases() {
       if (out.length < 4) out = all.filter(a => Date.now() - relTime(a) < 180 * 864e5);
       return out.slice(0, 20).map(slimAlbum);
     };
-    const [fa, ga] = await Promise.all([albumsOf(fPick), albumsOf(gPick)]);
-    rel = { t: Date.now(), f: fresh(fa, new Set(fPick)), g: fresh(ga, new Set(gPick)) };
-    store.set('rel', JSON.stringify(rel));
-  } catch { rel = { t: Date.now(), f: [], g: [] }; }
+    const fa = await albumsOf(fPick);
+    const f = fresh(fa, new Set(fPick));
+    if (f.length) { const box = $('#rel'); if (box) { box.innerHTML = section('New From Artists You Follow', shelf(f.map(radarCard))) + relSkel('New In Your Genres'); afterRenderLite(); } }
+    const ga = await albumsOf(gPick);
+    rel = { t: Date.now(), f, g: fresh(ga, new Set(gPick)) };
+    if (!rel.f.length && !rel.g.length && fails && fails >= (fPick.length + gPick.length) / 2) rel.err = true;
+    if (rel.f.length || rel.g.length) store.set('rel2', JSON.stringify(rel));
+  } catch { rel = { t: Date.now(), f: [], g: [], err: true }; }
   relLoading = false;
   const box = $('#rel'); if (box) { box.outerHTML = relHtml(); afterRender(); }
 }
@@ -1256,7 +1275,7 @@ async function lfmArtist(name) {
 function openLfm() {
   const on = !!lfmKey();
   openSheet(`<div class="sh-h">Last.fm</div><div class="lfm-b">
-    <p>PaleHorse Music uses Last.fm’s listener numbers to rank Trending and to show listener counts on artist pages. It needs a free Last.fm API key, which takes about two minutes.</p>
+    <p>PaleHorse Music uses Last.fm’s play counts to put each artist’s Top Songs in most-played order, and to show listener counts on artist pages. It needs a free Last.fm API key, which takes about two minutes.</p>
     <ol class="steps"><li>Open <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a> and sign in, or make a free account.</li><li>Enter your email and <b>PaleHorse Music</b> as the application name. Leave the rest blank and submit.</li><li>Copy the <b>API key</b> (not the shared secret) and paste it here.</li></ol>
     <input id="lfm-key" class="lfm-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your Last.fm API key" value="${esc(lfmKey())}">
     <button class="pill lfm-save" data-act="lfm-save">${on ? 'Save Key' : 'Connect Last.fm'}</button>
@@ -1427,6 +1446,11 @@ async function statsCard() {
   return new Promise(res => c.toBlob(b => res(b), 'image/png'));
 }
 
+let libAlbumSort = store.get('libsort') || 'newest';
+// library album card: album name, artist, and year
+function releaseCardFull(a) {
+  return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(names(a.artists))}${a.release_date ? ' · ' + esc(String(a.release_date).slice(0, 4)) : ''}</div></a>`;
+}
 async function viewLib(kind) {
   const titles = { playlists: 'Playlists', artists: 'Artists', albums: 'Albums', songs: 'Songs' };
   let h = backBtn() + head(titles[kind]);
@@ -1438,11 +1462,17 @@ async function viewLib(kind) {
       setPager(r.next, its => its.filter(Boolean).map(playlistCard).join(''), d => ({ items: d.items || [], next: d.next }));
   }
   if (kind === 'albums') {
-    const r = await getPage('/me/albums', 50);
-    const items = (r.items || []).map(x => x && x.album).filter(Boolean);
-    if (!items.length) return h + emptyMsg('No saved albums yet');
-    return h + `<div class="lgrid" id="lm-list">${items.map(albumCard).join('')}</div>` +
-      setPager(r.next, its => its.map(x => x && x.album).filter(Boolean).map(albumCard).join(''), d => ({ items: d.items || [], next: d.next }));
+    // load every saved album (up to 500) so they can be sorted by release date
+    let r = await getPage('/me/albums', 50), all = (r.items || []).filter(x => x && x.album);
+    for (let n = 0; r && r.next && all.length < 500 && n < 30; n++) { try { r = await api(r.next); all = all.concat((r.items || []).filter(x => x && x.album)); } catch { break; } }
+    if (!all.length) return h + emptyMsg('No saved albums yet');
+    const sort = libAlbumSort;
+    const list = all.slice();
+    if (sort === 'newest') list.sort((x, y) => relTime(y.album) - relTime(x.album));
+    else if (sort === 'az') list.sort((x, y) => x.album.name.localeCompare(y.album.name));
+    const chips = [['newest', 'Newest Releases'], ['added', 'Recently Added'], ['az', 'A–Z']];
+    h += `<div class="chips stat-r">${chips.map(([k, l]) => `<button class="chip${k === sort ? ' on' : ''}" data-act="lib-sort" data-k="${k}">${l}</button>`).join('')}</div>`;
+    return h + `<div class="lgrid" id="lm-list">${list.map(x => releaseCardFull(x.album)).join('')}</div>`;
   }
   if (kind === 'artists') {
     const r = await get('/me/following?type=artist&limit=50');
@@ -1542,8 +1572,26 @@ async function viewArtist(id) {
   const photo = big ? `<img class="hero-blur" src="${esc(big)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(big)}" alt="" decoding="async">` : art('');
   const gl = (a.genres || []).slice(0, 3).join(' · ');
   let h = backBtn(true) + `<div class="ahead"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero">${photo}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(a.name)}</h1>${gl ? `<p class="hero-g">${esc(gl)}</p>` : ''}</div><div class="hero-b"><button class="pill-s" data-act="save" data-save="${esc(a.uri)}" data-kind="artist">Follow</button><button class="hero-play" data-act="playall" data-c="${cid}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div></div></div><div class="hero-tail"></div></div>`;
+  // most-played order needs real play counts; Spotify removed those, so Last.fm supplies them when connected
+  let byPlays = false;
+  if (lfmKey()) {
+    try {
+      const tt = ((((await lfm('artist.gettoptracks', { artist: a.name, autocorrect: 1, limit: 30 })) || {}).toptracks) || {}).track || [];
+      const pool = [s1, s2, s3].flatMap(r => ((val(r) || {}).tracks || {}).items || []).filter(t => t && t.uri && (t.artists || []).some(x => x && x.id === id));
+      const nk = v => String(v || '').toLowerCase().replace(/\s*[-(\[].*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
+      const ordered = [], used = new Set();
+      for (const x of tt) {
+        if (ordered.length >= 10) break;
+        const k = nk(x.name); if (!k || used.has(k)) continue;
+        let t = pool.find(p => nk(p.name) === k);
+        if (!t) { try { const r = await get('/search?type=track&limit=5&q=' + encodeURIComponent(`track:"${x.name}" artist:"${a.name}"`), 6 * 3600e3); t = ((((r || {}).tracks) || {}).items || []).find(p => p && p.uri && nk(p.name) === k && (p.artists || []).some(z => z && z.id === id)); } catch {} }
+        if (t) { used.add(k); ordered.push(t); }
+      }
+      if (ordered.length >= 5) { tracks.splice(0, tracks.length, ...ordered); byPlays = true; }
+    } catch {}
+  }
+  if (tracks.length) h += section('Top Songs', `${byPlays ? '<p class="t2 trend-n">Most played, by Last.fm listeners.</p>' : `<p class="t2 trend-n">From Spotify search. <button class="lnk" data-act="lfm-setup">Show most played</button></p>`}<div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, regCtx({ uris: tracks.map(x => x.uri) }))).join('')}</div>`);
   if (latest) h += section('Latest Release', latestCard(latest));
-  if (tracks.length) h += section('Top Songs', `<div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, regCtx({ uris: tracks.map(x => x.uri) }))).join('')}</div>`);
   if (al.length) h += section('Albums', shelf(al.map(releaseCard)));
   if (sg.length) h += section('Singles & EPs', shelf(sg.map(releaseCard)));
   h += `<div id="artist-extra" data-name="${esc(a.name)}"></div>`;
@@ -1708,6 +1756,8 @@ function afterRender() {
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
   if ($('#rel') && !rel) loadReleases();
+}
+function afterRenderLite() { highlightRows(); refreshSaveButtons();
 }
 
 /* artist header colour: average the bottom of the photo, then keep it dark and muted (oklch L .22–.32, C ≤ .06)
@@ -2502,9 +2552,11 @@ const acts = {
     catch (e) { b.disabled = false; b.textContent = 'Connect Last.fm'; toast(e.code === 10 || e.code === 26 ? 'Last.fm didn’t accept that key. Copy the API key, not the shared secret.' : (e.message || 'Couldn’t reach Last.fm.')); return; }
     store.set('lfm', key); store.set('trend4', null); trend = null; lfmCache.clear();
     closeSheet(); toast('Last.fm connected');
-    if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) { box.outerHTML = trendHtml(); loadTrending(); } }
+    if (curHash().startsWith('artist/')) route();
   },
   'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); closeSheet(); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
+  'rel-retry'() { rel = null; Object.keys(localStorage).filter(k => k.startsWith('palehorse.ar:')).forEach(k => { try { localStorage.removeItem(k); } catch {} }); const box = $('#rel'); if (box) box.outerHTML = relHtml(); loadReleases(); },
+  'lib-sort'(b) { libAlbumSort = b.dataset.k; store.set('libsort', libAlbumSort); route(); },
   'hist-q'(b) { const q = b.dataset.q; searchQ = q; $$('#q,#sq').forEach(o => { o.value = q; }); addHist({ q }); runSearch(q); },
   'hist-del'(b) { hist.splice(+b.dataset.i, 1); store.set('hist', JSON.stringify(hist)); renderHist(); },
   'hist-clear'() { hist = []; store.set('hist', null); renderHist(); },
@@ -2554,10 +2606,11 @@ const acts = {
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
+      <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · most-played top songs' : 'Optional · most-played top songs'}</small></span></button>
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
       <button class="sh-i" data-act="forget">${ic('close')}<span>Sign Out and Forget Client ID</span></button>
-      <p class="sh-note" style="padding-top:12px">Music, artwork and playback come from Spotify.</p>
+      <p class="sh-note" style="padding-top:12px">Music, artwork and playback come from Spotify. PaleHorse Music version ${esc(PH_VERSION)}.</p>
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   'toggle-rt'(b) {
