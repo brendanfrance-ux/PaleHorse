@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse Music">
-<meta name="ph-version" content="2026.12.19-12">
+<meta name="ph-version" content="2026.12.20-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse Music">
@@ -153,6 +153,7 @@
 .rel-more:active{background:var(--hover)}
 .rel-empty{padding:16px;border-radius:16px;background:var(--bg2)}
 .rel-empty p{margin:0 0 12px;color:var(--ink2);font-size:15px}
+.rel-empty p.why{margin:-6px 0 12px;font-size:12.5px;color:var(--ink2);opacity:.85}
 .lnk{color:var(--accent);font-weight:600;font-size:inherit;padding:0}
 .t2.trend-n{margin:-6px 0 6px;font-size:14px;line-height:19px;white-space:normal;overflow:visible}
 .gbars{display:flex;flex-direction:column;gap:12px}
@@ -678,6 +679,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
       <a href="#explore" data-nav="explore"><i data-i="bolt"></i><span>Explore Metal</span></a>
       <a href="#dj" data-nav="dj"><i data-i="horse"></i><span>PaleHorse DJ</span></a>
       <a href="#stats" data-nav="stats"><i data-i="chart"></i><span>Your Stats</span></a>
+      <a href="https://claude.ai/artifact/5phZi2PNNhc5hYRomUPyaH" target="_blank" rel="noopener"><i data-i="lift"></i><span>Lift Log</span></a>
       <a href="#search" data-nav="search"><i data-i="search"></i><span>Search</span></a>
     </nav>
     <h6>Library</h6>
@@ -729,7 +731,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
   <nav class="tabs">
     <span class="tab-ind" aria-hidden="true"></span>
     <a href="#home" data-tab="home"><i data-i="home"></i>Home</a>
-    <a href="#explore" data-tab="explore"><i data-i="bolt"></i>Explore</a>
+    <a href="https://claude.ai/artifact/5phZi2PNNhc5hYRomUPyaH" data-tab="lift" target="_blank" rel="noopener" aria-label="Lift Log (opens in Claude)"><i data-i="lift"></i>Lift Log</a>
     <a href="#dj" data-tab="dj"><i data-i="horse"></i>DJ</a>
     <a href="#library" data-tab="library"><i data-i="lib"></i>Library</a>
     <a href="#search" data-tab="search"><i data-i="search"></i>Search</a>
@@ -862,6 +864,7 @@ const I = {
   close: S('<path d="M6 6l12 12M18 6L6 18"/>'),
   horse: '<g transform="translate(0 -.3) scale(.12)"><path fill-rule="evenodd" d="M66 6 L82 38 L100 30 L118 38 L134 6 L146 44 L156 70 L152 92 L136 124 L132 146 L141 166 L133 188 L100 197 L67 188 L59 166 L68 146 L64 124 L48 92 L44 70 L54 44 Z M48 74 L76 80 L71 89 L55 86 Z M145 86 L129 89 L124 80 L152 74 Z M63 154 L73 150 L83 165 L77 172 L68 166 Z M132 166 L123 172 L117 165 L127 150 L137 154 Z M100 76 L106 86 L107 110 L104 134 L108 150 L104 166 L100 171 L96 166 L92 150 L96 134 L93 110 L94 86 Z"/></g>',
   bolt: S('<path d="M13.5 2.5L5 13.5h6.2l-1.2 8 8.5-11.2h-6.3z"/>'),
+  lift: S('<path d="M2.5 9.5v5M5.5 6.5v11M18.5 6.5v11M21.5 9.5v5M5.5 12h13"/>'),
   contrast: S('<circle cx="12" cy="12" r="8.5"/>') + '<path d="M12 3.5a8.5 8.5 0 0 1 0 17z"/>',
   lyrics: S('<path d="M4.5 5.5h15v10h-9l-4.5 3.5v-3.5h-1.5z"/><path d="M8.5 9.3h7M8.5 12.2h4.5"/>'),
   arrowUp: S('<path d="M12 19V5M6 11l6-6 6 6"/>'),
@@ -974,6 +977,8 @@ function signOut(msg) {
 }
 
 /* ---------- Web API ---------- */
+const fmtWait = sec => sec < 90 ? 'a minute' : sec < 3600 ? Math.round(sec / 60) + ' minutes' : (Math.round(sec / 360) / 10) + ' hours';
+const whyText = e => !e ? '' : e.status === 429 ? `Spotify is limiting PaleHorse Music’s requests${e.retryAfter ? ' for about ' + fmtWait(e.retryAfter) : ''} (429).` : e.status ? `Spotify answered ${e.status}${e.message && !/^Spotify error/.test(e.message) ? ': ' + e.message : ''}.` : 'Couldn’t reach Spotify (no connection).';
 class ApiError extends Error { constructor(status, msg, reason) { super(msg || ('Spotify error ' + status)); this.status = status; this.reason = reason; } }
 async function api(path, { method = 'GET', body, retry = true, waits = 0 } = {}) {
   const url = path.startsWith('http') ? path : API + path;
@@ -984,7 +989,7 @@ async function api(path, { method = 'GET', body, retry = true, waits = 0 } = {})
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
   if (r.status === 401 && retry) { await getToken(true); return api(path, { method, body, retry: false }); }
-  if (r.status === 429 && waits < 2) { await sleep(Math.min(+r.headers.get('Retry-After') || 2, 20) * 1000); return api(path, { method, body, retry, waits: waits + 1 }); }
+  if (r.status === 429 && waits < 2) { const ra = +r.headers.get('Retry-After') || 2; if (ra <= 20) { await sleep(ra * 1000); return api(path, { method, body, retry, waits: waits + 1 }); } }
   const text = await r.text();
   let data = null;
   if (text) { try { data = JSON.parse(text); } catch { data = null; } }
@@ -1107,18 +1112,45 @@ function relHtml() {
   let h = '';
   if (rel.f.length) h += section('New From Artists You Follow', shelf(rel.f.map(radarCard)));
   if (rel.g.length) h += section('New In Your Genres', shelf(rel.g.map(radarCard)));
-  if (!h) h = section('New Releases', `<div class="rel-empty"><p>${rel.limited ? 'Spotify asked PaleHorse Music to slow down for a moment. It’ll try again in about a minute.' : rel.err ? 'Couldn’t load new releases from Spotify just now.' : 'No new releases from your artists in the last 6 months.'}</p><button class="pill" data-act="rel-retry">Try Again</button></div>`);
+  if (!h) h = section('New Releases', `<div class="rel-empty"><p>${rel.limited ? (rel.longWait ? 'Spotify is making PaleHorse Music wait before it can check for new releases again.' : 'Spotify asked PaleHorse Music to slow down for a moment. It’ll try again in about a minute.') : rel.err ? 'Couldn’t load new releases from Spotify just now.' : 'No new releases from your artists in the last 6 months.'}</p>${rel.why ? `<p class="why">${esc(rel.why)}</p>` : ''}<button class="pill" data-act="rel-retry">Try Again</button></div>`);
   return `<div id="rel">${h}</div>`;
 }
 // each artist's releases are kept on the phone for 12 hours, so Home doesn't re-ask Spotify every visit
-async function artistReleases(id) {
+// When Spotify refuses the artist-albums endpoint, PaleHorse stops asking it for a while (asking again
+// only extends a block) and finds releases through Spotify search instead.
+let lastAlbumsErr = null;
+const albumsBlocked = () => +(store.get('arblock') || 0) > Date.now();
+function noteAlbumsFail(e) {
+  lastAlbumsErr = e;
+  const st = e && e.status;
+  const ms = st === 429 ? Math.max((e.retryAfter || 0) * 1000, 30e3) : (st === 403 || st === 404) ? 6 * 3600e3 : 0;
+  if (ms) store.set('arblock', String(Date.now() + Math.min(ms, 24 * 3600e3)));
+}
+async function albumsBySearch(id, name, recent, pages) {
+  const y = new Date().getFullYear();
+  const q = `artist:"${name}"` + (recent ? ` year:${y - 1}-${y}` : '');
+  const out = [];
+  for (let p = 0; p < pages; p++) {
+    const r = await api('/search?type=album&limit=10&offset=' + p * 10 + '&q=' + encodeURIComponent(q), { waits: 1 });
+    const items = (((r || {}).albums) || {}).items || [];
+    out.push(...items.filter(a => a && a.id && a.album_type !== 'compilation' && (a.artists || []).some(x => x && x.id === id)));
+    if (items.length < 10) break;
+    await sleep(120);
+  }
+  return out;
+}
+async function artistReleases(id, name) {
   const key = 'ar:' + id;
   let old = null;
   try { old = JSON.parse(store.get(key) || 'null'); if (old && Date.now() - old.t < 12 * 3600e3) return old.v; } catch {}
   try {
-    const path = '/artists/' + id + '/albums?include_groups=album,single&limit=10';
-    const r = await api(path, { waits: 2 });   // don't sit and wait if Spotify is throttling; the loader handles it
-    const v = (((r || {}).items) || []).filter(a => a && a.id).map(a => ({ ...slimAlbum(a), total_tracks: a.total_tracks }));
+    let items = null;
+    if (!albumsBlocked()) {
+      try { const r = await api('/artists/' + id + '/albums?include_groups=album,single&limit=10', { waits: 2 }); items = ((r || {}).items) || []; }
+      catch (e) { noteAlbumsFail(e); if (!name) throw e; }
+    }
+    if (!items) { if (!name) throw lastAlbumsErr || new ApiError(0, 'Albums unavailable'); items = await albumsBySearch(id, name, true, 1); }
+    const v = items.filter(a => a && a.id).map(a => ({ ...slimAlbum(a), total_tracks: a.total_tracks }));
     store.set(key, JSON.stringify({ t: Date.now(), v }));
     return v;
   } catch (e) { if (old && old.v) { e.stale = old.v; } throw e; }
@@ -1140,6 +1172,7 @@ async function loadReleases() {
     const nxt = (val(0).artists || {}).next;
     if (nxt) { try { const r2 = await api(nxt); followed = followed.concat(((r2.artists || {}).items || []).filter(a => a && a.id)); } catch {} }
     const fIds = new Set(followed.map(a => a.id));
+    const nameOf = new Map(followed.map(a => [a.id, a.name]));
     // how much you play each band: top-artist ranks plus appearances in recent and liked songs
     const weight = new Map(), names2 = new Map();
     const bump = (a, w) => { if (!a || !a.id) return; weight.set(a.id, (weight.get(a.id) || 0) + w); names2.set(a.id, a.name); };
@@ -1162,7 +1195,7 @@ async function loadReleases() {
       return out.slice(0, 20).map(slimAlbum);
     };
     const fSet = new Set(fPick), gSet = new Set(gPick), queue = [...fPick, ...gPick], got = new Map();
-    let done = 0, fails = 0, limited = false;
+    let done = 0, fails = 0, limited = false, lastErr = null, longWait = false;
     const paint = (final) => {   // show what's found so far, artist by artist
       const box = $('#rel'); if (!box) return;
       const fa = [], ga = []; for (const [id, v] of got) (fSet.has(id) ? fa : ga).push(...v);
@@ -1179,12 +1212,13 @@ async function loadReleases() {
       for (let attempt = 0; attempt < 2; attempt++) {
         const todo = batch.filter(id => !got.has(id));
         if (!todo.length) break;
-        const rs = await Promise.allSettled(todo.map(id => artistReleases(id).then(v => got.set(id, v))));
+        const rs = await Promise.allSettled(todo.map(id => artistReleases(id, nameOf.get(id) || names2.get(id)).then(v => got.set(id, v))));
         const hit429 = rs.filter(r => r.status === 'rejected' && r.reason && r.reason.status === 429);
-        rs.forEach((r, k) => { if (r.status === 'rejected') { if (r.reason && r.reason.stale) got.set(todo[k], r.reason.stale); else if (!(r.reason && r.reason.status === 429)) fails++; } });
+        rs.forEach((r, k) => { if (r.status === 'rejected') { lastErr = r.reason; if (r.reason && r.reason.stale) got.set(todo[k], r.reason.stale); else if (!(r.reason && r.reason.status === 429)) fails++; } });
         if (!hit429.length) break;
-        if (attempt === 0) { const wait = Math.min(hit429[0].reason.retryAfter || 4, 8); limited = true; paint(false); await sleep(wait * 1000); limited = false; }
-        else limited = true;
+        const ra = hit429[0].reason.retryAfter || 4;
+        if (attempt === 0 && ra <= 10) { limited = true; paint(false); await sleep(ra * 1000); limited = false; }
+        else { limited = true; longWait = ra > 10; break; }
       }
       done = Math.min(queue.length, i + 3);
       paint(false);
@@ -1192,9 +1226,9 @@ async function loadReleases() {
     }
     const { f, g } = paint(true) || { f: [], g: [] };
     rel = { t: Date.now(), f, g };
-    if (!f.length && !g.length && (limited || fails >= queue.length / 2)) { rel.err = true; rel.limited = limited; }
+    if (!f.length && !g.length && (limited || fails >= queue.length / 2)) { rel.err = true; rel.limited = limited; rel.longWait = longWait; rel.why = whyText(lastErr); }
     if (f.length || g.length) store.set('rel2', JSON.stringify(rel));
-    if (limited) setTimeout(() => { if (curHash() === 'home' && rel && (rel.err || done < queue.length)) { rel = null; const box = $('#rel'); if (box) loadReleases(); } }, 45000);
+    if (limited && !longWait) setTimeout(() => { if (curHash() === 'home' && rel && (rel.err || done < queue.length)) { rel = null; const box = $('#rel'); if (box) loadReleases(); } }, 45000);
   } catch { rel = { t: Date.now(), f: [], g: [], err: true }; }
   relLoading = false;
   const box = $('#rel'); if (box) { box.outerHTML = relHtml(); afterRender(); }
@@ -1623,7 +1657,7 @@ async function viewArtist(id) {
   }
   if (tracks.length) h += section('Top Songs', `${byPlays ? '<p class="t2 trend-n">Most played, by Last.fm listeners.</p>' : `<p class="t2 trend-n">From Spotify search. <button class="lnk" data-act="lfm-setup">Show most played</button></p>`}<div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, regCtx({ uris: tracks.map(x => x.uri) }))).join('')}</div>`);
   const dc = discCached(id);
-  h += `<div id="artist-rel" data-id="${esc(id)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
+  h += `<div id="artist-rel" data-id="${esc(id)}" data-name="${esc(a.name)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
   h += `<div id="artist-extra" data-name="${esc(a.name)}"></div>`;
   const url = safeUrl(a.external_urls && a.external_urls.spotify);
   if (url) h += `<div class="foot"><a href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a></div>`;
@@ -1659,29 +1693,38 @@ function discCached(id) {
   try { const c = JSON.parse(store.get('disc:' + id) || 'null'); if (c && Date.now() - c.t < 12 * 3600e3 && Array.isArray(c.v)) { discMem.set(id, c.v); return c.v; } } catch {}
   return null;
 }
-function discSave(id, v) {
-  store.set('disc:' + id, JSON.stringify({ t: Date.now(), v }));
+function discSave(id, v, short) {
+  store.set('disc:' + id, JSON.stringify({ t: Date.now() - (short ? 10 * 3600e3 : 0), v }));   // search-based lists refresh sooner
   let idx = []; try { idx = JSON.parse(store.get('disc-idx') || '[]'); } catch {}
   idx = [id, ...idx.filter(x => x !== id)];
   idx.slice(30).forEach(x => store.set('disc:' + x, null));   // keep the 30 most recent artists on the phone
   store.set('disc-idx', JSON.stringify(idx.slice(0, 30)));
 }
-async function discography(id, force) {
+async function discography(id, force, name) {
   if (!force) { const c = discCached(id); if (c) return c; }
-  const base = '/artists/' + encodeURIComponent(id) + '/albums?include_groups=album,single';
-  const r = await getPage(base, 50);
-  let items = (r && r.items) || [], next = r && r.next, pages = 1, partial = false;
-  while (next && pages < 25 && items.length < 300) {
-    try { const r2 = await api(next, { waits: 1 }); items = items.concat((r2 && r2.items) || []); next = r2 && r2.next; pages++; }
-    catch { partial = true; break; }
-    if (pages % 3 === 0) await sleep(120);
+  const base = '/artists/' + encodeURIComponent(id) + '/albums?include_groups=album,single&limit=10';   // Spotify allows 10 per request
+  let items = null, partial = false, viaSearch = false;
+  if (!albumsBlocked()) {
+    try {
+      const r = await api(base, { waits: 1 });
+      items = (r && r.items) || []; let next = r && r.next, pages = 1;
+      while (next && pages < 30 && items.length < 300) {
+        try { const r2 = await api(next, { waits: 1 }); items = items.concat((r2 && r2.items) || []); next = r2 && r2.next; pages++; }
+        catch { partial = true; break; }
+        if (pages % 3 === 0) await sleep(150);
+      }
+    } catch (e) { noteAlbumsFail(e); if (!name) throw e; }
+  }
+  if (!items) {
+    if (!name) throw lastAlbumsErr || new ApiError(0, 'Albums unavailable');
+    items = await albumsBySearch(id, name, false, 5); viaSearch = true;
   }
   const v = discTidy(items.filter(a => a && a.album_group !== 'appears_on' && a.album_group !== 'compilation').map(a => {
     const img = pic(a.images, 300);
     return { ...slimAlbum(a), artists: [], total_tracks: a.total_tracks, images: img ? [{ url: img, width: 300, height: 300 }] : [] };
   }));
   discMem.set(id, v);
-  if (!partial) discSave(id, v);
+  if (!partial) discSave(id, v, viaSearch);
   return v;
 }
 const DISC_F = [['all', 'All', 'Releases'], ['Album', 'Albums', 'Albums'], ['Single', 'Singles', 'Singles'], ['EP', 'EPs', 'EPs']];
@@ -1712,15 +1755,15 @@ async function loadDisc(box, force) {
   box.dataset.loading = '1';
   const id = box.dataset.id;
   try {
-    await discography(id, force);
+    await discography(id, force, box.dataset.name);
     if (box.isConnected) { box.dataset.done = '1'; renderDisc(box); }
   } catch (e) {
-    let busy = e && e.status === 429;
-    if (busy && !force) {   // Spotify asked us to wait: wait once, then try again
-      await sleep(Math.min((e.retryAfter || 4), 10) * 1000);
-      try { await discography(id, true); if (box.isConnected) { box.dataset.done = '1'; renderDisc(box); } delete box.dataset.loading; return; } catch (e2) { busy = e2 && e2.status === 429; }
+    let busy = e && e.status === 429, why = e;
+    if (busy && !force && (e.retryAfter || 4) <= 10) {   // Spotify asked for a short wait: wait once, then try again
+      await sleep((e.retryAfter || 4) * 1000);
+      try { await discography(id, true, box.dataset.name); if (box.isConnected) { box.dataset.done = '1'; renderDisc(box); } delete box.dataset.loading; return; } catch (e2) { busy = e2 && e2.status === 429; why = e2; }
     }
-    if (box.isConnected) box.innerHTML = section('Releases', `<div class="rel-empty"><p>${busy ? 'Spotify asked PaleHorse Music to slow down for a moment.' : 'Couldn’t load releases from Spotify just now.'}</p><button class="pill" data-act="disc-retry">Try Again</button></div>`);
+    if (box.isConnected) box.innerHTML = section('Releases', `<div class="rel-empty"><p>${busy ? 'Spotify is making PaleHorse Music wait before loading more.' : 'Couldn’t load releases from Spotify just now.'}</p><p class="why">${esc(whyText(why))}</p><button class="pill" data-act="disc-retry">Try Again</button></div>`);
   }
   delete box.dataset.loading;
 }
@@ -1823,7 +1866,7 @@ const routes = [
 ];
 let renderSeq = 0, navCount = 0, lastTab = 'home';
 function updateNav(h) {
-  const tab = h === 'dj' ? 'dj' : h.startsWith('search') ? 'search' : h.startsWith('library') ? 'library' : (h === 'explore' || h.startsWith('genre/')) ? 'explore' : h === 'home' ? 'home' : lastTab;
+  const tab = h === 'dj' ? 'dj' : h.startsWith('search') ? 'search' : h.startsWith('library') ? 'library' : (h === 'explore' || h.startsWith('genre/') || h === 'home') ? 'home' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -2669,14 +2712,14 @@ const acts = {
     if (curHash().startsWith('artist/')) route();
   },
   'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); closeSheet(); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
-  'rel-retry'() { rel = null; Object.keys(localStorage).filter(k => k.startsWith('palehorse.ar:')).forEach(k => { try { localStorage.removeItem(k); } catch {} }); const box = $('#rel'); if (box) box.outerHTML = relHtml(); loadReleases(); },
+  'rel-retry'() { rel = null; store.set('arblock', null); Object.keys(localStorage).filter(k => k.startsWith('palehorse.ar:')).forEach(k => { try { localStorage.removeItem(k); } catch {} }); const box = $('#rel'); if (box) box.outerHTML = relHtml(); loadReleases(); },
   'disc-f'(b) { const box = b.closest('#artist-rel'); if (!box) return; box.dataset.f = b.dataset.k; box.dataset.more = '0'; renderDisc(box); },
   'disc-more'(b) {
     const box = b.closest('#artist-rel'); if (!box) return;
     const open = box.dataset.more === '1'; box.dataset.more = open ? '0' : '1'; renderDisc(box);
     if (open) { const t = box.getBoundingClientRect().top; if (t < 0) box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
   },
-  'disc-retry'(b) { const box = b.closest('#artist-rel'); if (!box) return; discMem.delete(box.dataset.id); store.set('disc:' + box.dataset.id, null); box.innerHTML = discSkel(); loadDisc(box, true); },
+  'disc-retry'(b) { const box = b.closest('#artist-rel'); if (!box) return; store.set('arblock', null); discMem.delete(box.dataset.id); store.set('disc:' + box.dataset.id, null); box.innerHTML = discSkel(); loadDisc(box, true); },
   'lib-sort'(b) { libAlbumSort = b.dataset.k; store.set('libsort', libAlbumSort); route(); },
   'hist-q'(b) { const q = b.dataset.q; searchQ = q; $$('#q,#sq').forEach(o => { o.value = q; }); addHist({ q }); runSearch(q); },
   'hist-del'(b) { hist.splice(+b.dataset.i, 1); store.set('hist', JSON.stringify(hist)); renderHist(); },
