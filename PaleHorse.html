@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.20-7">
+<meta name="ph-version" content="2026.12.20-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -802,6 +802,24 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .nu-err{padding:12px 14px;border-radius:14px;background:color-mix(in oklab,var(--accent-bg) 13%,var(--raise));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .nu-err p{margin:0;font-size:14px;line-height:1.4}
 .nu-err .lnk{font-size:14px}
+/* Type It */
+.nu-typebox{display:flex;align-items:center;gap:10px;color:var(--ink2);font-size:15px;padding:14px 16px}
+.nu-typebox .i{width:20px;height:20px;color:var(--accent);flex:none}
+.nu-pbody textarea{width:100%;border:0;border-radius:14px;background:var(--bg2);color:var(--ink);font:inherit;font-size:17px;line-height:1.45;padding:12px 14px;resize:vertical;min-height:130px;font-weight:400}
+.nu-trow{display:flex;flex-direction:column;gap:2px;border-bottom:1px solid var(--sep);padding-bottom:6px}
+.nu-tline{display:flex;align-items:center;gap:4px}
+.nu-tline .nu-row{border-bottom:0;flex:1;min-width:0}
+.nu-tline .nu-ib{flex:none;color:var(--ink3)}
+.nu-tline .nu-ib .i{fill:none;width:16px;height:16px}
+.nu-trow.miss .nu-tline{padding:8px 2px}
+.nu-trow.miss .lnk{flex:none;font-size:15px}
+.nu-tnote{margin:0 0 2px;font-size:13px;color:var(--accent)}
+.nu-tswap{align-self:flex-start;font-size:14px;padding:2px 0}
+.nu-tc{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 2px}
+.nu-tc .chip{height:auto;min-height:34px;padding:6px 12px;font-size:13.5px;text-align:left;white-space:normal}
+.nu-ttot{display:flex;align-items:baseline;gap:8px;padding:8px 2px 2px}
+.nu-ttot span{flex:1;font-weight:700}.nu-ttot b{font-size:17px}.nu-ttot small{color:var(--ink2);font-size:13px}
+.nu-tlinks{display:flex;gap:16px;flex-wrap:wrap}
 </style>
 </head>
 <body>
@@ -4469,6 +4487,7 @@ function nDiaryHtml() {
   if (tg && nCheckinDue() && d === today) h += `<button class="nu-card nu-due" data-act="nu-view" data-v="coach"><b>Your weekly check-in is ready</b><span>See how your week went and update your targets.</span>${ic('chevR')}</button>`;
   const t = nTotals(d);
   if (tg) h += `<section class="nu-card">${nSummary(t, tg)}</section>`;
+  h += `<button class="nu-card nu-typebox" data-act="nu-type">${ic('plus')}<span>Type what you ate, like “170 g chicken, 1 cup rice”</span></button>`;
   const w = nd.get('nweight/' + d), tr = nTrendAt(nTrend(), d);
   h += `<button class="nu-card nu-wt" data-act="nu-weight"><span><b>Weight</b><small>${w ? `${w.lb} lb${tr ? ` · trend ${tr.toFixed(1)}` : ''}` : 'Weigh in first thing in the morning'}</small></span><span class="nu-wb">${w ? 'Edit' : 'Log'}</span></button>`;
   const day = nDay(d);
@@ -4566,7 +4585,7 @@ function nAddSheet(m, keep) {
   if (!keep) { nut.results = null; nut.q = ''; nut.searching = false; nut.tab = nut.tab || 'recent'; }
   nut.sh = { type: 'add', meal: m };
   nPage('Add to ' + MEALS[m], `<div class="nu-sbar"><label class="sfield nu-sf">${ic('search')}<input id="nf-q" type="search" enterkeyhint="search" placeholder="Search foods" autocomplete="off" autocorrect="off" value="${esc(nut.q)}"><button class="nu-scanb" data-act="nu-scan" aria-label="Scan a barcode">${ic('scan')}</button></label>
-    <div class="nu-tools"><button class="pill" data-act="nu-quick">Quick Add</button><button class="pill" data-act="nu-create">Create Food</button></div></div>
+    <div class="nu-tools"><button class="pill" data-act="nu-type">Type It</button><button class="pill" data-act="nu-quick">Quick Add</button><button class="pill" data-act="nu-create">Create Food</button></div></div>
     <div id="nf-res">${nAddResults()}</div>`);
 }
 function nAddResults() {
@@ -4617,21 +4636,22 @@ async function nDbSearch(q, quick) {   // quick = while typing (USDA only); a fu
   nut.results = { items, err, withOff: !quick };
   if (box()) box().innerHTML = nAddResults();
 }
-function nServing(food, meal, edit, back) {
+function nServing(food, meal, edit, back, pre) {
   const units = nUnits(food);
   let qty, ui = 0;
-  if (edit) { qty = edit.e.qty; ui = Math.max(0, units.findIndex(u => u.label === edit.e.unit)); }
+  if (pre) { qty = pre.qty; ui = pre.ui || 0; }
+  else if (edit) { qty = edit.e.qty; ui = Math.max(0, units.findIndex(u => u.label === edit.e.unit)); }
   else if (food.per100 && units[0].g === 1) { qty = 100; } else qty = 1;
-  nut.sh = { type: 'serving', food, meal, edit: edit ? { m: edit.m, i: edit.i } : null, units, back: !!back };
+  nut.sh = { type: 'serving', food, meal, edit: edit ? { m: edit.m, i: edit.i } : null, units, back: !!back, typeIdx: pre ? pre.i : null };
   const fav = (nd.get(nFoodKey(food.id || '')) || {}).fav;
   const src = { common: 'USDA standard values', fdc: 'USDA FoodData Central', off: 'Open Food Facts', custom: 'Your food', recipe: 'Your recipe', quick: 'Quick add' }[food.src] || '';
-  nPage(edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
+  nPage(pre ? 'Adjust Amount' : edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
     <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>
     <div id="ns-mac">${nServMac()}</div>
     <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-log">${edit ? 'Save' : 'Add Food'}</button>${food.src !== 'quick' ? `<button class="pill" data-act="nu-fav">${fav ? '★ Favorite' : '☆ Favorite'}</button>` : ''}</div>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-log">${pre ? 'Use This Amount' : edit ? 'Save' : 'Add Food'}</button>${food.src !== 'quick' ? `<button class="pill" data-act="nu-fav">${fav ? '★ Favorite' : '☆ Favorite'}</button>` : ''}</div>
     ${edit ? `<button class="pill nu-delb" data-act="nu-delentry">Remove from ${MEALS[edit.m]}</button>` : ''}
-    ${!edit && (food.src === 'custom' || food.src === 'recipe') ? `<button class="pill nu-delb" data-act="nu-delfood">Delete This Food</button>` : ''}`, { back, action: ['nu-log', edit ? 'Save' : 'Add'] });
+    ${!edit && (food.src === 'custom' || food.src === 'recipe') ? `<button class="pill nu-delb" data-act="nu-delfood">Delete This Food</button>` : ''}`, { back, action: ['nu-log', pre ? 'Done' : edit ? 'Save' : 'Add'] });
 }
 function nServMac() {
   const sh = nut.sh; if (!sh || sh.type !== 'serving') return '';
@@ -4645,6 +4665,7 @@ function nLog(qtyIn) {
   const qty = qtyIn != null ? qtyIn : +($('#ns-qty') || {}).value, ui = qtyIn != null ? 0 : (+($('#ns-unit') || {}).value || 0);
   if (!(qty > 0)) { toast('Enter an amount'); return; }
   const u = sh.units[ui], m = nMac(sh.food, qty, u), f = sh.food;
+  if (sh.typeIdx != null && nut.typed && nut.typed.items[sh.typeIdx]) { const it = nut.typed.items[sh.typeIdx]; Object.assign(it, { qty, ui, mac: m, note: '' }); nut.sh = { type: 'typeit', meal: sh.meal }; nTypePage(); return; }
   const e = { fid: f.src === 'quick' ? null : f.id, name: f.name, brand: f.brand || '', qty, unit: u.label, kcal: Math.round(m.kcal), p: Math.round(m.p * 10) / 10, c: Math.round(m.c * 10) / 10, f: Math.round(m.f * 10) / 10, food: nSnap(f), src: f.src };
   const day = nDay(nut.day); day.meals = day.meals || [[], [], [], []];
   if (sh.edit) day.meals[sh.edit.m].splice(sh.edit.i, 1);
@@ -4661,6 +4682,111 @@ function nQuick(m) {
     <p class="t2">Leave calories blank and they’re worked out from the macros.</p>
     <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === m ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
     <div class="nu-btns"><button class="pill pri" data-act="nu-quicksave">Add</button></div>`, { back: true, action: ['nu-quicksave', 'Add'] });
+}
+/* ---------- Type It: "170 g chicken breast, 1 cup rice, 2 eggs" ---------- */
+const N_NUM = '(\\d+(?:[.,]\\d+)?(?:\\s+\\d\\/\\d)?|\\d\\/\\d)';
+const N_UNIT = '(kg|kilograms?|kilos?|grams?|gr|g|oz|ounces?|lbs?|pounds?|ml|milliliters?|millilitres?|cups?|tbsp|tbs|tablespoons?|tsp|teaspoons?|x)?';
+const nNumVal = t => { t = String(t).replace(',', '.').trim(); const m = t.match(/^(\d+(?:\.\d+)?)?\s*(?:(\d)\/(\d))?$/); if (!m) return parseFloat(t) || 1; return (m[1] ? parseFloat(m[1]) : 0) + (m[2] ? m[2] / m[3] : 0) || 1; };
+function nParseLine(raw) {
+  let s = String(raw || '').toLowerCase().replace(/½/g, ' 1/2').replace(/¼/g, ' 1/4').replace(/¾/g, ' 3/4').replace(/\s+/g, ' ').trim();
+  if (!s) return null;
+  let m = s.match(new RegExp('^' + N_NUM + '\\s*' + N_UNIT + '\\.?\\s+(?:of\\s+)?(.+)$')), n = 1, u = '', name = s;
+  if (m) { n = nNumVal(m[1]); u = m[2] || ''; name = m[3]; }
+  else if ((m = s.match(new RegExp('^(.+?)\\s*(?:,|-|:)?\\s+(?:x\\s*)?' + N_NUM + '\\s*' + N_UNIT + '\\.?$')))) { name = m[1]; n = nNumVal(m[2]); u = m[3] || ''; }
+  let size = ''; const sz = name.match(/\b(extra large|small|medium|large|jumbo)\b/); if (sz) { size = sz[1]; name = name.replace(sz[0], ' '); }
+  name = name.replace(/\b(of|a|an|some)\b/g, ' ').replace(/\s+/g, ' ').trim();
+  if (!name) return null;
+  const it = { text: String(raw).trim(), name, n, size };
+  if (/^(kg|kilo)/.test(u)) it.grams = n * 1000; else if (/^(g|gr|gram)/.test(u)) it.grams = n; else if (/^(oz|ounce)/.test(u)) { it.grams = n * 28.3495; it.oz = n; }
+  else if (/^(lb|pound)/.test(u)) it.grams = n * 453.592; else if (/^(ml|milli)/.test(u)) it.grams = n;
+  else if (/^cup/.test(u)) it.vol = 'cup'; else if (/^(tbsp|tbs|tablespoon)/.test(u)) it.vol = 'tbsp'; else if (/^(tsp|teaspoon)/.test(u)) it.vol = 'tsp';
+  return it;
+}
+const nLead = l => { const m = String(l).match(/^(\d+(?:\.\d+)?(?:\s+\d\/\d)?|\d\/\d)\s/); return m ? nNumVal(m[1]) : 1; };
+function nResolve(it) {   // turn "how much" into the food's own units
+  const f = it.food, units = nUnits(f); let ui = 0, qty = it.n, note = '';
+  const gi = units.findIndex(u => u.label === 'g');
+  const serv = re => units.findIndex(u => u.label !== 'g' && u.label !== 'oz' && re.test(u.label));
+  if (it.grams != null) {
+    const oi = units.findIndex(u => u.label === 'oz');
+    if (it.oz != null && oi >= 0) { ui = oi; qty = it.oz; }
+    else if (gi >= 0) { ui = gi; qty = Math.round(it.grams * 10) / 10; } else { ui = 0; qty = 1; note = 'This food has no weight on file, so it’s logged as 1 serving. Tap to change.'; }
+  } else if (it.vol) {
+    const i = serv(new RegExp('\\b' + (it.vol === 'cup' ? 'cups?' : it.vol) + '\\b', 'i'));
+    if (i >= 0) { ui = i; qty = it.n / nLead(units[i].label); }
+    else if (gi >= 0) { ui = gi; qty = Math.round(it.n * { cup: 240, tbsp: 15, tsp: 5 }[it.vol]); note = 'No ' + it.vol + ' size on file, so this is an estimate by volume. Tap to check.'; }
+    else { ui = 0; qty = it.n; note = 'Check the amount.'; }
+  } else {
+    let i = it.size ? serv(new RegExp(it.size, 'i')) : -1;
+    if (i < 0) i = units.findIndex(u => u.label !== 'g' && u.label !== 'oz');
+    if (i >= 0) { ui = i; qty = it.n; }
+    else if (gi >= 0) { ui = gi; qty = 100 * it.n; note = 'No serving size on file, so this is 100 g. Tap to set the weight.'; }
+  }
+  const words = nWords(it.name), all = nWords(f.name + ' ' + (f.brand || ''));
+  it.guess = !words.every(w => all.includes(w));
+  if (it.guess && !note) note = `Closest match for “${it.name}”. Check it, or search for a better one.`;
+  it.ui = ui; it.qty = qty; it.note = note; it.mac = nMac(f, qty, units[ui]);
+}
+function nCandidates(q) {
+  const seen = new Set(), out = [];
+  const add = f => { const k = (f.name + '|' + (f.brand || '')).toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(f); } };
+  nMyFoods().concat(COMMON).map(f => [f, nScore(f, q) + (f.used ? 6 : 0)]).filter(([, s]) => s >= 25).sort((a, b) => b[1] - a[1]).forEach(([f]) => add(f));
+  return out;
+}
+async function nTypeFind() {
+  const text = ($('#nt-text') || {}).value || (nut.typed && nut.typed.text) || '';
+  const lines = text.split(/\n|,|;|\+|\band\b/).map(nParseLine).filter(Boolean).slice(0, 20);
+  nut.typed = { text, items: lines, busy: true };
+  nTypePage();
+  await Promise.all(lines.map(async it => {
+    let c = nCandidates(it.name);
+    if (!c.length || nScore(c[0], it.name) < 45) {
+      try { const r = (await fdcSearch(it.name)).map(f => Object.assign(f, { _s: nScore(f, it.name) })).filter(f => f._s >= 0).sort((a, b) => b._s - a._s); r.slice(0, 6).forEach(f => { if (!c.some(x => x.name === f.name && x.brand === f.brand)) c.push(f); }); } catch {}
+      c.sort((a, b) => nScore(b, it.name) - nScore(a, it.name));
+    }
+    it.cands = c.slice(0, 6); it.k = 0;
+    if (it.cands[0]) { it.food = it.cands[0]; nResolve(it); }
+  }));
+  if (!nut.typed || nut.typed.items !== lines) return;
+  nut.typed.busy = false;
+  if (nut.sh && nut.sh.type === 'typeit') nTypePage();
+}
+const nAmtText = (it) => { if (!it.food) return ''; const u = nUnits(it.food)[it.ui]; return nQtyText({ qty: it.qty, unit: u.label }); };
+function nTypeResults() {
+  const t = nut.typed; if (!t || !t.items) return '';
+  if (!t.items.length) return `<p class="t2 nu-pad">Type a food on each line, with how much you had.</p>`;
+  if (t.busy) return `<p class="t2 nu-pad">Finding ${t.items.length} food${t.items.length === 1 ? '' : 's'}…</p>`;
+  const ok = t.items.filter(it => it.food), tot = ok.reduce((a, it) => ({ kcal: a.kcal + it.mac.kcal, p: a.p + it.mac.p, c: a.c + it.mac.c, f: a.f + it.mac.f }), { kcal: 0, p: 0, c: 0, f: 0 });
+  const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
+  let h = t.items.map((it, i) => it.food ? `<div class="nu-trow"><div class="nu-tline"><button class="nu-row" data-act="nu-tedit" data-i="${i}"><span class="nu-rt"><b>${esc(it.food.name)}</b><small>${esc([nAmtText(it), it.food.brand].filter(Boolean).join(' · '))} · you typed “${esc(it.text)}”</small></span><span class="nu-rk"><b class="num">${nNum(it.mac.kcal)}</b><small class="num">${nRowMac(it.mac)}</small></span></button><button class="nu-ib" data-act="nu-tdel" data-i="${i}" aria-label="Remove ${esc(it.food.name)}">${ic('close')}</button></div>
+      ${it.note ? `<p class="nu-tnote">${esc(it.note)}</p>` : ''}<div class="nu-tlinks">${it.cands.length > 1 ? `<button class="lnk nu-tswap" data-act="nu-tswap" data-i="${i}">${it.open ? 'Hide other matches' : `Not this? ${it.cands.length - 1} other match${it.cands.length === 2 ? '' : 'es'}`}</button>` : ''}${it.guess ? `<button class="lnk nu-tswap" data-act="nu-tsearch" data-i="${i}">Search for it</button>` : ''}</div>
+      ${it.open ? `<div class="nu-tc">${it.cands.map((c, k) => k === it.k ? '' : `<button class="chip" data-act="nu-tpick" data-i="${i}" data-k="${k}">${esc(c.name)}${c.brand ? ' · ' + esc(c.brand) : ''}</button>`).join('')}</div>` : ''}</div>`
+    : `<div class="nu-trow miss"><div class="nu-tline"><span class="nu-rt"><b>“${esc(it.text)}”</b><small>No match found.</small></span><button class="lnk" data-act="nu-tsearch" data-i="${i}">Search</button><button class="nu-ib" data-act="nu-tdel" data-i="${i}" aria-label="Remove">${ic('close')}</button></div></div>`).join('');
+  if (ok.length) h += `<div class="nu-ttot"><span>Total</span><b class="num">${nNum(tot.kcal)} kcal</b><small class="num">${nRowMac(tot)}</small></div>
+    <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === m ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-tlog">Log ${ok.length === 1 ? '1 Food' : ok.length + ' Foods'}</button></div>`;
+  return h;
+}
+function nTypePage() {
+  const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), t = nut.typed || { text: '' };
+  nut.sh = { type: 'typeit', meal: m };
+  const ready = t.items && !t.busy && t.items.some(it => it.food);
+  nPage('Type What You Ate', `<label class="nu-f">One food per line, with how much you had<textarea id="nt-text" rows="5" autocapitalize="none" placeholder="170 g chicken breast&#10;1 cup rice&#10;2 eggs&#10;1 medium banana">${esc(t.text || '')}</textarea></label>
+    <div class="nu-btns"><button class="pill${ready ? '' : ' pri'}" data-act="nu-tfind">${t.items ? 'Find Again' : 'Find Foods'}</button></div>
+    <div id="nt-res">${nTypeResults()}</div>`, { back: true, action: ready ? ['nu-tlog', 'Log'] : null });
+}
+function nTypeLog() {
+  const t = nut.typed; if (!t || !t.items) return;
+  const ok = t.items.filter(it => it.food); if (!ok.length) return;
+  const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
+  const day = nDay(nut.day); day.meals = day.meals || [[], [], [], []]; day.meals[m] = day.meals[m] || [];
+  ok.forEach(it => {
+    const f = it.food, u = nUnits(f)[it.ui], mac = nMac(f, it.qty, u);
+    day.meals[m].push({ fid: f.id, name: f.name, brand: f.brand || '', qty: it.qty, unit: u.label, kcal: Math.round(mac.kcal), p: Math.round(mac.p * 10) / 10, c: Math.round(mac.c * 10) / 10, f: Math.round(mac.f * 10) / 10, food: nSnap(f), src: f.src });
+    if (f.id) nRemember(f);
+  });
+  nSaveDay(nut.day, day); nut.typed = null;
+  nClosePage(); nRender(); toast(`Logged ${ok.length} food${ok.length === 1 ? '' : 's'} to ${MEALS[m]}`);
 }
 function nCreate(prefill) {
   nut.sh = { type: 'create', meal: nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), code: prefill && prefill.code };
@@ -4822,7 +4948,15 @@ const NUT_ACTS = {
   'nu-setupsave'() { nSetupSave(); },
   'nu-add'(b) { nAddSheet(+b.dataset.m); },
   'nu-pageclose'() { nClosePage(); },
-  'nu-pageback'() { const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); nStopScan(); if (nut.sh && (nut.sh.back || ['quick', 'create', 'scan'].includes(nut.sh.type))) nAddSheet(m, true); else nClosePage(); },
+  'nu-type'() { if (!nut.sh || nut.sh.meal == null) nut.sh = { meal: nMealNow() }; if (!nut.typed) nut.typed = { text: '' }; nTypePage(); setTimeout(() => { const t = $('#nt-text'); if (t && !t.value) t.focus(); }, 60); },
+  'nu-tfind'() { const t = $('#nt-text'); if (t) t.blur(); nTypeFind(); },
+  'nu-tlog'() { nTypeLog(); },
+  'nu-tdel'(b) { const t = nut.typed; if (!t || !t.items) return; t.items.splice(+b.dataset.i, 1); const r = $('#nt-res'); if (r) r.innerHTML = nTypeResults(); },
+  'nu-tswap'(b) { const it = nut.typed && nut.typed.items[+b.dataset.i]; if (!it) return; it.open = !it.open; const r = $('#nt-res'); if (r) r.innerHTML = nTypeResults(); },
+  'nu-tpick'(b) { const it = nut.typed && nut.typed.items[+b.dataset.i]; if (!it) return; it.k = +b.dataset.k; it.food = it.cands[it.k]; it.open = false; nResolve(it); const r = $('#nt-res'); if (r) r.innerHTML = nTypeResults(); },
+  'nu-tedit'(b) { const i = +b.dataset.i, it = nut.typed && nut.typed.items[i]; if (!it || !it.food) return; nServing(it.food, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true, { qty: it.qty, ui: it.ui, i }); },
+  'nu-tsearch'(b) { const i = +b.dataset.i, it = nut.typed && nut.typed.items[i]; if (!it) return; const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); nut.typed.items.splice(i, 1); nAddSheet(m); nut.q = it.name; const q = $('#nf-q'); if (q) q.value = it.name; nDbSearch(it.name); },
+  'nu-pageback'() { const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); nStopScan(); if (nut.sh && nut.sh.typeIdx != null) { nut.sh = { type: 'typeit', meal: m }; nTypePage(); return; } if (nut.sh && (nut.sh.back || ['quick', 'create', 'scan'].includes(nut.sh.type))) nAddSheet(m, true); else nClosePage(); },
   'nu-tab'(b) { nut.tab = b.dataset.k; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); },
   'nu-search'() { const i = $('#nf-q'); if (i) i.blur(); nDbSearch((i || {}).value || nut.q); },
   'nu-pickmy'(b) { const f = nd.get(nFoodKey(b.dataset.id)); const inAdd = nut.sh && nut.sh.type === 'add'; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, inAdd); },
@@ -4881,6 +5015,7 @@ const NUT_ACTS = {
 };
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !t.id) return;
+  if (t.id === 'nt-text') { nut.typed = Object.assign(nut.typed || {}, { text: t.value }); return; }
   if (t.id === 'nf-q') { nut.q = t.value.trim(); nut.results = null; nut.searching = false; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); clearTimeout(nut.qt); if (nKey() && nut.q.length >= 3) { const q = nut.q; nut.qt = setTimeout(() => { if (nut.q === q && !nut.results) nDbSearch(q, true); }, 700); } }
   else if (t.id === 'ns-qty') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); }
   else if (t.id === 'nu-fq') { nut.fq = t.value; const l = $('#nu-fl'); if (l) { const list = nSearchLocal(t.value); l.innerHTML = list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">No foods match.</p>`; } }
