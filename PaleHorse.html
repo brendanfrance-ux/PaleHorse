@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="PaleHorse Music">
-<meta name="ph-version" content="2026.12.19-11">
+<meta name="ph-version" content="2026.12.19-12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="PaleHorse Music">
@@ -136,6 +136,21 @@
 .latest-tx b{font-size:18px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .latest-tx span{font-size:14px;color:var(--ink2)}
 .rel-status{margin:-8px 0 22px;font-size:13px}
+.rel-chips{margin:0 0 8px}
+.rlist{display:flex;flex-direction:column}
+.rrow{display:flex;align-items:center;gap:14px;padding:7px 0;border-radius:10px;transition:background .15s}
+.rrow:active{background:var(--hover)}
+.rrow-art{position:relative;flex:none;width:76px;height:76px;border-radius:8px;overflow:hidden;background:var(--bg3)}
+.rrow-art img,.rrow-art .ph-art{width:100%;height:100%;object-fit:cover}
+.rrow-art::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px var(--hair)}
+.rrow-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.rrow-tx small{font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.rrow-tx b{font-size:17px;font-weight:600;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.rrow-tx span{font-size:14px;color:var(--ink2)}
+.rrow.sk .rrow-tx i{display:block;height:12px;border-radius:6px;background:var(--bg3);width:58%;margin:3px 0}
+.rrow.sk .rrow-tx i+i{width:32%}
+.rel-more{display:flex;align-items:center;margin:14px auto 0;height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink2);color:var(--ink);font-size:15px;font-weight:600}
+.rel-more:active{background:var(--hover)}
 .rel-empty{padding:16px;border-radius:16px;background:var(--bg2)}
 .rel-empty p{margin:0 0 12px;color:var(--ink2);font-size:15px}
 .lnk{color:var(--accent);font-weight:600;font-size:inherit;padding:0}
@@ -1566,9 +1581,7 @@ async function viewArtist(id) {
   // Spotify removed its "top songs" list for personal apps, so the top 10 comes from Spotify search,
   // which puts an artist's best-known songs first; a second page and a plain name search fill any gaps.
   const byArtist = 'artist:"' + a.name + '"';
-  const [albums, singles, s1, s2, s3] = await Promise.allSettled([
-    getPage('/artists/' + encodeURIComponent(id) + '/albums?include_groups=album', 50),
-    getPage('/artists/' + encodeURIComponent(id) + '/albums?include_groups=single', 50),
+  const [s1, s2, s3] = await Promise.allSettled([
     get('/search?type=track&limit=10&q=' + encodeURIComponent(byArtist), 600000),
     get('/search?type=track&limit=10&q=' + encodeURIComponent(a.name), 600000),
     get('/search?type=track&limit=10&offset=10&q=' + encodeURIComponent(byArtist), 600000),
@@ -1585,10 +1598,6 @@ async function viewArtist(id) {
   for (let off = 20; tracks.length < 10 && off <= 40; off += 10) {   // dig deeper for artists with lots of versions
     try { const r = await get('/search?type=track&limit=10&offset=' + off + '&q=' + encodeURIComponent(byArtist), 600000); const items = ((r || {}).tracks || {}).items || []; take(items); if (items.length < 10) break; } catch { break; }
   }
-  // releases newest first; drop duplicate editions (explicit/clean, deluxe re-listings with the same name)
-  const newestFirst = list => { const nm = new Set(); return list.filter(Boolean).sort((x, y) => relTime(y) - relTime(x)).filter(x => { const k = x.name.toLowerCase().trim(); if (nm.has(k)) return false; nm.add(k); return true; }); };
-  const al = newestFirst((val(albums) || {}).items || []), sg = newestFirst((val(singles) || {}).items || []);
-  const latest = [...al, ...sg].sort((x, y) => relTime(y) - relTime(x))[0];
   const cid = regCtx({ context_uri: a.uri, uris: [] });
   const big = pic(a.images, 1000), small = pic(a.images, 160);
   const photo = big ? `<img class="hero-blur" src="${esc(big)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(big)}" alt="" decoding="async">` : art('');
@@ -1613,9 +1622,8 @@ async function viewArtist(id) {
     } catch {}
   }
   if (tracks.length) h += section('Top Songs', `${byPlays ? '<p class="t2 trend-n">Most played, by Last.fm listeners.</p>' : `<p class="t2 trend-n">From Spotify search. <button class="lnk" data-act="lfm-setup">Show most played</button></p>`}<div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, regCtx({ uris: tracks.map(x => x.uri) }))).join('')}</div>`);
-  if (latest) h += section('Latest Release', latestCard(latest));
-  if (al.length) h += section('Albums', shelf(al.map(releaseCard)));
-  if (sg.length) h += section('Singles & EPs', shelf(sg.map(releaseCard)));
+  const dc = discCached(id);
+  h += `<div id="artist-rel" data-id="${esc(id)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
   h += `<div id="artist-extra" data-name="${esc(a.name)}"></div>`;
   const url = safeUrl(a.external_urls && a.external_urls.spotify);
   if (url) h += `<div class="foot"><a href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a></div>`;
@@ -1634,6 +1642,89 @@ function latestCard(a) {
   const n = a.total_tracks ? ' · ' + a.total_tracks + (a.total_tracks === 1 ? ' song' : ' songs') : '';
   return `<a class="latest" href="#album/${esc(a.id)}"><span class="latest-art">${art(pic(a.images, 300))}</span><span class="latest-tx"><small>${esc(when)}</small><b>${esc(a.name)}</b><span>${esc(relKind(a) + n)}</span></span><button class="top-play" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></a>`;
 }
+/* Releases: the artist's whole discography, newest first (like Spotify's Popular Releases, but by date) */
+const discMem = new Map();
+const KIND_ORDER = { Album: 0, EP: 1, Single: 2, Compilation: 3 };
+function discTidy(items) {
+  // one entry per release: duplicate listings (explicit/clean, re-listed editions) keep the original date
+  const keep = new Map();
+  items.filter(a => a && a.id && a.release_date).sort((x, y) => relTime(x) - relTime(y)).forEach(a => {
+    const k = relKind(a) + '|' + a.name.toLowerCase().replace(/\s+/g, ' ').trim();
+    if (!keep.has(k)) keep.set(k, a);
+  });
+  return [...keep.values()].sort((x, y) => relTime(y) - relTime(x) || (KIND_ORDER[relKind(x)] - KIND_ORDER[relKind(y)]));
+}
+function discCached(id) {
+  if (discMem.has(id)) return discMem.get(id);
+  try { const c = JSON.parse(store.get('disc:' + id) || 'null'); if (c && Date.now() - c.t < 12 * 3600e3 && Array.isArray(c.v)) { discMem.set(id, c.v); return c.v; } } catch {}
+  return null;
+}
+function discSave(id, v) {
+  store.set('disc:' + id, JSON.stringify({ t: Date.now(), v }));
+  let idx = []; try { idx = JSON.parse(store.get('disc-idx') || '[]'); } catch {}
+  idx = [id, ...idx.filter(x => x !== id)];
+  idx.slice(30).forEach(x => store.set('disc:' + x, null));   // keep the 30 most recent artists on the phone
+  store.set('disc-idx', JSON.stringify(idx.slice(0, 30)));
+}
+async function discography(id, force) {
+  if (!force) { const c = discCached(id); if (c) return c; }
+  const base = '/artists/' + encodeURIComponent(id) + '/albums?include_groups=album,single';
+  const r = await getPage(base, 50);
+  let items = (r && r.items) || [], next = r && r.next, pages = 1, partial = false;
+  while (next && pages < 25 && items.length < 300) {
+    try { const r2 = await api(next, { waits: 1 }); items = items.concat((r2 && r2.items) || []); next = r2 && r2.next; pages++; }
+    catch { partial = true; break; }
+    if (pages % 3 === 0) await sleep(120);
+  }
+  const v = discTidy(items.filter(a => a && a.album_group !== 'appears_on' && a.album_group !== 'compilation').map(a => {
+    const img = pic(a.images, 300);
+    return { ...slimAlbum(a), artists: [], total_tracks: a.total_tracks, images: img ? [{ url: img, width: 300, height: 300 }] : [] };
+  }));
+  discMem.set(id, v);
+  if (!partial) discSave(id, v);
+  return v;
+}
+const DISC_F = [['all', 'All', 'Releases'], ['Album', 'Albums', 'Albums'], ['Single', 'Singles', 'Singles'], ['EP', 'EPs', 'EPs']];
+const DISC_SHOW = 6;
+function discRow(a, latest) {
+  const isLatest = latest && a.id === latest.id;
+  const recent = Date.now() - relTime(a) < 365 * 864e5 && a.release_date_precision === 'day';
+  const when = isLatest && recent ? fmtDate(a.release_date, 'day') : relYear(a);
+  return `<a class="rrow" href="#album/${esc(a.id)}"><span class="rrow-art">${art(pic(a.images, 300))}</span><span class="rrow-tx">${isLatest ? '<small>Latest Release</small>' : ''}<b>${esc(a.name)}</b><span>${esc(relKind(a) + ' · ' + when)}</span></span></a>`;
+}
+function discHtml(id, f, more) {
+  const v = discMem.get(id) || [];
+  if (!v.length) return '';
+  const counts = {}; v.forEach(a => { const k = relKind(a); counts[k] = (counts[k] || 0) + 1; });
+  if (f !== 'all' && !counts[f]) f = 'all';
+  const list = f === 'all' ? v : v.filter(a => relKind(a) === f);
+  const shown = more ? list : list.slice(0, DISC_SHOW);
+  const kinds = DISC_F.filter(([k]) => k === 'all' || counts[k]);
+  const chips = kinds.length > 2 ? `<div class="chips rel-chips" role="group" aria-label="Show">${kinds.map(([k, l]) => `<button class="chip${k === f ? ' on' : ''}" data-act="disc-f" data-k="${k}" aria-pressed="${k === f}">${l}</button>`).join('')}</div>` : '';
+  const noun = (DISC_F.find(x => x[0] === f) || DISC_F[0])[2];
+  const btn = list.length > DISC_SHOW ? `<button class="rel-more" data-act="disc-more">${more ? 'Show Less' : `Show All ${list.length} ${noun}`}</button>` : '';
+  return section('Releases', `${chips}<div class="rlist">${shown.map(a => discRow(a, v[0])).join('')}</div>${btn}`);
+}
+const discSkel = () => section('Releases', `<div class="rlist">${'<div class="rrow sk"><span class="rrow-art"></span><span class="rrow-tx"><i></i><i></i></span></div>'.repeat(4)}</div>`);
+const renderDisc = box => { box.innerHTML = discHtml(box.dataset.id, box.dataset.f || 'all', box.dataset.more === '1'); afterRenderLite(); };
+async function loadDisc(box, force) {
+  if (box.dataset.loading) return;
+  box.dataset.loading = '1';
+  const id = box.dataset.id;
+  try {
+    await discography(id, force);
+    if (box.isConnected) { box.dataset.done = '1'; renderDisc(box); }
+  } catch (e) {
+    let busy = e && e.status === 429;
+    if (busy && !force) {   // Spotify asked us to wait: wait once, then try again
+      await sleep(Math.min((e.retryAfter || 4), 10) * 1000);
+      try { await discography(id, true); if (box.isConnected) { box.dataset.done = '1'; renderDisc(box); } delete box.dataset.loading; return; } catch (e2) { busy = e2 && e2.status === 429; }
+    }
+    if (box.isConnected) box.innerHTML = section('Releases', `<div class="rel-empty"><p>${busy ? 'Spotify asked PaleHorse Music to slow down for a moment.' : 'Couldn’t load releases from Spotify just now.'}</p><button class="pill" data-act="disc-retry">Try Again</button></div>`);
+  }
+  delete box.dataset.loading;
+}
+
 /* About (Wikipedia, when the band has a page) and tour dates */
 const bioCache = new Map();
 async function wikiBio(name) {
@@ -1777,6 +1868,7 @@ function afterRender() {
   highlightRows(); refreshSaveButtons();
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
+  const ad = $('#artist-rel'); if (ad && !ad.dataset.done) loadDisc(ad);
   if ($('#rel') && !rel) loadReleases();
 }
 function afterRenderLite() { highlightRows(); refreshSaveButtons();
@@ -2578,6 +2670,13 @@ const acts = {
   },
   'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); closeSheet(); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
   'rel-retry'() { rel = null; Object.keys(localStorage).filter(k => k.startsWith('palehorse.ar:')).forEach(k => { try { localStorage.removeItem(k); } catch {} }); const box = $('#rel'); if (box) box.outerHTML = relHtml(); loadReleases(); },
+  'disc-f'(b) { const box = b.closest('#artist-rel'); if (!box) return; box.dataset.f = b.dataset.k; box.dataset.more = '0'; renderDisc(box); },
+  'disc-more'(b) {
+    const box = b.closest('#artist-rel'); if (!box) return;
+    const open = box.dataset.more === '1'; box.dataset.more = open ? '0' : '1'; renderDisc(box);
+    if (open) { const t = box.getBoundingClientRect().top; if (t < 0) box.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); }
+  },
+  'disc-retry'(b) { const box = b.closest('#artist-rel'); if (!box) return; discMem.delete(box.dataset.id); store.set('disc:' + box.dataset.id, null); box.innerHTML = discSkel(); loadDisc(box, true); },
   'lib-sort'(b) { libAlbumSort = b.dataset.k; store.set('libsort', libAlbumSort); route(); },
   'hist-q'(b) { const q = b.dataset.q; searchQ = q; $$('#q,#sq').forEach(o => { o.value = q; }); addHist({ q }); runSearch(q); },
   'hist-del'(b) { hist.splice(+b.dataset.i, 1); store.set('hist', JSON.stringify(hist)); renderHist(); },
