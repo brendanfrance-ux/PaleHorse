@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <!--
-  PaleHorse Music: a metal-focused music player for your Spotify account.
+  White Horse: a metal-focused music player for your Spotify account.
 
   Setup (one time):
   1. Host this file at a web address. Either:
@@ -18,17 +18,17 @@
 <meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
-<meta name="apple-mobile-web-app-title" content="PaleHorse Music">
-<meta name="ph-version" content="2026.12.20-2">
+<meta name="apple-mobile-web-app-title" content="White Horse">
+<meta name="ph-version" content="2026.12.20-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="application-name" content="PaleHorse Music">
+<meta name="application-name" content="White Horse">
 <link rel="apple-touch-icon" href="palehorse-icon.png">
 <link rel="icon" type="image/png" href="palehorse-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
-<title>PaleHorse Music</title>
+<title>White Horse</title>
 <style>
 :root{
   /* PaleHorse palette: oatmeal, dark charcoal, rust, tobacco, deep teal, olive, dark navy */
@@ -512,7 +512,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .gh h1{font-size:clamp(36px,9vw,66px);line-height:1.08;margin:0;text-wrap:balance}
 .gh p{margin:8px 0 0;color:rgba(255,255,255,.72)}
 
-/* PaleHorse DJ */
+/* White Horse DJ */
 .djc{position:relative;overflow:hidden;min-height:236px;margin:0 0 32px;border-radius:18px;color:#ece5d6;background:radial-gradient(85% 120% at 100% 0%,rgba(31,95,110,.6),transparent 62%),linear-gradient(160deg,#24304a 0%,#161c2b 58%,#0f131e 100%);box-shadow:inset 0 0 0 1px rgba(236,229,214,.08)}
 .djc::before{content:"";position:absolute;right:-90px;top:50%;width:380px;aspect-ratio:1;transform:translateY(-50%);border-radius:50%;background:repeating-radial-gradient(circle,rgba(236,229,214,.07) 0 1px,transparent 1.5px 17px)}
 .djc-horse{position:absolute;z-index:1;right:18px;top:50%;width:min(31%,124px);height:auto;transform:translateY(-54%)}
@@ -648,15 +648,15 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 
 <section id="login" class="login" hidden>
   <div class="lg">
-    <div class="brand"><span class="eq"><i></i><i></i><i></i><i></i></span>PaleHorse Music</div>
+    <div class="brand"><span class="eq"><i></i><i></i><i></i><i></i></span>White Horse</div>
     <h1>Connect your Spotify</h1>
-    <p class="lg-p">PaleHorse Music plays your Spotify library in a player built for heavy music. It needs Spotify Premium and a free Spotify developer app that only you use.</p>
-    <p id="file-warn" class="warn" hidden>This is a preview, not a web address, so Spotify can’t sign in here. Open PaleHorse Music from an https site (such as GitHub Pages) or from http://127.0.0.1 on your computer. The Redirect URI to use appears here once you do.</p>
+    <p class="lg-p">White Horse plays your Spotify library in a player built for heavy music. It needs Spotify Premium and a free Spotify developer app that only you use.</p>
+    <p id="file-warn" class="warn" hidden>This is a preview, not a web address, so Spotify can’t sign in here. Open White Horse from an https site (such as GitHub Pages) or from http://127.0.0.1 on your computer. The Redirect URI to use appears here once you do.</p>
     <p id="login-err" class="warn" hidden></p>
     <div id="step-setup">
       <ol class="steps">
         <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>, sign in with your Spotify account, and create an app. Any name and description work.</li>
-        <li>Add this exact Redirect URI, and always open PaleHorse Music from this same address:
+        <li>Add this exact Redirect URI, and always open White Horse from this same address:
           <div class="code"><code id="redir"></code><button class="sbtn" data-act="copy-redir">Copy</button></div></li>
         <li>Tick <b>Web API</b> and <b>Web Playback SDK</b>, accept the terms, and save.</li>
         <li>Copy your app’s Client ID and paste it here:
@@ -672,14 +672,14 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 
 <div id="app" hidden>
   <aside class="side">
-    <div class="brand"><span class="eq"><i></i><i></i><i></i><i></i></span>PaleHorse Music</div>
+    <div class="brand"><span class="eq"><i></i><i></i><i></i><i></i></span>White Horse</div>
     <label class="side-search"><i data-i="search"></i><input id="sq" type="search" placeholder="Search" autocomplete="off" enterkeyhint="search" aria-label="Search Spotify"></label>
     <nav>
       <a href="#home" data-nav="home"><i data-i="home"></i><span>Home</span></a>
       <a href="#explore" data-nav="explore"><i data-i="bolt"></i><span>Explore Metal</span></a>
-      <a href="#dj" data-nav="dj"><i data-i="horse"></i><span>PaleHorse DJ</span></a>
+      <a href="#dj" data-nav="dj"><i data-i="horse"></i><span>White Horse DJ</span></a>
       <a href="#stats" data-nav="stats"><i data-i="chart"></i><span>Your Stats</span></a>
-      <a href="#lift" data-nav="lift"><i data-i="lift"></i><span>Lift Log</span></a>
+      <a href="#workout" data-nav="workout"><i data-i="lift"></i><span>Workout</span></a>
       <a href="#search" data-nav="search"><i data-i="search"></i><span>Search</span></a>
     </nav>
     <h6>Library</h6>
@@ -731,7 +731,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
   <nav class="tabs">
     <span class="tab-ind" aria-hidden="true"></span>
     <a href="#home" data-tab="home"><i data-i="home"></i>Home</a>
-    <a href="#lift" data-tab="lift"><i data-i="lift"></i>Lift Log</a>
+    <a href="#workout" data-tab="workout"><i data-i="lift"></i>Workout</a>
     <a href="#dj" data-tab="dj"><i data-i="horse"></i>DJ</a>
     <a href="#library" data-tab="library"><i data-i="lib"></i>Library</a>
     <a href="#search" data-tab="search"><i data-i="search"></i>Search</a>
@@ -781,7 +781,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 <script>
 (() => {
 'use strict';
-/* ===== Lift Log: lives on this phone, drawn inside its own shadow root so its styles and PaleHorse's never collide ===== */
+/* ===== Workout (was Lift Log): lives on this phone, drawn inside its own shadow root so its styles and the app's never collide ===== */
 const LL_CSS = `:host{display:block;max-width:720px;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;
   --surface:var(--raise);--surface-2:var(--bg2);--muted:var(--ink2);--line:var(--sep);--accent-ink:var(--on-accent);
   --accent-soft:rgba(162,79,56,.13);--pr:var(--accent-bg);--pr-ink:var(--on-accent);--pr-soft:rgba(162,79,56,.14);
@@ -1092,8 +1092,37 @@ a.big{text-decoration:none}
 .empty .big{max-width:320px}
 .empty .info{margin:2px 0 0}
 .audit .row2{margin-top:2px}
-.toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:max-content;max-width:min(420px,calc(100vw - 32px))}
 :host([data-rt]) .llnav,:host([data-rt]) .sheet,:host([data-rt]) .toast{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:max-content;max-width:min(420px,calc(100vw - 32px))}
+/* morning check-in */
+.ready{padding:14px;display:flex;flex-direction:column;gap:8px;width:100%;text-align:left}
+.ready .hd{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.ready .hd b{flex:1;font-size:17px;font-weight:600}
+.ready .hd svg{color:var(--muted)}
+.ready p{margin:0;line-height:1.45}
+.ready ul{margin:0;padding-left:18px;font-size:14px;color:var(--muted);display:flex;flex-direction:column;gap:2px}
+.ready-cta{gap:4px}
+.ready-cta .muted{font-size:14px;line-height:1.4}
+.small{font-size:13px}
+.rpill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
+.rpill i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.r-green{background:rgba(79,107,58,.15);color:#3f5a2d}
+.r-yellow{background:rgba(176,124,40,.17);color:#7a5418}
+.r-red{background:rgba(162,79,56,.15);color:#8f4634}
+@media (prefers-color-scheme:dark){.r-green{background:rgba(155,191,122,.16);color:#b5d896}.r-yellow{background:rgba(224,180,94,.16);color:#e8c27a}.r-red{background:rgba(224,152,114,.16);color:#f0a882}}
+.rstats{display:flex;gap:6px;flex-wrap:wrap}
+.rstats span{background:var(--surface-2);border-radius:10px;padding:5px 9px;font-size:13px;color:var(--muted)}
+.rstats b{font-size:15px;color:var(--ink)}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.trio .field input{text-align:center;padding:0 6px}
+.rate{display:flex;flex-direction:column;gap:6px}
+.rate .lbl{font-size:13px;font-weight:600;color:var(--muted)}
+.rate .opts{display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
+.rate .opts button{min-height:40px;border-radius:10px;background:var(--surface-2);font-size:12px;font-weight:600;color:var(--ink);padding:2px;line-height:1.1}
+.rate .opts button.on{background:var(--ink);color:var(--bg)}
+.textbtn.inl{padding:0;font-size:inherit}
+.trio .field{min-width:0}
+.trio .field input{width:100%;min-width:0}
 `;
 const LiftLog=(function(){
 'use strict';
@@ -1156,7 +1185,7 @@ const clone=o=>JSON.parse(JSON.stringify(o));
 /* ---------- state ---------- */
 const S={
   db:null, mode:'loading', loaded:false, slow:false,
-  exercises:{}, workouts:[], template:null, settings:Object.assign({},DEF_SET), targets:{}, auditing:{},
+  exercises:{}, workouts:[], template:null, ready:{}, settings:Object.assign({},DEF_SET), targets:{}, auditing:{},
   active:LS.get('active'), view:'train', prev:'train', day:todayKey(), open:{}, entry:{},
   editDay:false, liftId:null, workoutId:null, metric:null,
   filter:'All', query:'', recFilter:'All', sheet:null, rest:LS.get('rest'), sw:LS.get('sw'),
@@ -1308,14 +1337,15 @@ function reconcileActive(){
 const lastSnap={};
 function changed(k,v){const j=JSON.stringify(v);if(lastSnap[k]===j) return false;lastSnap[k]=j;return true}
 function loadLocal(){
-  S.mode='local';S.targets={};
+  S.mode='local';S.targets={};S.ready={};
   const ex={},ws=[];
   try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('liftlog:doc:')) continue;const p=k.slice(12).split('/');const v=JSON.parse(localStorage.getItem(k));
     if(p[0]==='exercises') ex[p[1]]=Object.assign({id:p[1]},v);
     else if(p[0]==='workouts') ws.push(Object.assign({},v,{id:p[1]}));
     else if(p[0]==='config'&&p[1]==='template') S.template=v;
     else if(p[0]==='config'&&p[1]==='settings') S.settings=Object.assign({},DEF_SET,v);
-    else if(p[0]==='targets') S.targets[p[1]]=v;}}catch(e){}
+    else if(p[0]==='targets') S.targets[p[1]]=v;
+    else if(p[0]==='readiness') S.ready[p[1]]=v;}}catch(e){}
   S.exercises=ex;S.workouts=ws;S.loaded=true;invalidate();S.sync='ok';render();
 }
 /* local writes also update in-memory state so the app works with no cloud */
@@ -1325,6 +1355,7 @@ function writeDoc(path,data){
   if(c==='exercises'){if(data) S.exercises[id]=Object.assign({id},data);else delete S.exercises[id]}
   if(path==='config/template') S.template=data;
   if(c==='targets'){if(data) S.targets[id]=data;else delete S.targets[id]}
+  if(c==='readiness'){if(data) S.ready[id]=data;else delete S.ready[id]}
   if(path==='config/settings') S.settings=Object.assign({},DEF_SET,data);
   invalidate();write(path,data);
 }
@@ -1372,6 +1403,7 @@ function renderTrain(){
   const act=S.active;const here=act&&act.dayKey===S.day;
   let h=`<div class="days" id="days">${days.map(x=>`<button class="daychip ${x.key===S.day?'on':''}" data-act="day" data-day="${x.key}"><span class="dk">${SHORT[x.key]}</span><span class="dn">${esc(x.name&&x.name!==SHORT[x.key]?x.name:(x.items.length?x.items.length+' lifts':'Rest'))}</span>${act&&act.dayKey===x.key?'<i class="live" title="In progress"></i>':(x.key===tk?'<span class="tday">Today</span>':'')}</button>`).join('')}</div>`;
   h+=`<div class="section">${loadingNote()}`;
+  if(S.day===tk&&S.loaded&&!S.editDay) h+=readyCard();
   if(act&&!here){
     h+=`<div class="banner warn"><p><b>${esc(act.dayName||SHORT[act.dayKey])}</b> workout from ${fmtDate(act.date)} is still open.</p><button class="textbtn" data-act="day" data-day="${act.dayKey}">Go to it</button></div>`;
   }
@@ -1387,7 +1419,7 @@ function renderTrain(){
   const items=d.items.map((it,i)=>Object.assign({},it,{idx:i}));
   if(here) for(const exId of (act.extras||[])) if(!items.find(it=>it.ex===exId)) items.push({ex:exId,extra:true});
   if(!items.length){
-    h+=!Object.keys(S.exercises).length&&!S.workouts.length?`<div class="card empty"><h3>Bring your lifts over</h3><p>Restore the Lift Log backup file to load your program, workouts and records into PaleHorse Music.</p><button class="big" data-act="restorepick">Restore from a Backup</button><p class="info">Or add a lift below to start fresh.</p></div>`:`<div class="card empty"><h3>${S.day==='sun'?'Nothing planned':'Rest day'}</h3><p>Add a lift to log something today, or use Edit this day to plan it.</p></div>`;
+    h+=!Object.keys(S.exercises).length&&!S.workouts.length?`<div class="card empty"><h3>Bring your lifts over</h3><p>Restore your workout backup file to load your program, workouts and records into White Horse.</p><button class="big" data-act="restorepick">Restore from a Backup</button><p class="info">Or add a lift below to start fresh.</p></div>`:`<div class="card empty"><h3>${S.day==='sun'?'Nothing planned':'Rest day'}</h3><p>Add a lift to log something today, or use Edit this day to plan it.</p></div>`;
   }
   let openId=S.open[S.day];
   if(openId===undefined){const f=items.find(it=>!(here&&(act.entries[it.ex]||[]).length));openId=f?f.ex:null}
@@ -1476,7 +1508,7 @@ function renderWorkout(){
     h+=`<div class="card wex"><button class="item" style="padding:0" data-act="openlift" data-id="${esc(e.ex)}"><span class="t"><b>${esc(ex.name||e.name)}</b><small>${esc(ex.bodyPart)}</small></span>${ICON.chev}</button><div class="pills">${(e.sets||[]).map((s,j)=>`<span class="pill num">${esc(fmtSet(ex,s))}${prBadges((fl[e.ex]||{})[j])}</span>`).join('')}</div></div>`;
   }
   h+=auditHtml(w);
-  h+=`<div class="card" style="padding:4px 14px"><div class="kv"><span>Date</span><input id="wdate" type="date" value="${esc(w.date)}" data-act="wdate" style="border:0;background:transparent;font-weight:600;text-align:right"></div><div class="kv"><span>Volume</span><b class="num">${fmtNum(volume(w))} lb</b></div></div>`;
+  h+=`<div class="card" style="padding:4px 14px"><div class="kv"><span>Date</span><input id="wdate" type="date" value="${esc(w.date)}" data-act="wdate" style="border:0;background:transparent;font-weight:600;text-align:right"></div><div class="kv"><span>Volume</span><b class="num">${fmtNum(volume(w))} lb</b></div>${w.readiness?`<div class="kv"><span>Readiness</span><span class="rpill r-${esc(w.readiness.level)}"><i></i>${esc(LEVEL[w.readiness.level]?LEVEL[w.readiness.level][0]:'')}</span></div>`:''}</div>`;
   h+=`<button class="dangerbtn" data-act="delw" data-id="${esc(w.id)}">Delete this workout</button></div>`;
   return h;
 }
@@ -1510,6 +1542,7 @@ Audit the workout he just finished against his plan for that day, then set NEXT 
 Field codes in sets: w = weight in lb (for bodyweightLift it is ADDED weight), r = reps, sec = seconds, min = minutes, lvl = bike level, rpm = peak rpm, hr = average heart rate. "t" is a timestamp; ignore it.
 
 Rules:
+- If readiness that morning was yellow or red, the athlete was told to cut sets or intensity: judge the session against that, and don't count planned reductions as missed work.
 - Use only what is logged. Swapped days, equipment substitutions (e.g. stair sprints when there is no bike) and extra exercises are their choices: judge them on their merits, do not call them mistakes. Timed values are real, including sub-second sprint times.
 - Start from the CURRENT TARGETS for this day. They may include coaching decisions you can't see (fatigue, how a session felt, a deliberate step back). Keep their direction, such as a lowered level or fewer shifts, unless this workout clearly beat them.
 - Only state a weight that comes from his logged sets (this workout, previous sessions, or the most recent sets on any day). Never invent a load.
@@ -1523,6 +1556,7 @@ Day plan (${day.name}): ${JSON.stringify(day.items)}
 Day notes: ${day.notes||''}
 Exercises: ${JSON.stringify(exInfo)}
 Workout just finished (${w.date}): ${JSON.stringify((w.exercises||[]).map(e=>({ex:e.ex,sets:e.sets.map(s=>{const o=Object.assign({},s);delete o.t;return o})})))}
+Readiness that morning (HRV ms, resting HR, sleep hours, feel 1-5, flags): ${JSON.stringify(w.readiness||'no check-in')}
 Current targets for this day: ${JSON.stringify(curT?{summary:curT.summary,items:curT.items}:null)}
 Most recent sets per exercise on any day: ${JSON.stringify(recent)}
 Previous ${day.name} sessions: ${JSON.stringify(prev.map(p=>({date:p.date,exercises:(p.exercises||[]).map(e=>({ex:e.ex,sets:e.sets.map(s=>{const o=Object.assign({},s);delete o.t;return o})}))})))}
@@ -1551,6 +1585,78 @@ function applyAudit(id,raw){
   writeDoc('targets/'+dk,{date:w.date,workoutId:id,summary,items,updatedAt:audit.at});
   return '';
 }
+/* ----- readiness: a morning check-in that adjusts the day's training -----
+   HRV: 7-day rolling average of ln(HRV) against your 60-day normal, with the smallest worthwhile change = 0.5 SD
+   (the Australian Institute of Sport's recommended approach; at least 3 readings in the 7 days).
+   Resting HR well above normal, short sleep (6 h or less cuts next-day performance) and how you feel
+   (self-reported wellbeing tracks training load more sensitively than physiological markers) add to the picture. */
+const QS=[['sleepq','Sleep quality',['Awful','Poor','OK','Good','Great']],['energy','Energy',['Drained','Low','Normal','Good','Great']],['sore','Soreness',['Very sore','Sore','A bit','Barely','None']],['stress','Stress',['Very high','High','Normal','Low','None']]];
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length;
+const sdev=a=>{const m=mean(a);return Math.sqrt(a.reduce((x,y)=>x+(y-m)*(y-m),0)/Math.max(1,a.length-1))};
+const dayGap=(a,b)=>Math.round((parseDate(b)-parseDate(a))/864e5);
+const LEVEL={green:['Ready to train','Train as planned. If your warm-up sets move fast, it’s a good day to hit or beat your targets.'],
+  yellow:['Go a bit easier','Keep your planned weights, drop the last set of each lift, and stop every set with 2–3 reps left. Keep jumps and sprints crisp: fewer reps, full rest.'],
+  red:['Recovery day','Do about half the planned sets at roughly 80% of the weight, or swap the session for easy zone 2 and mobility. Skip max efforts and sprints; move the hard work to a better day.']};
+function readiness(date){
+  const r=S.ready[date];if(!r) return null;
+  const prior=Object.keys(S.ready).filter(d=>d<date&&dayGap(d,date)<=60).map(d=>S.ready[d]);
+  const flags=[];let pts=0;const out={hrv:r.hrv,rhr:r.rhr,sleep:r.sleep};
+  if(r.hrv>0){
+    const base=prior.map(x=>x.hrv).filter(v=>v>0).map(Math.log);
+    const wk=Object.keys(S.ready).filter(d=>d<=date&&dayGap(d,date)<7).map(d=>S.ready[d].hrv).filter(v=>v>0).map(Math.log);
+    if(base.length>=10&&wk.length>=3){
+      const m=mean(base),sd=sdev(base),r7=mean(wk);
+      out.hrvPct=Math.round((Math.exp(r7-m)-1)*100);
+      out.hrvState=r7<m-.5*sd?'low':r7>m+.5*sd?'high':'normal';
+      if(out.hrvState==='low'){pts+=2;flags.push(`HRV 7-day average is ${Math.abs(out.hrvPct)}% below your normal`)}
+      if(Math.log(r.hrv)<m-1.5*sd){pts+=1;flags.push('Last night’s HRV was far below your normal')}
+    }else out.hrvBuild=Math.min(base.length,10);
+  }
+  if(r.rhr>0){
+    const rh=prior.map(x=>x.rhr).filter(v=>v>0);
+    if(rh.length>=7){out.rhrDiff=Math.round(r.rhr-mean(rh));if(out.rhrDiff>=5){pts+=1;flags.push(`Resting heart rate is ${out.rhrDiff} bpm above your normal`)}}
+  }
+  if(r.sleep>0){
+    const sl=prior.map(x=>x.sleep).filter(v=>v>0);
+    if(r.sleep<5){pts+=2;flags.push('Under 5 hours of sleep')}
+    else if(r.sleep<=6){pts+=1;flags.push('6 hours of sleep or less')}
+    else if(sl.length>=7&&r.sleep<mean(sl)-1.5){pts+=1;flags.push('About 1.5 hours less sleep than usual')}
+  }
+  const q=r.q||{};const vals=QS.map(([k])=>+q[k]).filter(v=>v>=1&&v<=5);
+  if(vals.length){
+    const a=mean(vals);out.feel=Math.round(a*10)/10;
+    if(a<=2){pts+=2;flags.push('You’re feeling run down')}
+    else if(a<2.75){pts+=1;flags.push('You’re feeling below par')}
+    const worst=QS.find(([k])=>+q[k]===1);
+    if(worst&&a>2){pts+=1;flags.push(worst[1]+': '+worst[2][0].toLowerCase())}
+  }
+  out.level=pts>=4?'red':pts>=2?'yellow':'green';out.pts=pts;out.flags=flags;
+  return out;
+}
+function readyCard(){
+  const day=localDate();const rd=readiness(day);
+  if(!rd) return `<button class="card ready ready-cta" data-act="checkin"><span class="hd"><b>Morning check-in</b>${ICON.chev}</span><span class="muted">HRV, resting heart rate, sleep and how you feel, in about 30 seconds. White Horse adjusts today’s training to match.</span></button>`;
+  const [title,advice]=LEVEL[rd.level];
+  const st=[];
+  if(rd.hrv) st.push(`<span>HRV <b class="num">${Math.round(rd.hrv)}</b> ms${rd.hrvPct!=null?` · 7-day ${rd.hrvPct>0?'+':''}${rd.hrvPct}%`:''}</span>`);
+  if(rd.rhr) st.push(`<span>Resting HR <b class="num">${Math.round(rd.rhr)}</b>${rd.rhrDiff!=null?` · ${rd.rhrDiff>0?'+':''}${rd.rhrDiff}`:''}</span>`);
+  if(rd.sleep) st.push(`<span>Sleep <b class="num">${(Math.round(rd.sleep*10)/10)}</b> h</span>`);
+  if(rd.feel) st.push(`<span>Feel <b class="num">${rd.feel}</b>/5</span>`);
+  const build=rd.hrvBuild!=null?`<p class="muted small">Learning your normal HRV: ${rd.hrvBuild} of 10 mornings. Until then, sleep and how you feel decide the call.</p>`:'';
+  return `<section class="card ready"><div class="hd"><span class="rpill r-${rd.level}"><i></i>${title}</span><button class="textbtn" data-act="checkin">Edit</button></div><p>${advice}</p>${rd.flags.length?`<ul>${rd.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'<p class="muted small">Everything is in your normal range.</p>'}${st.length?`<div class="rstats">${st.join('')}</div>`:''}${build}</section>`;
+}
+function parseHealth(t){
+  t=String(t||'');
+  const num=re=>{const m=t.match(re);return m?parseFloat(m[1].replace(',','.')):null};
+  const o={hrv:num(/hrv[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i),rhr:num(/(?:rhr|resting)[^0-9]{0,20}([0-9]+(?:[.,][0-9]+)?)/i),sleep:num(/sleep[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i)};
+  if(o.sleep!=null){if(o.sleep>24*60) o.sleep=o.sleep/3600;else if(o.sleep>24) o.sleep=o.sleep/60}
+  if(o.sleep!=null) o.sleep=Math.round(o.sleep*10)/10;
+  if(o.hrv!=null) o.hrv=Math.round(o.hrv);
+  if(o.rhr!=null) o.rhr=Math.round(o.rhr);
+  return o;
+}
+const SC_NAME='White Horse Health';
+
 /* ----- backups ----- */
 function backupDocs(){
   const docs={};
@@ -1560,8 +1666,8 @@ function backupDocs(){
 async function saveBackup(){
   const docs=backupDocs();
   const day=localDate();
-  const blob=new Blob([JSON.stringify({app:'Lift Log',version:1,exported:new Date().toISOString(),docs},null,1)],{type:'application/json'});
-  const name='Lift Log backup '+day+'.json';
+  const blob=new Blob([JSON.stringify({app:'White Horse Workout',version:1,exported:new Date().toISOString(),docs},null,1)],{type:'application/json'});
+  const name='White Horse workouts '+day+'.json';
   LS.set('lastBackup',Date.now());
   try{const f=new File([blob],name,{type:'application/json'});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:name});toast('Backup ready');renderSheet();return}}catch(e){if(e&&e.name==='AbortError'){LS.del('lastBackup');return}}
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);
@@ -1572,8 +1678,8 @@ function readBackup(file){
   fr.onload=()=>{
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets)\/[^/]{1,80}$/.test(k));
-    if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a Lift Log backup.'};renderSheet();return}
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness)\/[^/]{1,80}$/.test(k));
+    if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
   };
@@ -1700,13 +1806,13 @@ function renderSheet(){
     <button class="big" data-act="savelift">Save lift</button><button class="big ghost" data-act="close">Cancel</button>`;
   }else if(sh.type==='settings'){
     const st=S.settings;const lb=LS.get('lastBackup');
-    b=`<h3>Lift Log Settings</h3>
+    b=`<h3>Workout Settings</h3>
     <label class="field">Bodyweight (lb), used for chin-up e1RM<input id="st-bw" type="number" inputmode="decimal" value="${esc(st.bw)}"></label>
     <label class="field">About you, for Claude’s coach audit<textarea id="st-about" rows="4" placeholder="Your sport, goals and anything to work around">${esc(st.about||'')}</textarea></label>
     <button class="big" data-act="savesettings">Save</button>
     <div class="kv"><span><b>Backups</b><br><small class="muted">${lb?'Last saved '+fmtDate(localDate(new Date(lb)),{month:'short',day:'numeric',year:'numeric'}):'Not saved yet'}</small></span></div>
     <div class="row2"><button class="big ghost" data-act="backup">Save a Backup</button><button class="big ghost" data-act="restorepick">Restore</button></div>
-    <p class="info">Your lifts are saved on this phone, inside PaleHorse Music. Save a backup to Files now and then: removing PaleHorse Music from your Home Screen also removes its data.</p>
+    <p class="info">Your lifts are saved on this phone, inside White Horse. Save a backup to Files now and then: removing White Horse from your Home Screen also removes its data.</p>
     <button class="big ghost" data-act="wake">Keep Screen On</button>
     <button class="big ghost" data-act="close">Close</button>`;
   }else if(sh.type==='restore'){
@@ -1715,6 +1821,30 @@ function renderSheet(){
   }else if(sh.type==='copied'){
     b=sh.ok?`<h3>Copied for Claude</h3><ol class="steps"><li>Open Claude and paste it into a new chat.</li><li>Copy Claude’s reply.</li><li>Come back and tap <b>Paste Reply</b> on this workout.</li></ol><a class="big" href="https://claude.ai/new" target="_blank" rel="noopener" data-act="close">Open Claude</a><button class="big ghost" data-act="close">Done</button>`
     :`<h3>Copy for Claude</h3><p class="info">Select all of this and copy it, then paste it into a chat with Claude.</p><textarea class="copybox" rows="8" readonly>${esc(sh.text)}</textarea><button class="big ghost" data-act="close">Done</button>`;
+  }else if(sh.type==='checkin'){
+    const r=sh.v||{};const q=sh.q||{};
+    const fld=(id,label,unit,val,step)=>`<label class="field">${label}<input id="${id}" type="number" inputmode="decimal" step="${step}" value="${val==null?'':esc(val)}" placeholder="${unit}"></label>`;
+    b=`<h3>Morning Check-in</h3>
+    <div class="row2"><a class="big ghost" href="shortcuts://run-shortcut?name=${encodeURIComponent(SC_NAME)}">Get from Health</a><button class="big ghost" data-act="pastehealth">Paste</button></div>
+    <p class="info">${sh.msg?esc(sh.msg):'Get from Health runs your Health shortcut, which copies last night’s numbers. Come back and tap Paste. Or type them in.'} <button class="textbtn inl" data-act="hsetup">Set up the shortcut</button></p>
+    <div class="trio">${fld('ck-hrv','HRV','ms',r.hrv,'1')}${fld('ck-rhr','Resting HR','bpm',r.rhr,'1')}${fld('ck-sleep','Sleep','hours',r.sleep,'0.1')}</div>
+    ${QS.map(([k,l,opts])=>`<div class="rate"><span class="lbl">${l}</span><div class="opts">${opts.map((o,i)=>`<button class="${+q[k]===i+1?'on':''}" data-act="rate" data-k="${k}" data-v="${i+1}" aria-pressed="${+q[k]===i+1}">${o}</button>`).join('')}</div></div>`).join('')}
+    <button class="big" data-act="savecheckin">Save</button><button class="big ghost" data-act="close">Cancel</button>`;
+  }else if(sh.type==='hsetup'){
+    b=`<h3>Apple Health Shortcut</h3>
+    <p class="info">iPhone only lets its own apps read Apple Health, so a shortcut reads last night’s numbers and copies them for White Horse. Set it up once in the Shortcuts app:</p>
+    <ol class="steps">
+      <li>Tap <b>+</b> to make a new shortcut and name it <b>${SC_NAME}</b>, exactly.</li>
+      <li>Add <b>Find Health Samples</b>. Type: <b>Heart Rate Variability</b>. Filter: Start Date <b>is in the last 12 hours</b>.</li>
+      <li>Add <b>Calculate Statistics</b>: <b>Average</b> of those Health Samples.</li>
+      <li>Add <b>Find Health Samples</b>. Type: <b>Resting Heart Rate</b>. Sort by Start Date, Latest First, Limit <b>1</b>.</li>
+      <li>Add <b>Find Health Samples</b>. Type: <b>Sleep Analysis</b>. Filters: Start Date is in the last 16 hours, Value is not Awake, Value is not In Bed.</li>
+      <li>Add <b>Get Details of Health Samples</b>: <b>Duration</b>. Then <b>Calculate Statistics</b>: <b>Sum</b>.</li>
+      <li>Add <b>Text</b> and type <b>hrv=</b> then insert the Average, then <b> rhr=</b> and insert the resting heart rate samples, then <b> sleep=</b> and insert the Sum.</li>
+      <li>Add <b>Copy to Clipboard</b>. Run it once and allow Health access.</li>
+    </ol>
+    <p class="info">Tip: in Shortcuts, Automation, make it run when you stop your morning alarm. Then just open White Horse and tap Paste. Action names can differ slightly between iOS versions.</p>
+    <button class="big" data-act="checkin">Back to Check-in</button>`;
   }else if(sh.type==='paste'){
     b=`<h3>Paste Claude’s Reply</h3><textarea id="reply" rows="8" placeholder="Paste the whole reply here"></textarea>${sh.err?`<p class="info warnline">${esc(sh.err)}</p>`:''}<button class="big" data-act="dopaste">Save Targets</button><button class="big ghost" data-act="close">Cancel</button>`;
   }else if(sh.type==='delw'){
@@ -1875,6 +2005,7 @@ const onClick=e=>{
       const exercises=[];for(const id of order){if(seen.has(id)) continue;seen.add(id);const sets=a.entries[id]||[];if(sets.length) exercises.push({ex:id,name:getEx(id).name,sets})}
       const w={date,dayKey:a.dayKey,dayName:a.dayName||d.name,startedAt:a.startedAt,finishedAt:new Date().toISOString(),exercises,totalSets:exercises.reduce((x,e)=>x+e.sets.length,0)};
       w.volume=volume(w);
+      {const rd=readiness(a.date)||readiness(date);if(rd) w.readiness={level:rd.level,hrv:rd.hrv||null,rhr:rd.rhr||null,sleep:rd.sleep||null,feel:rd.feel||null,flags:rd.flags}}
       writeDoc('workouts/'+a.id,w);
       const id=a.id;S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();
       S.sheet=null;S.prev='history';S.workoutId=id;S.view='workout';window.scrollTo(0,0);render();toast('Workout saved');break;}
@@ -1907,6 +2038,19 @@ const onClick=e=>{
     case 'auditpaste': S.sheet={type:'paste',id:b.dataset.id};renderSheet();setTimeout(()=>{const t=byId('reply');t&&t.focus()},60);break;
     case 'dopaste': {const err=applyAudit(S.sheet.id,(byId('reply')||{}).value);if(err){const v=(byId('reply')||{}).value;S.sheet.err=err;renderSheet();const t=byId('reply');if(t) t.value=v;break}S.sheet=null;render();toast('Next week’s targets set');break;}
     case 'backup': saveBackup();break;
+    case 'checkin': {const cur=S.ready[localDate()]||{};const keep=S.sheet&&S.sheet.type==='hsetup'&&S.sheet.back?{v:S.sheet.back.v,q:S.sheet.back.q}:null;S.sheet={type:'checkin',v:keep?keep.v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:keep?keep.q:Object.assign({},cur.q||{})};renderSheet();break;}
+    case 'hsetup': {const v={hrv:(byId('ck-hrv')||{}).value,rhr:(byId('ck-rhr')||{}).value,sleep:(byId('ck-sleep')||{}).value};const q=S.sheet&&S.sheet.q;S.sheet={type:'hsetup',back:{v,q}};renderSheet();const sc=$('.sheet');sc&&(sc.scrollTop=0);break;}
+    case 'rate': {const sh=S.sheet;if(!sh) break;sh.q=sh.q||{};const k=b.dataset.k,v=+b.dataset.v;sh.q[k]=sh.q[k]===v?0:v;qa(`[data-act="rate"][data-k="${k}"]`).forEach(x=>{const on=+x.dataset.v===sh.q[k];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});break;}
+    case 'pastehealth': {
+      const put=o=>{let n=0;[['ck-hrv','hrv'],['ck-rhr','rhr'],['ck-sleep','sleep']].forEach(([id,k])=>{const el=byId(id);if(el&&o[k]!=null&&isFinite(o[k])){el.value=o[k];n++}});const p=$('.sheet .info');if(p) p.firstChild.textContent=n?`Pasted ${n} of 3 from Health. Check them, then Save.`:'Nothing from Health on the clipboard yet. Run Get from Health first, or type the numbers. ';};
+      try{navigator.clipboard.readText().then(t=>put(parseHealth(t)),()=>put({}))}catch(e){put({})}
+      break;}
+    case 'savecheckin': {
+      const val=(id,lo,hi)=>{const n=parseFloat(((byId(id)||{}).value||'').replace(',','.'));return isFinite(n)&&n>=lo&&n<=hi?n:null};
+      const doc={hrv:val('ck-hrv',5,300),rhr:val('ck-rhr',25,150),sleep:val('ck-sleep',0,16),q:Object.fromEntries(Object.entries((S.sheet&&S.sheet.q)||{}).filter(([,v])=>v>=1&&v<=5)),at:new Date().toISOString()};
+      if(doc.hrv==null&&doc.rhr==null&&doc.sleep==null&&!Object.keys(doc.q).length){toast('Add at least one number or rating');break}
+      writeDoc('readiness/'+localDate(),doc);S.sheet=null;render();window.scrollTo(0,0);
+      const rd=readiness(localDate());toast(rd?LEVEL[rd.level][0]:'Saved');break;}
     case 'restorepick': {let inp=byId('restore-file');if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.id='restore-file';inp.hidden=true;L.appendChild(inp)}inp.value='';inp.click();break;}
     case 'dorestore': if(S.sheet&&S.sheet.docs) doRestore(S.sheet.docs);break;
     case 'delw': S.sheet={type:'delw',id:b.dataset.id};renderSheet();break;
@@ -1936,7 +2080,7 @@ const NAV=[['train','Train'],['history','History'],['records','Records'],['lifts
 function mount(host){
   if(!host||host.shadowRoot) return;
   R=host.attachShadow({mode:'open'});
-  R.innerHTML=`<style>${LL_CSS}</style><div class="llbar"><nav class="llnav" aria-label="Lift Log">${NAV.map(([k,l])=>`<button data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav><span id="wake"></span></div><main id="view"></main>`;
+  R.innerHTML=`<style>${LL_CSS}</style><div class="llbar"><nav class="llnav" aria-label="Workout">${NAV.map(([k,l])=>`<button data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav><span id="wake"></span></div><main id="view"></main>`;
   for(const [t,f] of Object.entries(HANDLERS)) R.addEventListener(t,f);
   if(!L){
     LH=document.createElement('div');LH.id='ll-layer';LH.style.cssText='position:fixed;top:0;left:0;width:0;height:0;z-index:80';
@@ -1961,7 +2105,7 @@ const SCOPES = ['user-read-private','user-read-email','user-library-read','user-
   'playlist-read-private','playlist-read-collaborative','user-read-playback-state','user-modify-playback-state',
   'user-read-currently-playing','user-read-recently-played','user-top-read','streaming'].join(' ');
 const REDIRECT = location.origin + location.pathname;
-const PLAYER_NAME = 'PaleHorse Music';
+const PLAYER_NAME = 'White Horse';
 const mobileUA = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent));
 
 const $ = (s, r = document) => r.querySelector(s);
@@ -1989,7 +2133,7 @@ async function checkUpdate() {
     if (typeof dj !== 'undefined' && (dj.on || dj.talking)) return;      // don't cut off the DJ; try again later
     if (LiftLog.busy()) { updChecked = 0; return; }                    // mid-entry in the Lift Log; try again next time
     try { sessionStorage.setItem('ph-upd', m[1]); } catch {}
-    toast('Updating PaleHorse Music…');
+    toast('Updating White Horse…');
     setTimeout(() => location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + location.hash), 700);
   } catch {}
 }
@@ -2098,7 +2242,7 @@ async function login() {
       code_challenge_method: 'S256', code_challenge: challenge, state,
     });
   } catch {
-    loginError = 'This browser can’t sign in from this address. Open PaleHorse Music from https:// or from http://127.0.0.1.';
+    loginError = 'This browser can’t sign in from this address. Open White Horse from https:// or from http://127.0.0.1.';
     showLogin();
   }
 }
@@ -2152,7 +2296,7 @@ function signOut(msg) {
 
 /* ---------- Web API ---------- */
 const fmtWait = sec => sec < 90 ? 'a minute' : sec < 3600 ? Math.round(sec / 60) + ' minutes' : (Math.round(sec / 360) / 10) + ' hours';
-const whyText = e => !e ? '' : e.status === 429 ? `Spotify is limiting PaleHorse Music’s requests${e.retryAfter ? ' for about ' + fmtWait(e.retryAfter) : ''} (429).` : e.status ? `Spotify answered ${e.status}${e.message && !/^Spotify error/.test(e.message) ? ': ' + e.message : ''}.` : 'Couldn’t reach Spotify (no connection).';
+const whyText = e => !e ? '' : e.status === 429 ? `Spotify is limiting White Horse’s requests${e.retryAfter ? ' for about ' + fmtWait(e.retryAfter) : ''} (429).` : e.status ? `Spotify answered ${e.status}${e.message && !/^Spotify error/.test(e.message) ? ': ' + e.message : ''}.` : 'Couldn’t reach Spotify (no connection).';
 class ApiError extends Error { constructor(status, msg, reason) { super(msg || ('Spotify error ' + status)); this.status = status; this.reason = reason; } }
 async function api(path, { method = 'GET', body, retry = true, waits = 0 } = {}) {
   const url = path.startsWith('http') ? path : API + path;
@@ -2286,7 +2430,7 @@ function relHtml() {
   let h = '';
   if (rel.f.length) h += section('New From Artists You Follow', shelf(rel.f.map(radarCard)));
   if (rel.g.length) h += section('New In Your Genres', shelf(rel.g.map(radarCard)));
-  if (!h) h = section('New Releases', `<div class="rel-empty"><p>${rel.limited ? (rel.longWait ? 'Spotify is making PaleHorse Music wait before it can check for new releases again.' : 'Spotify asked PaleHorse Music to slow down for a moment. It’ll try again in about a minute.') : rel.err ? 'Couldn’t load new releases from Spotify just now.' : 'No new releases from your artists in the last 6 months.'}</p>${rel.why ? `<p class="why">${esc(rel.why)}</p>` : ''}<button class="pill" data-act="rel-retry">Try Again</button></div>`);
+  if (!h) h = section('New Releases', `<div class="rel-empty"><p>${rel.limited ? (rel.longWait ? 'Spotify is making White Horse wait before it can check for new releases again.' : 'Spotify asked White Horse to slow down for a moment. It’ll try again in about a minute.') : rel.err ? 'Couldn’t load new releases from Spotify just now.' : 'No new releases from your artists in the last 6 months.'}</p>${rel.why ? `<p class="why">${esc(rel.why)}</p>` : ''}<button class="pill" data-act="rel-retry">Try Again</button></div>`);
   return `<div id="rel">${h}</div>`;
 }
 // each artist's releases are kept on the phone for 12 hours, so Home doesn't re-ask Spotify every visit
@@ -2377,7 +2521,7 @@ async function loadReleases() {
       let h = '';
       if (f.length) h += section('New From Artists You Follow', shelf(f.map(radarCard)));
       if (g.length) h += section('New In Your Genres', shelf(g.map(radarCard)));
-      if (!final) h += (h ? '' : relSkel('New Releases')) + `<p class="t2 rel-status">${limited ? 'Spotify asked PaleHorse Music to slow down. Trying again shortly…' : `Checking your artists for new music… ${done} of ${queue.length}`}</p>`;
+      if (!final) h += (h ? '' : relSkel('New Releases')) + `<p class="t2 rel-status">${limited ? 'Spotify asked White Horse to slow down. Trying again shortly…' : `Checking your artists for new music… ${done} of ${queue.length}`}</p>`;
       if (h) { box.innerHTML = h; afterRenderLite(); }
       return { f, g };
     };
@@ -2520,8 +2664,8 @@ async function lfmArtist(name) {
 function openLfm() {
   const on = !!lfmKey();
   openSheet(`<div class="sh-h">Last.fm</div><div class="lfm-b">
-    <p>PaleHorse Music uses Last.fm’s play counts to put each artist’s Top Songs in most-played order, and to show listener counts on artist pages. It needs a free Last.fm API key, which takes about two minutes.</p>
-    <ol class="steps"><li>Open <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a> and sign in, or make a free account.</li><li>Enter your email and <b>PaleHorse Music</b> as the application name. Leave the rest blank and submit.</li><li>Copy the <b>API key</b> (not the shared secret) and paste it here.</li></ol>
+    <p>White Horse uses Last.fm’s play counts to put each artist’s Top Songs in most-played order, and to show listener counts on artist pages. It needs a free Last.fm API key, which takes about two minutes.</p>
+    <ol class="steps"><li>Open <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a> and sign in, or make a free account.</li><li>Enter your email and <b>White Horse</b> as the application name. Leave the rest blank and submit.</li><li>Copy the <b>API key</b> (not the shared secret) and paste it here.</li></ol>
     <input id="lfm-key" class="lfm-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your Last.fm API key" value="${esc(lfmKey())}">
     <button class="pill lfm-save" data-act="lfm-save">${on ? 'Save Key' : 'Connect Last.fm'}</button>
     ${on ? `<button class="sh-i" data-act="lfm-remove">${ic('close')}<span>Remove Key</span></button>` : ''}
@@ -2661,7 +2805,7 @@ async function statsCard() {
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   const horse = await loadImg(HORSE_SRC);
   if (horse) { x.globalAlpha = .13; const hw = 640; x.drawImage(horse, W - hw + 90, 40, hw, hw * horse.height / horse.width); x.globalAlpha = 1; }
-  x.fillStyle = '#f3ede2'; x.font = `100px ${BL}`; x.fillText('PaleHorse Music', 72, 200);
+  x.fillStyle = '#f3ede2'; x.font = `100px ${BL}`; x.fillText('White Horse', 72, 200);
   x.font = `600 40px ${SF}`; x.fillStyle = 'rgba(243,237,226,.72)'; x.fillText('My heaviest · ' + s.label, 76, 262);
   const top = s.artists[0];
   const photo = top ? await loadImg(pic(top.images, 640), true) : null;
@@ -2937,7 +3081,7 @@ async function loadDisc(box, force) {
       await sleep((e.retryAfter || 4) * 1000);
       try { await discography(id, true, box.dataset.name); if (box.isConnected) { box.dataset.done = '1'; renderDisc(box); } delete box.dataset.loading; return; } catch (e2) { busy = e2 && e2.status === 429; why = e2; }
     }
-    if (box.isConnected) box.innerHTML = section('Releases', `<div class="rel-empty"><p>${busy ? 'Spotify is making PaleHorse Music wait before loading more.' : 'Couldn’t load releases from Spotify just now.'}</p><p class="why">${esc(whyText(why))}</p><button class="pill" data-act="disc-retry">Try Again</button></div>`);
+    if (box.isConnected) box.innerHTML = section('Releases', `<div class="rel-empty"><p>${busy ? 'Spotify is making White Horse wait before loading more.' : 'Couldn’t load releases from Spotify just now.'}</p><p class="why">${esc(whyText(why))}</p><button class="pill" data-act="disc-retry">Try Again</button></div>`);
   }
   delete box.dataset.loading;
 }
@@ -3030,7 +3174,8 @@ const routes = [
   [/^search$/, () => viewSearch()],
   [/^explore$/, () => viewExplore()],
   [/^dj$/, () => viewDJ()],
-  [/^lift$/, () => viewLift()],
+  [/^workout$/, () => viewLift()],
+  [/^lift$/, () => { location.replace('#workout'); return ''; }],
   [/^stats(?:\/(short|medium|long))?$/, m => viewStats(m[1] || 'short')],
   [/^genre\/(.+)$/, m => viewGenre(m[1])],
   [/^library$/, () => viewLibrary()],
@@ -3041,7 +3186,7 @@ const routes = [
 ];
 let renderSeq = 0, navCount = 0, lastTab = 'home';
 function updateNav(h) {
-  const tab = h === 'lift' ? 'lift' : h === 'dj' ? 'dj' : h.startsWith('search') ? 'search' : h.startsWith('library') ? 'library' : (h === 'explore' || h.startsWith('genre/') || h === 'home') ? 'home' : lastTab;
+  const tab = h === 'workout' ? 'workout' : h === 'dj' ? 'dj' : h.startsWith('search') ? 'search' : h.startsWith('library') ? 'library' : (h === 'explore' || h.startsWith('genre/') || h === 'home') ? 'home' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -3083,7 +3228,7 @@ async function route() {
   }
 }
 function viewLift() {
-  return head('Lift Log', `<span class="hbtns"><button class="hbtn" data-act="ll-settings" aria-label="Lift Log settings">${ic('sliders')}</button></span>`) + '<div id="ll-host"></div>';
+  return head('Workout', `<span class="hbtns"><button class="hbtn" data-act="ll-settings" aria-label="Workout settings">${ic('sliders')}</button></span>`) + '<div id="ll-host"></div>';
 }
 function afterRender() {
   highlightRows(); refreshSaveButtons();
@@ -3256,7 +3401,7 @@ function renderPlayer() {
   }
   $('#np').classList.toggle('playing', playing);
   document.body.classList.toggle('is-playing', playing);
-  document.title = has ? ps.name + ' · ' + names(ps.artists) : 'PaleHorse Music';
+  document.title = has ? ps.name + ' · ' + names(ps.artists) : 'White Horse';
   paintProgress(); highlightRows(); renderHeart(); updateMediaSession();
   if ($('#np').classList.contains('ly') && ((ps && ps.uri) || '') !== lyKey) loadLyrics();
 }
@@ -3458,11 +3603,11 @@ function openSleep() {
     ${sleepT ? `<button class="sh-i" data-act="sleep-off">${ic('close')}<span>Turn Off Timer</span></button>` : ''}
     ${opts.map(([m, l]) => `<button class="sh-i" data-act="sleep-set" data-m="${m}">${ic('moon')}<span>${l}</span></button>`).join('')}
     <button class="sh-i" data-act="sleep-set" data-m="eot">${ic('moon')}<span>End of This Song</span></button>
-    <p class="sh-note" style="padding-top:10px">Keep PaleHorse Music open: iPhone pauses web apps when the screen locks, so it keeps your screen awake until the timer ends. To sleep with the screen off, use the Clock app’s Timer and set When Timer Ends to Stop Playing.</p>
+    <p class="sh-note" style="padding-top:10px">Keep White Horse open: iPhone pauses web apps when the screen locks, so it keeps your screen awake until the timer ends. To sleep with the screen off, use the Clock app’s Timer and set When Timer Ends to Stop Playing.</p>
     <button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
 }
 
-/* ---------- PaleHorse DJ ----------
+/* ---------- White Horse DJ ----------
    Spotify's own DJ can't be started or re-voiced by outside apps, so PaleHorse has its own:
    it builds a heavy set from your listening and talks between songs using the device's
    built-in English speech voices. */
@@ -3528,21 +3673,21 @@ function lineIntro(t) {
   const by = names(t.artists);
   const L = {
     mix: [
-      `${greet()} This is your PaleHorse DJ. ${when()} we ride heavy. First up, ${t.name}, by ${by}.`,
-      `${greet()} PaleHorse DJ here. I have built you a heavy set from your own listening. We start with ${by}. ${t.name}.`,
-      `${greet()} Welcome to the PaleHorse. Turn it up. Here is ${by}, with ${t.name}.`,
+      `${greet()} This is your White Horse DJ. ${when()} we ride heavy. First up, ${t.name}, by ${by}.`,
+      `${greet()} White Horse DJ here. I have built you a heavy set from your own listening. We start with ${by}. ${t.name}.`,
+      `${greet()} Welcome to the White Horse. Turn it up. Here is ${by}, with ${t.name}.`,
     ],
     heavy: [
-      `${greet()} PaleHorse DJ here. ${when()} we go heavier. No mercy. First up, ${by}, with ${t.name}.`,
+      `${greet()} White Horse DJ here. ${when()} we go heavier. No mercy. First up, ${by}, with ${t.name}.`,
       `${greet()} This is the heavy set. Brace yourself. We open with ${by}. ${t.name}.`,
     ],
     deep: [
       `${greet()} Deep cuts ${when().toLowerCase()}. Songs you saved and might have forgotten. We start with ${by}. ${t.name}.`,
-      `${greet()} PaleHorse DJ here, digging through your library. First, ${t.name}, by ${by}.`,
+      `${greet()} White Horse DJ here, digging through your library. First, ${t.name}, by ${by}.`,
     ],
     throw: [
       `${greet()} Throwback set. The songs you lived on. Here is ${by}, with ${t.name}.`,
-      `${greet()} Let's go back a while. PaleHorse DJ here. First up, ${t.name}, by ${by}.`,
+      `${greet()} Let's go back a while. White Horse DJ here. First up, ${t.name}, by ${by}.`,
     ],
   };
   return pick(L[dj.mode] || L.mix);
@@ -3565,7 +3710,7 @@ function lineNext(prev, t) {
   if (dj.mode === 'throw') { o.push(`Remember this one? ${t.name}, by ${by}.`, `Taking it back. ${by}. ${t.name}.`); if (yr && yr < thisYear) o.push(`You saved this in ${yr}. Here is ${t.name}, by ${by}.`); }
   return pick(o);
 }
-const lineOutro = () => pick(['That is the end of this set. Thank you for riding with the PaleHorse.', 'That is all from me for now. Stay heavy.']);
+const lineOutro = () => pick(['That is the end of this set. Thank you for riding with the White Horse.', 'That is all from me for now. Stay heavy.']);
 const djEvery = () => djSet.every === 1 ? 1 : djSet.every === 5 ? 4 + Math.floor(Math.random() * 3) : 2 + Math.floor(Math.random() * 2);
 function shuffleArr(a) { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
 async function djBuild(mode = djSet.mode || 'mix') {
@@ -3645,7 +3790,7 @@ function djCard(onPage) {
     : esc(mode[1]);
   const btns = dj.on ? `<button class="pill" data-act="dj-stop">Stop DJ</button>`
     : `<button class="pill pri" data-act="dj-start"${dj.building ? ' disabled' : ''}>${ic('play')}Start DJ</button>`;
-  return `<section class="djc${dj.on ? ' on' : ''}" id="djcard">${DJ_WAVE}${DJ_HORSE}<div class="djc-in">${tag}<div class="djc-k">PaleHorse<br>DJ</div><p class="djc-t">${text}</p><div class="djc-b">${btns}${onPage ? '' : '<button class="pill" data-act="dj-settings">Voice</button>'}</div></div></section>`;
+  return `<section class="djc${dj.on ? ' on' : ''}" id="djcard">${DJ_WAVE}${DJ_HORSE}<div class="djc-in">${tag}<div class="djc-k">White Horse<br>DJ</div><p class="djc-t">${text}</p><div class="djc-b">${btns}${onPage ? '' : '<button class="pill" data-act="dj-settings">Voice</button>'}</div></div></section>`;
 }
 function renderDJ() {
   const onPage = curHash() === 'dj';
@@ -3736,7 +3881,7 @@ function djModesHtml() {
   return `<section class="sec djmodes"><h2>Pick a Set</h2><div class="chips">${Object.entries(DJ_MODES).map(([k, v]) => `<button class="chip${djSet.mode === k ? ' on' : ''}" data-act="dj-mode" data-m="${k}">${esc(v[0])}</button>`).join('')}</div><p class="djs-n" id="dj-mode-d">${esc(m[1])}</p></section>`;
 }
 async function viewDJ() {
-  return `<div class="dj-page">${djCard(true)}${djModesHtml()}${djNextHtml()}<section class="sec"><h2>Voice &amp; Style</h2><div class="djs djs-page" id="djs-box">${djSettingsBody()}</div></section><p class="djs-n dj-foot">He talks while PaleHorse Music is open on your screen. If you lock your phone or switch apps, the music keeps playing through the set without him.</p></div>`;
+  return `<div class="dj-page">${djCard(true)}${djModesHtml()}${djNextHtml()}<section class="sec"><h2>Voice &amp; Style</h2><div class="djs djs-page" id="djs-box">${djSettingsBody()}</div></section><p class="djs-n dj-foot">He talks while White Horse is open on your screen. If you lock your phone or switch apps, the music keeps playing through the set without him.</p></div>`;
 }
 
 /* ---------- sheets ---------- */
@@ -3767,7 +3912,7 @@ async function renderDevices(noActive) {
     return `<button class="sh-i" data-act="pick-dev" data-id="${esc(d.id || '')}" ${d.is_restricted || !d.id ? 'disabled' : ''}>${ic(icon(d.type))}<span class="dev-n">${esc(label)}<small>${esc(sub)}</small></span>${d.is_active ? ic('check') : ''}</button>`;
   }).join('');
   const help = mobileUA
-    ? 'Phone browsers can’t play Spotify directly, so PaleHorse Music plays through your Spotify app. Open it, start any song, then come back and tap Refresh.'
+    ? 'Phone browsers can’t play Spotify directly, so White Horse plays through your Spotify app. Open it, start any song, then come back and tap Refresh.'
     : (sdkFailed ? 'This browser can’t play Spotify itself. Open Spotify on any device and play something, then tap Refresh.'
                  : 'Open Spotify on any device, or wait a moment for this browser to appear, then tap Refresh.');
   const openLink = mobileUA ? `<a class="pill-s" href="spotify:">Open Spotify</a>` : `<a class="pill-s" href="https://open.spotify.com" target="_blank" rel="noopener">Open Spotify</a>`;
@@ -3804,7 +3949,7 @@ const acts = {
   },
   'dj-stop'() { djStop(); },
   'dj-settings'() { djSettings(); },
-  'dj-preview'() { speak(`${greet()} This is your PaleHorse DJ. ${when()} we ride heavy.`); },
+  'dj-preview'() { speak(`${greet()} This is your White Horse DJ. ${when()} we ride heavy.`); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); dj.nextBreak = djEvery(); },
   toggle() {
     if (!ps || !ps.device) {
@@ -3935,12 +4080,12 @@ const acts = {
     shareFile = file;
     const url = URL.createObjectURL(blob);
     const canShare = !!(navigator.canShare && navigator.canShare({ files: [file] }));
-    openSheet(`<div class="sh-h">Your Stats Card</div><img class="card-prev" src="${url}" alt="Your PaleHorse Music stats card">
+    openSheet(`<div class="sh-h">Your Stats Card</div><img class="card-prev" src="${url}" alt="Your White Horse stats card">
       ${canShare ? `<button class="sh-i" data-act="stats-send">${ic('out')}<span>Share…</span></button>` : ''}
       <p class="sh-note">${canShare ? 'Or press' : 'Press'} and hold the picture to save it to Photos.</p>
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
-  async 'stats-send'() { if (!shareFile) return; try { await navigator.share({ files: [shareFile], title: 'My PaleHorse Music Stats' }); } catch {} },
+  async 'stats-send'() { if (!shareFile) return; try { await navigator.share({ files: [shareFile], title: 'My White Horse Stats' }); } catch {} },
   'np-queue'() {
     const n = $('#np'); n.classList.remove('ly');
     if (!n.classList.contains('open')) { n.classList.add('q'); acts['np-open'](); return; }
@@ -3954,7 +4099,7 @@ const acts = {
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
       <button class="sh-i" data-act="forget">${ic('close')}<span>Sign Out and Forget Client ID</span></button>
-      <p class="sh-note" style="padding-top:12px">Music, artwork and playback come from Spotify. PaleHorse Music version ${esc(PH_VERSION)}.</p>
+      <p class="sh-note" style="padding-top:12px">Music, artwork and playback come from Spotify. White Horse version ${esc(PH_VERSION)}.</p>
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   'toggle-rt'(b) {
@@ -4031,7 +4176,7 @@ function showLogin(keepSetup) {
   const badOrigin = !okHost || location.origin === 'null';
   $('#file-warn').hidden = !badOrigin;
   if (badOrigin) { $('#step-setup').hidden = true; $('#step-ready').hidden = true; }
-  document.title = 'PaleHorse Music';
+  document.title = 'White Horse';
 }
 async function loadSidePlaylists() {
   try {
