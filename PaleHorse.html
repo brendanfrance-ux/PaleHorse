@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.20-5">
+<meta name="ph-version" content="2026.12.20-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -641,7 +641,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.toast{bottom:28px;left:calc(50% + var(--side)/2)}}
 /* ---------- Nutrition ---------- */
-.nsh .pill.pri,.nu-card .pill.pri{background:var(--accent-bg);color:var(--on-accent)}
+.nsh .pill.pri,.nu-card .pill.pri,.nu-pbody .pill.pri{background:var(--accent-bg);color:var(--on-accent)}
 .nu-nav{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:6;display:flex;gap:2px;padding:4px;margin:0 0 14px;max-width:720px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}
 .nu-nav button{flex:1;height:36px;border-radius:999px;font-size:14px;font-weight:600;color:var(--ink2);transition:background .2s,color .2s}
 .nu-nav button.on{background:var(--tab-on);color:var(--accent)}
@@ -772,6 +772,36 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .lrow span:nth-child(2){flex:1;min-width:0;display:flex;flex-direction:column}
 .lrow b{font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .lrow small{font-size:13px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* full-screen add-food page */
+.nu-page{position:fixed;left:0;right:0;top:0;height:100%;z-index:76;display:flex;flex-direction:column;background:var(--bg);transform:translateY(105%);transition:transform .42s var(--spring);will-change:transform}
+.nu-page.open{transform:none}
+.nu-lock,.nu-lock body{overflow:hidden}
+.nu-ph{flex:none;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;padding:calc(env(safe-area-inset-top) + 8px) 12px 6px}
+.nu-pt{font-size:17px;font-weight:700;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nu-pb,.nu-pa{display:inline-flex;align-items:center;gap:2px;height:40px;padding:0 6px;font-size:17px;color:var(--accent)}
+.nu-pb{justify-self:start}.nu-pb .i{width:20px;height:20px}
+.nu-pa{justify-self:end;font-weight:700}
+.nu-pbody{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:0 16px calc(28px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
+.nu-pbody>*{width:100%;max-width:640px;margin-left:auto;margin-right:auto}
+.nu-pbody h4{margin:8px 0 0;font-size:13px;font-weight:700;color:var(--ink2)}
+.nu-sbar{position:sticky;top:0;z-index:2;background:var(--bg);padding:4px 0 6px;display:flex;flex-direction:column;gap:8px}
+.nu-sbar .sfield{margin:0;height:44px}
+.nu-sbar .sfield input{font-size:17px}
+.nu-scanb{display:grid;place-items:center;width:36px;height:36px;margin-right:-6px;color:var(--accent)}
+.nu-scanb .i{width:22px;height:22px}
+.nu-sbar .nu-tools{margin:0}
+.nu-tabs{gap:6px;margin:4px 0 2px}
+.nu-tabs .chip{height:34px;font-size:14px}
+.nu-fn{margin:6px 0 0;font-size:24px;font-weight:700;letter-spacing:-.015em;line-height:1.2}
+.nu-pbody .nu-sub{margin:-4px 0 4px;text-align:left}
+.nu-pbody .nu-mc .chip{height:36px;font-size:14px}
+.nu-delb{color:var(--accent);background:transparent!important;margin-top:4px}
+.nu-pbody .nu-btns .pill{height:50px}
+/* sheets rise above the keyboard */
+.sheet-body{margin-bottom:calc(10px + max(env(safe-area-inset-bottom), var(--kb, 0px)));max-height:calc(82vh - var(--kb, 0px))}
+.nu-err{padding:12px 14px;border-radius:14px;background:color-mix(in oklab,var(--accent-bg) 13%,var(--raise));display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.nu-err p{margin:0;font-size:14px;line-height:1.4}
+.nu-err .lnk{font-size:14px}
 </style>
 </head>
 <body>
@@ -1260,6 +1290,8 @@ a.big{text-decoration:none}
 .textbtn.inl{padding:0;font-size:inherit}
 .trio .field{min-width:0}
 .trio .field input{width:100%;min-width:0}
+.scrim{padding-bottom:var(--kb,0px)}
+.sheet{max-height:calc(88vh - var(--kb,0px))}
 `;
 const LiftLog=(function(){
 'use strict';
@@ -2928,7 +2960,7 @@ async function runSearch(q) {
 function localResults(q) {
   let lifts = [], foods = [];
   try { lifts = LiftLog.search(q); } catch {}
-  try { foods = nSearchLocal(q).slice(0, 6); } catch {}
+  try { foods = nSearchLocal(q).slice(0, 5); const seen = new Set(foods.map(f => f.name)); foods = foods.concat(nCommonSearch(q, 3).filter(f => !seen.has(f.name))); } catch {}
   let h = '';
   const row = (act, id, icon, name, sub) => `<button class="lrow" data-act="${act}" data-id="${esc(id)}"><span class="li">${ic(icon)}</span><span><b>${esc(name)}</b><small>${esc(sub)}</small></span>${ic('chevR')}</button>`;
   if (lifts.length) h += section('Workout', `<div class="lres">${lifts.map(x => row(x.type === 'lift' ? 'go-lift' : 'go-workout', x.id, 'lift', x.name, x.sub)).join('')}</div>`);
@@ -4286,6 +4318,8 @@ function normFdc(x) {
   const unit = String(x.servingSizeUnit || '').toLowerCase();
   if (x.servingSize > 0 && /^(g|grm|ml|mlt)$/.test(unit)) servs.push({ label: `${x.householdServingFullText ? titleCase(String(x.householdServingFullText)) + ' ' : '1 serving '}(${Math.round(x.servingSize)} ${/^m/.test(unit) ? 'ml' : 'g'})`, g: +x.servingSize });
   (x.foodMeasures || []).filter(m => m.gramWeight > 0 && m.disseminationText && !/not specified/i.test(m.disseminationText)).slice(0, 4).forEach(m => servs.push({ label: `${m.disseminationText} (${Math.round(m.gramWeight)} g)`, g: +m.gramWeight }));
+  const pr = l => /medium/i.test(l) ? 0 : /\b(fruit|whole|large|small|item|piece|slice|egg)\b/i.test(l) ? 1 : 2;
+  servs.sort((p, q) => pr(p.label) - pr(q.label));
   const generic = /Foundation|SR Legacy|Survey/i.test(x.dataType || '');
   return { id: 'fdc:' + x.fdcId, src: 'fdc', ref: String(x.fdcId), generic, name: titleCase(String(x.description || 'Food')), brand: generic ? '' : titleCase(String(x.brandName || x.brandOwner || '')), per100: { kcal, p, c, f }, servs, gtin: x.gtinUpc || '' };
 }
@@ -4300,6 +4334,69 @@ function normOff(p) {
   return { id: 'off:' + p.code, src: 'off', ref: String(p.code), name: String(p.product_name || p.product_name_en || 'Unnamed product').trim(), brand: String(p.brands || '').split(',')[0].trim(),
     per100, perServ, servs: sq > 0 && per100 ? [{ label: String(p.serving_size || 'serving').trim() + (/\d\s*(g|ml|oz)\b/i.test(p.serving_size || '') ? '' : ` (${Math.round(sq)} g)`), g: sq }] : [], servLabel: p.serving_size || '1 serving' };
 }
+/* Everyday foods built in, so the basics are instant and work without a key or connection.
+   Values per 100 g from USDA standard reference data (SR Legacy / FNDDS). */
+const COMMON = [
+  ['Orange, raw', 47, .94, 11.75, .12, [['1 medium', 131], ['1 large', 184], ['1 small', 96], ['1 cup sections', 180]]],
+  ['Banana, raw', 89, 1.09, 22.84, .33, [['1 medium', 118], ['1 large', 136], ['1 small', 101]]],
+  ['Apple, raw, with skin', 52, .26, 13.81, .17, [['1 medium', 182], ['1 large', 223], ['1 small', 149]]],
+  ['Blueberries, raw', 57, .74, 14.49, .33, [['1 cup', 148]]],
+  ['Blueberries, frozen, unsweetened', 51, .42, 12.17, .64, [['1 cup', 155]]],
+  ['Strawberries, raw', 32, .67, 7.68, .3, [['1 cup whole', 144], ['1 medium', 12]]],
+  ['Raspberries, raw', 52, 1.2, 11.94, .65, [['1 cup', 123]]],
+  ['Grapes, raw', 69, .72, 18.1, .16, [['1 cup', 151]]],
+  ['Pineapple, raw', 50, .54, 13.12, .12, [['1 cup chunks', 165]]],
+  ['Mango, raw', 60, .82, 14.98, .38, [['1 cup pieces', 165]]],
+  ['Watermelon, raw', 30, .61, 7.55, .15, [['1 cup diced', 152]]],
+  ['Pear, raw', 57, .36, 15.23, .14, [['1 medium', 178]]],
+  ['Peach, raw', 39, .91, 9.54, .25, [['1 medium', 150]]],
+  ['Clementine, raw', 47, .85, 12.02, .15, [['1 fruit', 74]]],
+  ['Grapefruit, raw, pink or red', 42, .77, 10.66, .14, [['1/2 fruit', 123]]],
+  ['Avocado, raw', 160, 2, 8.53, 14.66, [['1/3 avocado', 50], ['1 avocado', 201]]],
+  ['Broccoli, raw', 34, 2.82, 6.64, .37, [['1 cup chopped', 91]]],
+  ['Broccoli, cooked', 35, 2.38, 7.18, .41, [['1 cup chopped', 156]]],
+  ['Spinach, raw', 23, 2.86, 3.63, .39, [['1 cup', 30]]],
+  ['Carrots, raw', 41, .93, 9.58, .24, [['1 medium', 61], ['1 cup chopped', 128]]],
+  ['Sweet potato, baked in skin', 90, 2.01, 20.71, .15, [['1 medium', 114]]],
+  ['Potato, baked, with skin', 93, 2.5, 21.15, .13, [['1 medium', 173]]],
+  ['Green beans, raw', 31, 1.83, 6.97, .22, [['1 cup', 100]]],
+  ['Romaine lettuce, raw', 17, 1.23, 3.29, .3, [['1 cup shredded', 47]]],
+  ['Tomato, raw', 18, .88, 3.89, .2, [['1 medium', 123]]],
+  ['Cucumber, with peel, raw', 15, .65, 3.63, .11, [['1 cup sliced', 104]]],
+  ['Bell pepper, red, raw', 31, .99, 6.03, .3, [['1 medium', 119]]],
+  ['Onion, raw', 40, 1.1, 9.34, .1, [['1 medium', 110]]],
+  ['Zucchini, raw', 17, 1.21, 3.11, .32, [['1 medium', 196]]],
+  ['Asparagus, cooked', 22, 2.4, 4.11, .22, [['1 cup', 180]]],
+  ['Chicken breast, cooked, skinless', 165, 31.02, 0, 3.57, [['3 oz', 85], ['1 cup diced', 140]]],
+  ['Chicken breast, raw, skinless', 120, 22.5, 0, 2.62, [['4 oz', 113]]],
+  ['Chicken thigh, cooked, skinless', 209, 25.95, 0, 10.88, [['3 oz', 85]]],
+  ['Ground beef, 90% lean, raw', 176, 20, 0, 10, [['4 oz', 113]]],
+  ['Salmon, Atlantic, farmed, cooked', 206, 22.1, 0, 12.35, [['3 oz', 85], ['6 oz', 170]]],
+  ['Pork tenderloin, cooked, lean', 143, 26.17, 0, 3.51, [['3 oz', 85]]],
+  ['Egg, whole', 143, 12.56, .72, 9.51, [['1 large', 50], ['1 extra large', 56], ['1 medium', 44]]],
+  ['Egg white', 52, 10.9, .73, .17, [['1 large', 33]]],
+  ['Greek yogurt, plain, nonfat', 59, 10.19, 3.6, .39, [['1 container', 170]]],
+  ['Cottage cheese, 2%', 81, 10.45, 4.76, 2.27, [['1/2 cup', 113], ['1 cup', 226]]],
+  ['Milk, 2%', 50, 3.3, 4.8, 1.98, [['1 cup', 244]]],
+  ['Milk, whole', 61, 3.15, 4.8, 3.25, [['1 cup', 244]]],
+  ['Milk, skim', 34, 3.37, 4.96, .08, [['1 cup', 245]]],
+  ['White rice, cooked', 130, 2.69, 28.17, .28, [['1 cup', 158]]],
+  ['Oats, dry', 379, 13.15, 67.7, 6.52, [['1/2 cup', 40]]],
+  ['Pasta, cooked', 158, 5.8, 30.86, .93, [['1 cup', 140]]],
+  ['Quinoa, cooked', 120, 4.4, 21.3, 1.92, [['1 cup', 185]]],
+  ['Barley, pearled, cooked', 123, 2.26, 28.22, .44, [['1 cup', 157]]],
+  ['Black beans, cooked', 132, 8.86, 23.71, .54, [['1/2 cup', 86], ['1 cup', 172]]],
+  ['Peanut butter, smooth', 588, 25.09, 19.56, 50.39, [['2 tbsp', 32]]],
+  ['Almonds', 579, 21.15, 21.55, 49.93, [['1 oz', 28]]],
+  ['Olive oil', 884, 0, 0, 100, [['1 tbsp', 13.5], ['1 tsp', 4.5]]],
+  ['Butter', 717, .85, .06, 81.11, [['1 tbsp', 14.2]]],
+  ['Honey', 304, .3, 82.4, 0, [['1 tbsp', 21]]],
+].map(([name, kcal, p, c, f, sv]) => ({ id: 'cf:' + name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/-+$/, ''), src: 'common', ref: '', generic: true, name, brand: '', per100: { kcal, p, c, f }, servs: sv.map(([l, g]) => ({ label: `${l} (${g} g)`, g })) }));
+function nCommonSearch(q, n = 6) {
+  if (!nWords(q).length) return [];
+  return COMMON.map(f => [f, nScore(f, q)]).filter(([, s]) => s >= 30).sort((a, b) => b[1] - a[1]).slice(0, n).map(([f]) => f);
+}
+const nNonLatin = /[\u0370-\u03FF\u0400-\u04FF\u0590-\u08FF\u0E00-\u0E7F\u3040-\u9FFF\uAC00-\uD7AF]/;
 const nCache = new Map();
 async function nJson(url) {
   if (nCache.has(url)) return nCache.get(url);
@@ -4307,12 +4404,31 @@ async function nJson(url) {
   const j = await r.json(); nCache.set(url, j); return j;
 }
 async function fdcSearch(q) {
-  const j = await nJson(`https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${encodeURIComponent(nKey() || 'DEMO_KEY')}&query=${encodeURIComponent(q)}&pageSize=40`);
-  return (j.foods || []).map(normFdc).filter(Boolean);
+  const key = encodeURIComponent(nKey() || 'DEMO_KEY'), qq = encodeURIComponent(q), base = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${key}&query=${qq}&requireAllWords=true`;
+  const generic = nJson(`${base}&pageSize=30&dataType=${encodeURIComponent('Foundation,SR Legacy,Survey (FNDDS)')}`).catch(e => e && e.status === 400 ? nJson(`${base}&pageSize=30`) : Promise.reject(e));
+  const branded = nJson(`${base}&pageSize=25&dataType=Branded`).catch(e => e && e.status === 400 ? { foods: [] } : Promise.reject(e));
+  const [a, b] = await Promise.allSettled([generic, branded]);
+  if (a.status === 'rejected' && b.status === 'rejected') throw a.reason;
+  return [].concat((a.status === 'fulfilled' && a.value.foods) || [], (b.status === 'fulfilled' && b.value.foods) || []).map(normFdc).filter(Boolean);
+}
+const nSing = w => w.replace(/ies$/, 'y').replace(/(ch|sh|x|ss|o)es$/, '$1').replace(/([^s])s$/, '$1');
+const nWords = t => String(t || '').toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(nSing);
+function nScore(f, q) {   // the plain food you typed first: "Orange, raw" beats orange juice, orange chicken and branded oranges
+  const qt = nWords(q), name = f.name.toLowerCase(), head = nWords(name.split(',')[0]), all = nWords(name + ' ' + (f.brand || ''));
+  if (!qt.length) return 0;
+  let s = qt.every(t => all.includes(t)) ? 20 : -40;
+  if (head[0] === qt[0]) s += 40;
+  if (qt.every(t => head.includes(t))) s += 20;
+  s -= 7 * head.filter(t => !qt.includes(t)).length;
+  if (f.generic) s += 30;
+  if (/\braw\b/.test(name)) s += 8;
+  if (f.servs && f.servs.length) s += 4;
+  s -= (name.match(/,/g) || []).length * 2 + name.length * .08;
+  return s;
 }
 async function offSearch(q) {
-  const j = await nJson(`https://world.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=20&fields=code,product_name,brands,nutriments,serving_size,serving_quantity`);
-  return (j.products || []).map(normOff).filter(Boolean);
+  const j = await nJson(`https://us.openfoodfacts.org/cgi/search.pl?search_terms=${encodeURIComponent(q)}&search_simple=1&action=process&json=1&page_size=30&lc=en&fields=code,product_name,product_name_en,brands,nutriments,serving_size,serving_quantity`);
+  return (j.products || []).map(normOff).filter(f => f && !nNonLatin.test(f.name) && nScore(f, q) >= 0);
 }
 async function offProduct(code) {
   for (const c of [code, code.length === 12 ? '0' + code : null].filter(Boolean)) {
@@ -4412,64 +4528,110 @@ function viewNutrition() {
   return head('Nutrition', `<span class="hbtns"><button class="hbtn" data-act="nu-settings" aria-label="Nutrition settings">${ic('sliders')}</button></span>`) + `<div id="nu-root">${nBody()}</div>`;
 }
 function nRender() { const r = $('#nu-root'); if (r) r.innerHTML = nBody(); }
-function nAfter() { if (nut.pending) { const id = nut.pending; nut.pending = null; const f = nd.get(nFoodKey(id)); if (f) nServing(f, nMealNow()); } }
+function nAfter() { if (nut.pending) { const id = nut.pending; nut.pending = null; const f = nd.get(nFoodKey(id)) || COMMON.find(x => x.id === id); if (f) nServing(f, nMealNow()); } }
 const nMealNow = () => { const h = new Date().getHours() + new Date().getMinutes() / 60; return h < 10.5 ? 0 : h < 15 ? 1 : h < 21 ? 2 : 3; };
 window.addEventListener('wh-restored', () => { if (curHash() === 'nutrition') nRender(); });
 
+/* ---------- full-screen page for adding food ---------- */
+function nPageEl() {
+  let p = document.getElementById('nu-page');
+  if (!p) { p = document.createElement('div'); p.id = 'nu-page'; p.className = 'nu-page'; p.hidden = true; p.setAttribute('role', 'dialog'); p.setAttribute('aria-modal', 'true'); document.body.appendChild(p); }
+  return p;
+}
+function nPage(title, body, o = {}) {
+  const p = nPageEl();
+  p.innerHTML = `<header class="nu-ph"><button class="nu-pb" data-act="${o.back ? 'nu-pageback' : 'nu-pageclose'}">${o.back ? ic('chevL') + '<span>Back</span>' : '<span>Cancel</span>'}</button><b class="nu-pt">${esc(title)}</b>${o.action ? `<button class="nu-pa" data-act="${o.action[0]}">${esc(o.action[1])}</button>` : '<span class="nu-pa"></span>'}</header><div class="nu-pbody" id="nu-pbody">${body}</div>`;
+  if (p.hidden) { p.hidden = false; document.documentElement.classList.add('nu-lock'); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('open'))); }
+  nFit();
+}
+function nClosePage() {
+  nStopScan(); nut.sh = null;
+  const p = document.getElementById('nu-page'); if (!p || p.hidden) return;
+  try { const a = document.activeElement; if (a && p.contains(a)) a.blur(); } catch {}
+  p.classList.remove('open'); document.documentElement.classList.remove('nu-lock');
+  setTimeout(() => { if (!p.classList.contains('open')) { p.hidden = true; p.innerHTML = ''; } }, 320);
+}
+function nFit() {   // keep pages and sheets above the iPhone keyboard
+  const vv = window.visualViewport; if (!vv) return;
+  const kb = Math.max(0, Math.round(innerHeight - vv.height - vv.offsetTop));
+  document.documentElement.style.setProperty('--kb', kb + 'px');
+  const p = document.getElementById('nu-page');
+  if (p && !p.hidden) { p.style.top = vv.offsetTop + 'px'; p.style.height = vv.height + 'px'; }
+}
+if (window.visualViewport) { visualViewport.addEventListener('resize', nFit); visualViewport.addEventListener('scroll', nFit); }
+
 /* ---------- sheets ---------- */
 function nSheet(title, body) { openSheet(`<div class="sh-h">${esc(title)}</div><div class="nsh">${body}</div>`); }
-function nAddSheet(m) {
-  nut.sh = { type: 'add', meal: m }; nut.results = null; nut.q = '';
-  nSheet('Add to ' + MEALS[m], `<label class="sfield nu-sf">${ic('search')}<input id="nf-q" type="search" enterkeyhint="search" placeholder="Search foods, then tap Search" autocomplete="off"></label>
-    <div class="nu-tools"><button class="pill" data-act="nu-scan">${ic('scan')}Scan</button><button class="pill" data-act="nu-quick">Quick Add</button><button class="pill" data-act="nu-create">Create Food</button></div>
+function nAddSheet(m, keep) {
+  if (!keep) { nut.results = null; nut.q = ''; nut.searching = false; nut.tab = nut.tab || 'recent'; }
+  nut.sh = { type: 'add', meal: m };
+  nPage('Add to ' + MEALS[m], `<div class="nu-sbar"><label class="sfield nu-sf">${ic('search')}<input id="nf-q" type="search" enterkeyhint="search" placeholder="Search foods" autocomplete="off" autocorrect="off" value="${esc(nut.q)}"><button class="nu-scanb" data-act="nu-scan" aria-label="Scan a barcode">${ic('scan')}</button></label>
+    <div class="nu-tools"><button class="pill" data-act="nu-quick">Quick Add</button><button class="pill" data-act="nu-create">Create Food</button></div></div>
     <div id="nf-res">${nAddResults()}</div>`);
 }
 function nAddResults() {
-  const q = nut.q, my = nSearchLocal(q).slice(0, q ? 8 : 12);
-  let h = my.length ? `<h4>${q ? 'Your Foods' : 'Recent and Favorites'}</h4>${my.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('')}` : (q ? '' : `<p class="t2 nu-pad">Search the food database, scan a barcode, or quick add your macros.</p>`);
-  if (q && !nut.results && !nut.searching) h += `<button class="pill nu-go" data-act="nu-search">${ic('search')}Search the Food Database for “${esc(q)}”</button>`;
+  const q = nut.q;
+  if (!q) {
+    const all = nMyFoods(), tab = nut.tab || 'recent';
+    const lists = { recent: all.filter(f => f.used).sort((a, b) => (b.used || 0) - (a.used || 0)).slice(0, 30), fav: all.filter(f => f.fav), mine: all.filter(f => f.src === 'custom' || f.src === 'recipe') };
+    const tabs = [['recent', 'Recent'], ['fav', 'Favorites'], ['mine', 'My Foods & Recipes']];
+    const list = lists[tab];
+    return `<div class="chips nu-tabs">${tabs.map(([k, l]) => `<button class="chip${k === tab ? ' on' : ''}" data-act="nu-tab" data-k="${k}">${l}</button>`).join('')}</div>` +
+      (list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">${tab === 'recent' ? 'Foods you log show up here, so the next time is one tap.' : tab === 'fav' ? 'Tap Favorite on any food to keep it here.' : 'Foods you create and meals you save as recipes show up here.'}</p>`);
+  }
+  const my = nSearchLocal(q).slice(0, 6), common = nCommonSearch(q);
+  nut.common = common;
+  let h = my.length ? `<h4>Your Foods</h4>${my.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('')}` : '';
+  if (nut.results && nut.results.err) h = `<div class="nu-err"><p>${esc(nut.results.err)}</p>${/key/.test(nut.results.err) ? '<button class="lnk" data-act="nu-settings">Add your free key</button>' : ''}</div>` + h;
+  if (common.length) h += `<h4>Common Foods</h4>${common.map((f, i) => nFoodRow(f, 'nu-pickcommon', `data-k="${i}"`)).join('')}`;
+  if (!nut.results && !nut.searching) h += `<button class="pill nu-go" data-act="nu-search">${ic('search')}Search for “${esc(q)}”</button>`;
   if (nut.searching) h += `<p class="t2 nu-pad">Searching…</p>`;
   if (nut.results) {
-    const r = nut.results, gen = r.items.filter(f => f.generic), br = r.items.filter(f => !f.generic);
-    if (gen.length) h += `<h4>Foods</h4>` + gen.slice(0, 15).map(f => nFoodRow(f, 'nu-pickres', `data-k="${r.items.indexOf(f)}"`)).join('');
-    if (br.length) h += `<h4>Brands</h4>` + br.slice(0, 25).map(f => nFoodRow(f, 'nu-pickres', `data-k="${r.items.indexOf(f)}"`)).join('');
-    if (!r.items.length) h += `<p class="t2 nu-pad">${r.err ? esc(r.err) : 'Nothing found. Try fewer words, or create the food.'}</p>`;
-    else if (r.err) h += `<p class="t2 nu-pad">${esc(r.err)}</p>`;
+    const r = nut.results, dup = new Set(common.map(c => c.name.toLowerCase())), gen = r.items.filter(f => f.generic && !dup.has(f.name.toLowerCase())), br = r.items.filter(f => !f.generic);
+    if (gen.length) h += `<h4>Foods</h4>` + gen.slice(0, 12).map(f => nFoodRow(f, 'nu-pickres', `data-k="${r.items.indexOf(f)}"`)).join('');
+    if (br.length) h += `<h4>Brands</h4>` + br.slice(0, 20).map(f => nFoodRow(f, 'nu-pickres', `data-k="${r.items.indexOf(f)}"`)).join('');
+    if (!r.items.length && !common.length && !r.err) h += `<p class="t2 nu-pad">Nothing found. Try fewer words, or create the food.</p>`;
+    if (!r.withOff && !nut.searching) h += `<button class="pill nu-go" data-act="nu-search">${ic('search')}Search packaged foods too</button>`;
   }
   return h;
 }
-async function nDbSearch(q) {
+async function nDbSearch(q, quick) {   // quick = while typing (USDA only); a full search also asks Open Food Facts
   q = String(q || '').trim(); if (!q) return;
   nut.q = q; nut.searching = true; nut.results = null;
   const box = () => $('#nf-res'); if (box()) box().innerHTML = nAddResults();
-  const [a, b] = await Promise.allSettled([fdcSearch(q), offSearch(q)]);
-  if (!nut.sh || nut.q !== q) return;
+  const [a, b] = await Promise.allSettled([fdcSearch(q), quick ? Promise.resolve([]) : offSearch(q)]);
+  if (!nut.sh || nut.sh.type !== 'add' || nut.q !== q) return;
   nut.searching = false;
   const items = [], seen = new Set();
   const add = f => { const k = (f.name + '|' + f.brand).toLowerCase(); if (!seen.has(k)) { seen.add(k); items.push(f); } };
   if (a.status === 'fulfilled') a.value.forEach(add);
   if (b.status === 'fulfilled') b.value.forEach(add);
+  items.forEach(f => { f._s = nScore(f, q); });
+  items.sort((x, y) => y._s - x._s);
   let err = '';
-  if (a.status === 'rejected') err = a.reason && (a.reason.status === 429 || a.reason.status === 403) ? (nKey() ? 'The USDA food database is busy right now. Try again in a bit.' : 'The shared food database key is used up for now. Add your own free key in Nutrition settings for fast, unlimited searching.') : 'Couldn’t reach the USDA food database.';
-  if (a.status === 'rejected' && b.status === 'rejected') err += ' Check your connection and try again.';
-  nut.results = { items, err };
+  if (a.status === 'rejected') {
+    const st = a.reason && a.reason.status;
+    err = (st === 429 || st === 403) ? (nKey() ? `The USDA food database is limiting searches right now (${st}). Try again in a bit.` : `The shared USDA key is used up for now (${st}). Add your own free key for fast, unlimited searching.`)
+      : st ? `The USDA food database answered ${st}.` : 'Couldn’t reach the USDA food database (no response).';
+  }
+  nut.results = { items, err, withOff: !quick };
   if (box()) box().innerHTML = nAddResults();
 }
-function nServing(food, meal, edit) {
+function nServing(food, meal, edit, back) {
   const units = nUnits(food);
   let qty, ui = 0;
   if (edit) { qty = edit.e.qty; ui = Math.max(0, units.findIndex(u => u.label === edit.e.unit)); }
   else if (food.per100 && units[0].g === 1) { qty = 100; } else qty = 1;
-  nut.sh = { type: 'serving', food, meal, edit: edit ? { m: edit.m, i: edit.i } : null, units };
+  nut.sh = { type: 'serving', food, meal, edit: edit ? { m: edit.m, i: edit.i } : null, units, back: !!back };
   const fav = (nd.get(nFoodKey(food.id || '')) || {}).fav;
-  const src = { fdc: 'USDA FoodData Central', off: 'Open Food Facts', custom: 'Your food', recipe: 'Your recipe', quick: 'Quick add' }[food.src] || '';
-  nSheet(food.name, `<p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
-    <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Unit">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>
-    <div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
+  const src = { common: 'USDA standard values', fdc: 'USDA FoodData Central', off: 'Open Food Facts', custom: 'Your food', recipe: 'Your recipe', quick: 'Quick add' }[food.src] || '';
+  nPage(edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
+    <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>
     <div id="ns-mac">${nServMac()}</div>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-log">${edit ? 'Save' : 'Add'}</button>${food.src !== 'quick' ? `<button class="pill" data-act="nu-fav">${fav ? '★ Favorite' : '☆ Favorite'}</button>` : ''}</div>
-    ${edit ? `<button class="sh-i cancel nu-del" data-act="nu-delentry">Remove from ${MEALS[edit.m]}</button>` : ''}
-    ${!edit && (food.src === 'custom' || food.src === 'recipe') ? `<button class="sh-i cancel nu-del" data-act="nu-delfood">Delete This Food</button>` : ''}`);
+    <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-log">${edit ? 'Save' : 'Add Food'}</button>${food.src !== 'quick' ? `<button class="pill" data-act="nu-fav">${fav ? '★ Favorite' : '☆ Favorite'}</button>` : ''}</div>
+    ${edit ? `<button class="pill nu-delb" data-act="nu-delentry">Remove from ${MEALS[edit.m]}</button>` : ''}
+    ${!edit && (food.src === 'custom' || food.src === 'recipe') ? `<button class="pill nu-delb" data-act="nu-delfood">Delete This Food</button>` : ''}`, { back, action: ['nu-log', edit ? 'Save' : 'Add'] });
 }
 function nServMac() {
   const sh = nut.sh; if (!sh || sh.type !== 'serving') return '';
@@ -4478,36 +4640,37 @@ function nServMac() {
   return `<div class="nu-mac"><div><b class="num">${nNum(m.kcal)}</b><small>kcal</small></div><div class="p"><b class="num">${Math.round(m.p)}</b><small>protein</small></div><div class="c"><b class="num">${Math.round(m.c)}</b><small>carbs</small></div><div class="f"><b class="num">${Math.round(m.f)}</b><small>fat</small></div></div>`;
 }
 function nSaveDay(d, day) { nd.set('nday/' + d, day); }
-function nLog() {
-  const sh = nut.sh; const qty = +($('#ns-qty') || {}).value, ui = +($('#ns-unit') || {}).value || 0;
+function nLog(qtyIn) {
+  const sh = nut.sh; if (!sh || !sh.food) return;
+  const qty = qtyIn != null ? qtyIn : +($('#ns-qty') || {}).value, ui = qtyIn != null ? 0 : (+($('#ns-unit') || {}).value || 0);
   if (!(qty > 0)) { toast('Enter an amount'); return; }
   const u = sh.units[ui], m = nMac(sh.food, qty, u), f = sh.food;
   const e = { fid: f.src === 'quick' ? null : f.id, name: f.name, brand: f.brand || '', qty, unit: u.label, kcal: Math.round(m.kcal), p: Math.round(m.p * 10) / 10, c: Math.round(m.c * 10) / 10, f: Math.round(m.f * 10) / 10, food: nSnap(f), src: f.src };
   const day = nDay(nut.day); day.meals = day.meals || [[], [], [], []];
-  if (sh.edit) { day.meals[sh.edit.m].splice(sh.edit.i, 1); }
+  if (sh.edit) day.meals[sh.edit.m].splice(sh.edit.i, 1);
   day.meals[sh.meal] = day.meals[sh.meal] || [];
   if (sh.edit && sh.edit.m === sh.meal) day.meals[sh.meal].splice(sh.edit.i, 0, e); else day.meals[sh.meal].push(e);
   nSaveDay(nut.day, day);
   if (f.src !== 'quick' && f.id) nRemember(f);
-  nut.sh = null; closeSheet(); nRender(); toast(sh.edit ? 'Saved' : `Added to ${MEALS[sh.meal]}`);
+  nClosePage(); nRender(); toast(sh.edit ? 'Saved' : `Added to ${MEALS[sh.meal]}`);
 }
 function nQuick(m) {
   nut.sh = { type: 'quick', meal: m };
-  nSheet('Quick Add', `<label class="nu-f">Name (optional)<input id="nq-n" type="text" placeholder="Quick add"></label>
+  nPage('Quick Add', `<label class="nu-f">Name (optional)<input id="nq-n" type="text" placeholder="Quick add"></label>
     <div class="nu-g4"><label class="nu-f">Calories<input id="nq-k" type="number" inputmode="decimal" placeholder="auto"></label><label class="nu-f">Protein g<input id="nq-p" type="number" inputmode="decimal"></label><label class="nu-f">Carbs g<input id="nq-c" type="number" inputmode="decimal"></label><label class="nu-f">Fat g<input id="nq-f" type="number" inputmode="decimal"></label></div>
     <p class="t2">Leave calories blank and they’re worked out from the macros.</p>
-    <div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === m ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-quicksave">Add</button></div>`);
+    <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === m ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-quicksave">Add</button></div>`, { back: true, action: ['nu-quicksave', 'Add'] });
 }
 function nCreate(prefill) {
   nut.sh = { type: 'create', meal: nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), code: prefill && prefill.code };
-  nSheet('Create Food', `${prefill && prefill.code ? `<p class="t2">Barcode ${esc(prefill.code)} isn’t in the food databases yet. Copy the label and it’s saved for next time.</p>` : ''}
+  nPage('Create Food', `${prefill && prefill.code ? `<p class="t2">Barcode ${esc(prefill.code)} isn’t in the food databases yet. Copy the label once and it’s saved for next time.</p>` : ''}
     <label class="nu-f">Name<input id="nc-n" type="text" placeholder="e.g. Protein bar"></label>
     <label class="nu-f">Brand (optional)<input id="nc-b" type="text"></label>
-    <div class="nu-g2"><label class="nu-f">Serving<input id="nc-s" type="text" placeholder="1 bar"></label><label class="nu-f">Grams per serving (optional)<input id="nc-g" type="number" inputmode="decimal"></label></div>
+    <div class="nu-g2"><label class="nu-f">Serving<input id="nc-s" type="text" placeholder="1 bar"></label><label class="nu-f">Grams per serving<input id="nc-g" type="number" inputmode="decimal" placeholder="optional"></label></div>
     <div class="nu-g4"><label class="nu-f">Calories<input id="nc-k" type="number" inputmode="decimal" placeholder="auto"></label><label class="nu-f">Protein g<input id="nc-p" type="number" inputmode="decimal"></label><label class="nu-f">Carbs g<input id="nc-c" type="number" inputmode="decimal"></label><label class="nu-f">Fat g<input id="nc-f" type="number" inputmode="decimal"></label></div>
     <p class="t2">Numbers are for one serving, straight from the label.</p>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-createsave">Save Food</button></div>`);
+    <div class="nu-btns"><button class="pill pri" data-act="nu-createsave">Save Food</button></div>`, { back: true, action: ['nu-createsave', 'Save'] });
 }
 const nVal = id => { const v = parseFloat(String(($(id) || {}).value || '').replace(',', '.')); return isFinite(v) ? v : null; };
 function nWeightSheet() {
@@ -4615,10 +4778,10 @@ function nStopScan() { if (nScan) { nScan.on = false; try { nScan.stream.getTrac
 async function nStartScan() {
   const meal = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
   nut.sh = { type: 'scan', meal };
-  nSheet('Scan a Barcode', `<div class="nu-cam"><video id="nu-vid" playsinline muted autoplay></video><i class="nu-aim"></i></div>
+  nPage('Scan a Barcode', `<div class="nu-cam"><video id="nu-vid" playsinline muted autoplay></video><i class="nu-aim"></i></div>
     <p class="t2 nu-pad" id="nu-smsg">Starting the camera…</p>
     <label class="sfield nu-sf"><input id="nu-code" type="text" inputmode="numeric" enterkeyhint="go" placeholder="Or type the barcode number" autocomplete="off"></label>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-codego">Look Up</button></div>`);
+    <div class="nu-btns"><button class="pill pri" data-act="nu-codego">Look Up</button></div>`, { back: true });
   const msg = t => { const e = $('#nu-smsg'); if (e) e.textContent = t; };
   try {
     if (!('BarcodeDetector' in window)) await nLoad('https://fastly.jsdelivr.net/npm/barcode-detector@3/dist/iife/polyfill.min.js');
@@ -4643,11 +4806,11 @@ async function nLookup(code) {
   code = String(code || '').replace(/\D/g, '');
   if (code.length < 6) { toast('Enter the full barcode number'); return; }
   const meal = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
-  nSheet('Looking Up', `<p class="t2 nu-pad">Finding ${esc(code)}…</p>`);
+  nPage('Looking Up', `<p class="t2 nu-pad">Finding ${esc(code)}…</p>`, { back: true });
   const mine = nMyFoods().find(f => f.ref === code || f.barcode === code);
   const f = mine || await offProduct(code);
   if (!nut.sh) return;
-  if (f) nServing(f, meal); else nCreate({ code });
+  if (f) nServing(f, meal, null, true); else nCreate({ code });
 }
 
 /* ---------- actions ---------- */
@@ -4658,23 +4821,26 @@ const NUT_ACTS = {
   'nu-set'(b) { nReadSetup(); const s = nut.setup, k = b.dataset.k; let v = b.dataset.v; if (['act', 'rate', 'checkDay'].includes(k)) v = +v; s[k] = v; if (k === 'goal') s.rate = GOALS[v][1][Math.min(1, GOALS[v][1].length - 1)]; const sc = $('#sheet-body') && $('#sheet-body').scrollTop; nSetupSheet(); if (sc != null) $('#sheet-body').scrollTop = sc; },
   'nu-setupsave'() { nSetupSave(); },
   'nu-add'(b) { nAddSheet(+b.dataset.m); },
-  'nu-search'() { nDbSearch(($('#nf-q') || {}).value || nut.q); },
-  'nu-pickmy'(b) { const f = nd.get(nFoodKey(b.dataset.id)); if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow()); },
-  'nu-pickres'(b) { const f = nut.results && nut.results.items[+b.dataset.k]; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow()); },
+  'nu-pageclose'() { nClosePage(); },
+  'nu-pageback'() { const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); nStopScan(); if (nut.sh && (nut.sh.back || ['quick', 'create', 'scan'].includes(nut.sh.type))) nAddSheet(m, true); else nClosePage(); },
+  'nu-tab'(b) { nut.tab = b.dataset.k; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); },
+  'nu-search'() { const i = $('#nf-q'); if (i) i.blur(); nDbSearch((i || {}).value || nut.q); },
+  'nu-pickmy'(b) { const f = nd.get(nFoodKey(b.dataset.id)); const inAdd = nut.sh && nut.sh.type === 'add'; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, inAdd); },
+  'nu-pickcommon'(b) { const f = (nut.common || [])[+b.dataset.k]; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true); },
+  'nu-pickres'(b) { const f = nut.results && nut.results.items[+b.dataset.k]; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true); },
   'nu-smeal'(b) { if (!nut.sh) return; nut.sh.meal = +b.dataset.m; $$('.nu-mc [data-act="nu-smeal"]').forEach(x => x.classList.toggle('on', +x.dataset.m === nut.sh.meal)); const l = $('[data-act="nu-log"]'); if (l && !nut.sh.edit) l.textContent = 'Add'; },
   'nu-log'() { nLog(); },
   'nu-edit'(b) { const m = +b.dataset.m, i = +b.dataset.i, e = ((nDay(nut.day).meals || [])[m] || [])[i]; if (!e) return; const f = Object.assign({ id: e.fid || ('q:' + i), src: e.src || (e.fid ? (e.fid.split(':')[0] === 'c' ? 'custom' : e.fid.split(':')[0]) : 'quick'), name: e.name, brand: e.brand }, e.food || { perServ: { kcal: e.kcal, p: e.p, c: e.c, f: e.f }, servLabel: e.unit }); nServing(f, m, { m, i, e }); },
-  'nu-delentry'() { const sh = nut.sh; if (!sh || !sh.edit) return; const day = nDay(nut.day); day.meals[sh.edit.m].splice(sh.edit.i, 1); nSaveDay(nut.day, day); nut.sh = null; closeSheet(); nRender(); toast('Removed'); },
+  'nu-delentry'() { const sh = nut.sh; if (!sh || !sh.edit) return; const day = nDay(nut.day); day.meals[sh.edit.m].splice(sh.edit.i, 1); nSaveDay(nut.day, day); nClosePage(); nRender(); toast('Removed'); },
   'nu-fav'(b) { const sh = nut.sh; if (!sh || !sh.food || !sh.food.id) return; const k = nFoodKey(sh.food.id); const cur = nd.get(k); if (!cur) nRemember(sh.food); const f = nd.get(k); f.fav = !f.fav; nd.set(k, f); b.textContent = f.fav ? '★ Favorite' : '☆ Favorite'; },
-  'nu-delfood'() { const sh = nut.sh; if (!sh || !sh.food) return; nd.set(nFoodKey(sh.food.id), null); nut.sh = null; closeSheet(); nRender(); toast('Food deleted'); },
+  'nu-delfood'() { const sh = nut.sh; if (!sh || !sh.food) return; nd.set(nFoodKey(sh.food.id), null); const m = sh.meal; if (sh.back) { nAddSheet(m, true); } else { nClosePage(); nRender(); } toast('Food deleted'); },
   'nu-quick'() { nQuick(nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow()); },
   'nu-quicksave'() {
     const p = nVal('#nq-p') || 0, c = nVal('#nq-c') || 0, f = nVal('#nq-f') || 0; let k = nVal('#nq-k'); if (k == null) k = p * 4 + c * 4 + f * 9;
     if (!(k > 0)) { toast('Enter calories or macros'); return; }
     const name = ((($('#nq-n') || {}).value) || '').trim() || 'Quick add';
     nut.sh = Object.assign(nut.sh || {}, { type: 'serving', food: { src: 'quick', name, brand: '', perServ: { kcal: k, p, c, f }, servLabel: 'quick add' }, units: [{ label: 'quick add', mult: 1 }], edit: null });
-    const q = document.createElement('input'); q.id = 'ns-qty'; q.value = '1'; q.hidden = true; $('#sheet-body').appendChild(q);
-    nLog();
+    nLog(1);
   },
   'nu-create'() { nCreate(); },
   'nu-createsave'() {
@@ -4686,14 +4852,14 @@ const NUT_ACTS = {
     if (g > 0) { food.per100 = { kcal: k * 100 / g, p: p * 100 / g, c: c * 100 / g, f: f * 100 / g }; food.servs = [{ label: `${sl} (${Math.round(g)} g)`, g }]; }
     nRemember(food, { barcode: food.barcode });
     const meal = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
-    toast('Saved ' + name); nServing(nd.get(nFoodKey(food.id)), meal);
+    toast('Saved ' + name); nServing(nd.get(nFoodKey(food.id)), meal, null, true);
   },
   'nu-weight'() { nWeightSheet(); },
   'nu-wsave'() { const w = nVal('#nw'); if (!(w >= 60 && w <= 700)) { toast('Enter your weight in pounds'); return; } nd.set('nweight/' + nut.day, { lb: Math.round(w * 10) / 10 }); nut.sh = null; closeSheet(); nRender(); toast('Weight saved'); },
   'nu-wdel'() { nd.set('nweight/' + nut.day, null); nut.sh = null; closeSheet(); nRender(); },
   'nu-checkin'() { nCheckinSheet(); },
   'nu-ciapply'() { nCheckin(true); nut.sh = null; closeSheet(); nRender(); toast('Check-in done'); },
-  'nu-settings'() { nSettings(); },
+  'nu-settings'() { const p = document.getElementById('nu-page'); if (p && !p.hidden) { nClosePage(); setTimeout(nSettings, 340); } else nSettings(); },
   'nu-keysave'() { const k = ((($('#nu-key') || {}).value) || '').trim(); if (!/^[A-Za-z0-9]{20,64}$/.test(k)) { toast('That doesn’t look like a USDA key'); return; } store.set('fdc', k); nCache.clear(); closeSheet(); toast('Food database key saved'); },
   'nu-keydel'() { store.set('fdc', null); closeSheet(); toast('Key removed'); },
   'nu-backup'() { closeSheet(); LiftLog.backupNow(); },
@@ -4711,19 +4877,20 @@ const NUT_ACTS = {
   },
   'nu-scan'() { nStartScan(); },
   'nu-codego'() { nStopScan(); nLookup(($('#nu-code') || {}).value); },
-  'nu-close'() { closeSheet(); },
+  'nu-close'() { closeSheet(); nClosePage(); },
 };
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !t.id) return;
-  if (t.id === 'nf-q') { nut.q = t.value.trim(); nut.results = null; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); }
+  if (t.id === 'nf-q') { nut.q = t.value.trim(); nut.results = null; nut.searching = false; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); clearTimeout(nut.qt); if (nKey() && nut.q.length >= 3) { const q = nut.q; nut.qt = setTimeout(() => { if (nut.q === q && !nut.results) nDbSearch(q, true); }, 700); } }
   else if (t.id === 'ns-qty') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); }
   else if (t.id === 'nu-fq') { nut.fq = t.value; const l = $('#nu-fl'); if (l) { const list = nSearchLocal(t.value); l.innerHTML = list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">No foods match.</p>`; } }
   else if (/^su-/.test(t.id)) { nReadSetup(); const p = $('#su-prev'); if (p) p.innerHTML = nSetupPreview(); }
 });
 document.addEventListener('change', e => { if (e.target && e.target.id === 'ns-unit') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); } });
 document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { const p = document.getElementById('nu-page'); if (p && !p.hidden) { nClosePage(); return; } }
   if (e.key !== 'Enter' || !e.target) return;
-  if (e.target.id === 'nf-q') { e.preventDefault(); e.target.blur(); nDbSearch(e.target.value); }
+  if (e.target.id === 'nf-q') { e.preventDefault(); clearTimeout(nut.qt); e.target.blur(); nDbSearch(e.target.value); }
   else if (e.target.id === 'nu-code') { e.preventDefault(); nStopScan(); nLookup(e.target.value); }
   else if (e.target.id === 'nw') { e.preventDefault(); NUT_ACTS['nu-wsave'](); }
 });
@@ -5019,7 +5186,7 @@ function bind() {
     if (fn) { e.preventDefault(); e.stopPropagation(); fn(t, e); }
   });
   $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
-  window.addEventListener('hashchange', () => { navCount++; closeNP(); closeSheet(); LiftLog.leave(); route(); });
+  window.addEventListener('hashchange', () => { navCount++; closeNP(); closeSheet(); nClosePage(); LiftLog.leave(); route(); });
 
   document.addEventListener('input', e => {
     const t = e.target;
