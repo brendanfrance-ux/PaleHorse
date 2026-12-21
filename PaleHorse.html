@@ -14,12 +14,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk")}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.21-2">
+<meta name="ph-version" content="2026.12.21-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -32,10 +33,13 @@
 <style>
 :root{
   /* PaleHorse palette: oatmeal, dark charcoal, rust, tobacco, deep teal, olive, dark navy */
-  color-scheme:light dark;
+  color-scheme:light;
   --accent:#8f4634;--accent-bg:#a24f38;--accent2:#70552a;--on-accent:#fbf7f0;
   --bg:#ebe5d8;--bg2:#e1dacb;--bg3:#f4f0e8;--raise:#f4f0e8;--side-bg:#e3dccd;
   --ink:#2b2b2d;--ink2:#5e5951;--ink3:#c4baa6;
+  /* macros, workout and readiness colors (each scheme sets its own) */
+  --mP:#a24f38;--mC:#8a6a2e;--mF:#2f6b72;--okc:#4f6b3a;--surf2:var(--bg2);--prc:var(--accent-bg);
+  --rg-bg:rgba(79,107,58,.15);--rg:#3f5a2d;--ry-bg:rgba(176,124,40,.17);--ry:#7a5418;--rr-bg:rgba(162,79,56,.15);--rr:#8f4634;
   --sep:rgba(43,43,45,.13);
   --mat:rgba(235,229,216,.86);
   --hover:rgba(43,43,45,.06);
@@ -52,19 +56,49 @@
   /* eased (ease-in-out-sine) photo fade: no hard edges */
   --ease-mask:linear-gradient(to bottom,#000 0%,#000 50%,rgba(0,0,0,.978) 54.75%,rgba(0,0,0,.925) 58.85%,rgba(0,0,0,.857) 62.35%,rgba(0,0,0,.781) 65.5%,rgba(0,0,0,.701) 68.4%,rgba(0,0,0,.62) 71.15%,rgba(0,0,0,.538) 73.8%,rgba(0,0,0,.455) 76.45%,rgba(0,0,0,.373) 79.1%,rgba(0,0,0,.291) 81.85%,rgba(0,0,0,.212) 84.75%,rgba(0,0,0,.138) 87.9%,rgba(0,0,0,.07) 91.45%,rgba(0,0,0,.019) 95.6%,transparent 100%);
 }
-@media (prefers-color-scheme:dark){
-  :root{
-    --accent:#e09872;--accent-bg:#a24f38;--accent2:#c49a55;
-    --bg:#333335;--bg2:#3d3d40;--bg3:#46464a;--raise:#3a3a3d;--side-bg:#2c2c2e;
-    --ink:#ece5d6;--ink2:#c2baab;--ink3:#58575a;
-    --sep:rgba(236,229,214,.11);
-    --mat:rgba(44,44,46,.86);
-    --hover:rgba(236,229,214,.07);
-    --shadow:0 10px 30px rgba(0,0,0,.45);
-    --glass:rgba(44,44,48,.55);--glass-sheet:rgba(44,44,48,.78);--glass-fx:blur(20px) saturate(170%) brightness(.92);
-    --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.10),0 8px 28px rgba(0,0,0,.35);
-    --tab-on:rgba(255,255,255,.12);--solid-bar:#3d3d40;--hair:rgba(255,255,255,.10);
-  }
+html.dk{
+  color-scheme:dark;
+  --accent:#e09872;--accent-bg:#a24f38;--accent2:#c49a55;
+  --bg:#333335;--bg2:#3d3d40;--bg3:#46464a;--raise:#3a3a3d;--side-bg:#2c2c2e;
+  --ink:#ece5d6;--ink2:#c2baab;--ink3:#58575a;
+  --sep:rgba(236,229,214,.11);
+  --mat:rgba(44,44,46,.86);
+  --hover:rgba(236,229,214,.07);
+  --shadow:0 10px 30px rgba(0,0,0,.45);
+  --glass:rgba(44,44,48,.55);--glass-sheet:rgba(44,44,48,.78);--glass-fx:blur(20px) saturate(170%) brightness(.92);
+  --glass-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.10),0 8px 28px rgba(0,0,0,.35);
+  --tab-on:rgba(255,255,255,.12);--solid-bar:#3d3d40;--hair:rgba(255,255,255,.10);
+  --mP:#e09872;--mC:#d6b06a;--mF:#7fb8bf;--okc:#9bbf7a;--surf2:#46464a;--prc:#b85a40;
+  --rg-bg:rgba(155,191,122,.16);--rg:#b5d896;--ry-bg:rgba(224,180,94,.16);--ry:#e8c27a;--rr-bg:rgba(224,152,114,.16);--rr:#f0a882;
+}
+/* color schemes from the avatar menu: Utah Mammoth and Most-Liked Colors, each light and dark */
+html[data-pal="mammoth"]{
+  --accent:#1a6aa8;--accent-bg:#6cace4;--accent2:#3b4756;--on-accent:#05070a;
+  --bg:#f3f5f7;--bg2:#e6eaee;--bg3:#ffffff;--raise:#ffffff;--side-bg:#eaedf1;
+  --ink:#0b0d10;--ink2:#4b5563;--ink3:#b4bdc8;--sep:rgba(11,13,16,.12);--mat:rgba(243,245,247,.86);--hover:rgba(11,13,16,.05);
+  --shadow:0 10px 30px rgba(12,24,40,.18);--glass:rgba(250,251,252,.62);--glass-sheet:rgba(250,251,252,.84);--tab-on:rgba(11,13,16,.07);--solid-bar:#ffffff;--hair:rgba(11,13,16,.12);
+  --mP:#2f86c9;--mC:#8b97a6;--mF:#1b1f25;--okc:#2f7a4f;--surf2:#e6eaee;--prc:#6cace4;
+}
+html[data-pal="mammoth"].dk{
+  --accent:#6cace4;--accent-bg:#6cace4;--accent2:#a9c4dc;--on-accent:#05070a;
+  --bg:#0c0d0f;--bg2:#17191c;--bg3:#212429;--raise:#131518;--side-bg:#08090a;
+  --ink:#f4f6f8;--ink2:#a9b2bd;--ink3:#3a4049;--sep:rgba(244,246,248,.10);--mat:rgba(12,13,15,.86);--hover:rgba(244,246,248,.06);
+  --shadow:0 10px 30px rgba(0,0,0,.5);--glass:rgba(24,26,30,.58);--glass-sheet:rgba(24,26,30,.8);--tab-on:rgba(255,255,255,.12);--solid-bar:#17191c;--hair:rgba(255,255,255,.10);
+  --mP:#6cace4;--mC:#c9d1da;--mF:#6b7684;--okc:#7fcf9a;--surf2:#212429;--prc:#6cace4;
+}
+html[data-pal="science"]{
+  --accent:#2453c2;--accent-bg:#2f62d8;--accent2:#0e7c8a;--on-accent:#ffffff;
+  --bg:#f1f4fa;--bg2:#e2e8f3;--bg3:#fafbfe;--raise:#fafbfe;--side-bg:#e7ecf5;
+  --ink:#131a2a;--ink2:#4a5672;--ink3:#b5c0d6;--sep:rgba(19,26,42,.12);--mat:rgba(241,244,250,.86);--hover:rgba(19,26,42,.05);
+  --shadow:0 10px 30px rgba(20,40,90,.18);--glass:rgba(248,250,255,.62);--glass-sheet:rgba(248,250,255,.84);--tab-on:rgba(19,26,42,.07);--solid-bar:#fafbfe;--hair:rgba(19,26,42,.12);
+  --mP:#2f62d8;--mC:#0f9aa8;--mF:#7a55d0;--okc:#1f7a5a;--surf2:#e2e8f3;--prc:#2f62d8;
+}
+html[data-pal="science"].dk{
+  --accent:#86aaff;--accent-bg:#3c6be0;--accent2:#5fc8d4;--on-accent:#ffffff;
+  --bg:#111726;--bg2:#1a2234;--bg3:#243047;--raise:#161e2f;--side-bg:#0d1220;
+  --ink:#e7ecf7;--ink2:#a7b3cc;--ink3:#36425e;--sep:rgba(231,236,247,.10);--mat:rgba(17,23,38,.86);--hover:rgba(231,236,247,.06);
+  --shadow:0 10px 30px rgba(0,0,0,.45);--glass:rgba(26,34,52,.58);--glass-sheet:rgba(26,34,52,.8);--tab-on:rgba(255,255,255,.12);--solid-bar:#1a2234;--hair:rgba(255,255,255,.10);
+  --mP:#86aaff;--mC:#5fc8d4;--mF:#b59cff;--okc:#6fd3a5;--surf2:#243047;--prc:#3c6be0;
 }
 /* Old English for titles; small text stays in a clean sans for readability */
 .ph h1,.hero h1,.gh h1,.lg h1,#np-t,.tile{font-family:var(--mark);font-weight:400!important;letter-spacing:.01em!important;font-synthesis:none}
@@ -160,7 +194,7 @@
 .gbar{display:grid;grid-template-columns:minmax(0,10em) 1fr;align-items:center;gap:12px;font-size:15px}
 .gbar-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .gbar-t{height:10px;border-radius:5px;background:var(--bg2);overflow:hidden}
-.gbar-t i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent-bg),#c0643f)}
+.gbar-t i{display:block;height:100%;border-radius:5px;background:linear-gradient(90deg,var(--accent-bg),color-mix(in oklab,var(--accent-bg),#fff 22%))}
 .card-prev{display:block;width:min(100%,300px);margin:6px auto 12px;border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 /* artist bio + tour */
 .bio-t{margin:0;font-size:16px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:5;-webkit-box-orient:vertical;overflow:hidden}
@@ -733,6 +767,53 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 @keyframes spl-up{to{transform:scale(1.16)}}
 @keyframes spl-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}#splash{animation-delay:.5s}}
+/* ---------- color schemes, equalizer, notes ---------- */
+/* the workout rest bar floats above everything, but tucks under the app's own sheets while one is open */
+body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
+.sh-h2{padding:18px 18px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
+.thm-list{display:flex;flex-direction:column;gap:10px;padding:2px 14px 4px}
+.thm{display:flex;align-items:center;gap:14px;width:100%;padding:10px 12px;border-radius:16px;background:var(--bg2);text-align:left;color:var(--ink);box-shadow:inset 0 0 0 1px var(--sep)}
+.thm.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.thm-pv{flex:none;display:flex;width:70px;height:46px;border-radius:10px;overflow:hidden;box-shadow:0 0 0 .5px rgba(0,0,0,.2)}
+.thm-pv span{flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px;padding:0 6px;background:var(--b)}
+.thm-pv i{display:block;height:4px;width:85%;border-radius:2px;background:var(--t);opacity:.9}
+.thm-pv b{display:block;width:13px;height:13px;margin-top:2px;border-radius:50%;background:var(--a)}
+.thm-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.thm-tx b{font-size:16px;font-weight:600}
+.thm-tx small{font-size:13px;line-height:1.3;color:var(--ink2)}
+.thm .ck{flex:none;width:22px;height:22px;color:var(--accent);opacity:0}
+.thm.on .ck{opacity:1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;margin:2px 14px 8px;padding:4px;border-radius:12px;background:var(--bg2)}
+.seg button{height:36px;border-radius:9px;font-size:14px;font-weight:600;color:var(--ink2)}
+.seg button.on{background:var(--bg3);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.16)}
+.eq-sug{margin:0 14px 10px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--accent-bg) 14%,transparent);font-size:14px;line-height:1.35}
+.eq-sug b{color:var(--accent)}
+.eq-list{display:flex;flex-direction:column;gap:8px;padding:0 14px}
+.eq-row{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border-radius:14px;background:var(--bg2);text-align:left;color:var(--ink)}
+.eq-row.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.eq-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.eq-tx b{display:flex;align-items:center;gap:8px;font-size:16px;font-weight:600}
+.eq-tx em{font-style:normal;font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent)}
+.eq-tx small{font-size:13px;line-height:1.35;color:var(--ink2)}
+.eq-sp{flex:none;width:58px;height:34px}
+.eq-sp path{fill:none;stroke:var(--accent);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.eq-sp line{stroke:var(--sep);stroke-width:1}
+.eq-det{margin:-2px 0 4px;padding:10px 8px 6px;border-radius:14px;background:var(--bg2)}
+.eq-det svg{display:block;width:100%;height:auto}
+.eq-det .crv{fill:none;stroke:var(--accent);stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round}
+.eq-det .fill{fill:color-mix(in srgb,var(--accent) 16%,transparent)}
+.eq-det .zero{stroke:var(--ink3);stroke-width:1;stroke-dasharray:3 4}
+.eq-det circle{fill:var(--bg3);stroke:var(--accent);stroke-width:2.5}
+.eq-det .db{fill:var(--ink);font:700 13px var(--font);text-anchor:middle}
+.eq-det .hz{fill:var(--ink2);font:600 11px var(--font);text-anchor:middle}
+.eq-how{margin:8px 14px 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:8px}
+.eq-how li{padding:10px 12px;border-radius:14px;background:var(--bg2);font-size:14px;line-height:1.38}
+.eq-how li b{display:block;font-size:15px;margin-bottom:1px}
+.eq-how li small{color:var(--ink2);font-size:13px}
+.nu-card.nu-note{display:flex;flex-direction:column;gap:10px}
+.nu-note textarea,.nu-note-ta{width:100%;min-height:84px;padding:12px;border-radius:12px;border:1px solid var(--sep);background:var(--bg2);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.nu-note small{color:var(--ink2);font-size:12.5px;line-height:1.35}
+.nu-note .pill{flex:none;align-self:flex-start;padding:0 20px;text-decoration:none}
 /* ---------- Nutrition ---------- */
 .nsh .pill.pri,.nu-card .pill.pri,.nu-pbody .pill.pri{background:var(--accent-bg);color:var(--on-accent)}
 .nu-nav{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:6;display:flex;gap:2px;padding:4px;margin:0 0 14px;max-width:720px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}
@@ -766,10 +847,9 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .nu-bar{display:flex;flex-direction:column;gap:5px;min-width:0}
 .nu-bl{display:flex;flex-direction:column;font-size:12px;color:var(--ink2);line-height:1.25}
 .nu-bl span:first-child{font-weight:600;color:var(--ink);font-size:13px}
-.nu-bar.p i,.nu-tg .p b,.nu-mac .p b{--mc:#a24f38}
-.nu-bar.c i,.nu-tg .c b,.nu-mac .c b{--mc:#8a6a2e}
-.nu-bar.f i,.nu-tg .f b,.nu-mac .f b{--mc:#2f6b72}
-@media (prefers-color-scheme:dark){.nu-bar.p i,.nu-tg .p b,.nu-mac .p b{--mc:#e09872}.nu-bar.c i,.nu-tg .c b,.nu-mac .c b{--mc:#d6b06a}.nu-bar.f i,.nu-tg .f b,.nu-mac .f b{--mc:#7fb8bf}}
+.nu-bar.p i,.nu-tg .p b,.nu-mac .p b{--mc:var(--mP)}
+.nu-bar.c i,.nu-tg .c b,.nu-mac .c b{--mc:var(--mC)}
+.nu-bar.f i,.nu-tg .f b,.nu-mac .f b{--mc:var(--mF)}
 .nu-bar i{background:var(--mc)!important}
 .nu-tg b,.nu-mac b{color:var(--mc,var(--ink))}
 .nu-wt{display:flex;align-items:center;justify-content:space-between;gap:12px}
@@ -852,8 +932,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .tc-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
 .tpill{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:700;background:var(--bg2);color:var(--ink2)}
 .tpill i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.tpill.r-green{background:rgba(79,107,58,.15);color:#3f5a2d}.tpill.r-yellow{background:rgba(176,124,40,.17);color:#7a5418}.tpill.r-red{background:rgba(162,79,56,.15);color:#8f4634}
-@media (prefers-color-scheme:dark){.tpill.r-green{background:rgba(155,191,122,.16);color:#b5d896}.tpill.r-yellow{background:rgba(224,180,94,.16);color:#e8c27a}.tpill.r-red{background:rgba(224,152,114,.16);color:#f0a882}}
+.tpill.r-green{background:var(--rg-bg);color:var(--rg)}.tpill.r-yellow{background:var(--ry-bg);color:var(--ry)}.tpill.r-red{background:var(--rr-bg);color:var(--rr)}
 .tpill.due{background:color-mix(in oklab,var(--accent-bg) 16%,transparent);color:var(--accent)}
 .tcard .nu-sum{gap:8px}
 .tcard .nu-kc b{font-size:26px}
@@ -919,8 +998,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .np-leg{display:flex;justify-content:center;gap:14px;margin:8px 0 10px;font-size:12.5px;color:var(--ink2)}
 .np-leg span{display:flex;align-items:center;gap:5px}
 .np-leg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mc)}
-.np-leg .p,.np-day .p,.np-chips .p,.np-sl.p{--mc:#a24f38}.np-leg .c,.np-day .c,.np-chips .c,.np-sl.c{--mc:#8a6a2e}.np-leg .f,.np-day .f,.np-chips .f,.np-sl.f{--mc:#2f6b72}
-@media (prefers-color-scheme:dark){.np-leg .p,.np-day .p,.np-chips .p,.np-sl.p{--mc:#e09872}.np-leg .c,.np-day .c,.np-chips .c,.np-sl.c{--mc:#d6b06a}.np-leg .f,.np-day .f,.np-chips .f,.np-sl.f{--mc:#7fb8bf}}
+.np-leg .p,.np-day .p,.np-chips .p,.np-sl.p{--mc:var(--mP)}.np-leg .c,.np-day .c,.np-chips .c,.np-sl.c{--mc:var(--mC)}.np-leg .f,.np-day .f,.np-chips .f,.np-sl.f{--mc:var(--mF)}
 .np-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .np-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 4px;border-radius:12px;min-width:0;transition:background .2s}
 .np-day.sel{background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -1128,10 +1206,9 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 'use strict';
 /* ===== Workout (was Lift Log): lives on this phone, drawn inside its own shadow root so its styles and the app's never collide ===== */
 const LL_CSS = `:host{display:block;max-width:720px;color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.4;-webkit-text-size-adjust:100%;
-  --surface:var(--raise);--surface-2:var(--bg2);--muted:var(--ink2);--line:var(--sep);--accent-ink:var(--on-accent);
-  --accent-soft:rgba(162,79,56,.13);--pr:var(--accent-bg);--pr-ink:var(--on-accent);--pr-soft:rgba(162,79,56,.14);
-  --warn:var(--accent2);--warn-soft:rgba(112,85,42,.15);--ok:#4f6b3a;--display:var(--font);--body:var(--font);--r:16px;--tabh:0px}
-@media (prefers-color-scheme:dark){:host{--surface-2:#46464a;--accent-soft:rgba(224,152,114,.15);--pr:#b85a40;--pr-soft:rgba(224,152,114,.16);--warn-soft:rgba(196,154,85,.16);--ok:#9bbf7a}}
+  --surface:var(--raise);--surface-2:var(--surf2);--muted:var(--ink2);--line:var(--sep);--accent-ink:var(--on-accent);
+  --accent-soft:color-mix(in srgb,var(--accent) 14%,transparent);--pr:var(--prc);--pr-ink:var(--on-accent);--pr-soft:color-mix(in srgb,var(--accent) 15%,transparent);
+  --warn:var(--accent2);--warn-soft:color-mix(in srgb,var(--accent2) 16%,transparent);--ok:var(--okc);--display:var(--font);--body:var(--font);--r:16px;--tabh:0px}
 *,*::before,*::after{box-sizing:border-box}
 /* Layout: one-column phone app. Sticky header, day strip, stacked lift cards, rest bar + tab bar pinned to the bottom. */
 :root{
@@ -1451,10 +1528,9 @@ a.big{text-decoration:none}
 .small{font-size:13px}
 .rpill{display:inline-flex;align-items:center;gap:7px;height:30px;padding:0 12px;border-radius:999px;font-size:14px;font-weight:700;white-space:nowrap}
 .rpill i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.r-green{background:rgba(79,107,58,.15);color:#3f5a2d}
-.r-yellow{background:rgba(176,124,40,.17);color:#7a5418}
-.r-red{background:rgba(162,79,56,.15);color:#8f4634}
-@media (prefers-color-scheme:dark){.r-green{background:rgba(155,191,122,.16);color:#b5d896}.r-yellow{background:rgba(224,180,94,.16);color:#e8c27a}.r-red{background:rgba(224,152,114,.16);color:#f0a882}}
+.r-green{background:var(--rg-bg);color:var(--rg)}
+.r-yellow{background:var(--ry-bg);color:var(--ry)}
+.r-red{background:var(--rr-bg);color:var(--rr)}
 .rstats{display:flex;gap:6px;flex-wrap:wrap}
 .rstats span{background:var(--surface-2);border-radius:10px;padding:5px 9px;font-size:13px;color:var(--muted)}
 .rstats b{font-size:15px;color:var(--ink)}
@@ -1470,6 +1546,40 @@ a.big{text-decoration:none}
 .trio .field input{width:100%;min-width:0}
 .scrim{padding-bottom:var(--kb,0px)}
 .sheet{max-height:calc(88vh - var(--kb,0px))}
+
+/* rest timer, notes */
+.llt{flex:none;width:40px;height:40px;margin-left:auto;border-radius:50%;display:grid;place-items:center;color:var(--accent);background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}
+.llt{position:relative}
+.llt[data-wake]::after{content:"";position:absolute;top:5px;right:5px;width:9px;height:9px;border-radius:50%;background:var(--warn);box-shadow:0 0 0 2px var(--surface)}
+.llt[data-wake="on"]::after{background:var(--ok)}
+.llt svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+:host([data-rt]) .llt{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.rest{position:fixed;left:0;right:0;bottom:calc(max(12px,calc(env(safe-area-inset-bottom,0px) - 13px)) + 136px);z-index:36;margin:0 auto;max-width:560px;pointer-events:auto}
+.rest[hidden]{display:none}
+.restin{color:var(--ink)}
+.restin button{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.restin.done{color:var(--pr-ink)}
+.restin.done button{background:rgba(255,255,255,.2)}
+#rest:not([hidden])~#toast .toast{bottom:calc(230px + env(safe-area-inset-bottom,0px))}
+.tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
+.tgrid .big{margin:0;font-variant-numeric:tabular-nums}
+.tcustom{display:flex;gap:8px;margin:0 0 12px}
+.tcustom input{flex:1;min-width:0;height:52px;padding:0 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:17px}
+.tcustom .big{flex:none;width:auto;margin:0;padding:0 22px}
+.swrow{display:flex;align-items:center;gap:12px;width:100%;padding:12px 2px;border-top:1px solid var(--line);text-align:left}
+.swrow span{flex:1;display:flex;flex-direction:column;gap:2px}
+.swrow b{font-weight:600;font-size:16px}
+.swrow small{font-size:13px;color:var(--muted)}
+.tsw{flex:none;position:relative;width:51px;height:31px;border-radius:16px;background:var(--line);transition:background .2s}
+.tsw::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:transform .2s}
+.tsw.on{background:var(--prc,var(--accent))}
+.tsw.on::after{transform:translateX(20px)}
+.wnote{padding:14px 16px 16px}
+.wnote h3{margin:0}
+.wnote textarea{width:100%;min-height:84px;margin:6px 0 10px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.wnote .big{margin:0}
+.wnote .small{font-size:12.5px;margin:10px 0 0;line-height:1.35}
+.wnote-t{white-space:pre-wrap;margin:6px 0 0}
 `;
 const LiftLog=(function(){
 'use strict';
@@ -1517,7 +1627,7 @@ const LS={
   del(k){try{localStorage.removeItem('liftlog:'+k)}catch(e){}}
 };
 const pad=n=>String(n).padStart(2,'0');
-const DEF_SET={bw:180,rest:90,sound:true,about:''};
+const DEF_SET={bw:180,rest:90,sound:true,timer:true,wpause:false,about:''};
 const localDate=(d=new Date())=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
 const parseDate=s=>{const [y,m,d]=String(s).split('-').map(Number);return new Date(y,(m||1)-1,d||1)};
 const fmtDate=(s,o)=>parseDate(s).toLocaleDateString(undefined,o||{weekday:'short',month:'short',day:'numeric'});
@@ -1538,9 +1648,41 @@ const S={
   filter:'All', query:'', recFilter:'All', sheet:null, rest:LS.get('rest'), sw:LS.get('sw'),
   wake:'off', sync:'loading', toast:null
 };
-S.rest=null; // rest timer is off (you run your own)
+if(S.rest&&!(S.rest.end>Date.now()-60000)){S.rest=null;LS.del('rest')}
 if(S.active&&S.active.dayKey) S.day=S.active.dayKey;
 
+/* ---------- proper lift names ----------
+   Your lifts were named on the fly ("1-arm DB row"). They get their full names once, here; any lift you add
+   later is tidied the same way (title case, DB -> Dumbbell, RDL -> Romanian Deadlift, 1-arm -> Single-Arm). */
+const NAME_FIX={"1-2-kneeling-cable-face-pull":["1/2 Kneeling Cable Face Pull","Half-Kneeling Cable Face Pull"],"1-2-kneeling-landmine-1-arm-ohp":["1/2 Kneeling Landmine 1-Arm OHP","Half-Kneeling Single-Arm Landmine Press"],"1-arm-db-incline-press-45-degrees":["1-Arm DB Incline Press (45 degrees)","Single-Arm Dumbbell Incline Press (45°)"],"30-degree-1-arm-db-incline":["30 degree 1-Arm DB Incline","Single-Arm Dumbbell Incline Press (30°)"],"ab-dolly":["Ab Dolly","Ab Dolly Rollout"],"ab-dolly-stride":["Ab Dolly hockey stride","Ab Dolly Hockey Stride"],"airex-3way":["3-way balance on Airex pad","Three-Way Balance (Airex Pad)"],"ankle-glide":["Banded ankle glide (R)","Banded Ankle Glide (Right)"],"ball-deadbug":["Stability ball dead bug","Stability Ball Dead Bug"],"band-eversion":["Band ankle eversion","Banded Ankle Eversion"],"bench":["Bench press","Barbell Bench Press"],"bi-lateral-tib-bar":["Bi Lateral Tib Bar","Bilateral Tib Bar Raise"],"bike-sprint":["Bike sprints (LifeCycle)","Bike Sprints (Lifecycle)"],"bss":["Bulgarian split squat","Bulgarian Split Squat"],"cable-press-1a":["Half-kneeling 1-arm cable press","Half-Kneeling Single-Arm Cable Press"],"calf":["1-leg calf raise","Single-Leg Calf Raise"],"calf-bent":["Bent-knee 1-leg calf raise (soleus)","Single-Leg Bent-Knee Calf Raise (Soleus)"],"chinup":["Weighted chin-up","Weighted Chin-Up"],"cop-dyn":["Dynamic Copenhagen","Dynamic Copenhagen Plank"],"cop-iso":["Long-lever Copenhagen iso","Long-Lever Copenhagen Plank Hold"],"cossack":["Cossack squat","Cossack Squat"],"cs-row":["Chest-supported row","Chest-Supported Row"],"db-bench":["DB bench press","Dumbbell Bench Press"],"db-press-1a":["1-arm DB press","Single-Arm Dumbbell Bench Press"],"deadbug":["Dead bug","Dead Bug"],"explosive-bb-deadlift":["Explosive BB Deadlift","Explosive Barbell Deadlift"],"facepull":["Face pull / band pull-apart","Face Pull / Band Pull-Apart"],"farmer":["Farmer carry","Farmer’s Carry"],"game-sim-shift":["Game sim shift (LifeCycle)","Game-Sim Shift (Lifecycle)"],"ghr":["Glute-ham raise (GHR)","Glute-Ham Raise (GHR)"],"hockey":["Hockey game","Hockey Game"],"incline-bench":["Incline bench","Incline Bench Press"],"ktw-test":["Knee-to-wall retest","Knee-to-Wall Retest"],"landmine":["Landmine press","Landmine Press"],"lat-bound":["Lateral bounds","Lateral Bounds"],"marsblades":["Marsblades stride work","Marsblades Stride Work"],"mb-rot":["Med ball rotational throw","Medicine Ball Rotational Throw"],"pallof":["Pallof press / cable chop","Pallof Press / Cable Chop"],"pd-mag":["Mag grip supinated pulldown","MAG Grip Supinated Lat Pulldown"],"pd-wide":["Wide neutral-grip pulldown","Wide Neutral-Grip Lat Pulldown"],"plate-loaded-tbar-row-pronated":["Plate Loaded TBar Row (pronated)","Plate-Loaded T-Bar Row (Pronated)"],"pogo":["Pogo hops","Pogo Hops"],"rdl":["Barbell RDL","Barbell Romanian Deadlift"],"renegade-rows":["Renegade rows","Renegade Row"],"row-1a":["1-arm DB row","Single-Arm Dumbbell Row"],"scoop":["Scoop throw","Medicine Ball Scoop Toss"],"seated-tib-raise":["Seated single-leg tib raise","Seated Single-Leg Tib Raise"],"shift":["Shift mimic (LifeCycle)","Shift Mimic (Lifecycle)"],"side-plank":["Side plank","Side Plank"],"sl-balance":["Single-leg balance (skating stance)","Single-Leg Balance (Skating Stance)"],"slider-lunge":["Lateral slider lunge","Lateral Slider Lunge"],"stair-sprints":["Stair Sprints","Stair Sprints"],"standing-1-arm-db-ohp":["Standing 1-Arm DB OHP","Standing Single-Arm Dumbbell Overhead Press"],"stationary-lateral-lunge":["Stationary Lateral Lunge","Stationary Lateral Lunge"],"stickhandling":["Garage stickhandling","Garage Stickhandling"],"suitcase":["Suitcase carry","Suitcase Carry"],"tbar-row":["Chest-supported T-bar row (plate-loaded)","Chest-Supported T-Bar Row (Plate-Loaded)"],"tbdl":["Trap bar deadlift (explosive)","Explosive Trap Bar Deadlift"],"tib-bar":["Tib bar raise","Tib Bar Raise"],"tibbar-eversion":["TibBar Eversion","Tib Bar Eversion"],"tri-iso":["Triceps isometric hold","Triceps Isometric Hold"],"wobble-board":["Wobble board balance","Wobble Board Balance"],"z2":["Zone 2 ride (LifeCycle)","Zone 2 Ride (Lifecycle)"]};
+const ABBR=[[/\b1\/2[\s-]*kneeling\b/gi,'Half-Kneeling'],[/\b(?:1|one|single)[\s-]?arm\b/gi,'Single-Arm'],[/\b(?:1|one|single)[\s-]?leg\b/gi,'Single-Leg'],
+  [/\bDBs?\b/g,'Dumbbell'],[/\bBB\b/g,'Barbell'],[/\bKBs?\b/g,'Kettlebell'],[/\bSL[\s-]?RDLs?\b/gi,'Single-Leg Romanian Deadlift'],[/\bRDLs?\b/gi,'Romanian Deadlift'],
+  [/\bOHP\b/gi,'Overhead Press'],[/\bmed[\s-]?ball\b/gi,'Medicine Ball'],[/\bt[\s-]?bar\b/gi,'T-Bar'],[/\bLifeCycle\b/g,'Lifecycle']];
+const SMALLW=new Set(['a','an','and','or','of','on','to','the','in','at','for','with','vs','per','by','from']);
+function tidyName(s){
+  s=String(s||'').replace(/\s+/g,' ').trim();if(!s) return s;
+  for(const [re,to] of ABBR) s=s.replace(re,to);
+  return s.replace(/[A-Za-z][A-Za-z'’]*/g,(w,off,all)=>{
+    if(/[A-Z]/.test(w.slice(1))) return w;                       // GHR, MAG, TibBar: leave as written
+    const lead=off===0||/[(\/]\s*$/.test(all.slice(Math.max(0,off-2),off));
+    if(!lead&&SMALLW.has(w.toLowerCase())) return w.toLowerCase();
+    return w[0].toUpperCase()+w.slice(1);
+  });
+}
+function migrateNames(){
+  let n=0;
+  for(const [id,e] of Object.entries(S.exercises)){
+    const fix=NAME_FIX[id];let nm=e.name;
+    if(fix&&String(nm||'').trim().toLowerCase()===fix[0].toLowerCase()) nm=fix[1];else nm=tidyName(nm);
+    if(nm&&nm!==e.name){const d=Object.assign({},e,{name:nm});delete d.id;writeDoc('exercises/'+id,d);n++}
+  }
+  for(const w of S.workouts.slice()){
+    let ch=false;
+    const ex=(w.exercises||[]).map(x=>{const e=S.exercises[x.ex];if(e&&x.name&&x.name!==e.name){ch=true;return Object.assign({},x,{name:e.name})}return x});
+    if(ch){const d=Object.assign({},w,{exercises:ex});delete d.id;writeDoc('workouts/'+w.id,d);n++}
+  }
+  return n;
+}
 function getEx(id){
   const e=S.exercises[id];
   if(e) return e;
@@ -1693,7 +1835,7 @@ function loadLocal(){
     else if(p[0]==='config'&&p[1]==='settings') S.settings=Object.assign({},DEF_SET,v);
     else if(p[0]==='targets') S.targets[p[1]]=v;
     else if(p[0]==='readiness') S.ready[p[1]]=v;}}catch(e){}
-  S.exercises=ex;S.workouts=ws;S.loaded=true;invalidate();S.sync='ok';render();
+  S.exercises=ex;S.workouts=ws;S.loaded=true;invalidate();try{migrateNames()}catch(e){}S.sync='ok';render();
 }
 /* local writes also update in-memory state so the app works with no cloud */
 function writeDoc(path,data){
@@ -1710,9 +1852,9 @@ function writeDoc(path,data){
 /* ---------- render ---------- */
 let rq=false,deferred=false;
 function queueRender(){if(rq) return;rq=true;requestAnimationFrame(()=>{rq=false;render()})}
-function editing(){const a=activeEl();return a&&a.closest&&a.closest('#view')&&(a.tagName==='INPUT'||a.tagName==='SELECT')}
+function editing(){const a=activeEl();return a&&a.closest&&a.closest('#view')&&(a.tagName==='INPUT'||a.tagName==='SELECT'||a.tagName==='TEXTAREA')}
 // Wait before redrawing after a field loses focus: on iPhone the tap that blurs the field is often the tap on Log set, and redrawing first would swallow it.
-const onFocusOut=()=>{if(deferred){setTimeout(()=>{if(deferred&&!editing()){deferred=false;render()}},450)}};
+const onFocusOut=e=>{if(e&&e.target&&e.target.id==='wnote') saveNote(e.target);if(deferred){setTimeout(()=>{if(deferred&&!editing()){deferred=false;render()}},450)}};
 function render(){
   if(editing()&&S.view==='train'){deferred=true;renderChrome();return}
   const v=$('#view');if(!v){renderSheet();renderToast();return}
@@ -1730,12 +1872,12 @@ function renderChrome(){
   qa('.llnav button').forEach(b=>{const t=b.dataset.tab;const cur=S.view==='lift'||S.view==='workout'?S.prev:S.view;b.classList.toggle('on',t===cur)});
   renderSync();renderRest();renderSheet();renderToast();renderWake();
 }
-function renderWake(){
-  const el=$('#wake');if(!el) return;
-  if(!S.active){el.innerHTML='';return}
-  const m={on:['ok','Awake'],off:['','May sleep'],denied:['warn','May sleep'],unsupported:['warn','May sleep']};
-  const [c,t]=m[S.wake]||m.off;
-  el.innerHTML=`<button class="chip ${c}" data-act="wake"><i></i>${t}</button>`;
+function renderWake(){   // a dot on the timer button: green while the screen is kept on, amber if it may sleep
+  const el=$('#wake');if(el) el.innerHTML='';
+  const t=$('.llt');if(!t) return;
+  const w=S.active?(S.wake==='on'?'on':'off'):'';
+  if(w) t.dataset.wake=w;else delete t.dataset.wake;
+  t.setAttribute('aria-label','Rest timer'+(w==='on'?'. Screen stays on':w?'. Screen may sleep':''));
 }
 function loadingNote(){
   if(S.loaded&&S.slow) return `<div class="banner warn"><p>Can’t reach your saved workouts yet. Anything you log is kept on this phone and will sync when the connection comes back.</p></div>`;
@@ -1745,6 +1887,35 @@ function loadingNote(){
 }
 
 /* ----- Train ----- */
+/* ---------- notes and questions: one note per workout day, saved on this phone (and in backups) ---------- */
+let noteT=0;
+function noteDate(){const a=S.active;if(a&&a.dayKey===S.day) return a.date;return S.day===todayKey()?localDate():null}
+function noteText(date){const n=LS.get('doc:wnote/'+date);return (n&&n.text)||''}
+function saveNote(t){clearTimeout(noteT);const d=t.dataset.date;if(!d) return;const v=t.value.trim();if(v===noteText(d)) return;write('wnote/'+d,v?{text:v,t:Date.now()}:null)}
+function noteHtml(date){
+  return `<div class="card wnote"><h3>Notes &amp; Questions</h3><textarea id="wnote" data-date="${esc(date)}" rows="3" placeholder="How it felt, pain, swaps, or a question for Claude">${esc(noteText(date))}</textarea><a class="big ghost" data-act="ask" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a><p class="muted small">Saved on this phone with ${esc(fmtDate(date,{month:'short',day:'numeric'}))}’s workout. Ask Claude copies your note with today’s plan, targets and sets.</p></div>`;
+}
+function wAskPrompt(date,note){
+  const a=S.active&&S.active.date===date?S.active:null;
+  const dk=a?a.dayKey:S.day;const d=dayOf(dk);const ti=(S.targets[dk]||{}).items||{};
+  const L=['You’re my strength and conditioning coach. Answer my question (or respond to my note) directly and briefly, using the details below.','',
+    `My note / question (${fmtDate(date,{weekday:'short',month:'short',day:'numeric'})}): ${note||'(none: look over today’s session)'}`,'',
+    `About me: ${S.settings.about||'(not given)'} Bodyweight about ${S.settings.bw} lb.`];
+  const r=readiness(date);
+  if(r) L.push(`Readiness this morning: ${r.level}${r.hrv?`, HRV ${Math.round(r.hrv)} ms`:''}${r.rhr?`, resting HR ${Math.round(r.rhr)}`:''}${r.sleep?`, sleep ${r.sleep} h`:''}${r.flags&&r.flags.length?` (${r.flags.join('; ')})`:''}.`);
+  L.push(`Today’s plan (${d.name}):`);
+  for(const it of d.items){const e=getEx(it.ex);L.push(`- ${e.name}${it.note?': '+it.note:''}${ti[it.ex]?` [target: ${ti[it.ex]}]`:''}`)}
+  if(a){const done=Object.keys(a.entries||{}).filter(k=>(a.entries[k]||[]).length);if(done.length){L.push('Sets logged so far:');for(const k of done){const e=getEx(k);L.push(`- ${e.name}: ${a.entries[k].map(s=>fmtSet(e,s)).join(', ')}`)}}}
+  return L.join('\n');
+}
+function askClaude(b){
+  const ta=$('#wnote');const date=(ta&&ta.dataset.date)||localDate();const note=ta?ta.value.trim():'';
+  if(ta) saveNote(ta);
+  const p=wAskPrompt(date,note);
+  try{const c=navigator.clipboard&&navigator.clipboard.writeText(p);c&&c.catch&&c.catch(()=>{})}catch(e){}
+  b.href='https://claude.ai/new?q='+encodeURIComponent(p);
+  toast('Copied. If Claude opens empty, paste it.');
+}
 function renderTrain(){
   const days=templateDays();const d=dayOf(S.day);const tk=todayKey();
   const act=S.active;const here=act&&act.dayKey===S.day;
@@ -1776,6 +1947,7 @@ function renderTrain(){
     const n=Object.values(act.entries||{}).reduce((a,s)=>a+s.length,0);
     h+=`<button class="big" data-act="finish">Finish workout · ${n} set${n===1?'':'s'}</button>`;
   }
+  {const nd0=noteDate();if(nd0&&!S.editDay) h+=noteHtml(nd0);}
   return h+'</div>';
 }
 function exCard(it,i,n,open,here){
@@ -1854,6 +2026,7 @@ function renderWorkout(){
     const ex=getEx(e.ex);
     h+=`<div class="card wex"><button class="item" style="padding:0" data-act="openlift" data-id="${esc(e.ex)}"><span class="t"><b>${esc(ex.name||e.name)}</b><small>${esc(ex.bodyPart)}</small></span>${ICON.chev}</button><div class="pills">${(e.sets||[]).map((s,j)=>`<span class="pill num">${esc(fmtSet(ex,s))}${prBadges((fl[e.ex]||{})[j])}</span>`).join('')}</div></div>`;
   }
+  {const wn=noteText(w.date);if(wn) h+=`<div class="card wnote"><h3>Notes</h3><p class="wnote-t">${esc(wn)}</p></div>`;}
   h+=auditHtml(w);
   h+=`<div class="card" style="padding:4px 14px"><div class="kv"><span>Date</span><input id="wdate" type="date" value="${esc(w.date)}" data-act="wdate" style="border:0;background:transparent;font-weight:600;text-align:right"></div><div class="kv"><span>Volume</span><b class="num">${fmtNum(volume(w))} lb</b></div>${w.readiness?`<div class="kv"><span>Readiness</span><span class="rpill r-${esc(w.readiness.level)}"><i></i>${esc(LEVEL[w.readiness.level]?LEVEL[w.readiness.level][0]:'')}</span></div>`:''}</div>`;
   h+=`<button class="dangerbtn" data-act="delw" data-id="${esc(w.id)}">Delete this workout</button></div>`;
@@ -1900,7 +2073,8 @@ Rules:
 - summary: 2-4 short, plain sentences: what went well, what fell short of plan, and the one thing to focus on next week. No fluff.
 
 Day plan (${day.name}): ${JSON.stringify(day.items)}
-Day notes: ${day.notes||''}
+Day notes: ${day.notes||''}${noteText(w.date)?`
+The athlete’s own notes that day: ${noteText(w.date)}`:''}
 Exercises: ${JSON.stringify(exInfo)}
 Workout just finished (${w.date}): ${JSON.stringify((w.exercises||[]).map(e=>({ex:e.ex,sets:e.sets.map(s=>{const o=Object.assign({},s);delete o.t;return o})})))}
 Readiness that morning (HRV ms, resting HR, sleep hours, feel 1-5, flags): ${JSON.stringify(w.readiness||'no check-in')}
@@ -2062,7 +2236,7 @@ function readBackup(file){
   fr.onload=()=>{
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan)\/[^/]{1,80}$/.test(k));
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote)\/[^/]{1,80}$/.test(k));
     if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
@@ -2159,7 +2333,7 @@ function chart(pts,m){
 }
 
 /* ----- rest bar, sheet, toast ----- */
-function renderRest(){return;
+function renderRest(){
   const el=$('#rest');
   if(!S.rest){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
@@ -2199,7 +2373,22 @@ function renderSheet(){
     <div class="kv"><span><b>Backups</b><br><small class="muted">${lb?'Last saved '+fmtDate(localDate(new Date(lb)),{month:'short',day:'numeric',year:'numeric'}):'Not saved yet'}</small></span></div>
     <div class="row2"><button class="big ghost" data-act="backup">Save a Backup</button><button class="big ghost" data-act="restorepick">Restore</button></div>
     <p class="info">Your workouts and nutrition are saved on this phone, inside White Horse. Save a backup to Files now and then: removing White Horse from your Home Screen also removes its data.</p>
+    <button class="big ghost" data-act="timer">Rest Timer</button>
     <button class="big ghost" data-act="wake">Keep Screen On</button>
+    <button class="big ghost" data-act="close">Close</button>`;
+  }else if(sh.type==='timer'){
+    const st=S.settings;
+    const sw=(k,l,sub)=>{const on=k==='wpause'?!!st[k]:st[k]!==false;return `<button class="swrow" data-act="tset" data-k="${k}" role="switch" aria-checked="${on}"><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span><i class="tsw${on?' on':''}"></i></button>`};
+    const run=S.rest&&S.rest.end>Date.now();
+    b=`<h3>Rest Timer</h3>${run?`<p class="info">${esc(fmtClock((S.rest.end-Date.now())/1000))} left${S.rest.name?' · '+esc(S.rest.name):''}. Starting another replaces it.</p>`:''}
+    <div class="tgrid">${[30,60,90,120,180,300].map(s=>`<button class="big ghost" data-act="restgo" data-s="${s}">${fmtClock(s)}</button>`).join('')}</div>
+    <div class="tcustom"><input id="rt-min" type="number" inputmode="decimal" step="0.5" min="0" placeholder="Minutes, like 2.5" aria-label="Custom rest in minutes"><button class="big" data-act="restcustom">Start</button></div>
+    ${sw('timer','Start after each set','Uses each lift’s rest time')}
+    ${sw('sound','Coach’s whistle','When rest is over')}
+    ${sw('wpause','Pause music for the whistle','Off: the whistle plays over your music')}
+    <button class="big ghost" data-act="testwhistle">Test Whistle</button>
+    ${S.active?(S.wake==='on'?'<p class="info">The screen stays on until you finish this workout (green dot on the timer button).</p>':'<button class="big ghost" data-act="wake">Keep Screen On</button>'):''}
+    <p class="info">Each lift’s rest time is on its page under Lifts; a lift without one uses ${esc(fmtClock(st.rest))}. The whistle plays while White Horse is on screen, and the screen stays on during a workout. If you switch apps or lock your phone, iPhone pauses web apps, so the whistle waits until you’re back, and a web app can’t send a lock-screen alert on its own. iPhone can’t let a web app turn Spotify down, so the whistle plays over the music, and Silent mode mutes it unless Pause music for the whistle is on.</p>
     <button class="big ghost" data-act="close">Close</button>`;
   }else if(sh.type==='restore'){
     b=sh.err?`<h3>Restore</h3><p class="info">${esc(sh.err)}</p><button class="big ghost" data-act="restorepick">Choose Another File</button><button class="big ghost" data-act="close">Close</button>`
@@ -2254,50 +2443,65 @@ function tick(){
     const left=(S.rest.end-Date.now())/1000;
     const c=$('#restclock'),l=$('#restlbl'),bar=$('#restbar'),box=$('#restin'),sk=$('#restskip');
     if(c){
-      if(left>0){c.textContent=fmtClock(left);l.textContent='Resting · '+(S.rest.name||'');bar.style.width=(100*(1-left/S.rest.total)).toFixed(1)+'%';box.classList.remove('done');sk.textContent='Skip'}
+      if(left>0){c.textContent=fmtClock(left);l.textContent='Resting'+(S.rest.name?' · '+S.rest.name:'');bar.style.width=(100*(1-left/S.rest.total)).toFixed(1)+'%';box.classList.remove('done');sk.textContent='Skip'}
       else{c.textContent='Go';l.textContent='Rest over'+(S.rest.name?' · '+S.rest.name:'');bar.style.width='100%';box.classList.add('done');sk.textContent='Done'}
     }
-    if(left<=0&&!S.rest.alarmed){
+    // iPhone pauses web apps that aren't on screen: the whistle waits until you're back, and stays quiet if it's long past
+    if(left<=0&&!S.rest.alarmed&&document.visibilityState==='visible'){
       S.rest.alarmed=true;LS.set('rest',S.rest);
-      if(document.visibilityState==='visible'){alarm();const r=S.rest;setTimeout(()=>{if(S.rest===r){S.rest=null;LS.del('rest');renderRest()}},15000)}
-      else S.rest.alarmed=false;
+      if(left>-20) alarm();else idleAudio();
+      const r=S.rest;setTimeout(()=>{if(S.rest===r){S.rest=null;LS.del('rest');renderRest()}},15000);
     }
   }
   if(S.sw){const e=byId('sw-'+S.sw.ex);if(e) e.textContent=fmtClock((Date.now()-S.sw.start)/1000)}
 }
 setInterval(tick,250);
 
-let au=null,actx=null,audioUnlocked=false;
-function wavURL(){
-  const sr=22050,tones=[[1568,.18],[0,.08],[1568,.18],[0,.08],[2093,.38]];
-  const total=tones.reduce((a,t)=>a+t[1],0);const n=Math.floor(sr*total);
-  const buf=new ArrayBuffer(44+n*2);const v=new DataView(buf);
-  const ws=(o,s)=>{for(let i=0;i<s.length;i++) v.setUint8(o+i,s.charCodeAt(i))};
-  ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
-  let i=0;
-  for(const [f,d] of tones){const m=Math.floor(sr*d);for(let k=0;k<m&&i<n;k++,i++){let s=0;if(f){const env=Math.min(1,k/200,(m-k)/400);s=(Math.sin(2*Math.PI*f*k/sr)*.7+Math.sin(4*Math.PI*f*k/sr)*.2)*env}v.setInt16(44+i*2,Math.max(-1,Math.min(1,s))*32000,true)}}
-  return URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));
-}
+/* Coach's whistle, made in code (no sound file): a pea whistle near 3.1 kHz with the pea's fast trill, blown
+   tweet-tweet-tweeeet twice. A web app on iPhone can't turn Spotify down: the whistle plays over the music, and
+   iPhone mutes it in Silent mode. "Pause music for the whistle" pauses Spotify instead, plays the whistle (Silent
+   mode or not) and starts Spotify again. The sound is woken by your tap when a rest starts, so it can play later. */
+let actx=null,whBuf=null,whOn=false,whHeld=null;
+function aSession(t){try{if(navigator.audioSession&&navigator.audioSession.type!==t) navigator.audioSession.type=t}catch(e){}}
+function getCtx(){if(!actx){try{const AC=window.AudioContext||window.webkitAudioContext;if(AC) actx=new AC()}catch(e){}}return actx}
 function unlockAudio(){
-  if(audioUnlocked) return;audioUnlocked=true;
-  try{if(navigator.audioSession) navigator.audioSession.type='playback'}catch(e){}
+  const c=getCtx();if(!c) return;
+  if(!whOn) aSession('ambient');   // mixes with Spotify instead of stopping it
+  try{if(c.state!=='running'){const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);const p=c.resume&&c.resume();p&&p.catch&&p.catch(()=>{})}}catch(e){}
+}
+function idleAudio(){if(!actx||whOn||(S.rest&&!S.rest.alarmed)) return;try{const p=actx.suspend&&actx.suspend();p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function whistleBuffer(c){
+  if(whBuf&&whBuf.sampleRate===c.sampleRate) return whBuf;
+  const sr=c.sampleRate,blasts=[[0,.15],[.23,.15],[.47,.72],[1.62,.15],[1.85,.15],[2.09,.85]],n=Math.ceil(sr*3.05);
+  const buf=c.createBuffer(1,n,sr),x=buf.getChannelData(0);
+  let seed=7;const rnd=()=>((seed=(seed*16807)%2147483647)/2147483647)*2-1;
+  for(const [t0,len] of blasts){
+    const i0=Math.floor(t0*sr),m=Math.floor(len*sr);let ph=0,hp=0,prev=0;
+    for(let k=0;k<m&&i0+k<n;k++){
+      const t=k/sr,tr=Math.sin(2*Math.PI*41*t);
+      ph+=2*Math.PI*3150*(1+.035*tr)*(1-.07*Math.exp(-t/.018))/sr;          // pitch wobbles with the pea, scoops up at the start
+      const env=Math.min(1,t/.012,(len-t)/.04),am=.72+.28*Math.sin(2*Math.PI*41*t+1.1);
+      const z=rnd();hp=.5*(hp+z-prev);prev=z;                                // a little breath noise
+      x[i0+k]=((Math.sin(ph)*.82+Math.sin(2*ph)*.13+Math.sin(3*ph)*.05)*am+hp*.05)*env;
+    }
+  }
+  return whBuf=buf;
+}
+function playWhistle(){
+  const c=getCtx();if(!c) return false;
+  whOn=true;
+  const end=()=>{if(!whOn) return;whOn=false;aSession('ambient');setTimeout(idleAudio,300);if(whHeld!==null){const d=whHeld;whHeld=null;if(typeof spotResumeAfterWhistle==='function') spotResumeAfterWhistle(d)}};
   try{
-    au=new Audio(wavURL());au.preload='auto';au.setAttribute('playsinline','');
-    au.muted=true;const p=au.play();
-    if(p&&p.then) p.then(()=>{au.pause();au.currentTime=0;au.muted=false}).catch(()=>{au.muted=false});
-    else{au.pause();au.muted=false}
-  }catch(e){au=null}
-  try{const AC=window.AudioContext||window.webkitAudioContext;if(AC){actx=new AC();actx.resume&&actx.resume()}}catch(e){}
+    const p=c.resume&&c.resume();p&&p.catch&&p.catch(()=>{});
+    const s=c.createBufferSource(),g=c.createGain();s.buffer=whistleBuffer(c);g.gain.value=.95;s.connect(g);g.connect(c.destination);
+    s.onended=end;setTimeout(end,4200);s.start(c.currentTime+.06);return true;
+  }catch(e){end();return false}
 }
-function beepWA(){
-  if(!actx) return;
-  try{actx.resume&&actx.resume();const t=actx.currentTime;[[0,1568],[.26,1568],[.52,2093]].forEach(([o,f])=>{const g=actx.createGain(),os=actx.createOscillator();os.frequency.value=f;os.connect(g);g.connect(actx.destination);g.gain.setValueAtTime(0,t+o);g.gain.linearRampToValueAtTime(.6,t+o+.01);g.gain.linearRampToValueAtTime(0,t+o+.2);os.start(t+o);os.stop(t+o+.22)})}catch(e){}
-}
-function alarm(){
-  if(S.settings.sound!==false){
-    let played=false;
-    if(au){try{au.muted=false;au.currentTime=0;const p=au.play();played=true;if(p&&p.catch) p.catch(()=>beepWA());setTimeout(()=>{try{au.currentTime=0;au.play().catch(()=>{})}catch(e){}},1400)}catch(e){played=false}}
-    if(!played) beepWA();
+async function alarm(){
+  if(S.settings.sound!==false&&!whOn){
+    if(S.settings.wpause&&typeof spotHoldForWhistle==='function'){aSession('playback');try{whHeld=await spotHoldForWhistle()}catch(e){whHeld=null}}
+    else aSession('transient');
+    playWhistle();
   }
   try{navigator.vibrate&&navigator.vibrate([400,150,400,150,600])}catch(e){}
   const f=$('#flash');if(!f) return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
@@ -2339,10 +2543,10 @@ function logSet(exId,extra){
   // PR toast
   const fl=((H().flags.active||{})[exId]||{})[a.entries[exId].length-1];
   if(fl&&fl.length) toast('New PR · '+ex.name+' · '+fl.map(k=>PRLABEL[k]).join(', '));
-  // rest + next exercise
+  // rest timer: the plan's rest for this lift, else the lift's own, else the default
   const d=dayOf(S.day);const it=d.items.find(x=>x.ex===exId)||{};
-  // Rest timer turned off at Brendan's request (he runs his own).
   S.open[S.day]=exId;
+  if(S.settings.timer!==false){const sec=it.rest!=null?+it.rest:ex.rest!=null?+ex.rest:+S.settings.rest;if(sec>0){unlockAudio();startRest(sec,ex.name)}}
   render();
 }
 function moveTpl(i,d){
@@ -2361,6 +2565,7 @@ function go(view){S.view=view;S.sheet=null;window.scrollTo(0,0);render()}
 const onClick=e=>{
   const b=e.target.closest('[data-act]');if(!b) return;
   const act=b.dataset.act;
+  if(act==='ask'){askClaude(b);return}
   if(b.tagName==='A'){S.sheet=null;setTimeout(renderSheet,300);return}
   if(act==='scrim'){if(e.target===b){S.sheet=null;renderSheet()}return}
   if(['dayname','daynotes','wdate','lbody','lrest','liftq','addq'].includes(act)) return;
@@ -2378,7 +2583,12 @@ const onClick=e=>{
     case 'delset': {const id=b.dataset.ex,j=+b.dataset.j;const arr=S.active.entries[id];const [s]=arr.splice(j,1);saveActive();render();toast('Set deleted',()=>{(S.active.entries[id]=S.active.entries[id]||[]).splice(j,0,s);saveActive();render()});break;}
     case 'undo': if(S.toast&&S.toast.undo){const u=S.toast.undo;S.toast=null;u();renderToast()}break;
     case 'rest': if(S.rest){S.rest.end+=(+b.dataset.d)*1000;if(S.rest.end>Date.now()) S.rest.alarmed=false;S.rest.total=Math.max(S.rest.total,(S.rest.end-Date.now())/1000);LS.set('rest',S.rest);tick()}break;
-    case 'restskip': S.rest=null;LS.del('rest');renderRest();break;
+    case 'restskip': S.rest=null;LS.del('rest');renderRest();idleAudio();break;
+    case 'timer': unlockAudio();S.sheet={type:'timer'};renderSheet();break;
+    case 'restgo': unlockAudio();startRest(+b.dataset.s,'');S.sheet=null;renderSheet();break;
+    case 'restcustom': {const inp=$('#rt-min');const v=parseFloat(inp&&inp.value);if(!(v>0)){inp&&inp.focus();break}unlockAudio();startRest(Math.round(v*60),'');S.sheet=null;renderSheet();break;}
+    case 'tset': {const k=b.dataset.k;const cur=k==='wpause'?!!S.settings[k]:S.settings[k]!==false;writeDoc('config/settings',Object.assign({},S.settings,{[k]:!cur}));renderSheet();break;}
+    case 'testwhistle': unlockAudio();setTimeout(()=>{alarm()},120);break;
     case 'finish': S.sheet={type:'finish'};renderSheet();break;
     case 'askdiscard': S.sheet.confirmDiscard=true;renderSheet();break;
     case 'nodiscard': S.sheet.confirmDiscard=false;renderSheet();break;
@@ -2402,7 +2612,7 @@ const onClick=e=>{
       render();{const c=byId('card-'+id);c&&c.scrollIntoView({block:'center',behavior:'smooth'})}break;}
     case 'newlift': S.sheet={type:'newlift',from:b.dataset.mode,name:S.sheet&&S.sheet.q||''};renderSheet();break;
     case 'savelift': {
-      const name=$('#nl-name').value.trim();if(!name){$('#nl-name').focus();break}
+      const name=tidyName($('#nl-name').value);if(!name){$('#nl-name').focus();break}
       const tp=TYPES[$('#nl-type').value];let id=slug(name);while(S.exercises[id]) id+='-2';
       const ex={name,bodyPart:$('#nl-body').value,fields:tp.fields,rest:+$('#nl-rest').value||0};if(tp.timer) ex.timer=true;
       writeDoc('exercises/'+id,ex);
@@ -2441,11 +2651,12 @@ const onClick=e=>{
     case 'dodelw': {const id=S.sheet.id;writeDoc('workouts/'+id,null);S.sheet=null;S.view='history';S.prev='history';render();toast('Workout deleted');break;}
     case 'settings': S.sheet={type:'settings'};renderSheet();break;
     case 'savesettings': {const st=Object.assign({},S.settings,{bw:+$('#st-bw').value||0,about:$('#st-about').value.trim().slice(0,600)});writeDoc('config/settings',st);S.sheet=null;render();toast('Settings saved');break;}
-    case 'wake': keepAwake().then(()=>{if(S.sheet&&S.sheet.type==='settings') renderSheet();toast(S.wake==='on'?'Screen will stay on while this page is open':'This browser won’t keep the screen on. Set Auto-Lock to Never while you train.')});break;
+    case 'wake': keepAwake().then(()=>{if(S.sheet&&(S.sheet.type==='settings'||S.sheet.type==='timer')) renderSheet();toast(S.wake==='on'?'Screen will stay on while this page is open':'This browser won’t keep the screen on. Set Auto-Lock to Never while you train.')});break;
   }
 };
 const onInput=e=>{
   const t=e.target;const act=t.dataset&&t.dataset.act;
+  if(t.id==='wnote'){clearTimeout(noteT);noteT=setTimeout(()=>saveNote(t),400);return}
   if(t.dataset&&t.dataset.f&&t.dataset.ex){const n=parseFloat(t.value);(S.entry[t.dataset.ex]=S.entry[t.dataset.ex]||{})[t.dataset.f]=isNaN(n)?0:n}
   if(act==='liftq'){S.query=t.value;$('#liftlist').innerHTML=liftList()}
   if(act==='addq'){S.sheet.q=t.value;const q=t.value.toLowerCase();const list=Object.values(S.exercises).filter(x=>!q||x.name.toLowerCase().includes(q)||(x.bodyPart||'').toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));$('#addlist').innerHTML=list.map(x=>`<button class="card item" data-act="pick" data-id="${esc(x.id)}"><span class="t"><b>${esc(x.name)}</b><small>${esc(x.bodyPart||'Other')}</small></span>${ICON.chev}</button>`).join('')||'<p class="muted">No match. Create it below.</p>'}
@@ -2464,13 +2675,13 @@ const NAV=[['train','Train'],['history','History'],['records','Records'],['lifts
 function mount(host){
   if(!host||host.shadowRoot) return;
   R=host.attachShadow({mode:'open'});
-  R.innerHTML=`<style>${LL_CSS}</style><div class="llbar"><nav class="llnav" aria-label="Workout">${NAV.map(([k,l])=>`<button data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav><span id="wake"></span></div><main id="view"></main>`;
+  R.innerHTML=`<style>${LL_CSS}</style><div class="llbar"><nav class="llnav" aria-label="Workout">${NAV.map(([k,l])=>`<button data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav><span id="wake"></span><button class="llt" data-act="timer" aria-label="Rest timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8M18.4 6.6l1.3-1.3"/></svg></button></div><main id="view"></main>`;
   for(const [t,f] of Object.entries(HANDLERS)) R.addEventListener(t,f);
   ensureLayer();
   if(false){
     LH=document.createElement('div');LH.id='ll-layer';LH.style.cssText='position:fixed;top:0;left:0;width:0;height:0;z-index:80';
     document.body.appendChild(LH);L=LH.attachShadow({mode:'open'});
-    L.innerHTML=`<style>${LL_CSS}</style><div id="sheet"></div><div id="toast"></div><div id="flash" class="flash"></div>`;
+    L.innerHTML=`<style>${LL_CSS}</style><div id="sheet"></div><div id="rest" class="rest" hidden></div><div id="toast"></div><div id="flash" class="flash"></div>`;
     for(const [t,f] of Object.entries(HANDLERS)) L.addEventListener(t,f);
   }
   const rt=document.documentElement.classList.contains('reduce-transparency');host.toggleAttribute('data-rt',rt);LH.toggleAttribute('data-rt',rt);
@@ -2480,7 +2691,7 @@ function ensureLayer(){
   if(L) return;
   LH=document.createElement('div');LH.id='ll-layer';LH.style.cssText='position:fixed;top:0;left:0;width:0;height:0;z-index:80';
   document.body.appendChild(LH);L=LH.attachShadow({mode:'open'});
-  L.innerHTML=`<style>${LL_CSS}</style><div id="sheet"></div><div id="toast"></div><div id="flash" class="flash"></div>`;
+  L.innerHTML=`<style>${LL_CSS}</style><div id="sheet"></div><div id="rest" class="rest" hidden></div><div id="toast"></div><div id="flash" class="flash"></div>`;
   for(const [t,f] of Object.entries(HANDLERS)) L.addEventListener(t,f);
 }
 function ensureData(){if(!S.loaded) loadLocal()}
@@ -2531,6 +2742,37 @@ const store = {
 };
 // Safari doesn't report the iPhone's Reduce Transparency setting to web pages, so PaleHorse has its own switch.
 if (store.get('rt') === '1') document.documentElement.classList.add('reduce-transparency');
+/* ---------- color schemes: My Palette, Utah Mammoth, Most-Liked Colors, each in light and dark ----------
+   A small script in <head> applies the saved choice before anything draws, so the wrong colors never flash.
+   Most-Liked Colors follows color-preference research (Palmer & Schloss, PNAS 2010): people rate saturated
+   blues highest and dark yellows and olives lowest, so it is built from blue, cyan and violet. */
+const THEMES = {
+  mine: { n: 'My Palette', s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
+  mammoth: { n: 'Utah Mammoth', s: 'Rock Black, Mountain Blue and Salt White', l: ['#f3f5f7', '#0b0d10', '#6cace4'], d: ['#0c0d0f', '#f4f6f8', '#6cace4'] },
+  science: { n: 'Most-Liked Colors', s: 'Blue, cyan and violet: the colors people rate highest in preference studies', l: ['#f1f4fa', '#131a2a', '#2f62d8'], d: ['#111726', '#e7ecf7', '#86aaff'] },
+};
+const darkMQ = matchMedia('(prefers-color-scheme: dark)');
+const themeNow = () => ({ p: THEMES[store.get('pal')] ? store.get('pal') : 'mine', m: ['light', 'dark'].includes(store.get('mode')) ? store.get('mode') : 'auto' });
+function applyTheme() {
+  const d = document.documentElement, { p, m } = themeNow();
+  if (p === 'mine') d.removeAttribute('data-pal'); else d.setAttribute('data-pal', p);
+  if (m === 'auto') d.removeAttribute('data-mode'); else d.setAttribute('data-mode', m);
+  d.classList.toggle('dk', m === 'dark' || (m === 'auto' && darkMQ.matches));
+  const bg = getComputedStyle(d).getPropertyValue('--bg').trim();
+  document.querySelectorAll('meta[name="theme-color"]').forEach(x => { x.removeAttribute('media'); if (bg) x.setAttribute('content', bg); });
+}
+try { darkMQ.addEventListener('change', applyTheme); } catch { try { darkMQ.addListener(applyTheme); } catch {} }
+applyTheme();
+function themeSheet() {
+  const { p, m } = themeNow();
+  const pv = c => `<span style="--b:${c[0]};--t:${c[1]};--a:${c[2]}"><i></i><i style="width:55%"></i><b></b></span>`;
+  return `<div class="sh-h">Color Scheme</div>
+    <div class="thm-list">${Object.entries(THEMES).map(([k, t]) => `<button class="thm${k === p ? ' on' : ''}" data-act="theme-pick" data-p="${k}" aria-pressed="${k === p}"><span class="thm-pv" aria-hidden="true">${pv(t.l)}${pv(t.d)}</span><span class="thm-tx"><b>${esc(t.n)}</b><small>${esc(t.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
+    <div class="sh-h2">Appearance</div>
+    <div class="seg" role="radiogroup" aria-label="Appearance">${[['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => `<button class="${k === m ? 'on' : ''}" data-act="theme-mode" data-m="${k}" role="radio" aria-checked="${k === m}">${l}</button>`).join('')}</div>
+    <p class="sh-note">Automatic follows your iPhone’s Light and Dark setting. Most-Liked Colors is built on color-preference research: people rate saturated blues highest and dark yellows and olives lowest (Palmer &amp; Schloss, 2010), so it uses blue, cyan and violet and leaves out yellow-browns.</p>
+    <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
+}
 // ---------- auto-update: when a newer PaleHorse.html is on GitHub, load it (once per version) ----------
 const PH_VERSION = (document.querySelector('meta[name="ph-version"]') || {}).content || '';
 let updChecked = 0;
@@ -2605,6 +2847,7 @@ const I = {
   chart: S('<path d="M5.5 19.5v-7M12 19.5v-14M18.5 19.5v-10"/>'),
   moon: S('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
   cal: S('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>'),
+  palette: S('<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.6-.7 1.6-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h2c2.3 0 4.1-1.9 4.1-4.2 0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.7" cy="11.2" r="1.2"/><circle cx="10.4" cy="7.4" r="1.2"/><circle cx="14.8" cy="7.6" r="1.2"/>'),
   book: S('<path d="M12 6.6C10.3 5.3 7.9 4.6 4.5 4.6v13.2c3.4 0 5.8.7 7.5 2 1.7-1.3 4.1-2 7.5-2V4.6c-3.4 0-5.8.7-7.5 2z"/><path d="M12 6.6v13.2"/>'),
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (I[n] || '') + '</svg>';
@@ -3755,6 +3998,84 @@ async function loadArtistExtra(box) {
   if (t && t.scrollHeight <= t.clientHeight + 2) { const m = box.querySelector('.bio-more'); if (m) m.remove(); }
 }
 
+/* ---------- Equalizer & Crossfade ----------
+   White Horse plays through the Spotify app, and Spotify doesn't let other apps change its sound, so these are
+   settings to dial into Spotify's own 6-band equalizer (60 Hz, 150 Hz, 400 Hz, 1 kHz, 2.4 kHz, 15 kHz).
+   They follow where each part of a metal mix lives: kick and bass weight around 50-80 Hz, low-mid mud at
+   200-500 Hz (what mix engineers cut most), guitar grind around 1 kHz, kick-beater click and pick attack at
+   2-5 kHz, cymbals and air up top. Small moves and more cuts than boosts: big boosts distort on earbuds. */
+const EQ_HZ = ['60', '150', '400', '1K', '2.4K', '15K'];
+const EQP = [
+  { k: 'deathcore', n: 'Deathcore', v: [4, 2, -3, 0, 2, 2], why: 'Sub weight for breakdowns and drops, low-mid mud pulled out, a little bite for the kick and the vocals.', re: /deathcore|slam|brutal death/ },
+  { k: 'metalcore', n: 'Metalcore', v: [3, 1, -2, 1, 2, 3], why: 'Punchy kick, clear clean choruses, and air for synths and cymbals.', re: /metalcore|post-hardcore|melodic hardcore|screamo|easycore/ },
+  { k: 'death', n: 'Death Metal', v: [2, 1, -2, 2, 3, 1], why: 'Mids up so fast riffs and tremolo picking stay readable, beater click for blast beats, less sub so double bass doesn’t smear.', re: /death metal|melodeath|grind|goregrind/ },
+  { k: 'djent', n: 'Djent & Prog', v: [3, 0, -2, 2, 1, 2], why: 'Tight lows and the 1 kHz grind that gives down-tuned palm mutes their snap.', re: /djent|progressive metal|prog metal|mathcore/ },
+  { k: 'nu', n: 'Nu Metal & Industrial', v: [4, 2, -2, 0, 1, 3], why: 'Bass-forward groove, scooped mids, crisp samples and electronics on top.', re: /nu metal|nu-metal|industrial|alternative metal|rap metal/ },
+  { k: 'black', n: 'Black Metal', v: [2, 3, 1, 0, -1, -2], why: 'Often thin, trebly recordings: adds body and tames the fizz.', re: /black metal|blackgaze/ },
+  { k: 'doom', n: 'Doom, Sludge & Stoner', v: [4, 3, 0, -1, 0, 1], why: 'Weight and warmth for slow, fuzzed-out riffs.', re: /doom|sludge|stoner|drone|post-metal/ },
+  { k: 'thrash', n: 'Thrash & Heavy Metal', v: [2, 1, -1, 1, 3, 2], why: 'Pick attack and snare crack up front.', re: /thrash|heavy metal|power metal|speed metal|groove metal|nwobhm|metal/ },
+  { k: 'flat', n: 'Flat', v: [0, 0, 0, 0, 0, 0], why: 'Exactly as the band and mix engineer left it.', re: null },
+];
+let eqSug = null;   // {artist, genre, k} for what's playing
+const eqFor = genres => { for (const p of EQP) if (p.re && (genres || []).some(g => p.re.test(g))) return p.k; return null; };
+function eqSpark(v) {
+  const pts = v.map((x, i) => `${4 + i * 10},${17 - x * 2.4}`).join(' L');
+  return `<svg class="eq-sp" viewBox="0 0 58 34" aria-hidden="true"><line x1="0" y1="17" x2="58" y2="17"/><path d="M${pts}"/></svg>`;
+}
+function eqDetail(p) {
+  const W = 320, H = 150, x = i => 26 + i * 53.6, y = v => 70 - v * 8;
+  const pts = p.v.map((v, i) => [x(i), y(v)]);
+  let d = `M${pts[0][0]},${pts[0][1]}`;
+  for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
+  return `<div class="eq-det"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.n)}: ${p.v.map((v, i) => EQ_HZ[i] + ' ' + (v > 0 ? '+' : '') + v + ' dB').join(', ')}">
+    <line class="zero" x1="8" y1="70" x2="${W - 8}" y2="70"/><path class="fill" d="${d} L${pts[5][0]},70 L${pts[0][0]},70 Z"/><path class="crv" d="${d}"/>
+    ${pts.map(([cx, cy], i) => `<circle cx="${cx}" cy="${cy}" r="6"/><text class="db" x="${cx}" y="${p.v[i] >= 0 ? cy - 13 : cy + 24}">${p.v[i] > 0 ? '+' : ''}${p.v[i]}</text><text class="hz" x="${cx}" y="${H - 8}">${EQ_HZ[i]}</text>`).join('')}
+  </svg></div>`;
+}
+function soundSheet() {
+  const sel = store.get('eq') || '';
+  const sug = eqSug && eqSug.k;
+  let h = `<div class="sh-h">Equalizer &amp; Crossfade</div>
+    <p class="sh-note">White Horse plays through the Spotify app, and Spotify doesn’t let other apps change its sound. Set these in Spotify: tap your profile picture, then <b>Settings and privacy</b> → <b>Playback</b>.</p>`;
+  if (eqSug) h += `<div class="eq-sug">${eqSug.k ? `Now playing <b>${esc(eqSug.artist)}</b> (${esc(gTitle(eqSug.genre))}): try <b>${esc(EQP.find(p => p.k === eqSug.k).n)}</b>.` : `Spotify doesn’t list a genre for <b>${esc(eqSug.artist)}</b>. Pick the style that fits.`}</div>`;
+  h += `<div class="sh-h2" style="padding-top:4px">Equalizer presets</div><div class="eq-list">${EQP.map(p => `<button class="eq-row${p.k === sel ? ' on' : ''}" data-act="eq-pick" data-k="${p.k}" aria-expanded="${p.k === sel}"><span class="eq-tx"><b>${esc(p.n)}${p.k === sug ? '<em>Suggested</em>' : ''}</b><small>${esc(p.why)}</small></span>${eqSpark(p.v)}</button>${p.k === sel ? eqDetail(p) : ''}`).join('')}</div>
+    <p class="sh-note" style="padding-top:10px">In Spotify’s Equalizer, drag each dot to the number above it (60 Hz on the left). These are starting points from where each instrument sits in a metal mix, not lab-tested settings: trust your ears and your earbuds. Keep boosts small, since big ones distort. If moving the dots changes nothing, it’s a known Spotify bug on recent iOS versions, not your settings.</p>
+    <div class="sh-h2">Crossfade and transitions</div>
+    <ul class="eq-how">
+      <li><b>Albums: Crossfade off, Gapless on</b><small>Songs that run into each other stay seamless, and breakdowns land where the band put them.</small></li>
+      <li><b>Shuffle and playlists: 3–5 seconds</b><small>Smooth handoffs without eating the next song’s intro.</small></li>
+      <li><b>Workouts: 8–12 seconds</b><small>No dead air between songs. Spotify’s Crossfade goes up to 12.</small></li>
+      <li><b>Automix</b><small>Spotify’s own smart transitions on some playlists. Turn it off if it cuts songs short.</small></li>
+      <li><b>With the White Horse DJ: 0–3 seconds</b><small>So the DJ talks in the gap between songs, not over the fade.</small></li>
+    </ul>
+    <a class="sh-i" href="spotify:" style="margin-top:12px">${ic('out')}<span>Open Spotify</span></a>
+    <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
+  return h;
+}
+async function loadEqSug() {
+  const a = ps && (ps.artists || [])[0];
+  if (!a || !a.id) return;
+  try {
+    const r = await get('/artists/' + a.id, 86400000);
+    const g = (r && r.genres) || [];
+    const k = eqFor(g);
+    eqSug = { artist: r.name || a.name || '', genre: k ? g.find(x => EQP.find(p => p.k === k).re.test(x)) : '', k };
+    if (!$('#sheet').hidden && $('#sheet-body .eq-list')) { const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; }
+  } catch {}
+}
+/* Workout whistle with "Pause music for the whistle": stop Spotify for the whistle, then play again. */
+async function spotHoldForWhistle() {
+  try {
+    const st = await api('/me/player');
+    if (!st || !st.is_playing) return null;
+    await api('/me/player/pause', { method: 'PUT' });
+    return (st.device && st.device.id) || '';
+  } catch { return null; }
+}
+async function spotResumeAfterWhistle(dev) {
+  try { await api('/me/player/play' + (dev ? '?device_id=' + encodeURIComponent(dev) : ''), { method: 'PUT' }); } catch {}
+  setTimeout(() => { try { poll(); } catch {} }, 800);
+}
 /* ---------- metal genres ---------- */
 const DEFAULT_GENRES = ['deathcore', 'metalcore', 'death metal', 'black metal', 'djent', 'nu metal', 'thrash metal', 'doom metal',
   'progressive metal', 'melodic death metal', 'post-metal', 'sludge metal', 'groove metal', 'symphonic metal', 'grindcore', 'post-hardcore'];
@@ -4625,6 +4946,7 @@ function openMore(d) {
     ${d.artist ? `<a class="sh-i" href="#artist/${esc(d.artist)}">${ic('person')}<span>Go to Artist</span></a>` : ''}
     ${safeUrl(d.url) ? `<a class="sh-i" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('out')}<span>Open in Spotify</span></a>` : ''}
     ${d.np ? `<button class="sh-i" data-act="sleep">${ic('moon')}<span>${sleepT ? 'Sleep Timer · On' : 'Sleep Timer'}</span></button>` : ''}
+    ${d.np ? `<button class="sh-i" data-act="sound">${ic('sliders')}<span>Equalizer &amp; Crossfade</span></button>` : ''}
     <button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
   if (isTrack) api('/me/library/contains?uris=' + encodeURIComponent(d.uri)).then(r => {
     const b = $('#sh-lib');
@@ -5020,8 +5342,34 @@ function nDiaryHtml() {
       : `<button class="nu-row nu-empty" data-act="nu-add" data-m="${m}"><span>Add food</span></button>`;
     h += '</section>';
   });
+  const note = (nd.get('nnote/' + d) || {}).text || '';
+  h += `<section class="nu-card nu-note"><b>Notes &amp; Questions</b><textarea id="nu-note" rows="3" placeholder="Hunger, cravings, energy, or a question for Claude">${esc(note)}</textarea><a class="pill pri nu-ask" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a><small>Saved on this phone for ${esc(nFmt(d, { month: 'short', day: 'numeric' }))}. Ask Claude copies your note with this day’s food, targets and weight.</small></section>`;
   return h;
 }
+/* notes and questions for a day of eating; Ask Claude copies them with the day's numbers and opens Claude */
+let nNoteT = 0;
+function nSaveNote(t) { clearTimeout(nNoteT); const v = t.value.trim(); nd.set('nnote/' + nut.day, v ? { text: v, t: Date.now() } : null); }
+function nAskPrompt(d, note) {
+  const p = nProfile() || {}, tg = nDayTargets(d), t = nTotals(d), day = nDay(d), w = nd.get('nweight/' + d), tr = nTrendAt(nTrend(), d);
+  const L = ['You’re my nutrition coach. Answer my question (or respond to my note) directly and briefly, using my numbers below.', '',
+    `My note / question (${nFmt(d)}): ${note || '(none: look over this day)'}`, ''];
+  if (p.goal) L.push(`Goal: ${(GOALS[p.goal] || [p.goal])[0]}${p.rate ? `, ${p.rate} lb a week` : ''}. Diet style: ${(DIETS[p.diet] || DIETS.balanced)[0]}.`);
+  if (w || tr) L.push(`Weight: ${[w ? w.lb + ' lb that morning' : '', tr ? 'trend ' + tr.toFixed(1) + ' lb' : ''].filter(Boolean).join(', ')}.`);
+  if (tg) L.push(`Targets: ${nNum(tg.kcal)} kcal, ${Math.round(tg.p)} g protein, ${Math.round(tg.c)} g carbs, ${Math.round(tg.f)} g fat.`);
+  L.push(`Eaten: ${nNum(t.kcal)} kcal, ${Math.round(t.p)} g protein, ${Math.round(t.c)} g carbs, ${Math.round(t.f)} g fat.`);
+  MEALS.forEach((m, i) => { const list = (day.meals && day.meals[i]) || []; if (list.length) L.push(`${m}: ` + list.map(e => `${e.name} (${[nQtyText(e), nNum(e.kcal) + ' kcal'].filter(Boolean).join(', ')})`).join('; ')); });
+  return L.join('\n');
+}
+document.addEventListener('input', e => { const t = e.target; if (t && t.id === 'nu-note') { clearTimeout(nNoteT); nNoteT = setTimeout(() => nSaveNote(t), 400); } });
+document.addEventListener('focusout', e => { const t = e.target; if (t && t.id === 'nu-note') nSaveNote(t); });
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('.nu-ask'); if (!b) return;
+  const ta = $('#nu-note'); if (ta) nSaveNote(ta);
+  const p = nAskPrompt(nut.day, ta ? ta.value.trim() : '');
+  try { const c = navigator.clipboard && navigator.clipboard.writeText(p); c && c.catch && c.catch(() => {}); } catch {}
+  b.href = 'https://claude.ai/new?q=' + encodeURIComponent(p);
+  toast('Copied. If Claude opens empty, paste it.');
+}, true);
 function nChart(series) {
   const pts = series.slice(-60);
   if (pts.length < 2) return `<p class="t2">Log your weight a few mornings and your trend appears here.</p>`;
@@ -5810,7 +6158,10 @@ const acts = {
     n.classList.toggle('q'); if (n.classList.contains('q')) loadQueue();
   },
   account() {
+    const th = themeNow();
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
+      <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'}</small></span></button>
+      <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
       <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · most-played top songs' : 'Optional · most-played top songs'}</small></span></button>
@@ -5820,6 +6171,11 @@ const acts = {
       <p class="sh-note" style="padding-top:12px">Music, artwork and playback come from Spotify. White Horse version ${esc(PH_VERSION)}.</p>
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
+  appearance() { openSheet(themeSheet()); },
+  'theme-pick'(b) { store.set('pal', b.dataset.p === 'mine' ? null : b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
+  'theme-mode'(b) { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
+  sound() { openSheet(soundSheet()); loadEqSug(); },
+  'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
   'toggle-rt'(b) {
     const on = !document.documentElement.classList.contains('reduce-transparency');
     document.documentElement.classList.toggle('reduce-transparency', on);
