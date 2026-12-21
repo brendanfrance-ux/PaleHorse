@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.20-9">
+<meta name="ph-version" content="2026.12.21-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -561,7 +561,29 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .np.open{transform:none;visibility:visible;transition:transform 600ms var(--spring),visibility 0s}
 .np-bgw{position:absolute;inset:0;overflow:hidden;background:#333335}
 #np-bg{position:absolute;left:-25%;top:-25%;width:150%;height:150%;max-width:none;object-fit:cover;filter:blur(64px) saturate(1.8) brightness(.7);transform:translateZ(0)}
-.np-bgw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.08),rgba(0,0,0,.38))}
+.np-bgw::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.14),rgba(0,0,0,.42));transition:opacity .8s}
+/* Living background (iOS 13 Apple Music style): soft fields of the album's own colors drift behind everything,
+   all the time on Now Playing; with lyrics on they brighten and slowly turn. Only moves while Now Playing is open. */
+.np-mesh{position:absolute;inset:0;overflow:hidden;opacity:0;transition:opacity 1s}
+.np-mesh.ready{opacity:.82}
+.np.ly .np-mesh.ready{opacity:1}
+.np.ly .np-bgw::after{opacity:.8}
+.mesh-spin{position:absolute;inset:-30%;animation:mesh-spin 90s linear infinite;animation-play-state:paused}
+.np.open.ly .mesh-spin{animation-play-state:running}
+.mesh-l{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.mesh-l.on{opacity:1}
+.mesh-l i{position:absolute;width:95vmax;height:95vmax;border-radius:50%;background:radial-gradient(closest-side,var(--c) 0%,color-mix(in oklab,var(--c) 62%,transparent) 42%,transparent 100%);will-change:transform;animation:mesh-a 26s ease-in-out infinite alternate;animation-play-state:paused}
+.np.open .mesh-l i{animation-play-state:running}
+.mesh-l i:nth-child(1){left:-12%;top:-6%;--c:var(--m1,transparent);animation-duration:23s}
+.mesh-l i:nth-child(2){right:-18%;top:8%;--c:var(--m2,transparent);animation-name:mesh-b;animation-duration:29s}
+.mesh-l i:nth-child(3){left:4%;bottom:-22%;--c:var(--m3,transparent);animation-name:mesh-c;animation-duration:34s}
+.mesh-l i:nth-child(4){right:-6%;bottom:-12%;--c:var(--m4,transparent);animation-duration:41s;animation-direction:alternate-reverse}
+.mesh-l i:nth-child(5){left:26%;top:30%;width:70vmax;height:70vmax;--c:var(--m5,transparent);animation-name:mesh-b;animation-duration:37s;animation-direction:alternate-reverse}
+@keyframes mesh-a{0%{transform:translate(0,0) scale(1)}50%{transform:translate(16vw,12vh) scale(1.16)}100%{transform:translate(-10vw,20vh) scale(.9)}}
+@keyframes mesh-b{0%{transform:translate(0,0) scale(1.06)}50%{transform:translate(-18vw,15vh) scale(.9)}100%{transform:translate(9vw,-13vh) scale(1.14)}}
+@keyframes mesh-c{0%{transform:translate(0,0) scale(1)}50%{transform:translate(13vw,-17vh) scale(1.12)}100%{transform:translate(-15vw,-6vh) scale(.94)}}
+@keyframes mesh-spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.mesh-l i,.mesh-spin{animation:none!important}}
 .np-in{position:relative;height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 26px calc(env(safe-area-inset-bottom) + 16px)}
 .np-top{display:flex;justify-content:center;height:34px;flex:none}
 .np-close{width:72px;height:34px;display:grid;place-items:center;color:rgba(255,255,255,.8)}
@@ -1052,7 +1074,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 </div>
 
 <div id="np" class="np" aria-hidden="true" role="dialog" aria-label="Now Playing">
-  <div class="np-bgw"><img id="np-bg" alt="" hidden></div>
+  <div class="np-bgw"><img id="np-bg" alt="" hidden><div class="np-mesh" id="np-mesh" aria-hidden="true"><div class="mesh-spin"><div class="mesh-l"><i></i><i></i><i></i><i></i><i></i></div><div class="mesh-l"><i></i><i></i><i></i><i></i><i></i></div></div></div></div>
   <div class="np-in">
     <div class="np-top"><button class="np-close" data-act="np-close" aria-label="Close"><i data-i="chevD"></i></button><button class="np-sleep" id="np-sleep" data-act="sleep" hidden aria-label="Sleep timer"><i data-i="moon"></i><span id="np-sleep-t"></span></button></div>
     <div class="np-body">
@@ -3861,6 +3883,50 @@ function oklch(r, g, b) {
   const Bv = .0259040371 * l + .7827717662 * m - .8086757660 * s;
   return [L, Math.hypot(A, Bv), (Math.atan2(Bv, A) * 180 / Math.PI + 360) % 360];
 }
+/* The album's palette for the living background: sample the cover small, group pixels by hue and lightness
+   (colorful areas count extra), keep up to five distinct colors, and pull them into a range that glows
+   without washing out white text. Dark or gray covers still get light and dark variants so there is movement. */
+const palCache = new Map();
+function artPalette(url) {
+  if (palCache.has(url)) return Promise.resolve(palCache.get(url));
+  return new Promise((res, rej) => {
+    const im = new Image(); im.crossOrigin = 'anonymous';
+    im.onload = () => {
+      try {
+        const N = 36, c = document.createElement('canvas'); c.width = N; c.height = N;
+        const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, N, N);
+        const d = x.getImageData(0, 0, N, N).data, bins = new Map();
+        for (let i = 0; i < d.length; i += 4) {
+          const [L, C, H] = oklch(d[i], d[i + 1], d[i + 2]);
+          const key = (C < .035 ? 'g' : Math.round(H / 30) % 12) + ':' + (L < .38 ? 0 : L < .68 ? 1 : 2);
+          const b = bins.get(key) || { w: 0, L: 0, C: 0, hx: 0, hy: 0 };
+          const w = 1 + C * 14; b.w += w; b.L += L * w; b.C += C * w; b.hx += Math.cos(H * Math.PI / 180) * w; b.hy += Math.sin(H * Math.PI / 180) * w;
+          bins.set(key, b);
+        }
+        const cand = [...bins.values()].map(b => ({ w: b.w, L: b.L / b.w, C: b.C / b.w, H: (Math.atan2(b.hy, b.hx) * 180 / Math.PI + 360) % 360 })).sort((a, b) => b.w - a.w);
+        const pick = [];
+        for (const k of cand) { if (pick.length >= 5) break; if (pick.every(p => Math.abs(p.L - k.L) > .12 || Math.min(Math.abs(p.H - k.H), 360 - Math.abs(p.H - k.H)) > 28 && k.C > .035)) pick.push(k); }
+        while (pick.length < 5) { const b = pick[pick.length % Math.max(1, pick.length)] || { L: .5, C: .02, H: 30 }; pick.push({ L: b.L + (pick.length % 2 ? .16 : -.12), C: b.C * 1.1, H: (b.H + 14 * pick.length) % 360 }); }
+        const pal = pick.map((k, i) => `oklch(${Math.min(.7, Math.max(.3, k.L + (i === 0 ? 0 : .02))).toFixed(3)} ${Math.min(.2, k.C * 1.3 + .01).toFixed(3)} ${k.H.toFixed(1)})`);
+        palCache.set(url, pal); res(pal);
+      } catch (e) { rej(e); }
+    };
+    im.onerror = rej; im.src = url;
+  });
+}
+let meshUrl = '';
+function npMesh(url) {
+  if (!url || url === meshUrl) return;
+  meshUrl = url;
+  artPalette(url).then(pal => {
+    if (meshUrl !== url) return;
+    const box = $('#np-mesh'); if (!box) return;
+    const ls = [...box.querySelectorAll('.mesh-l')], cur = ls.find(l => l.classList.contains('on')), nxt = ls.find(l => l !== cur) || ls[0];
+    pal.forEach((c, i) => nxt.style.setProperty('--m' + (i + 1), c));
+    nxt.classList.add('on'); if (cur && cur !== nxt) cur.classList.remove('on');
+    box.classList.add('ready');
+  }).catch(() => {});
+}
 function heroTint(url, el) {
   const im = new Image();
   im.crossOrigin = 'anonymous';
@@ -3984,7 +4050,7 @@ function highlightRows() {
 function renderPlayer() {
   const has = !!(ps && ps.uri), playing = has && ps.playing;
   const imgs = has && ps.album ? ps.album.images : [];
-  setImg('#pb-art', pic(imgs, 120)); setImg('#mini-art', pic(imgs, 120)); setImg('#np-art', pic(imgs, 640)); setImg('#np-bg', pic(imgs, 300));
+  setImg('#pb-art', pic(imgs, 120)); setImg('#mini-art', pic(imgs, 120)); setImg('#np-art', pic(imgs, 640)); setImg('#np-bg', pic(imgs, 300)); npMesh(pic(imgs, 300));
   const title = has ? ps.name : 'Not Playing';
   const dev = ps && ps.device;
   const devName = dev ? (dev.id && dev.id === sdkId ? 'This browser' : dev.name) : 'Choose a device';
@@ -4048,11 +4114,11 @@ async function playCtx(body, shuffle) {
     if (!id) {
       try { const d = await api('/me/player/devices'); const list = ((d && d.devices) || []).filter(x => x.id && !x.is_restricted); id = (list.find(x => x.is_active) || list[0] || {}).id; } catch {}
     }
-    if (!id) return openDevices(true, body);
+    if (!id) return openDevices(true, body, shuffle);
     dev = '?device_id=' + encodeURIComponent(id);
   }
   try { await api('/me/player/play' + dev, { method: 'PUT', body }); }
-  catch (e) { if (e.status === 404) return openDevices(true, body); return handlePlayErr(e); }
+  catch (e) { if (e.status === 404) return openDevices(true, body, shuffle); return handlePlayErr(e); }
   if (shuffle !== undefined) setTimeout(() => api('/me/player/shuffle?state=' + shuffle, { method: 'PUT' }).catch(() => {}).then(pollSoon), 600);
   pollSoon();
 }
@@ -4512,9 +4578,9 @@ function closeSheet() {
   const s = $('#sheet'); if (s.hidden) return;
   s.classList.remove('open'); setTimeout(() => { if (!s.classList.contains('open')) s.hidden = true; }, 480);
 }
-let pendingPlay = null;
-async function openDevices(noActive, body) {
-  pendingPlay = body || null;
+let pendingPlay = null, pendingShuffle;
+async function openDevices(noActive, body, shuffle) {
+  pendingPlay = body || null; pendingShuffle = shuffle;
   openSheet(`<div class="sh-h">Play On</div><div id="dev-list"><p class="sh-note">Looking for devices…</p></div>`);
   renderDevices(noActive);
 }
@@ -4531,12 +4597,13 @@ async function renderDevices(noActive) {
     return `<button class="sh-i" data-act="pick-dev" data-id="${esc(d.id || '')}" ${d.is_restricted || !d.id ? 'disabled' : ''}>${ic(icon(d.type))}<span class="dev-n">${esc(label)}<small>${esc(sub)}</small></span>${d.is_active ? ic('check') : ''}</button>`;
   }).join('');
   const help = mobileUA
-    ? 'Phone browsers can’t play Spotify directly, so White Horse plays through your Spotify app. Open it, start any song, then come back and tap Refresh.'
+    ? 'iPhone doesn’t let White Horse play Spotify itself, so it plays through your Spotify app. Tap This iPhone: Spotify opens for a moment, and your music starts when you come back to White Horse.'
     : (sdkFailed ? 'This browser can’t play Spotify itself. Open Spotify on any device and play something, then tap Refresh.'
                  : 'Open Spotify on any device, or wait a moment for this browser to appear, then tap Refresh.');
-  const openLink = mobileUA ? `<a class="pill-s" href="spotify:">Open Spotify</a>` : `<a class="pill-s" href="https://open.spotify.com" target="_blank" rel="noopener">Open Spotify</a>`;
+  const openLink = mobileUA ? `<a class="pill-s wake-go" href="spotify:">Open Spotify</a>` : `<a class="pill-s" href="https://open.spotify.com" target="_blank" rel="noopener">Open Spotify</a>`;
+  const wake = mobileUA && !list.some(d => d.type === 'Smartphone') ? `<a class="sh-i wake-go" href="spotify:">${ic('phone')}<span class="dev-n">This iPhone<small>Opens Spotify for a moment, then plays when you come back</small></span>${ic('play')}</a>` : '';
   box.innerHTML = (noActive && !list.some(d => d.is_active) ? `<p class="sh-note">Nothing is playing right now. Choose where to play.</p>` : '')
-    + rows + (list.length ? '' : `<p class="sh-note">${esc(help)}</p>`)
+    + wake + rows + (list.length ? '' : `<p class="sh-note">${esc(help)}</p>`)
     + `<div class="sh-row">${openLink}<button class="pill-s" data-act="dev-refresh">Refresh</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
 }
 function openMore(d) {
@@ -4554,6 +4621,45 @@ function openMore(d) {
     if (b && r && r[0]) { b.dataset.saved = '1'; b.innerHTML = ic('heart') + '<span>Remove from Library</span>'; }
   }).catch(() => {});
 }
+
+/* ---------- waking Spotify on this iPhone ----------
+   iPhone won't let a web app play Spotify's music itself, so White Horse plays through the Spotify app. When
+   Spotify isn't running, "This iPhone" opens it for a moment; as soon as you're back in White Horse it finds
+   the phone's Spotify and starts what you picked. The request is kept for 4 minutes, even if iPhone reloads
+   White Horse while you're away. */
+const WAKE_MS = 4 * 60000;
+let wakeBusy = false;
+function wakeArm() { try { store.set('wake', JSON.stringify({ body: pendingPlay, shuffle: pendingShuffle, t: Date.now() })); } catch {} }
+function wakeGet() { try { const w = JSON.parse(store.get('wake') || 'null'); return w && Date.now() - w.t < WAKE_MS ? w : null; } catch { return null; } }
+async function resumeWake() {
+  const w = wakeGet(); if (!w) { if (store.get('wake')) store.set('wake', null); return; }
+  if (wakeBusy || document.hidden) return;
+  wakeBusy = true;
+  const box = $('#dev-list'); if (box) box.innerHTML = '<p class="sh-note">Waiting for Spotify on this iPhone…</p>';
+  try {
+    for (let i = 0; i < 10 && !document.hidden; i++) {
+      let list = [];
+      try { list = (((await api('/me/player/devices')) || {}).devices || []).filter(d => d.id && !d.is_restricted); } catch {}
+      const d = list.find(x => x.type === 'Smartphone' && x.is_active) || list.find(x => x.type === 'Smartphone') || list.find(x => x.is_active);
+      if (d) {
+        store.set('wake', null); closeSheet();
+        try {
+          if (w.body) await api('/me/player/play?device_id=' + encodeURIComponent(d.id), { method: 'PUT', body: w.body });
+          else await api('/me/player', { method: 'PUT', body: { device_ids: [d.id], play: true } });
+          if (w.shuffle === true || w.shuffle === false) setTimeout(() => api('/me/player/shuffle?state=' + w.shuffle + '&device_id=' + encodeURIComponent(d.id), { method: 'PUT' }).catch(() => {}).then(pollSoon), 600);
+          toast('Playing on ' + d.name);
+        } catch (e) { handlePlayErr(e, true); }
+        pollSoon();
+        return;
+      }
+      await sleep(i < 4 ? 700 : 1200);
+    }
+    if (!document.hidden) { store.set('wake', null); openDevices(true, w.body, w.shuffle); toast('Spotify didn’t show up yet. Check you’re signed in to Spotify, then tap This iPhone again.'); }
+  } finally { wakeBusy = false; }
+}
+document.addEventListener('click', e => { if (e.target.closest && e.target.closest('.wake-go')) wakeArm(); }, true);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && !$('#app').hidden) resumeWake(); });
+window.addEventListener('pageshow', () => { if (!$('#app').hidden) resumeWake(); });
 
 /* ---------- actions ---------- */
 let shareFile = null;
@@ -5805,6 +5911,7 @@ async function showApp() {
   route();
   startPolling();
   initSdk();
+  setTimeout(resumeWake, 300);
 }
 
 /* ---------- events ---------- */
