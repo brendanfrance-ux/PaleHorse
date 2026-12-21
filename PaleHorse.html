@@ -19,7 +19,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.20-8">
+<meta name="ph-version" content="2026.12.20-9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -640,6 +640,67 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,16px);color:var(--ink);font-weight:500;padding:11px 18px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100% - 40px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media(min-width:900px){.toast{bottom:28px;left:calc(50% + var(--side)/2)}}
+/* ---------- Verse of the Day ---------- */
+.votd{margin:0 0 24px;padding:16px 18px 14px;border-radius:20px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);display:flex;flex-direction:column;gap:10px}
+.votd-h{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.votd-k{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--accent)}
+.votd-k .i{width:17px;height:17px}
+.votd-v{display:flex;align-items:center;gap:2px;height:28px;padding:0 8px 0 10px;border-radius:999px;background:var(--bg2);font-size:13px;font-weight:700;color:var(--ink2)}
+.votd-v .i{width:14px;height:14px}
+.votd-t{margin:0;font-family:"New York",ui-serif,"Iowan Old Style",Georgia,serif;font-size:19px;line-height:1.5;color:var(--ink);text-wrap:pretty}
+.votd-r{display:flex;align-items:center;gap:4px;font-size:15px;font-weight:700;color:var(--ink);align-self:flex-start}
+.votd-r span{font-weight:500;color:var(--ink2)}
+.votd-r .i{width:15px;height:15px;color:var(--ink2)}
+.votd-e{margin:0;color:var(--ink2);font-size:15px}
+.votd-sk{display:flex;flex-direction:column;gap:9px;padding:4px 0}
+.votd-sk i,.hk-sk i{display:block;height:14px;border-radius:7px;background:var(--bg2);animation:wh-pulse 1.4s ease-in-out infinite}
+.votd-sk i:nth-child(2){width:92%}.votd-sk i:nth-child(3){width:55%}
+.votd-vo{gap:12px}.votd-vo b{width:48px;flex:none}.votd-vo span{flex:1;color:var(--ink2);font-size:15px}
+.votd-vo .i{color:var(--accent);width:20px;height:20px}
+@keyframes wh-pulse{50%{opacity:.45}}
+/* ---------- Hockey ---------- */
+.hk-news{display:flex;flex-direction:column;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);overflow:hidden}
+.hk-n{display:flex;gap:12px;padding:12px 14px;align-items:flex-start}
+.hk-n+.hk-n{border-top:1px solid var(--sep)}
+.hk-n img,.hk-ni{width:84px;height:56px;flex:none;border-radius:10px;object-fit:cover;background:var(--bg2)}
+.hk-ni{display:grid;place-items:center;color:var(--ink3)}
+.hk-nt{display:flex;flex-direction:column;gap:3px;min-width:0}
+.hk-nt b{font-size:15.5px;line-height:1.3;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hk-nt small{font-size:12.5px;color:var(--ink2)}
+.hk-nt .hk-nd{font-size:13.5px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hk-conf{border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);padding:12px 8px 6px;margin:0 0 12px}
+.hk-conf h3{margin:0 8px 6px;font-size:17px}
+.hk-t{width:100%;border-collapse:collapse;font-size:14px;table-layout:fixed}
+.hk-t th,.hk-t td{padding:6px 4px;text-align:center}
+.hk-t th{font-size:11.5px;font-weight:700;color:var(--ink2);letter-spacing:.03em}
+.hk-t th:first-child{text-align:left;padding:12px 8px 4px;font-size:13px;color:var(--accent);letter-spacing:0}
+.hk-h th:not(:first-child){padding-top:12px}
+.hk-t th:not(:first-child){width:10.5%}
+.hk-tm{text-align:left!important;padding-left:8px!important}
+.hk-tm>div{display:flex;align-items:center;gap:7px;min-width:0}
+.hk-tm img{width:22px;height:22px;flex:none;object-fit:contain}
+.hk-rk{width:24px;flex:none;font-size:11.5px;color:var(--ink2);text-align:left}
+.hk-nm{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600;font-size:13.5px}
+.hk-pts{font-weight:700}
+.hk-t tr.me td{background:color-mix(in oklab,var(--accent-bg) 16%,transparent)}
+.hk-t tr.me td:first-child{border-radius:10px 0 0 10px}.hk-t tr.me td:last-child{border-radius:0 10px 10px 0}
+.hk-t tr.me .hk-nm{color:var(--accent)}
+.hk-t tr.cut td{border-bottom:2px solid var(--accent)}
+.hk-t tr.out td{color:var(--ink2)}
+.hk-foot{margin:2px 4px 0;font-size:12.5px;color:var(--ink2)}
+.hk-foot a{color:var(--accent);font-weight:600}
+.hk-err{display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding:14px 16px;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair)}
+.hk-err p{flex-basis:100%;margin:0 0 4px;color:var(--ink2)}
+.hk-err .pill{width:auto;height:36px;padding:0 14px;font-size:14px}
+.hk-sk{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:18px;background:var(--raise)}
+.hk-sk i:nth-child(2){width:80%}.hk-sk i:nth-child(3){width:60%}
+/* ---------- launch ---------- */
+#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:spl-out .42s cubic-bezier(.4,0,.2,1) .62s forwards}
+#splash img{width:min(40vw,176px);height:auto;aspect-ratio:1;border-radius:23%;box-shadow:0 18px 44px rgba(30,20,10,.28),0 0 0 .5px rgba(0,0,0,.08);animation:spl-in .62s cubic-bezier(.2,.9,.25,1) both,spl-up .42s cubic-bezier(.4,0,.2,1) .62s forwards}
+@keyframes spl-in{from{transform:scale(.6);opacity:0}55%{opacity:1}to{transform:scale(1);opacity:1}}
+@keyframes spl-up{to{transform:scale(1.16)}}
+@keyframes spl-out{to{opacity:0;visibility:hidden}}
+@media (prefers-reduced-motion:reduce){#splash img{animation:none}#splash{animation-delay:.5s}}
 /* ---------- Nutrition ---------- */
 .nsh .pill.pri,.nu-card .pill.pri,.nu-pbody .pill.pri{background:var(--accent-bg);color:var(--on-accent)}
 .nu-nav{position:sticky;top:calc(env(safe-area-inset-top) + 6px);z-index:6;display:flex;gap:2px;padding:4px;margin:0 0 14px;max-width:720px;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}
@@ -820,9 +881,76 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .nu-ttot{display:flex;align-items:baseline;gap:8px;padding:8px 2px 2px}
 .nu-ttot span{flex:1;font-weight:700}.nu-ttot b{font-size:17px}.nu-ttot small{color:var(--ink2);font-size:13px}
 .nu-tlinks{display:flex;gap:16px;flex-wrap:wrap}
+/* Weekly planner */
+.np-wh{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.np-wh b{font-size:17px}
+.np-leg{display:flex;justify-content:center;gap:14px;margin:8px 0 10px;font-size:12.5px;color:var(--ink2)}
+.np-leg span{display:flex;align-items:center;gap:5px}
+.np-leg span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--mc)}
+.np-leg .p,.np-day .p,.np-chips .p,.np-sl.p{--mc:#a24f38}.np-leg .c,.np-day .c,.np-chips .c,.np-sl.c{--mc:#8a6a2e}.np-leg .f,.np-day .f,.np-chips .f,.np-sl.f{--mc:#2f6b72}
+@media (prefers-color-scheme:dark){.np-leg .p,.np-day .p,.np-chips .p,.np-sl.p{--mc:#e09872}.np-leg .c,.np-day .c,.np-chips .c,.np-sl.c{--mc:#d6b06a}.np-leg .f,.np-day .f,.np-chips .f,.np-sl.f{--mc:#7fb8bf}}
+.np-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.np-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px 2px 4px;border-radius:12px;min-width:0;transition:background .2s}
+.np-day.sel{background:var(--bg2);box-shadow:inset 0 0 0 1.5px var(--accent)}
+.np-dn{font-size:11.5px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.np-day.today .np-dn{color:var(--accent)}
+.np-kc{font-size:12.5px;font-weight:700;letter-spacing:-.02em}
+.np-bar{display:flex;align-items:flex-end;width:100%;padding:0 3px}
+.np-stack{display:flex;flex-direction:column;width:100%;border-radius:7px;overflow:hidden}
+.np-stack i{display:grid;place-items:center;min-height:0;background:var(--mc);color:#fff;font-style:normal;font-size:10.5px;font-weight:700;font-variant-numeric:tabular-nums;overflow:hidden}
+.np-day.past .np-stack{opacity:.55}
+.np-ic{display:flex;gap:3px;height:16px;color:var(--ink2)}
+.np-ic .i{width:14px;height:14px}
+.np-ic .x,.np-banner .x{color:var(--accent);display:inline-flex}
+.np-sum{margin:10px 0 0!important;font-size:13px;color:var(--ink2);text-align:center}
+.np-sum b{color:var(--ink)}
+.np-warn{color:var(--accent)}
+.np-panel{display:flex;flex-direction:column;gap:12px}
+.np-panel h3 small{font-weight:500;color:var(--ink2);font-size:15px;margin-left:4px}
+.np-note{margin:-6px 0 0!important;font-size:14px;color:var(--ink2)}
+.np-banner{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:14px;background:var(--bg2);font-size:14px;font-weight:600}
+.np-banner>span:nth-child(2){flex:1}
+.np-banner .x .i{width:16px;height:16px}
+.np-panel .pill{height:34px;padding:0 12px;font-size:14px;gap:4px;flex:none;width:auto}
+.np-panel .pill .i{width:16px;height:16px}
+.np-tr{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.np-tr>div{display:flex;flex-direction:column;gap:6px;min-width:0}
+.np-tr b{font-size:16px}
+.np-chips{display:flex;gap:6px;flex-wrap:wrap}
+.np-chips span{font-size:12.5px;font-weight:600;padding:3px 8px;border-radius:8px;box-shadow:inset 0 0 0 1px var(--sep);border-left:3px solid var(--mc)}
+.np-ok{display:flex;align-items:center;gap:4px;color:var(--ink2);font-size:14px;font-weight:600}
+.np-ok .i{width:16px;height:16px}
+.np-lock{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--sep);text-align:left}
+.np-lock .i{width:22px;height:22px;flex:none;color:var(--ink2)}
+.np-lock span{display:flex;flex-direction:column}
+.np-lock b{font-size:15px}.np-lock small{font-size:13px;color:var(--ink2)}
+.np-lock.on{box-shadow:inset 0 0 0 1.5px var(--accent);background:color-mix(in oklab,var(--accent-bg) 10%,transparent)}
+.np-lock.on .i{color:var(--accent)}
+.np-sl{display:flex;flex-direction:column;gap:6px}
+.np-sl label{font-size:15px;font-weight:600}
+.np-row{display:flex;align-items:center;gap:12px}
+.np-sl.kcal{--mc:var(--accent-bg)}
+.np-row input[type=range]{flex:1;min-width:0;height:32px;--fill:var(--mc);--track:color-mix(in oklab,var(--ink2) 24%,transparent)}
+.np-row input[type=range]::-webkit-slider-runnable-track{height:8px;border-radius:4px}
+.np-row input[type=range]::-moz-range-track{height:8px;border-radius:4px}
+.np-row input[type=range]::-webkit-slider-thumb{opacity:1;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:var(--mc);border:4px solid #fff;box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.np-row input[type=range]::-moz-range-thumb{opacity:1;width:20px;height:20px;border:4px solid #fff;background:var(--mc);box-shadow:0 1px 6px rgba(0,0,0,.3)}
+.np-row input[type=range]:disabled::-webkit-slider-thumb{background:var(--ink3)}
+.np-num{width:84px;flex:none;height:40px;border:0;border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;font-size:17px;font-weight:600;text-align:center}
+.np-num:disabled{opacity:.45}
+.np-hold{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px solid var(--sep)}
+.np-hold span{display:flex;flex-direction:column}
+.np-hold b{font-size:15px}.np-hold small{font-size:13px;color:var(--ink2)}
+.np-sw{flex:none;width:51px;height:31px;border-radius:999px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--sep);position:relative;transition:background .2s}
+.np-sw i{position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.25);transition:transform .25s var(--spring)}
+.np-sw.on{background:var(--accent-bg)}.np-sw.on i{transform:translateX(20px)}
+.np-reset{align-self:center;font-size:15px}
+@media (max-width:360px){.np-dn{font-size:10.5px}.np-kc{font-size:11.5px}.np-stack i{font-size:9.5px}}
 </style>
 </head>
 <body>
+<div id="splash" aria-hidden="true"><img alt="" src="data:image/webp;base64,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"></div>
+<script>setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1300)</script>
 
 <div id="boot" class="boot"><span class="eq"><i></i><i></i><i></i><i></i></span></div>
 
@@ -1832,11 +1960,48 @@ function readyCard(){
   const build=rd.hrvBuild!=null?`<p class="muted small">Learning your normal HRV: ${rd.hrvBuild} of 10 mornings. Until then, sleep and how you feel decide the call.</p>`:'';
   return `<section class="card ready"><div class="hd"><span class="rpill r-${rd.level}"><i></i>${title}</span><button class="textbtn" data-act="checkin">Edit</button></div><p>${advice}</p>${rd.flags.length?`<ul>${rd.flags.map(f=>`<li>${esc(f)}</li>`).join('')}</ul>`:'<p class="muted small">Everything is in your normal range.</p>'}${st.length?`<div class="rstats">${st.join('')}</div>`:''}${build}</section>`;
 }
+/* The Health shortcut copies "hrv=… rhr=… start=<sleep starts> end=<sleep ends>". Shortcuts can only search
+   whole calendar days, so the sleep lists can hold more than one night: the pieces are merged (so a phone and
+   a watch recording the same sleep don't count twice), grouped into sleeps wherever there's a gap of more than
+   3 hours, and the longest sleep that ended within 18 hours of the latest one is last night. An older
+   shortcut that copies "sleep=<seconds, minutes or hours>" still works. */
+const MONTHS={jan:0,feb:1,mar:2,apr:3,may:4,jun:5,jul:6,aug:7,sep:8,sept:8,oct:9,nov:10,dec:11};
+function healthDates(s,now){
+  const out=[],re=/(\d{4})-(\d{2})-(\d{2})[T ](\d{1,2}):(\d{2})(?::(\d{2}))?(?:\.\d+)?(Z|[+-]\d{2}:?\d{2})?|([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})(?:,? at|,)? (\d{1,2})[:.](\d{2})(?:[:.](\d{2}))? ?([AaPp])\.? ?[Mm]\.?|([A-Za-z]{3,9})\.? (\d{1,2}),? (\d{4})(?:,? at|,)? (\d{1,2})[:.](\d{2})(?:[:.](\d{2}))?|(\d{1,2})\/(\d{1,2})\/(\d{2,4}),? (\d{1,2}):(\d{2})(?::(\d{2}))? ?(?:([AaPp])\.? ?[Mm]\.?)?|(Today|Yesterday)(?:,? at)? (\d{1,2}):(\d{2})(?::(\d{2}))? ?(?:([AaPp])\.? ?[Mm]\.?)?/g;
+  const h12=(h,ap)=>ap?(+h%12)+(/p/i.test(ap)?12:0):+h;
+  let m;
+  while((m=re.exec(s))){
+    let t=NaN;
+    if(m[1]) t=Date.parse(`${m[1]}-${m[2]}-${m[3]}T${m[4].padStart(2,'0')}:${m[5]}:${m[6]||'00'}${m[7]?(m[7]==='Z'?'Z':m[7].replace(/^([+-]\d{2})(\d{2})$/,'$1:$2')):''}`);
+    else if(m[8]){const mo=MONTHS[m[8].toLowerCase().slice(0,m[8].toLowerCase().startsWith('sept')?4:3)];if(mo!=null)t=+new Date(+m[10],mo,+m[9],h12(m[11],m[14]),+m[12],+(m[13]||0))}
+    else if(m[15]){const mo=MONTHS[m[15].toLowerCase().slice(0,m[15].toLowerCase().startsWith('sept')?4:3)];if(mo!=null)t=+new Date(+m[17],mo,+m[16],+m[18],+m[19],+(m[20]||0))}
+    else if(m[21]){const y=+m[23]<100?2000+ +m[23]:+m[23];t=+new Date(y,+m[21]-1,+m[22],h12(m[24],m[27]),+m[25],+(m[26]||0))}
+    else if(m[28]){const d=new Date(now);if(/yes/i.test(m[28]))d.setDate(d.getDate()-1);d.setHours(h12(m[29],m[32]),+m[30],+(m[31]||0),0);t=+d}
+    if(isFinite(t)) out.push(t);
+  }
+  return out;
+}
+function sleepFromLists(t,now=Date.now()){
+  const seg={},re=/(hrv|rhr|sleep|start|end)\s*[=:]/gi,marks=[];let m;
+  while((m=re.exec(t))) marks.push([m[1].toLowerCase(),m.index+m[0].length,m.index]);
+  marks.forEach((k,i)=>{seg[k[0]]=t.slice(k[1],i+1<marks.length?marks[i+1][2]:t.length)});
+  if(seg.start==null||seg.end==null) return null;
+  const S=healthDates(seg.start,now),E=healthDates(seg.end,now),n=Math.min(S.length,E.length);
+  const iv=[];for(let i=0;i<n;i++) if(E[i]>S[i]&&E[i]-S[i]<=16*3600e3) iv.push([S[i],E[i]]);
+  if(!iv.length) return null;
+  iv.sort((a,b)=>a[0]-b[0]);
+  const mg=[];for(const x of iv){const l=mg[mg.length-1];if(l&&x[0]<=l[1]) l[1]=Math.max(l[1],x[1]);else mg.push([x[0],x[1]])}
+  const ses=[];for(const x of mg){const l=ses[ses.length-1];if(l&&x[0]-l.end<=3*3600e3){l.end=x[1];l.ms+=x[1]-x[0]}else ses.push({end:x[1],ms:x[1]-x[0]})}
+  const ref=Math.max(...ses.map(x=>x.end)),best=ses.filter(x=>ref-x.end<=18*3600e3).sort((a,b)=>b.ms-a.ms)[0];
+  return best?Math.round(best.ms/3600e3*10)/10:null;
+}
 function parseHealth(t){
-  t=String(t||'');
+  t=String(t||'').replace(/[\u00a0\u202f\u2009\u200a]/g,' ');
   const num=re=>{const m=t.match(re);return m?parseFloat(m[1].replace(',','.')):null};
-  const o={hrv:num(/hrv[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i),rhr:num(/(?:rhr|resting)[^0-9]{0,20}([0-9]+(?:[.,][0-9]+)?)/i),sleep:num(/sleep[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i)};
-  if(o.sleep!=null){if(o.sleep>24*60) o.sleep=o.sleep/3600;else if(o.sleep>24) o.sleep=o.sleep/60}
+  const o={hrv:num(/hrv[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i),rhr:num(/(?:rhr|resting)[^0-9]{0,20}([0-9]+(?:[.,][0-9]+)?)/i),sleep:null};
+  let sl=null;try{sl=sleepFromLists(t)}catch(e){}
+  if(sl!=null) o.sleep=sl;
+  else{o.sleep=num(/sleep[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i);if(o.sleep!=null){if(o.sleep>24*60) o.sleep=o.sleep/3600;else if(o.sleep>24) o.sleep=o.sleep/60}}
   if(o.sleep!=null) o.sleep=Math.round(o.sleep*10)/10;
   if(o.hrv!=null) o.hrv=Math.round(o.hrv);
   if(o.rhr!=null) o.rhr=Math.round(o.rhr);
@@ -1865,7 +2030,7 @@ function readBackup(file){
   fr.onload=()=>{
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin)\/[^/]{1,80}$/.test(k));
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan)\/[^/]{1,80}$/.test(k));
     if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
@@ -2023,16 +2188,14 @@ function renderSheet(){
     b=`<h3>Apple Health Shortcut</h3>
     <p class="info">iPhone only lets its own apps read Apple Health, so a shortcut reads last night’s numbers and copies them for White Horse. Set it up once in the Shortcuts app:</p>
     <ol class="steps">
-      <li>Tap <b>+</b> to make a new shortcut and name it <b>${SC_NAME}</b>, exactly.</li>
-      <li>Add <b>Find Health Samples</b>. Type: <b>Heart Rate Variability</b>. Filter: Start Date <b>is in the last 12 hours</b>.</li>
-      <li>Add <b>Calculate Statistics</b>: <b>Average</b> of those Health Samples.</li>
-      <li>Add <b>Find Health Samples</b>. Type: <b>Resting Heart Rate</b>. Sort by Start Date, Latest First, Limit <b>1</b>.</li>
-      <li>Add <b>Find Health Samples</b>. Type: <b>Sleep Analysis</b>. Filters: Start Date is in the last 16 hours, Value is not Awake, Value is not In Bed.</li>
-      <li>Add <b>Get Details of Health Samples</b>: <b>Duration</b>. Then <b>Calculate Statistics</b>: <b>Sum</b>.</li>
-      <li>Add <b>Text</b> and type <b>hrv=</b> then insert the Average, then <b> rhr=</b> and insert the resting heart rate samples, then <b> sleep=</b> and insert the Sum.</li>
-      <li>Add <b>Copy to Clipboard</b>. Run it once and allow Health access.</li>
+      <li>Tap <b>+</b> to make a new shortcut and name it <b>${SC_NAME}</b>, exactly. If an AI screen opens, tap <b>Edit</b> and add the actions yourself.</li>
+      <li><b>Find Health Samples</b>: Type <b>Heart Rate Variability</b>, Start Date <b>is in the last 0.5 days</b>, Unit <b>ms</b>. Then <b>Calculate Statistics</b>: <b>Average</b>. Then <b>Set Variable</b> named <b>HRV</b>.</li>
+      <li><b>Find Health Samples</b>: Type <b>Resting Heart Rate</b>, Start Date <b>is in the last 1 day</b>, Sort by Start Date, Latest First, Limit <b>1</b>. Then <b>Set Variable</b> named <b>RHR</b>.</li>
+      <li><b>Find Health Samples</b>: Type <b>Sleep</b>, Start Date <b>is in the last 1 day</b>, Value <b>is not Awake</b>, Value <b>is not In Bed</b>. Then <b>Set Variable</b> named <b>Sleep</b>.</li>
+      <li><b>Text</b>: type <b>hrv=</b> and tap HRV, <b> rhr=</b> and tap RHR, <b> start=</b> and tap Sleep (then tap that token and choose <b>Start Date</b>), <b> end=</b> and tap Sleep again (choose <b>End Date</b>).</li>
+      <li><b>Copy to Clipboard</b>. Run it once and allow Health access.</li>
     </ol>
-    <p class="info">Tip: in Shortcuts, Automation, make it run when you stop your morning alarm. Then just open White Horse and tap Paste. Action names can differ slightly between iOS versions.</p>
+    <p class="info">If a Find action turns into “Filter HRV” or similar, tap that word and choose Clear Variable. Then in the Automation tab, tap +, choose Alarm → Is Stopped (or Sleep → Waking Up) and Run Immediately, so your numbers are copied when you wake. Open White Horse and tap Paste.</p>
     <button class="big" data-act="checkin">Back to Check-in</button>`;
   }else if(sh.type==='paste'){
     b=`<h3>Paste Claude’s Reply</h3><textarea id="reply" rows="8" placeholder="Paste the whole reply here"></textarea>${sh.err?`<p class="info warnline">${esc(sh.err)}</p>`:''}<button class="big" data-act="dopaste">Save Targets</button><button class="big ghost" data-act="close">Cancel</button>`;
@@ -2410,6 +2573,7 @@ const I = {
   chart: S('<path d="M5.5 19.5v-7M12 19.5v-14M18.5 19.5v-10"/>'),
   moon: S('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
   cal: S('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>'),
+  book: S('<path d="M12 6.6C10.3 5.3 7.9 4.6 4.5 4.6v13.2c3.4 0 5.8.7 7.5 2 1.7-1.3 4.1-2 7.5-2V4.6c-3.4 0-5.8.7-7.5 2z"/><path d="M12 6.6v13.2"/>'),
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (I[n] || '') + '</svg>';
 const EQ = '<span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
@@ -2773,6 +2937,190 @@ async function loadReleases() {
   const box = $('#rel'); if (box) { box.outerHTML = relHtml(); afterRender(); }
 }
 
+/* ===== Home extras: Verse of the Day and hockey ===== */
+
+/* ---------- Verse of the Day ----------
+   Bible Gateway's verse-of-the-day feed (the one it offers other sites to embed, loaded as JSONP) in the
+   translation you pick, or OurManna's (NIV) if that won't load. Kept on the phone for the day. */
+const VOTD_VERS = [['NIV', 'New International Version'], ['ESV', 'English Standard Version'], ['KJV', 'King James Version'], ['NKJV', 'New King James Version'], ['NLT', 'New Living Translation'], ['CSB', 'Christian Standard Bible'], ['NASB', 'New American Standard Bible']];
+const votdVer = () => { const v = store.get('votdv'); return VOTD_VERS.some(x => x[0] === v) ? v : 'NIV'; };
+const dayKey = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+let votd = (() => { try { return JSON.parse(store.get('votd') || 'null'); } catch { return null; } })(), votdLoading = false, votdErr = false;
+function plainText(s) {   // decode entities and drop any markup without running it
+  const d = new DOMParser().parseFromString('<!doctype html><body>' + String(s || ''), 'text/html');
+  return (d.body.textContent || '').replace(/\s+/g, ' ').trim();
+}
+function jsonp(url, ms = 9000) {
+  return new Promise((res, rej) => {
+    const cb = '__wh' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), s = document.createElement('script');
+    let t;
+    const done = (err, v) => { clearTimeout(t); window[cb] = () => {}; setTimeout(() => { try { delete window[cb]; } catch {} }, 60000); s.remove(); err ? rej(err) : res(v); };
+    t = setTimeout(() => done(new Error('timeout')), ms);
+    window[cb] = v => done(null, v);
+    s.onerror = () => done(new Error('load'));
+    s.src = url + (url.includes('?') ? '&' : '?') + 'callback=' + cb;
+    document.head.appendChild(s);
+  });
+}
+async function getJSON(url, ms = 9000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  try { const r = await fetch(url, { signal: c.signal, credentials: 'omit' }); if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { status: r.status }); return await r.json(); }
+  finally { clearTimeout(t); }
+}
+const unquote = s => s.replace(/^[“"'‘]+\s*/, '').replace(/\s*[”"'’]+$/, '');
+async function loadVotd(force) {
+  const ver = votdVer(), today = dayKey();
+  if (!force && votd && votd.d === today && votd.v === ver) return;
+  if (votdLoading) return;
+  votdLoading = true; votdErr = false;
+  let got = null;
+  try {
+    const r = await jsonp('https://www.biblegateway.com/votd/get/?format=json&version=' + encodeURIComponent(ver));
+    const v = r && r.votd;
+    if (v && v.text) got = { text: unquote(plainText(v.text)), ref: plainText(v.display_ref || v.reference), ver: plainText(v.version_id || ver), url: safeUrl(v.permalink) || '' };
+  } catch {}
+  if (!got) {
+    try {
+      const r = await getJSON('https://beta.ourmanna.com/api/v1/get?format=json&order=daily');
+      const v = r && r.verse && r.verse.details;
+      if (v && v.text) got = { text: unquote(plainText(v.text)), ref: plainText(v.reference), ver: plainText(v.version || 'NIV'), url: '' };
+    } catch {}
+  }
+  if (got && got.text && got.ref) {
+    if (!got.url) got.url = 'https://www.biblegateway.com/passage/?search=' + encodeURIComponent(got.ref) + '&version=' + encodeURIComponent(got.ver);
+    votd = Object.assign(got, { d: today, v: ver });
+    try { store.set('votd', JSON.stringify(votd)); } catch {}
+  } else votdErr = true;
+  votdLoading = false;
+  const box = $('#votd'); if (box) box.outerHTML = votdHtml();
+}
+function votdHtml() {
+  const ver = votdVer(), fresh = votd && votd.d === dayKey() && votd.v === ver;
+  const show = fresh ? votd : (votdErr && votd ? votd : null);
+  const headRow = `<div class="votd-h"><span class="votd-k">${ic('book')}Verse of the Day</span><button class="votd-v" data-act="votd-ver" aria-label="Translation: ${esc(ver)}. Change">${esc(show ? show.ver : ver)}${ic('chevD')}</button></div>`;
+  if (!show) return `<section class="votd" id="votd">${headRow}${votdErr
+    ? `<p class="votd-e">Couldn’t load today’s verse. <button class="lnk" data-act="votd-retry">Try Again</button></p>`
+    : '<div class="votd-sk" aria-label="Loading today’s verse"><i></i><i></i><i></i></div>'}</section>`;
+  return `<section class="votd" id="votd">${headRow}<blockquote class="votd-t">${esc(show.text)}</blockquote><a class="votd-r" href="${esc(show.url)}" target="_blank" rel="noopener">${esc(show.ref)} <span>· Read in context</span>${ic('chevR')}</a></section>`;
+}
+function votdVerSheet() {
+  const ver = votdVer();
+  openSheet(`<div class="sh-h">Translation</div><p class="sh-note">Verse of the Day comes from Bible Gateway.</p>${VOTD_VERS.map(([k, n]) => `<button class="sh-i votd-vo${k === ver ? ' on' : ''}" data-act="votd-set" data-v="${k}" aria-pressed="${k === ver}"><b>${k}</b><span>${esc(n)}</span>${k === ver ? ic('check') : ''}</button>`).join('')}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+}
+
+/* ---------- Hockey: Utah Mammoth news, then NHL standings in wild card view ----------
+   Standings come from the NHL's own feed, which marks the division spots and wild cards, or from ESPN's
+   if the NHL feed won't load (then White Horse works out the wild cards itself: points, then fewer games
+   played, regulation wins, regulation and overtime wins, wins). News comes from ESPN's Utah Mammoth feed. */
+const UTA_ESPN = 129764;
+const NHL_DIVS = {
+  C: ['Blackhawks', 'Avalanche', 'Stars', 'Wild', 'Predators', 'Blues', 'Mammoth', 'Jets'],
+  P: ['Ducks', 'Flames', 'Oilers', 'Kings', 'Sharks', 'Kraken', 'Canucks', 'Golden Knights'],
+  A: ['Bruins', 'Sabres', 'Red Wings', 'Panthers', 'Canadiens', 'Senators', 'Lightning', 'Maple Leafs'],
+  M: ['Hurricanes', 'Blue Jackets', 'Devils', 'Islanders', 'Rangers', 'Flyers', 'Penguins', 'Capitals'],
+};
+const DIV_NAME = { C: 'Central', P: 'Pacific', A: 'Atlantic', M: 'Metropolitan' };
+const divOf = nick => Object.keys(NHL_DIVS).find(k => NHL_DIVS[k].includes(nick)) || '';
+const isUtah = t => /mammoth|utah/i.test((t.name || '') + ' ' + (t.full || '')) || t.abbr === 'UTA' || t.abbr === 'UTAH';
+let hockey = (() => { try { const c = JSON.parse(store.get('hockey') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+let hockeyLoading = false;
+function fromNhl(j) {
+  return ((j && j.standings) || []).map(t => ({
+    abbr: (t.teamAbbrev && t.teamAbbrev.default) || '', name: (t.teamCommonName && t.teamCommonName.default) || '', full: (t.teamName && t.teamName.default) || '',
+    logo: safeUrl(t.teamLogo), conf: t.conferenceAbbrev, div: t.divisionAbbrev, gp: t.gamesPlayed, w: t.wins, l: t.losses, otl: t.otLosses, pts: t.points,
+    rw: t.regulationWins || 0, row: t.regulationPlusOtWins || 0, dseq: t.divisionSequence, wseq: t.wildcardSequence,
+  })).filter(t => t.abbr && (t.conf === 'W' || t.conf === 'E') && DIV_NAME[t.div]);
+}
+function fromEspn(j) {
+  const out = [];
+  for (const conf of (j && j.children) || []) {
+    const cf = /west/i.test(conf.name || conf.abbreviation || '') ? 'W' : /east/i.test(conf.name || conf.abbreviation || '') ? 'E' : '';
+    for (const e of (conf.standings && conf.standings.entries) || []) {
+      const tm = e.team || {}, st = {};
+      for (const s of e.stats || []) if (s && s.name && s.value != null) st[s.name] = +s.value;
+      const nick = tm.name || '';
+      out.push({ abbr: tm.abbreviation || '', name: nick, full: tm.displayName || nick, logo: safeUrl(tm.logos && tm.logos[0] && tm.logos[0].href), conf: cf, div: divOf(nick),
+        gp: st.gamesPlayed || 0, w: st.wins || 0, l: st.losses || 0, otl: st.otLosses != null ? st.otLosses : (st.overtimeLosses || 0), pts: st.points || 0, rw: st.regWins || 0, row: st.rotWins || 0 });
+    }
+  }
+  return out.filter(t => t.conf && t.div);
+}
+const rankCmp = (a, b) => b.pts - a.pts || a.gp - b.gp || b.rw - a.rw || b.row - a.row || b.w - a.w || a.name.localeCompare(b.name);
+function wildCard(teams, conf) {
+  const ts = teams.filter(t => t.conf === conf); if (!ts.length) return null;
+  const official = ts.every(t => t.dseq > 0);
+  const divs = [...new Set(ts.map(t => t.div))].map(k => {
+    const all = ts.filter(t => t.div === k).sort(official ? (a, b) => a.dseq - b.dseq : rankCmp);
+    return { k, top: all.slice(0, 3) };
+  });
+  const topSet = new Set(divs.flatMap(d => d.top));
+  const wc = ts.filter(t => !topSet.has(t)).sort(official && ts.every(t => t.wseq != null) ? (a, b) => (a.wseq || 99) - (b.wseq || 99) : rankCmp);
+  divs.sort((a, b) => rankCmp(a.top[0], b.top[0]));
+  return { divs, wc };
+}
+function agoShort(iso) {
+  const ms = Date.now() - Date.parse(iso || ''); if (!isFinite(ms)) return '';
+  const m = Math.round(ms / 60000);
+  return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd';
+}
+function utahNews(j) {
+  const arts = ((j && j.articles) || []).filter(a => a && a.headline);
+  const teamsOf = a => (a.categories || []).filter(c => c && (c.type === 'team' || c.teamId)).map(c => +(c.teamId || (c.team && c.team.id)));
+  const scored = arts.map(a => {
+    const ts = teamsOf(a), about = ts.includes(UTA_ESPN), text = (a.headline + ' ' + (a.description || '')).toLowerCase();
+    const named = /mammoth|utah/.test(text);
+    return { a, keep: named || (about && ts.length <= 4) };
+  }).filter(x => x.keep).map(x => x.a);
+  return scored.sort((a, b) => Date.parse(b.published || 0) - Date.parse(a.published || 0)).slice(0, 6).map(a => ({
+    title: plainText(a.headline), desc: plainText(a.description || ''), when: a.published || a.lastModified || '',
+    url: safeUrl(a.links && a.links.web && a.links.web.href) || safeUrl(((a.links && a.links.web && a.links.web.href) || '').replace(/^http:/, 'https:')),
+    img: safeUrl(a.images && a.images[0] && a.images[0].url), type: a.type || '',
+  })).filter(n => n.url);
+}
+async function loadHockey(force) {
+  if (hockeyLoading) return;
+  if (!force && hockey && Date.now() - hockey.t < 15 * 60000) return;
+  hockeyLoading = true;
+  const res = await Promise.allSettled([
+    getJSON('https://api-web.nhle.com/v1/standings/now').then(fromNhl).then(t => { if (t.length < 16) throw new Error('short'); return t; })
+      .catch(() => getJSON('https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings').then(fromEspn)),
+    getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?team=${UTA_ESPN}&limit=25`).then(utahNews),
+  ]);
+  const st = res[0].status === 'fulfilled' && res[0].value.length ? res[0].value : null;
+  const nw = res[1].status === 'fulfilled' ? res[1].value : null;
+  hockey = { t: Date.now(), teams: st || (hockey && hockey.teams) || null, news: nw || (hockey && hockey.news) || null, stErr: !st, nwErr: !nw };
+  try { if (st || nw) store.set('hockey', JSON.stringify(hockey)); } catch {}
+  hockeyLoading = false;
+  const box = $('#hockey'); if (box) box.outerHTML = hockeyHtml();
+}
+function newsHtml() {
+  const n = hockey && hockey.news;
+  if (!n) return hockey && hockey.nwErr ? `<div class="hk-err"><p>Couldn’t load Mammoth news.</p><a class="pill" href="https://www.espn.com/nhl/team/_/name/utah/utah-mammoth" target="_blank" rel="noopener">${ic('out')}Open on ESPN</a></div>` : `<div class="hk-sk"><i></i><i></i><i></i></div>`;
+  if (!n.length) return `<p class="t2">No Mammoth news right now.</p>`;
+  return `<div class="hk-news">${n.map(a => `<a class="hk-n" href="${esc(a.url)}" target="_blank" rel="noopener">${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="hk-ni">${ic('note')}</span>`}<span class="hk-nt"><b>${esc(a.title)}</b>${a.desc && a.desc !== a.title ? `<small class="hk-nd">${esc(a.desc)}</small>` : ''}<small>ESPN${a.type && a.type !== 'Story' ? ' · ' + esc(a.type) : ''}${a.when ? ' · ' + esc(agoShort(a.when)) : ''}</small></span></a>`).join('')}</div>`;
+}
+function standRow(t, rank, cls) {
+  return `<tr class="${isUtah(t) ? 'me ' : ''}${cls || ''}"><td class="hk-tm"><div><span class="hk-rk num">${rank}</span>${t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span class="hk-nm">${esc(t.name || t.abbr)}</span></div></td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${t.otl}</td><td class="num hk-pts">${t.pts}</td></tr>`;
+}
+const standHead = label => `<tr class="hk-h"><th scope="colgroup">${esc(label)}</th><th scope="col" title="Games played">GP</th><th scope="col" title="Wins">W</th><th scope="col" title="Losses">L</th><th scope="col" title="Overtime losses">OTL</th><th scope="col" title="Points">PTS</th></tr>`;
+function confHtml(teams, conf, name) {
+  const wc = wildCard(teams, conf); if (!wc) return '';
+  let rows = '';
+  for (const d of wc.divs) { rows += standHead(DIV_NAME[d.k]); d.top.forEach((t, i) => { rows += standRow(t, i + 1); }); }
+  rows += standHead('Wild Card');
+  wc.wc.forEach((t, i) => { rows += standRow(t, i < 2 ? 'WC' + (i + 1) : i + 1, i === 1 ? 'cut' : i > 1 ? 'out' : ''); });
+  return `<div class="hk-conf"><h3>${esc(name)}</h3><table class="hk-t"><tbody>${rows}</tbody></table></div>`;
+}
+function standingsHtml() {
+  const ts = hockey && hockey.teams;
+  if (!ts) return hockey && hockey.stErr ? `<div class="hk-err"><p>Couldn’t load the standings.</p><button class="pill" data-act="hk-retry">Try Again</button><a class="pill" href="https://www.nhl.com/standings/wildcard" target="_blank" rel="noopener">${ic('out')}NHL.com</a></div>` : `<div class="hk-sk"><i></i><i></i><i></i></div>`;
+  return confHtml(ts, 'W', 'Western Conference') + confHtml(ts, 'E', 'Eastern Conference') + `<p class="hk-foot">Top three in each division make the playoffs, plus two wild cards per conference. <a href="https://www.nhl.com/standings/wildcard" target="_blank" rel="noopener">NHL.com</a></p>`;
+}
+function hockeyHtml() {
+  return `<div id="hockey">${section('Utah Mammoth', newsHtml())}${section('NHL Standings', standingsHtml())}</div>`;
+}
+/* ===== end Home extras ===== */
+
 function todayHtml() {
   let w = null; try { w = LiftLog.today(); } catch {}
   const n = nutToday();
@@ -2789,8 +3137,10 @@ function todayHtml() {
 }
 async function viewHome() {
   let h = head('Home', `<span class="hbtns"><button data-act="account" aria-label="Account">${avatar()}</button></span>`);
+  h += votdHtml();
   h += section('Today', todayHtml());
   h += relHtml();
+  h += hockeyHtml();
   return h;
 }
 async function viewMusic() {
@@ -3492,6 +3842,8 @@ function afterRender() {
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
   const ad = $('#artist-rel'); if (ad && !ad.dataset.done) loadDisc(ad);
   if ($('#rel') && !rel) loadReleases();
+  if ($('#votd')) loadVotd();
+  if ($('#hockey')) loadHockey();
 }
 function afterRenderLite() { highlightRows(); refreshSaveButtons();
 }
@@ -4085,6 +4437,8 @@ function djOnTrack(prev) {
 }
 function djTick() {
   if (!dj.on || dj.talking || !ps || !ps.playing || !ps.duration) return;
+  // After the app has been asleep, the last known song may be long gone: check with Spotify before doing anything.
+  if (Date.now() - ps.ts > 12000) { if (Date.now() - (dj.freshAsk || 0) > 3000) { dj.freshAsk = Date.now(); poll(); } return; }
   const i = dj.idx.get(ps.uri); if (i == null) return;
   const left = ps.duration - curProgress();
   if (left > 1200) return;
@@ -4094,6 +4448,15 @@ function djTick() {
 }
 async function djBreak(i, next) {
   dj.talking = true; renderDJ();
+  // Confirm the song really is ending (or the next one only just began) before stopping it to talk.
+  try {
+    const f = fromApi(await api('/me/player?additional_types=episode'));
+    const cur = dj.list[i];
+    const ending = f && f.uri === cur.uri && f.duration - f.progress < 6000;
+    const justNext = f && next && f.uri === next.uri && f.progress < 5000;
+    if (!ending && !justNext) { dj.talking = false; if (f) setState(f); renderDJ(); return; }
+  } catch {}
+  if (!dj.on) { dj.talking = false; renderDJ(); return; }
   try { await api('/me/player/pause', { method: 'PUT' }); } catch {}
   if (ps) { ps.playing = false; renderPlayer(); }
   await speak(next ? lineNext(dj.list[i], next) : lineOutro());
@@ -4275,7 +4638,7 @@ const nCheckinDue = () => { const n = nNextCheckin(); return !!n && n <= nDate()
 function nCheckin(apply) {
   const p = nProfile(), tg = nTargets(), today = nDate();
   const days = Array.from({ length: 14 }, (_, i) => nAdd(today, -(i + 1)));
-  const isTracked = d => { const t = nTotals(d); return t.n > 0 && t.kcal >= .5 * tg.kcal; };
+  const isTracked = d => { const t = nTotals(d), dt = nDayTargets(d) || tg; return t.n > 0 && t.kcal >= .5 * dt.kcal; };
   const tracked = days.filter(isTracked), trackedWk = days.slice(0, 7).filter(isTracked).length;
   const win = tracked.length >= 10 ? 14 : 7, start = nAdd(today, -win);
   const series = nTrend(), wins = nWeights().filter(x => x.d > start && x.d <= today);
@@ -4310,6 +4673,48 @@ function nCheckin(apply) {
   }
   return rep;
 }
+
+/* ---------- weekly planner (like Carbon's daily planner) ----------
+   The week's budget is your daily target × 7, with the week starting on your check-in day. A day you
+   change, lock or match keeps its numbers; the other days from today on share what's left of the week
+   evenly, so a bigger Saturday means slightly smaller weekdays. Past days you didn't touch keep your
+   plain daily target. Hold protein keeps protein the same every day and moves carbs and fat instead.
+   Match sets a day to what you actually ate, so the rest of the week absorbs the difference. */
+const nK = m => Math.round((+m.p || 0) * 4 + (+m.c || 0) * 4 + (+m.f || 0) * 9);
+function nWeekStart(d = nDate()) { const p = nProfile(), cd = p && p.checkDay != null ? +p.checkDay : 1; let s = d; for (let i = 0; i < 7 && nParse(s).getDay() !== cd; i++) s = nAdd(s, -1); return s; }
+const nPlanDoc = ws => { const v = nd.get('nplan/' + ws) || {}; return { pins: v.pins || {}, hold: v.hold !== false }; };
+const nPlanSave = (ws, pl) => nd.set('nplan/' + ws, Object.keys(pl.pins).length || !pl.hold ? pl : null);
+function nSplit(kcal, ref, hold) {   // macros for a calorie number, keeping ref's carb:fat mix (and its protein when holding)
+  if (hold) { const den = ref.c * 4 + ref.f * 9, k = Math.max(0, kcal - ref.p * 4) / (den || 1); return { p: ref.p, c: Math.round(ref.c * k), f: Math.round(ref.f * k) }; }
+  const k = kcal / (nK(ref) || 1); return { p: Math.round(ref.p * k), c: Math.round(ref.c * k), f: Math.round(ref.f * k) };
+}
+function nPlanWeek(ws, today = nDate()) {
+  const tg = nTargets(); if (!tg) return null;
+  const pl = nPlanDoc(ws), pr = nProfile(), floor = pr ? nFloor(pr) : 1200;
+  const base = { kcal: Math.round(tg.kcal), p: tg.p, c: tg.c, f: tg.f };
+  const days = Array.from({ length: 7 }, (_, i) => { const d = nAdd(ws, i); return { d, past: d < today, today: d === today, pin: pl.pins[d] || null }; });
+  let fixed = 0; const flex = [];
+  for (const x of days) {
+    if (x.pin) { Object.assign(x, { kcal: Math.round(x.pin.kcal != null ? x.pin.kcal : nK(x.pin)), p: x.pin.p, c: x.pin.c, f: x.pin.f }); fixed += x.kcal; }
+    else if (x.past) { Object.assign(x, base); fixed += base.kcal; }
+    else flex.push(x);
+  }
+  const budget = base.kcal * 7;
+  let share = flex.length ? (budget - fixed) / flex.length : 0, clamped = false;
+  if (flex.length && share < floor) { share = floor; clamped = true; }
+  // whole calories that add up exactly: the first few flexible days take the leftover ones
+  const whole = Math.floor(share), spare = clamped ? 0 : Math.round(budget - fixed - whole * flex.length);
+  flex.forEach((x, i) => { const k = whole + (i < spare ? 1 : 0); Object.assign(x, nSplit(k, base, pl.hold), { kcal: k, auto: true }); });
+  return { ws, days, base, budget, floor, clamped, hold: pl.hold, planned: days.reduce((a, x) => a + x.kcal, 0) };
+}
+function nDayTargets(d = nDate()) {
+  const tg = nTargets(); if (!tg) return null;
+  const w = nPlanWeek(nWeekStart(d)), x = w && w.days.find(y => y.d === d);
+  return x ? Object.assign({}, tg, { kcal: x.kcal, p: x.p, c: x.c, f: x.f }) : tg;
+}
+const nMismatch = x => { if (x.d > nDate()) return false; const t = nTotals(x.d); return t.n > 0 && (Math.abs(t.kcal - x.kcal) >= 10 || Math.abs(t.p - x.p) >= 3 || Math.abs(t.c - x.c) >= 3 || Math.abs(t.f - x.f) >= 3); };
+function nPin(ws, d, m) { const pl = nPlanDoc(ws); if (m) pl.pins[d] = m; else delete pl.pins[d]; nPlanSave(ws, pl); }
+const nMatchPin = d => { const t = nTotals(d); return { kcal: Math.round(t.kcal), p: Math.round(t.p), c: Math.round(t.c), f: Math.round(t.f), how: 'match' }; };
 
 /* ---------- foods ---------- */
 const nKey = () => store.get('fdc') || '';
@@ -4480,7 +4885,7 @@ function nSummary(t, tg, compact) {
 const nRowMac = e => `P ${Math.round(e.p)} · C ${Math.round(e.c)} · F ${Math.round(e.f)}`;
 const nQtyText = e => { if (e.qty == null) return ''; const q = +(+e.qty).toFixed(2); if (/^(g|oz)$/.test(e.unit)) return `${q} ${e.unit}`; if (e.unit === 'quick add') return ''; return /^\d/.test(e.unit) ? (q === 1 ? e.unit : `${q} × ${e.unit}`) : `${q} ${e.unit}`; };
 function nDiaryHtml() {
-  const p = nProfile(), tg = nTargets(), d = nut.day, today = nDate();
+  const p = nProfile(), d = nut.day, tg = nDayTargets(d), today = nDate();
   const label = d === today ? 'Today' : d === nAdd(today, -1) ? 'Yesterday' : d === nAdd(today, 1) ? 'Tomorrow' : nFmt(d);
   let h = `<div class="nu-date"><button class="nu-dn" data-act="nu-day" data-d="-1" aria-label="Previous day">${ic('chevL')}</button><button class="nu-dt" data-act="nu-day" data-d="0"><b>${esc(label)}</b>${label !== nFmt(d) ? `<small>${esc(nFmt(d, { month: 'short', day: 'numeric' }))}</small>` : ''}</button><button class="nu-dn" data-act="nu-day" data-d="1" aria-label="Next day">${ic('chevR')}</button></div>`;
   if (!p || !tg) h += `<section class="nu-card nu-setup"><h3>Set your targets</h3><p>Answer a few questions and White Horse sets your calories, protein, carbs and fat. Check in once a week and it adjusts them from what you eat and how your weight moves, like Carbon.</p><button class="pill pri" data-act="nu-setup">Get Started</button></section>`;
@@ -4529,6 +4934,86 @@ function nCoachHtml() {
   if (hist.length) h += `<section class="nu-card"><div class="nu-ch"><h3>Check-in History</h3></div>${hist.map(r => `<div class="nu-hi"><b>${esc(nFmt(r.d, { month: 'short', day: 'numeric' }))} · ${r.decision === 'adjust' ? `${nNum(r.prev.kcal)} → ${nNum(r.next.kcal)} kcal` : 'Held steady'}</b><p>${esc(r.why)}</p></div>`).join('')}</section>`;
   return h;
 }
+const NLOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></g></svg>';
+const NUNLOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 7.7-1.6"/></g></svg>';
+function nPlanState() {
+  const today = nDate();
+  if (!nut.pws) nut.pws = nWeekStart(today);
+  const w = nPlanWeek(nut.pws);
+  if (w && !w.days.some(x => x.d === nut.psel)) nut.psel = w.days.some(x => x.d === today) ? today : w.days[0].d;
+  return w;
+}
+function nPlanWeekHtml(w) {
+  const sel = nut.psel, H = 128, max = Math.max(...w.days.map(x => x.kcal), 1);
+  const a = w.days[0].d, b = w.days[6].d, sameM = nParse(a).getMonth() === nParse(b).getMonth();
+  const range = `${nFmt(a, { month: 'short', day: 'numeric' })} – ${nFmt(b, sameM ? { day: 'numeric' } : { month: 'short', day: 'numeric' })}`;
+  const cols = w.days.map(x => {
+    const h = Math.max(24, H * x.kcal / max), segs = [['f', x.f * 9, x.f, 'fat'], ['c', x.c * 4, x.c, 'carbs'], ['p', x.p * 4, x.p, 'protein']], tot = segs.reduce((s, y) => s + y[1], 0) || 1;
+    const mis = nMismatch(x);
+    return `<button class="np-day${x.past ? ' past' : ''}${x.d === sel ? ' sel' : ''}${x.today ? ' today' : ''}" data-act="nu-pday" data-d="${x.d}" aria-pressed="${x.d === sel}" aria-label="${esc(nFmt(x.d, { weekday: 'long', month: 'short', day: 'numeric' }))}: ${nNum(x.kcal)} kcal, protein ${x.p} g, carbs ${x.c} g, fat ${x.f} g${x.pin ? ', locked' : ''}${mis ? ', not matching what you tracked' : ''}">
+      <span class="np-dn">${WEEKDAYS[nParse(x.d).getDay()]} ${nParse(x.d).getDate()}</span><b class="np-kc num">${nNum(x.kcal)}</b>
+      <span class="np-bar" style="height:${H}px"><span class="np-stack" style="height:${h.toFixed(1)}px">${segs.map(([k, kc, g]) => `<i class="${k}" style="flex:${kc}">${kc / tot * h >= 17 ? g : ''}</i>`).join('')}</span></span>
+      <span class="np-ic">${mis ? `<span class="x">${ic('close')}</span>` : ''}${x.pin || x.past ? NLOCK : ''}</span></button>`;
+  }).join('');
+  let sum = `Week: <b class="num">${nNum(w.planned)}</b> of <span class="num">${nNum(w.budget)}</span> kcal planned · <span class="num">${nNum(w.planned / 7)}</span> a day on average`;
+  if (w.clamped) sum += `<br><span class="np-warn">Your set days use more than this week’s budget, so the other days stay at your floor of ${nNum(w.floor)} kcal.</span>`;
+  else if (!w.days.some(x => x.auto) && Math.abs(w.planned - w.budget) >= 10) sum += `<br><span class="np-warn">Every day is set, so nothing balances the week: ${nNum(Math.abs(w.planned - w.budget))} kcal ${w.planned > w.budget ? 'over' : 'under'} budget.</span>`;
+  return `<div class="np-wh"><button class="nu-dn" data-act="nu-pweek" data-d="-7" aria-label="Previous week">${ic('chevL')}</button><b>${esc(range)}</b><button class="nu-dn" data-act="nu-pweek" data-d="7" aria-label="Next week">${ic('chevR')}</button></div>
+    <div class="np-leg" aria-hidden="true"><span class="p">Protein</span><span class="c">Carbs</span><span class="f">Fat</span></div>
+    <div class="np-days">${cols}</div><p class="np-sum">${sum}</p>`;
+}
+function nPlanRanges(w, x) {
+  const b = w.base;
+  return {
+    kcal: [Math.min(Math.round(b.kcal * .4 / 50) * 50, x.kcal), Math.max(Math.round(b.kcal * 1.8 / 50) * 50, x.kcal), 10],
+    p: [0, Math.max(Math.round(b.p * 2), x.p + 20), 1], c: [0, Math.max(Math.round(b.c * 2.5), x.c + 40, 100), 1], f: [0, Math.max(Math.round(b.f * 2.5), x.f + 20, 60), 1],
+  };
+}
+function nPlanPanelHtml(w) {
+  const x = w.days.find(y => y.d === nut.psel), today = nDate(), t = nTotals(x.d), mis = nMismatch(x);
+  const name = x.today ? 'Today' : x.d === nAdd(today, 1) ? 'Tomorrow' : x.d === nAdd(today, -1) ? 'Yesterday' : nFmt(x.d, { weekday: 'long' });
+  const misDays = w.days.filter(nMismatch), R = nPlanRanges(w, x);
+  let h = `<h3>${esc(name)} <small>${esc(nFmt(x.d, { month: 'short', day: 'numeric' }))}</small></h3>`;
+  if (mis) h += `<p class="np-note">This day’s targets don’t match what you tracked. Tap Match to set them to what you ate, and the rest of the week adjusts.</p>`;
+  else if (x.past && !x.pin) h += `<p class="np-note">Past days keep your daily target unless you match them to what you tracked.</p>`;
+  if (misDays.length && !(misDays.length === 1 && mis)) h += `<div class="np-banner"><span class="x">${ic('close')}</span><span>${misDays.length} day${misDays.length === 1 ? '' : 's'} not matching tracked</span><button class="pill" data-act="nu-pmatchall">${ic('check')}Match All</button></div>`;
+  if (t.n) h += `<div class="np-tr"><div><b class="num">${nNum(t.kcal)} kcal tracked</b><span class="np-chips"><span class="p">P ${Math.round(t.p)}</span><span class="c">C ${Math.round(t.c)}</span><span class="f">F ${Math.round(t.f)}</span></span></div>${mis ? `<button class="pill" data-act="nu-pmatch">${ic('check')}Match</button>` : `<span class="np-ok">${ic('check')}Matches</span>`}</div>`;
+  h += `<button class="np-lock${x.pin ? ' on' : ''}" data-act="nu-plock" aria-pressed="${!!x.pin}">${x.pin ? NLOCK : NUNLOCK}<span><b>${x.pin ? 'Locked' : 'Lock day'}</b><small>${x.pin ? 'Keeps its targets. Tap to let it share the week again.' : 'Keeps its targets when other days change'}</small></span></button>`;
+  const pc = (k, v) => Math.max(0, Math.min(100, (v - R[k][0]) / ((R[k][1] - R[k][0]) || 1) * 100)).toFixed(1) + '%';
+  const sl = (k, lbl, v, dis) => `<div class="np-sl ${k}"><label for="np-${k}">${lbl}</label><div class="np-row"><input type="range" id="np-${k}" min="${R[k][0]}" max="${R[k][1]}" step="${R[k][2]}" value="${v}" style="--p:${pc(k, v)}"${dis ? ' disabled' : ''} aria-label="${lbl}"><input class="np-num num" id="np-${k}n" type="number" inputmode="numeric" min="0" value="${v}"${dis ? ' disabled' : ''} aria-label="${lbl}${k === 'kcal' ? '' : ' grams'}"></div></div>`;
+  h += sl('kcal', 'Calories', x.kcal, false);
+  h += `<div class="np-hold"><span><b>Hold protein</b><small>Keep protein the same every day (recommended)</small></span><button class="np-sw${w.hold ? ' on' : ''}" role="switch" aria-checked="${w.hold}" data-act="nu-phold" aria-label="Hold protein"><i></i></button></div>`;
+  h += sl('p', 'Protein', x.p, w.hold) + sl('c', 'Carbs', x.c, false) + sl('f', 'Fat', x.f, false);
+  if (x.pin) h += `<button class="lnk np-reset" data-act="nu-preset">Reset day to weekly defaults</button>`;
+  return h;
+}
+function nPlanHtml() {
+  const w = nPlanState();
+  if (!w) return `<section class="nu-card nu-setup"><h3>Plan your week</h3><p>Set your targets first, then spread your week’s calories the way you like: more on training or weekend days, less on others.</p><button class="pill pri" data-act="nu-setup">Get Started</button></section>`;
+  return `<section class="nu-card np-wk" id="np-wk">${nPlanWeekHtml(w)}</section><section class="nu-card np-panel" id="np-panel">${nPlanPanelHtml(w)}</section>`;
+}
+function nPlanPaint(src) {   // live update while a slider moves: redraw the bars, sync the other inputs, keep the one being dragged
+  const w = nPlanState(); if (!w) return;
+  const wk = $('#np-wk'); if (wk) wk.innerHTML = nPlanWeekHtml(w);
+  const x = w.days.find(y => y.d === nut.psel);
+  for (const k of ['kcal', 'p', 'c', 'f']) for (const id of ['np-' + k, 'np-' + k + 'n']) {
+    const el = $('#' + id); if (!el) continue;
+    if (id !== src) el.value = x[k];
+    if (el.type === 'range') { const lo = +el.min, hi = +el.max; el.style.setProperty('--p', Math.max(0, Math.min(100, (+el.value - lo) / ((hi - lo) || 1) * 100)).toFixed(1) + '%'); }
+  }
+  const lk = $('#np-panel .np-lock'); if (lk && x.pin && !lk.classList.contains('on')) { lk.classList.add('on'); lk.setAttribute('aria-pressed', 'true'); lk.innerHTML = `${NLOCK}<span><b>Locked</b><small>Keeps its targets. Tap to let it share the week again.</small></span>`; }
+}
+function nPlanEdit(field, v, src) {
+  if (!isFinite(v)) return;
+  const w = nPlanState(); if (!w) return;
+  const x = w.days.find(y => y.d === nut.psel);
+  if (!nut.pdrag || nut.pdrag.d !== x.d || nut.pdrag.f2 !== field) nut.pdrag = { d: x.d, f2: field, kcal: x.kcal, p: x.p, c: x.c, f: x.f };
+  const s = nut.pdrag; let m;
+  if (field === 'kcal') { const K = Math.max(0, Math.round(v)); m = nSplit(K, s.c * 4 + s.f * 9 > 0 ? s : Object.assign({}, w.base, { p: s.p }), w.hold); m.kcal = K; }
+  else { m = { p: x.p, c: x.c, f: x.f }; m[field] = Math.max(0, Math.round(v)); m.kcal = nK(m); }
+  nPin(w.ws, x.d, Object.assign(m, { how: 'set' }));
+  nPlanPaint(src);
+}
 function nFoodRow(f, act, extra) {
   const u = nUnits(f)[0], per = u.g === 1 ? 100 : 1, m = nMac(f, per, u);
   return `<button class="nu-row" data-act="${act}" ${extra}><span class="nu-rt"><b>${f.fav ? '<span class="nu-star">★</span> ' : ''}${esc(f.name)}</b><small>${esc([f.brand, per === 100 ? '100 g' : u.label].filter(Boolean).join(' · '))}</small></span><span class="nu-rk"><b class="num">${nNum(m.kcal)}</b><small class="num">${nRowMac(m)}</small></span></button>`;
@@ -4540,8 +5025,8 @@ function nFoodsHtml() {
   <div id="nu-fl">${list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">Foods you log, create or save as recipes show up here.</p>`}</div>`;
 }
 function nBody() {
-  const tabs = [['diary', 'Diary'], ['coach', 'Coach'], ['foods', 'Foods']];
-  return `<nav class="nu-nav" aria-label="Nutrition">${tabs.map(([k, l]) => `<button class="${nut.view === k ? 'on' : ''}" data-act="nu-view" data-v="${k}">${l}</button>`).join('')}</nav><div class="nu-v">${nut.view === 'coach' ? nCoachHtml() : nut.view === 'foods' ? nFoodsHtml() : nDiaryHtml()}</div>`;
+  const tabs = [['diary', 'Diary'], ['plan', 'Plan'], ['coach', 'Coach'], ['foods', 'Foods']];
+  return `<nav class="nu-nav" aria-label="Nutrition">${tabs.map(([k, l]) => `<button class="${nut.view === k ? 'on' : ''}" data-act="nu-view" data-v="${k}">${l}</button>`).join('')}</nav><div class="nu-v">${nut.view === 'coach' ? nCoachHtml() : nut.view === 'plan' ? nPlanHtml() : nut.view === 'foods' ? nFoodsHtml() : nDiaryHtml()}</div>`;
 }
 function viewNutrition() {
   return head('Nutrition', `<span class="hbtns"><button class="hbtn" data-act="nu-settings" aria-label="Nutrition settings">${ic('sliders')}</button></span>`) + `<div id="nu-root">${nBody()}</div>`;
@@ -4941,7 +5426,14 @@ async function nLookup(code) {
 
 /* ---------- actions ---------- */
 const NUT_ACTS = {
-  'nu-view'(b) { nut.view = b.dataset.v; nRender(); window.scrollTo(0, 0); },
+  'nu-pday'(b) { nut.psel = b.dataset.d; nut.pdrag = null; nRender(); },
+  'nu-pweek'(b) { nut.pws = nAdd(nut.pws || nWeekStart(), +b.dataset.d); nut.psel = null; nut.pdrag = null; nRender(); },
+  'nu-pmatch'() { const w = nPlanState(); if (!w) return; nPin(w.ws, nut.psel, nMatchPin(nut.psel)); nRender(); toast('Matched to what you tracked. The rest of the week adjusted.'); },
+  'nu-pmatchall'() { const w = nPlanState(); if (!w) return; const ds = w.days.filter(nMismatch).map(x => x.d); ds.forEach(d => nPin(w.ws, d, nMatchPin(d))); nRender(); toast(`Matched ${ds.length} day${ds.length === 1 ? '' : 's'}. The rest of the week adjusted.`); },
+  'nu-plock'() { const w = nPlanState(); if (!w) return; const x = w.days.find(y => y.d === nut.psel); nPin(w.ws, x.d, x.pin ? null : { kcal: x.kcal, p: x.p, c: x.c, f: x.f, how: 'lock' }); nut.pdrag = null; nRender(); },
+  'nu-preset'() { const w = nPlanState(); if (!w) return; nPin(w.ws, nut.psel, null); nut.pdrag = null; nRender(); },
+  'nu-phold'() { const w = nPlanState(); if (!w) return; const pl = nPlanDoc(w.ws); pl.hold = !pl.hold; nPlanSave(w.ws, pl); nRender(); },
+  'nu-view'(b) { nut.view = b.dataset.v; if (nut.view === 'plan') { nut.pws = nWeekStart(); nut.psel = nDate(); nut.pdrag = null; } nRender(); window.scrollTo(0, 0); },
   'nu-day'(b) { const d = +b.dataset.d; nut.day = d === 0 ? nDate() : nAdd(nut.day, d); nRender(); },
   'nu-setup'() { nut.setup = null; nSetupSheet(); },
   'nu-set'(b) { nReadSetup(); const s = nut.setup, k = b.dataset.k; let v = b.dataset.v; if (['act', 'rate', 'checkDay'].includes(k)) v = +v; s[k] = v; if (k === 'goal') s.rate = GOALS[v][1][Math.min(1, GOALS[v][1].length - 1)]; const sc = $('#sheet-body') && $('#sheet-body').scrollTop; nSetupSheet(); if (sc != null) $('#sheet-body').scrollTop = sc; },
@@ -5016,12 +5508,19 @@ const NUT_ACTS = {
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !t.id) return;
   if (t.id === 'nt-text') { nut.typed = Object.assign(nut.typed || {}, { text: t.value }); return; }
+  if (/^np-(kcal|p|c|f)$/.test(t.id)) { nPlanEdit(t.id.slice(3), +t.value, t.id); return; }
   if (t.id === 'nf-q') { nut.q = t.value.trim(); nut.results = null; nut.searching = false; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); clearTimeout(nut.qt); if (nKey() && nut.q.length >= 3) { const q = nut.q; nut.qt = setTimeout(() => { if (nut.q === q && !nut.results) nDbSearch(q, true); }, 700); } }
   else if (t.id === 'ns-qty') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); }
   else if (t.id === 'nu-fq') { nut.fq = t.value; const l = $('#nu-fl'); if (l) { const list = nSearchLocal(t.value); l.innerHTML = list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">No foods match.</p>`; } }
   else if (/^su-/.test(t.id)) { nReadSetup(); const p = $('#su-prev'); if (p) p.innerHTML = nSetupPreview(); }
 });
-document.addEventListener('change', e => { if (e.target && e.target.id === 'ns-unit') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); } });
+document.addEventListener('change', e => {
+  const t = e.target; if (!t || !t.id) return;
+  if (t.id === 'ns-unit') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); return; }
+  // typed numbers commit when you're done typing; a slider redraws the whole panel once you let go
+  const m = t.id.match(/^np-(kcal|p|c|f)(n?)$/);
+  if (m) { if (m[2]) { if (t.value !== '' && +t.value >= 0) nPlanEdit(m[1], +t.value, t.id); } nut.pdrag = null; nRender(); }
+});
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const p = document.getElementById('nu-page'); if (p && !p.hidden) { nClosePage(); return; } }
   if (e.key !== 'Enter' || !e.target) return;
@@ -5030,7 +5529,7 @@ document.addEventListener('keydown', e => {
   else if (e.target.id === 'nw') { e.preventDefault(); NUT_ACTS['nu-wsave'](); }
 });
 /* what Home and Search need from Nutrition */
-function nutToday() { const tg = nTargets(); return { tg, t: nTotals(nDate()), due: nCheckinDue(), set: !!(nProfile() && tg) }; }
+function nutToday() { const tg = nDayTargets(nDate()); return { tg, t: nTotals(nDate()), due: nCheckinDue(), set: !!(nProfile() && tg) }; }
 /* ===== end Nutrition ===== */
 
 const acts = {
@@ -5048,6 +5547,10 @@ const acts = {
   },
   'dj-stop'() { djStop(); },
   'dj-settings'() { djSettings(); },
+  'votd-ver'() { votdVerSheet(); },
+  'votd-set'(b) { store.set('votdv', b.dataset.v); closeSheet(); const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
+  'votd-retry'() { votdErr = false; const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
+  'hk-retry'() { if (hockey) hockey.stErr = false; const box = $('#hockey'); if (box) box.outerHTML = hockeyHtml(); loadHockey(true); },
   'dj-preview'() { speak(`${greet()} This is your White Horse DJ. ${when()} we ride heavy.`); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); dj.nextBreak = djEvery(); },
   toggle() {
