@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-4">
+<meta name="ph-version" content="2026.12.22-5">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1169,6 +1169,32 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .nu-cam video{width:100%;height:100%;object-fit:cover;display:block}
 .nu-aim{position:absolute;left:12%;right:12%;top:34%;bottom:34%;border:2px solid rgba(255,255,255,.85);border-radius:12px;box-shadow:0 0 0 999px rgba(0,0,0,.28)}
 /* Home: today */
+.hm{display:flex;flex-direction:column;gap:12px;margin:0 0 12px;padding:16px;border-radius:20px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair)}
+#hm-ready{margin-bottom:26px}
+.hm-h{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:28px}
+.hm-h h2{margin:0}
+.hm-x{width:44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center;color:var(--ink2)}
+.hm-x .i{width:20px;height:20px}
+.hm-p{margin:0;font-size:14px;line-height:1.4;color:var(--ink2)}
+.hm-b{display:flex;gap:10px}
+.hm-b .pill{height:44px;font-size:15px}
+.hm-b .pill.pri{background:var(--accent-bg);color:var(--on-accent)}
+.hm-ev{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:max-content 1fr;column-gap:14px;row-gap:10px}
+.hm-ev li{display:contents}
+.hm-t{font-size:15px;line-height:1.35;color:var(--ink2);font-variant-numeric:tabular-nums;text-align:right}
+.hm-n{font-size:16px;line-height:1.27;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
+.hm-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.hm-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hm-k{font-size:12px;color:var(--ink2);white-space:nowrap}
+.hm-v{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.hm-v small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink2);margin-left:2px}
+.hm-s{font-size:12px;color:var(--ink2);white-space:nowrap}
+.hm-s:empty{display:none}
+.hm-b .pill:not(.pri){box-shadow:inset 0 0 0 1px var(--sep)}
+.hm-s .lnk{font-size:12px;padding:12px 10px;margin:-12px -10px}
+.hm-m.w .hm-v,.hm-m.w .hm-s{color:var(--ry)}
+button.tpill{border:0}
+@media(min-width:700px){.hm{max-width:none}}
 .today{display:grid;grid-template-columns:1fr;gap:12px;margin:0 0 26px}
 @media(min-width:700px){.today{grid-template-columns:1fr 1fr}}
 .tcard{display:flex;flex-direction:column;gap:8px;padding:16px;border-radius:20px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);text-align:left;transition:transform 300ms var(--spring)}
@@ -2738,7 +2764,7 @@ function sleepFromLists(t,now=Date.now()){
   return best?Math.round(best.ms/3600e3*10)/10:null;
 }
 function parseHealth(t){
-  t=String(t||'').replace(/[\u00a0\u202f\u2009\u200a]/g,' ');
+  t=String(t||'').split(/cal\s*=/i)[0].replace(/[\u00a0\u202f\u2009\u200a]/g,' ');
   const num=re=>{const m=t.match(re);return m?parseFloat(m[1].replace(',','.')):null};
   const o={hrv:num(/hrv[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i),rhr:num(/(?:rhr|resting)[^0-9]{0,20}([0-9]+(?:[.,][0-9]+)?)/i),sleep:null};
   let sl=null;try{sl=sleepFromLists(t)}catch(e){}
@@ -3181,13 +3207,13 @@ const onClick=e=>{
     case 'rate': {const sh=S.sheet;if(!sh) break;sh.q=sh.q||{};const k=b.dataset.k,v=+b.dataset.v;sh.q[k]=sh.q[k]===v?0:v;qa(`[data-act="rate"][data-k="${k}"]`).forEach(x=>{const on=+x.dataset.v===sh.q[k];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});break;}
     case 'pastehealth': {
       const put=o=>{let n=0;[['ck-hrv','hrv'],['ck-rhr','rhr'],['ck-sleep','sleep']].forEach(([id,k])=>{const el=byId(id);if(el&&o[k]!=null&&isFinite(o[k])){el.value=o[k];n++}});const p=$('.sheet .info');if(p) p.firstChild.textContent=n?`Pasted ${n} of 3 from Health. Check them, then Save.`:'Nothing from Health on the clipboard yet. Run Get from Health first, or type the numbers. ';};
-      try{navigator.clipboard.readText().then(t=>put(parseHealth(t)),()=>put({}))}catch(e){put({})}
+      try{navigator.clipboard.readText().then(t=>{put(parseHealth(t));try{calTake(t)}catch(e){}},()=>put({}))}catch(e){put({})}
       break;}
     case 'savecheckin': {
       const val=(id,lo,hi)=>{const n=parseFloat(((byId(id)||{}).value||'').replace(',','.'));return isFinite(n)&&n>=lo&&n<=hi?n:null};
       const doc={hrv:val('ck-hrv',5,300),rhr:val('ck-rhr',25,150),sleep:val('ck-sleep',0,16),q:Object.fromEntries(Object.entries((S.sheet&&S.sheet.q)||{}).filter(([,v])=>v>=1&&v<=5)),at:new Date().toISOString()};
       if(doc.hrv==null&&doc.rhr==null&&doc.sleep==null&&!Object.keys(doc.q).length){toast('Add at least one number or rating');break}
-      writeDoc('readiness/'+localDate(),doc);S.sheet=null;render();window.scrollTo(0,0);
+      writeDoc('readiness/'+localDate(),doc);S.sheet=null;render();if(R) window.scrollTo(0,0);homeTiles();
       const rd=readiness(localDate());toast(rd?LEVEL[rd.level][0]:'Saved');break;}
     case 'restorepick': {let inp=byId('restore-file');if(!inp){inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.id='restore-file';inp.hidden=true;L.appendChild(inp)}inp.value='';inp.click();break;}
     case 'dorestore': if(S.sheet&&S.sheet.docs) doRestore(S.sheet.docs);break;
@@ -3264,7 +3290,17 @@ function restorePick(){ensureLayer();let inp=byId('restore-file');if(!inp){inp=d
 function leave(){R=null;if(S.sheet){S.sheet=null;renderSheet()}}
 function openSettings(){S.sheet={type:'settings'};renderSheet()}
 function busy(){const a=activeEl();return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!S.sheet}
-return {mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
+/* Home's Ready to Train tile */
+function readyNow(){ensureData();const rd=readiness(localDate());return rd?Object.assign({},rd,{title:LEVEL[rd.level][0],advice:LEVEL[rd.level][1]}):null}
+function saveHealth(o){
+  ensureData();const cur=S.ready[localDate()]||{},ok=(v,lo,hi)=>v!=null&&isFinite(v)&&v>=lo&&v<=hi;
+  const doc=Object.assign({},cur,{q:cur.q||{}});let n=0;
+  [['hrv',5,300],['rhr',25,150],['sleep',.1,16]].forEach(([k,lo,hi])=>{if(ok(o[k],lo,hi)){doc[k]=o[k];n++}else if(doc[k]===undefined) doc[k]=null});
+  if(!n) return 0;
+  doc.at=new Date().toISOString();writeDoc('readiness/'+localDate(),doc);render();return n;
+}
+function openCheckin(){ensureData();ensureLayer();const cur=S.ready[localDate()]||{};S.sheet={type:'checkin',v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:Object.assign({},cur.q||{})};renderSheet()}
+return {readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
 })();
 /* ===== end Lift Log ===== */
 
@@ -3457,6 +3493,8 @@ const I = {
   moon: S('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
   cal: S('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>'),
   palette: S('<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.6-.7 1.6-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h2c2.3 0 4.1-1.9 4.1-4.2 0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.7" cy="11.2" r="1.2"/><circle cx="10.4" cy="7.4" r="1.2"/><circle cx="14.8" cy="7.6" r="1.2"/>'),
+  pulse: S('<path d="M3 12.5h3.8L9.5 6l4.7 12.5 2.6-6H21"/>'),
+  paste: S('<rect x="5" y="5" width="14" height="15.5" rx="2.5"/><path d="M9 5.5V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6v.9z"/>'),
   book: S('<path d="M12 6.6C10.3 5.3 7.9 4.6 4.5 4.6v13.2c3.4 0 5.8.7 7.5 2 1.7-1.3 4.1-2 7.5-2V4.6c-3.4 0-5.8.7-7.5 2z"/><path d="M12 6.6v13.2"/>'),
 };
 const ic = n => '<svg class="i" viewBox="0 0 24 24" aria-hidden="true" focusable="false">' + (I[n] || '') + '</svg>';
@@ -3829,6 +3867,7 @@ async function loadReleases() {
 }
 
 /* ===== Home extras: Verse of the Day and hockey ===== */
+const VOTD_ON = false;   // turned off Dec 22, 2026; set to true to bring it back
 
 /* ---------- Verse of the Day ----------
    Bible Gateway's verse-of-the-day feed (the one it offers other sites to embed, loaded as JSONP) in the
@@ -4050,6 +4089,78 @@ function hockeyHtml() {
 }
 /* ===== end Home extras ===== */
 
+/* ---------- Home: today's schedule and Ready to Train ----------
+   Web apps can't read the iPhone's calendar or Apple Health, so the morning shortcut copies both as text and one tap on
+   Paste fills both tiles. The calendar part of that text is "cal=<titles> at=<start times>", one per line, in the same
+   order. It stays on this phone: it isn't in backups and nothing sends it anywhere. */
+let calD = (() => { try { return JSON.parse(store.get('cal') || 'null'); } catch { return null; } })();
+function calParse(t) {
+  const m = String(t || '').replace(/[\u00a0\u202f\u2009\u200a]/g, ' ').match(/cal\s*=([\s\S]*)at\s*=([\s\S]*)$/i); if (!m) return null;
+  const lines = v => v.replace(/^[ \t]*\r?\n|\s+$/g, '').split(/\r?\n/).map(x => x.trim());
+  let names = lines(m[1]); const raw = lines(m[2]).filter(Boolean), ev = [];
+  if (!raw.length) return { ev };
+  let when = raw.map(x => {
+    const s = LiftLog.healthDates(x, Date.now()); if (s.length === 1) return new Date(s[0]);
+    const d = s.length ? NaN : Date.parse(/^\d{4}-\d{2}-\d{2}$/.test(x) ? x + 'T00:00' : x); return isNaN(d) ? null : new Date(d);
+  });
+  if (when.includes(null)) when = LiftLog.healthDates(m[2], Date.now()).map(x => new Date(x));
+  if (names.length !== when.length) names = names.filter(Boolean);
+  if (names.length !== when.length || !when.length) return { bad: true };
+  when.forEach((d, i) => ev.push({ d: dayKey(d), t: d.getHours() * 60 + d.getMinutes(), n: names[i] || 'Untitled' }));
+  return { ev: ev.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t) };
+}
+/* saves the schedule from pasted text: 'ok', 'none' (no calendar part), 'old' (another day's) or 'bad' */
+function calTake(t) {
+  const c = calParse(t); if (!c) return 'none'; if (c.bad) return 'bad';
+  if (c.ev.length && !c.ev.some(e => e.d >= dayKey())) return 'old';
+  calD = { d: dayKey(), ev: c.ev.slice(0, 200) }; store.set('cal', JSON.stringify(calD)); homeTiles(); return 'ok';
+}
+const scRun = () => 'shortcuts://run-shortcut?name=' + encodeURIComponent(LiftLog.SC_NAME);
+const calTime = m => m === 0 ? 'All day' : new Date(2026, 0, 5, Math.floor(m / 60), m % 60).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+function schedHtml() {
+  const day = dayKey(), ev = calD ? calD.ev.filter(e => e.d === day) : [], fresh = calD && (calD.d === day || ev.length);
+  const label = new Date().toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
+  const body = !calD ? `<p class="hm-p">See today’s events here, from your iPhone’s calendar.</p><div class="hm-b"><button class="pill pri" data-act="cal-setup">Set Up</button><button class="pill" data-act="home-paste">${ic('paste')}Paste</button></div>`
+    : !fresh ? `<p class="hm-p">Not updated yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><a class="pill" href="${scRun()}">Run Shortcut</a></div>`
+    : ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>`
+    : '<p class="hm-p">Nothing on your calendar today.</p>';
+  return `<section class="hm" id="hm-cal" aria-label="Today’s schedule"><div class="hm-h"><h2 class="tc-e">${ic('cal')}${esc(label)}</h2>${fresh ? `<button class="hm-x" data-act="home-paste" aria-label="Paste an update from your shortcut">${ic('paste')}</button>` : ''}</div>${body}</section>`;
+}
+function readyHtml() {
+  let r = null; try { r = LiftLog.readyNow(); } catch {}
+  const sg = n => (n > 0 ? '+' : n < 0 ? '−' : '±') + Math.abs(n), x = r || {};
+  const cell = (k, v, u, sub, warn) => `<div class="hm-m${warn ? ' w' : ''}"><span class="hm-k">${k}</span><span class="hm-v num">${v == null ? '–' : esc(v)}${v != null && u ? `<small>${u}</small>` : ''}</span><span class="hm-s">${sub || ''}</span></div>`;
+  const grid = `<div class="hm-g">${cell('HRV', x.hrv ? Math.round(x.hrv) : null, 'ms', x.hrvPct != null ? sg(x.hrvPct) + '% 7-day' : '', x.hrvState === 'low')
+    }${cell('Resting HR', x.rhr ? Math.round(x.rhr) : null, 'bpm', x.rhrDiff != null ? sg(x.rhrDiff) + ' vs usual' : '', x.rhrDiff >= 5)
+    }${cell('Sleep', x.sleep ? Math.round(x.sleep * 10) / 10 : null, 'h', '', x.sleep > 0 && x.sleep <= 6)
+    }${cell('Feel', x.feel || null, '/5', r && !x.feel ? '<button class="lnk" data-act="home-check">Rate it</button>' : '', x.feel < 2.75)}</div>`;
+  const foot = r ? `<p class="hm-p">${r.flags.length ? esc(r.flags.join('. ')) + '.' : 'Nothing is flagging you today.'}${r.hrvBuild != null ? ` Still learning your normal HRV: ${r.hrvBuild} of 10 mornings.` : ''}</p>`
+    : `<p class="hm-p">No numbers yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><button class="pill" data-act="home-check">Check In</button></div>`;
+  return `<section class="hm" id="hm-ready" aria-label="Ready to train"><div class="hm-h"><h2 class="tc-e">${ic('pulse')}Ready to Train</h2>${r ? `<button class="tpill r-${esc(r.level)}" data-act="home-check" aria-label="${esc(r.title)}. Edit your check-in"><i></i>${esc(r.level === 'green' ? 'Ready' : r.title)}</button>` : ''}</div>${grid}${foot}</section>`;
+}
+function homeTiles() { const c = $('#hm-cal'), r = $('#hm-ready'); if (c) c.outerHTML = schedHtml(); if (r) r.outerHTML = readyHtml(); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) homeTiles(); });   // a new day clears yesterday's
+async function homePaste() {
+  let t = ''; try { t = await navigator.clipboard.readText(); } catch { toast('iPhone didn’t allow the paste. Tap Paste again, then tap the Paste bubble.'); return; }
+  const c = calTake(t); if (c === 'old') { toast('That’s from another day. Run the shortcut, then paste again.'); return; }
+  const n = LiftLog.saveHealth(LiftLog.parseHealth(t)); homeTiles();
+  toast(c === 'bad' ? (n ? 'Readiness updated, but the event names and times don’t line up' : 'The event names and times don’t line up. Check the shortcut’s last Text step.')
+    : c === 'ok' && n ? 'Schedule and readiness updated' : c === 'ok' ? 'Schedule updated' : n ? 'Readiness updated. No calendar in that paste yet.' : 'Nothing from your shortcut to paste. Run it first, then come back.');
+}
+function calSetup() {
+  openSheet(`<div class="sh-h">Calendar on Home</div><div class="lfm-b">
+    <p>A web app can’t read your iPhone’s calendar, but your ${esc(LiftLog.SC_NAME)} shortcut can. Add three steps to the end of it. After that, one Paste each morning fills in your schedule and your readiness.</p>
+    <ol class="steps">
+      <li>Open <b>${esc(LiftLog.SC_NAME)}</b> and scroll to the bottom, below <b>Copy to Clipboard</b>.</li>
+      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> and make it <b>Start Date is today</b>.</li>
+      <li>Add <b>Text</b>. Tap <b>Clipboard</b> above the keyboard, then type <b>&nbsp;cal=</b> and tap <b>Calendar Events</b>, then type <b>&nbsp;at=</b> and tap <b>Calendar Events</b> again. Tap that second one and choose <b>Start Date</b>.</li>
+      <li>Add another <b>Copy to Clipboard</b>. Run it once and allow calendar access.</li>
+      <li>Come back here and tap <b>Paste</b>.</li>
+    </ol>
+    <a class="pill lfm-save" href="shortcuts://open-shortcut?name=${encodeURIComponent(LiftLog.SC_NAME)}">Open the Shortcut</a>
+    <p class="hm-p">If Find turns into “Filter,” tap the word after it and choose Clear Variable. Your events stay on this phone.</p>
+  </div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
 function todayHtml() {
   let w = null; try { w = LiftLog.today(); } catch {}
   const n = nutToday();
@@ -4057,8 +4168,7 @@ function todayHtml() {
   if (w) {
     const rest = !w.lifts;
     const sub = w.done ? `Done · ${w.doneSets} sets logged` : w.active != null ? `In progress · ${w.active} set${w.active === 1 ? '' : 's'} logged` : rest ? 'Nothing planned today' : `${w.lifts} lift${w.lifts === 1 ? '' : 's'} planned`;
-    const pill = w.ready ? `<span class="tpill r-${esc(w.ready.level)}"><i></i>${esc(w.ready.title)}</span>` : (!w.done && !rest ? '<span class="tpill due">Morning check-in</span>' : '');
-    h += `<a class="tcard" href="#workout"><span class="tc-e">${ic('lift')}Workout · Today</span><span class="tc-t">${esc(rest ? 'Rest day' : w.dayName)}</span><span class="tc-s">${esc(sub)}</span>${pill ? `<span class="tc-row">${pill}</span>` : ''}</a>`;
+    h += `<a class="tcard" href="#workout"><span class="tc-e">${ic('lift')}Workout · Today</span><span class="tc-t">${esc(rest ? 'Rest day' : w.dayName)}</span><span class="tc-s">${esc(sub)}</span></a>`;
   }
   h += n.set ? `<a class="tcard" href="#nutrition"><span class="tc-e">${ic('food')}Nutrition · Today</span>${nSummary(n.t, n.tg, true)}${n.due ? '<span class="tc-row"><span class="tpill due">Weekly check-in ready</span></span>' : ''}</a>`
     : `<a class="tcard" href="#nutrition"><span class="tc-e">${ic('food')}Nutrition · Today</span><span class="tc-t">Set your targets</span><span class="tc-s">Calories and macros that adjust every week, like Carbon.</span></a>`;
@@ -4066,7 +4176,8 @@ function todayHtml() {
 }
 async function viewHome() {
   let h = head('Home', `<span class="hbtns"><button data-act="account" aria-label="Account">${avatar()}</button></span>`);
-  h += votdHtml();
+  h += schedHtml() + readyHtml();
+  if (VOTD_ON) h += votdHtml();
   h += section('Today', todayHtml());
   h += relHtml();
   h += hockeyHtml();
@@ -5783,7 +5894,7 @@ function lyImm() {
 }
 ['pointerdown', 'touchmove', 'wheel', 'focusin'].forEach(t => document.addEventListener(t, e => {
   const n = $('#np'); if (!n || !n.classList.contains('ly') || !n.contains(e.target)) return;
-  if (t === 'pointerdown' && n.classList.contains('imm') && !e.target.closest('.np-info,.np-top')) suppressClick = Date.now() + 500;
+  if (t === 'pointerdown' && n.classList.contains('imm') && !e.target.closest('.np-info,.np-top,.ly-src')) suppressClick = Date.now() + 500;
   lyStay();
 }, { passive: true, capture: true }));
 
@@ -7393,6 +7504,9 @@ const acts = {
   },
   'dj-stop'() { djStop(); },
   'dj-settings'() { djSettings(); },
+  'home-paste'() { homePaste(); },
+  'home-check'() { LiftLog.openCheckin(); },
+  'cal-setup'() { calSetup(); },
   'votd-ver'() { votdVerSheet(); },
   'votd-set'(b) { store.set('votdv', b.dataset.v); closeSheet(); const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
   'votd-retry'() { votdErr = false; const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
