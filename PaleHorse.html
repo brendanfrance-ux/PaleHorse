@@ -14,13 +14,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk")}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),G={noto:"Noto+Sans",mont:"Montserrat"}[f];if(f)d.setAttribute("data-font",f);if(G){var l=document.createElement("link");l.rel="stylesheet";l.id="wh-font-"+f;l.href="https://fonts.googleapis.com/css2?family="+G+":wght@400;500;600;700;800&display=swap";document.head.appendChild(l)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.21-3">
+<meta name="ph-version" content="2026.12.21-4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -768,6 +768,28 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 @keyframes spl-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}#splash{animation-delay:.5s}}
 /* ---------- color schemes, equalizer, notes ---------- */
+/* fonts from the avatar menu (iPhone's own San Francisco is the default) */
+html[data-font="noto"]{--font:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif}
+html[data-font="avenir"]{--font:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,sans-serif}
+html[data-font="mont"]{--font:"Montserrat",-apple-system,BlinkMacSystemFont,sans-serif}
+.fnt-list{display:flex;flex-direction:column;gap:10px;padding:2px 14px 4px}
+.fnt{display:flex;align-items:center;gap:12px;width:100%;padding:12px 14px;border-radius:16px;background:var(--bg2);text-align:left;color:var(--ink);box-shadow:inset 0 0 0 1px var(--sep)}
+.fnt.on{box-shadow:inset 0 0 0 2px var(--accent)}
+.fnt-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.fnt-tx b{font-size:19px;font-weight:600;line-height:1.2}
+.fnt-tx span{font-size:14px;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums}
+.fnt-tx small{font-family:var(--font);font-size:12.5px;line-height:1.3;color:var(--ink2)}
+.fnt .ck{flex:none;width:22px;height:22px;color:var(--accent);opacity:0}
+.fnt.on .ck{opacity:1}
+.fnt-ic{display:inline-grid;place-items:center;flex:none;font-size:17px;font-weight:700;letter-spacing:-.02em;color:var(--accent);font-family:var(--font)}
+/* genre tiles: the genre's most popular artist behind its name */
+.tile-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 22%;opacity:0;transition:opacity .4s}
+.tile-img.on{opacity:1}
+.tile.has-img::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(0,0,0,.30) 0%,rgba(0,0,0,.06) 30%,rgba(0,0,0,.28) 55%,rgba(0,0,0,.82) 100%)}
+.tile.has-img::after{display:none}
+.tile>small,.tile-t,.tile-ar{position:relative;z-index:2}
+.tile-t{text-shadow:0 2px 12px rgba(0,0,0,.6)}
+.tile-ar{position:absolute;top:9px;left:12px;right:12px;font-family:var(--font);font-size:11px;font-weight:600;line-height:14px;letter-spacing:.01em;opacity:.9;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.7)}
 /* the workout rest bar floats above everything, but tucks under the app's own sheets while one is open */
 body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .sh-h2{padding:18px 18px 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--ink2)}
@@ -2763,6 +2785,27 @@ function applyTheme() {
 }
 try { darkMQ.addEventListener('change', applyTheme); } catch { try { darkMQ.addListener(applyTheme); } catch {} }
 applyTheme();
+/* Fonts: iPhone's own, plus the three that did best in Wallace et al., ACM TOCHI 2022 (16 fonts, 352 readers):
+   Noto Sans was the best-liked, Avenir Next was near the top for preference, Montserrat was among the fastest to read. */
+const FONTS = {
+  sys: { n: 'iPhone', s: 'San Francisco, the system font', f: '' },
+  noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study', f: '"Noto Sans"', g: 'Noto+Sans' },
+  avenir: { n: 'Avenir Next', s: 'Built into iPhone, and near the top for preference in the same study', f: '"Avenir Next","Avenir"' },
+  mont: { n: 'Montserrat', s: 'One of the fastest to read in the same study', f: 'Montserrat', g: 'Montserrat' },
+};
+const fontNow = () => FONTS[store.get('font')] ? store.get('font') : 'sys';
+function fontLink(k) {
+  const g = FONTS[k] && FONTS[k].g; if (!g || document.getElementById('wh-font-' + k)) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'wh-font-' + k;
+  l.href = `https://fonts.googleapis.com/css2?family=${g}:wght@400;500;600;700;800&display=swap`; document.head.appendChild(l);
+}
+function applyFont() { const k = fontNow(), d = document.documentElement; if (k === 'sys') d.removeAttribute('data-font'); else { fontLink(k); d.setAttribute('data-font', k); } }
+function fontSheet() {
+  const cur = fontNow();
+  return `<div class="sh-h">Font</div><div class="fnt-list">${Object.entries(FONTS).map(([k, x]) => `<button class="fnt${k === cur ? ' on' : ''}" data-act="font-pick" data-f="${k}" aria-pressed="${k === cur}"><span class="fnt-tx" style="font-family:${x.f ? x.f.replace(/"/g, "'") + ',' : ''}-apple-system,BlinkMacSystemFont,sans-serif"><b>${esc(x.n)}</b><span>Barbell Romanian Deadlift · 225 × 5 · 2,450 kcal</span><small>${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
+    <p class="sh-note">Titles keep the White Horse blackletter. In that study, the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
+    <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
+}
 function themeSheet() {
   const { p, m } = themeNow();
   const pv = c => `<span style="--b:${c[0]};--t:${c[1]};--a:${c[2]}"><i></i><i style="width:55%"></i><b></b></span>`;
@@ -3431,7 +3474,7 @@ async function viewMusic() {
   const links = [['playlists', 'Playlists', 'plist'], ['artists', 'Artists', 'person'], ['albums', 'Albums', 'disc'], ['songs', 'Songs', 'note']];
   h += `<nav class="libnav">${links.map(([k, label, icon]) => `<a href="#library/${k}">${ic(icon)}<span>${label}</span>${ic('chevR')}</a>`).join('')}<a href="#dj">${ic('horse')}<span>DJ Sets &amp; Voice</span>${ic('chevR')}</a><a href="#stats">${ic('chart')}<span>Your Stats</span>${ic('chevR')}</a></nav>`;
   const heavy = heavyGenres((ok(1) || {}).items);
-  h += section('Explore Metal', `<div class="shelf tshelf">${heavy.all.map(g => tile(g, heavy.mine.has(g))).join('')}</div>`, '#explore');
+  h += section('Explore Metal', `<div class="shelf tshelf">${tilesHtml(heavy.all, heavy.mine)}</div>`, '#explore');
   const recent = dedupeAlbums(((ok(0) || {}).items || []).map(x => x && x.track));
   if (recent.length) h += section('Recently Played', shelf(recent.map(albumCard)));
   const artists = ((ok(1) || {}).items || []).filter(Boolean);
@@ -4094,12 +4137,58 @@ function heavyGenres(artists) {
   const mine = Object.keys(count).sort((a, b) => count[b] - count[a]).slice(0, 8);
   return { all: [...mine, ...DEFAULT_GENRES.filter(g => !mine.includes(g))].slice(0, 18), mine: new Set(mine) };
 }
-const tile = (g, mine) => `<a class="tile" href="#genre/${esc(encodeURIComponent(g))}" style="${gColors(g)}">${mine ? '<small>In your rotation</small>' : ''}${esc(gTitle(g))}</a>`;
+/* Each genre tile shows the genre's most popular artist on Spotify (from a genre search, ranked by popularity),
+   with the genre's name over the photo. No artist appears on two tiles. Cached on this phone for a week. */
+const GART_TTL = 7 * 864e5;
+const gartCache = () => { try { return JSON.parse(store.get('gart') || '{}'); } catch { return {}; } };
+function gartPick(gs, cache) {
+  const used = new Set(), out = {};
+  for (const g of gs) { const L = (cache[g] || {}).list || []; const x = L.find(y => !used.has(y.id)) || L[0]; if (x) { used.add(x.id); out[g] = x; } }
+  return out;
+}
+const tile = (g, mine, ar) => `<a class="tile${ar ? ' has-img' : ''}" data-g="${esc(g)}"${ar ? ` data-ar="${esc(ar.id)}"` : ''} href="#genre/${esc(encodeURIComponent(g))}" style="${gColors(g)}" aria-label="${esc(gTitle(g))}">${ar ? `<img class="tile-img on" src="${esc(ar.img)}" alt="" decoding="async"><span class="tile-ar" aria-hidden="true">${esc(ar.n)}</span>` : ''}${mine ? '<small>In your rotation</small>' : ''}<span class="tile-t">${esc(gTitle(g))}</span></a>`;
+function tilesHtml(gs, mine) { const pk = gartPick(gs, gartCache()); return gs.map(g => tile(g, mine.has(g), pk[g])).join(''); }
+function paintGenreArt(cache) {
+  const tiles = $$('.tile[data-g]'), pk = gartPick(tiles.map(t => t.dataset.g), cache);
+  for (const t of tiles) {
+    const x = pk[t.dataset.g]; if (!x || t.dataset.ar === x.id) continue;
+    t.dataset.ar = x.id; t.classList.add('has-img');
+    let im = t.querySelector('.tile-img'), sp = t.querySelector('.tile-ar');
+    if (!im) { im = document.createElement('img'); im.className = 'tile-img'; im.alt = ''; im.decoding = 'async'; t.prepend(im); }
+    if (!sp) { sp = document.createElement('span'); sp.className = 'tile-ar'; sp.setAttribute('aria-hidden', 'true'); im.after(sp); }
+    if (im.getAttribute('src') !== x.img) { im.classList.remove('on'); im.onload = () => im.classList.add('on'); im.src = x.img; }
+    sp.textContent = x.n;
+  }
+}
+let gartBusy = false;
+async function loadGenreArt() {
+  const tiles = $$('.tile[data-g]'); if (!tiles.length) return;
+  const cache = gartCache();
+  paintGenreArt(cache);
+  const need = [...new Set(tiles.map(t => t.dataset.g))].filter(g => !cache[g] || Date.now() - cache[g].t > GART_TTL);
+  if (gartBusy || !need.length) return;
+  gartBusy = true;
+  try {
+    for (let i = 0; i < need.length; i += 3) {
+      const part = need.slice(i, i + 3);
+      const res = await Promise.allSettled(part.map(g => get('/search?type=artist&limit=10&q=' + encodeURIComponent('genre:"' + g + '"'), 86400000)));
+      let stop = false;
+      res.forEach((r, k) => {
+        if (r.status !== 'fulfilled') { if (/429/.test(String(r.reason && (r.reason.status || r.reason.message)))) stop = true; return; }
+        const items = (((r.value || {}).artists || {}).items || []).filter(x => x && x.id && pic(x.images, 300));
+        const ranked = items.map((x, j) => ({ x, j })).sort((p, q) => ((q.x.popularity ?? -1) - (p.x.popularity ?? -1)) || (((q.x.followers || {}).total || 0) - ((p.x.followers || {}).total || 0)) || (p.j - q.j));
+        cache[part[k]] = { t: Date.now(), list: ranked.slice(0, 5).map(({ x }) => ({ id: x.id, n: x.name, img: pic(x.images, 320) })) };
+      });
+      store.set('gart', JSON.stringify(cache)); paintGenreArt(cache);
+      if (stop) break;
+    }
+  } finally { gartBusy = false; }
+}
 async function viewExplore() {
   let artists = [];
   try { artists = (await getPage('/me/top/artists?time_range=medium_term', 20)).items || []; } catch {}
   const { all, mine } = heavyGenres(artists);
-  return head('Explore Metal') + `<div class="tiles">${all.map(g => tile(g, mine.has(g))).join('')}</div>`;
+  return head('Explore Metal') + `<div class="tiles">${tilesHtml(all, mine)}</div>`;
 }
 async function viewGenre(g) {
   g = g.trim().toLowerCase();
@@ -4197,6 +4286,7 @@ function afterRender() {
   if ($('#rel') && !rel) loadReleases();
   if ($('#votd')) loadVotd();
   if ($('#hockey')) loadHockey();
+  if ($('.tile[data-g]')) loadGenreArt();
 }
 function afterRenderLite() { highlightRows(); refreshSaveButtons();
 }
@@ -5120,8 +5210,8 @@ function nCheckin(apply) {
    Match sets a day to what you actually ate, so the rest of the week absorbs the difference. */
 const nK = m => Math.round((+m.p || 0) * 4 + (+m.c || 0) * 4 + (+m.f || 0) * 9);
 function nWeekStart(d = nDate()) { const p = nProfile(), cd = p && p.checkDay != null ? +p.checkDay : 1; let s = d; for (let i = 0; i < 7 && nParse(s).getDay() !== cd; i++) s = nAdd(s, -1); return s; }
-const nPlanDoc = ws => { const v = nd.get('nplan/' + ws) || {}; return { pins: v.pins || {}, hold: v.hold !== false }; };
-const nPlanSave = (ws, pl) => nd.set('nplan/' + ws, Object.keys(pl.pins).length || !pl.hold ? pl : null);
+const nPlanDoc = ws => { const v = nd.get('nplan/' + ws) || {}; return { pins: v.pins || {}, hold: v.hold !== false, open: v.open || [] }; };
+const nPlanSave = (ws, pl) => nd.set('nplan/' + ws, Object.keys(pl.pins).length || !pl.hold || pl.open.length ? pl : null);
 function nSplit(kcal, ref, hold) {   // macros for a calorie number, keeping ref's carb:fat mix (and its protein when holding)
   if (hold) { const den = ref.c * 4 + ref.f * 9, k = Math.max(0, kcal - ref.p * 4) / (den || 1); return { p: ref.p, c: Math.round(ref.c * k), f: Math.round(ref.f * k) }; }
   const k = kcal / (nK(ref) || 1); return { p: Math.round(ref.p * k), c: Math.round(ref.c * k), f: Math.round(ref.f * k) };
@@ -5151,7 +5241,36 @@ function nDayTargets(d = nDate()) {
   return x ? Object.assign({}, tg, { kcal: x.kcal, p: x.p, c: x.c, f: x.f }) : tg;
 }
 const nMismatch = x => { if (x.d > nDate()) return false; const t = nTotals(x.d); return t.n > 0 && (Math.abs(t.kcal - x.kcal) >= 10 || Math.abs(t.p - x.p) >= 3 || Math.abs(t.c - x.c) >= 3 || Math.abs(t.f - x.f) >= 3); };
-function nPin(ws, d, m) { const pl = nPlanDoc(ws); if (m) pl.pins[d] = m; else delete pl.pins[d]; nPlanSave(ws, pl); }
+function nPin(ws, d, m) {
+  const pl = nPlanDoc(ws);
+  if (m) { pl.pins[d] = m; pl.open = pl.open.filter(x => x !== d); }
+  else { delete pl.pins[d]; if (d < nDate() && !pl.open.includes(d)) pl.open.push(d); }   // you unlocked a past day: don't lock it again
+  nPlanSave(ws, pl);
+}
+/* At midnight, a day you didn't lock gets locked with the targets it had that day, so it stops moving and the rest
+   of the week balances around it. If White Horse wasn't open at midnight, this happens the next time it opens.
+   Match still sets a locked day to what you actually tracked. */
+function nAutoLock(today = nDate()) {
+  if (!nTargets()) return 0;
+  let n = 0;
+  const cur = nWeekStart(today);
+  for (const ws of [nWeekStart(nAdd(cur, -1)), cur]) {
+    for (let i = 0; i < 7; i++) {
+      const d = nAdd(ws, i); if (d >= today) break;
+      const pl = nPlanDoc(ws); if (pl.pins[d] || pl.open.includes(d)) continue;
+      const w = nPlanWeek(ws, d), x = w && w.days.find(y => y.d === d); if (!x) continue;
+      nPin(ws, d, { kcal: x.kcal, p: x.p, c: x.c, f: x.f, how: 'auto' }); n++;
+    }
+  }
+  return n;
+}
+let nMidT = 0;
+function nArmMidnight() {
+  clearTimeout(nMidT);
+  const now = new Date(), next = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 2);
+  nMidT = setTimeout(() => { if (nAutoLock() && curHash() === 'nutrition') nRender(); nArmMidnight(); }, next - now);
+}
+
 const nMatchPin = d => { const t = nTotals(d); return { kcal: Math.round(t.kcal), p: Math.round(t.p), c: Math.round(t.c), f: Math.round(t.f), how: 'match' }; };
 
 /* ---------- foods ---------- */
@@ -5440,9 +5559,10 @@ function nPlanPanelHtml(w) {
   let h = `<h3>${esc(name)} <small>${esc(nFmt(x.d, { month: 'short', day: 'numeric' }))}</small></h3>`;
   if (mis) h += `<p class="np-note">This day’s targets don’t match what you tracked. Tap Match to set them to what you ate, and the rest of the week adjusts.</p>`;
   else if (x.past && !x.pin) h += `<p class="np-note">Past days keep your daily target unless you match them to what you tracked.</p>`;
+  else if (x.pin && x.pin.how === 'auto') h += `<p class="np-note">Locked at midnight with the targets it had that day, so the rest of the week balances around it.${t.n ? ' To use what you tracked instead, tap Match.' : ''}</p>`;
   if (misDays.length && !(misDays.length === 1 && mis)) h += `<div class="np-banner"><span class="x">${ic('close')}</span><span>${misDays.length} day${misDays.length === 1 ? '' : 's'} not matching tracked</span><button class="pill" data-act="nu-pmatchall">${ic('check')}Match All</button></div>`;
   if (t.n) h += `<div class="np-tr"><div><b class="num">${nNum(t.kcal)} kcal tracked</b><span class="np-chips"><span class="p">P ${Math.round(t.p)}</span><span class="c">C ${Math.round(t.c)}</span><span class="f">F ${Math.round(t.f)}</span></span></div>${mis ? `<button class="pill" data-act="nu-pmatch">${ic('check')}Match</button>` : `<span class="np-ok">${ic('check')}Matches</span>`}</div>`;
-  h += `<button class="np-lock${x.pin ? ' on' : ''}" data-act="nu-plock" aria-pressed="${!!x.pin}">${x.pin ? NLOCK : NUNLOCK}<span><b>${x.pin ? 'Locked' : 'Lock day'}</b><small>${x.pin ? 'Keeps its targets. Tap to let it share the week again.' : 'Keeps its targets when other days change'}</small></span></button>`;
+  h += `<button class="np-lock${x.pin ? ' on' : ''}" data-act="nu-plock" aria-pressed="${!!x.pin}">${x.pin ? NLOCK : NUNLOCK}<span><b>${x.pin ? 'Locked' : 'Lock day'}</b><small>${x.pin ? (x.pin.how === 'auto' ? 'Locked automatically at midnight. Tap to unlock.' : 'Keeps its targets. Tap to let it share the week again.') : x.past ? 'You unlocked this day, so it won’t lock at midnight' : 'Keeps its targets when other days change. Locks itself at midnight'}</small></span></button>`;
   const pc = (k, v) => Math.max(0, Math.min(100, (v - R[k][0]) / ((R[k][1] - R[k][0]) || 1) * 100)).toFixed(1) + '%';
   const sl = (k, lbl, v, dis) => `<div class="np-sl ${k}"><label for="np-${k}">${lbl}</label><div class="np-row"><input type="range" id="np-${k}" min="${R[k][0]}" max="${R[k][1]}" step="${R[k][2]}" value="${v}" style="--p:${pc(k, v)}"${dis ? ' disabled' : ''} aria-label="${lbl}"><input class="np-num num" id="np-${k}n" type="number" inputmode="numeric" min="0" value="${v}"${dis ? ' disabled' : ''} aria-label="${lbl}${k === 'kcal' ? '' : ' grams'}"></div></div>`;
   h += sl('kcal', 'Calories', x.kcal, false);
@@ -5493,6 +5613,7 @@ function nBody() {
   return `<nav class="nu-nav" aria-label="Nutrition">${tabs.map(([k, l]) => `<button class="${nut.view === k ? 'on' : ''}" data-act="nu-view" data-v="${k}">${l}</button>`).join('')}</nav><div class="nu-v">${nut.view === 'coach' ? nCoachHtml() : nut.view === 'plan' ? nPlanHtml() : nut.view === 'foods' ? nFoodsHtml() : nDiaryHtml()}</div>`;
 }
 function viewNutrition() {
+  try { nAutoLock(); } catch {}
   return head('Nutrition', `<span class="hbtns"><button class="hbtn" data-act="nu-settings" aria-label="Nutrition settings">${ic('sliders')}</button></span>`) + `<div id="nu-root">${nBody()}</div>`;
 }
 function nRender() { const r = $('#nu-root'); if (r) r.innerHTML = nBody(); }
@@ -5994,6 +6115,10 @@ document.addEventListener('keydown', e => {
 });
 /* what Home and Search need from Nutrition */
 function nutToday() { const tg = nDayTargets(nDate()); return { tg, t: nTotals(nDate()), due: nCheckinDue(), set: !!(nProfile() && tg) }; }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') { if (nAutoLock() && curHash() === 'nutrition') nRender(); nArmMidnight(); } });
+window.addEventListener('wh-restored', () => { nAutoLock(); });
+try { nAutoLock(); } catch {}
+nArmMidnight();
 /* ===== end Nutrition ===== */
 
 const acts = {
@@ -6161,6 +6286,7 @@ const acts = {
     const th = themeNow();
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'}</small></span></button>
+      <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Font<small>${esc(FONTS[fontNow()].n)}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
@@ -6172,6 +6298,8 @@ const acts = {
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   appearance() { openSheet(themeSheet()); },
+  fonts() { Object.keys(FONTS).forEach(fontLink); openSheet(fontSheet()); },
+  'font-pick'(b) { store.set('font', b.dataset.f === 'sys' ? null : b.dataset.f); applyFont(); $('#sheet-body').innerHTML = fontSheet(); },
   'theme-pick'(b) { store.set('pal', b.dataset.p === 'mine' ? null : b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
   'theme-mode'(b) { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
   sound() { openSheet(soundSheet()); loadEqSug(); },
