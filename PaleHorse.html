@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.21-5">
+<meta name="ph-version" content="2026.12.22-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -767,6 +767,72 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 @keyframes spl-up{to{transform:scale(1.16)}}
 @keyframes spl-out{to{opacity:0;visibility:hidden}}
 @media (prefers-reduced-motion:reduce){#splash img{animation:none}#splash{animation-delay:.5s}}
+/* ---------- Apple Music (iOS 26) feel ---------- */
+:root{--tbb:max(12px,calc(env(safe-area-inset-bottom) - 13px))}
+.tab-search{display:none}
+@media(max-width:899px){
+  .tabs{right:calc(16px + 62px + 10px);grid-template-columns:repeat(4,1fr);transition:right .5s var(--spring)}
+  .tab-search{position:fixed;right:16px;bottom:var(--tbb);z-index:30;width:62px;height:62px;border-radius:31px;display:grid;place-items:center;color:var(--ink2);background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow);transition:color .2s}
+  .tab-search::before{content:"";position:absolute;inset:4px;border-radius:50%;background:var(--tab-on);opacity:0;transition:opacity .2s}
+  .tab-search.on{color:var(--accent)}
+  .tab-search.on::before{opacity:1}
+  .tab-search .i{position:relative;z-index:1;width:26px;height:26px}
+  .reduce-transparency .tab-search{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+  .mini{transition:left .5s var(--spring),right .5s var(--spring),bottom .5s var(--spring)}
+  /* scrolling down folds the tab bar into one button, and the mini player slides in beside it */
+  body.tb-min .tabs{right:calc(100% - 16px - 62px);grid-template-columns:1fr}
+  body.tb-min .tabs a:not(.on){display:none}
+  body.tb-min .tabs a.on{font-size:0;gap:0}
+  body.tb-min .tab-ind{opacity:0!important}
+  body.tb-min .mini{left:calc(16px + 62px + 10px);right:calc(16px + 62px + 10px);bottom:calc(var(--tbb) + 3px)}
+  body.tb-min .mini [data-act="next"]{display:none}
+}
+@media (prefers-contrast:more){:root .tab-search{background:var(--bg3);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--ink)}}
+/* the big title folds into a small one at the top as it scrolls away */
+.navbar{position:fixed;top:0;left:0;right:0;z-index:11;height:calc(env(safe-area-inset-top) + 52px);padding:env(safe-area-inset-top) 104px 0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .22s}
+.navbar::before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 84%,transparent) 58%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
+.navbar span{font-family:var(--font);font-size:17px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(8px);transition:transform .35s var(--spring)}
+.navbar.on{opacity:1}
+.navbar.on span{transform:none}
+@media(min-width:900px){.navbar{display:none}}
+/* long-press menus */
+.cx{position:fixed;inset:0;z-index:90;opacity:0;transition:opacity .2s}
+.cx.open{opacity:1}
+.cx-bg{position:absolute;inset:0;background:rgba(0,0,0,.24);-webkit-backdrop-filter:blur(16px) saturate(1.3);backdrop-filter:blur(16px) saturate(1.3)}
+.cx-pv{position:absolute;margin:0!important;border-radius:14px;overflow:hidden;background:var(--bg3);box-shadow:0 18px 50px rgba(0,0,0,.32);transform:scale(.97);transition:transform .45s var(--spring);pointer-events:none}
+.cx.open .cx-pv{transform:scale(1.03)}
+.cx-pv .cplay,.cx-pv .more{visibility:hidden}
+.cx-m{position:absolute;width:min(264px,calc(100vw - 32px));max-height:calc(100vh - 40px);overflow:auto;border-radius:16px;background:var(--glass-sheet);-webkit-backdrop-filter:blur(30px) saturate(1.6);backdrop-filter:blur(30px) saturate(1.6);box-shadow:0 12px 40px rgba(0,0,0,.28);transform:scale(.6);opacity:0;transition:transform .42s var(--spring),opacity .18s}
+.cx.open .cx-m{transform:none;opacity:1}
+.cx-i{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:46px;padding:0 16px;font-size:16px;line-height:1.25;color:var(--ink);text-align:left;text-decoration:none}
+.cx-i+.cx-i{border-top:.5px solid var(--sep)}
+.cx-i .i{flex:none;width:21px;height:21px}
+.cx-i:active{background:var(--hover)}
+.cx-gap{height:7px;background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.reduce-transparency .cx-m{background:var(--bg3);-webkit-backdrop-filter:none;backdrop-filter:none}
+/* touch: items give a little when pressed; iPhone's own link preview is replaced by the menu */
+.card,.stile,.stile-b,.tile,.trow,.scell,.mini{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.card .cover,.stile-b .cover,.tile{transition:transform .35s var(--spring)}
+.card:active .cover,.stile-b:active .cover,.tile:active,.card.lp-press .cover,.stile.lp-press .cover{transform:scale(.95)}
+.trow.lp-press,.scell.lp-press{background:var(--hover);border-radius:10px}
+.mini.lp-press{transform:scale(.98)}
+.mini{transition:left .5s var(--spring),right .5s var(--spring),bottom .5s var(--spring),transform .3s var(--spring)}
+/* sheets: grabber, and drag down to close */
+.sheet-body::before{content:"";display:block;width:36px;height:5px;margin:8px auto -4px;border-radius:3px;background:var(--ink3);opacity:.8}
+/* Now Playing grows out of the mini player */
+.np.morph{transform:none!important;visibility:visible!important;transition:clip-path .56s var(--spring)!important}
+.np.morph-a .np-top,.np.morph-a .np-main>:not(.np-artw),.np.morph-a .np-queue,.np.morph-a .np-lyrics{opacity:0}
+.np-top,.np-main>*,.np-queue,.np-lyrics{transition:opacity .3s .08s}
+/* shuffle and repeat live with the queue, like Apple Music */
+.q-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:4px 0 8px}
+.q-head h3{margin:0!important}
+.q-ctl{display:flex;gap:8px}
+.q-ctl button{width:50px;height:34px;border-radius:17px;display:grid;place-items:center;background:rgba(255,255,255,.14);color:rgba(255,255,255,.85);transition:background .2s,color .2s}
+.q-ctl button.on{background:rgba(255,255,255,.92);color:#111}
+.q-ctl .i{width:20px;height:20px}
+/* the page slides with your thumb when you swipe back from the left edge */
+html,body{overscroll-behavior-x:none}
+body.eb-drag #view{box-shadow:-8px 0 24px rgba(0,0,0,.18)}
 /* ---------- color schemes, equalizer, notes ---------- */
 /* fonts from the avatar menu (iPhone's own San Francisco is the default) */
 html[data-font="noto"]{--font:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif}
@@ -1182,8 +1248,9 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
     <a href="#music" data-tab="music"><i data-i="note"></i>Music</a>
     <a href="#workout" data-tab="workout"><i data-i="lift"></i>Workout</a>
     <a href="#nutrition" data-tab="nutrition"><i data-i="food"></i>Nutrition</a>
-    <a href="#search" data-tab="search"><i data-i="search"></i>Search</a>
   </nav>
+  <a class="tab-search" href="#search" data-tab="search" aria-label="Search"><i data-i="search"></i></a>
+  <div id="navbar" class="navbar" aria-hidden="true"><span id="navbar-t"></span></div>
 </div>
 
 <div id="np" class="np" aria-hidden="true" role="dialog" aria-label="Now Playing">
@@ -1209,19 +1276,18 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
         </div>
         <div class="np-vol"><i data-i="vol0"></i><input type="range" class="volr" min="0" max="100" value="70" aria-label="Volume"><i data-i="vol1"></i></div>
         <div class="np-foot">
-          <button data-act="shuffle" aria-label="Shuffle"><i data-i="shuffle"></i></button>
-          <button class="dev-btn" data-act="devices"><i data-i="devices"></i><span class="dev-name">Choose a device</span></button>
           <button data-act="np-lyrics" aria-label="Lyrics"><i data-i="lyrics"></i></button>
+          <button class="dev-btn" data-act="devices"><i data-i="devices"></i><span class="dev-name">Choose a device</span></button>
           <button data-act="np-queue" aria-label="Up Next"><i data-i="queue"></i></button>
-          <button data-act="repeat" aria-label="Repeat"><i data-i="repeat"></i></button>
         </div>
       </div>
-      <aside class="np-queue"><h3>Up Next</h3><div id="np-ql"></div></aside>
+      <aside class="np-queue"><div class="q-head"><h3>Up Next</h3><div class="q-ctl"><button data-act="shuffle" aria-label="Shuffle"><i data-i="shuffle"></i></button><button data-act="repeat" aria-label="Repeat"><i data-i="repeat"></i></button></div></div><div id="np-ql"></div></aside>
       <aside class="np-lyrics"><div id="np-ly" class="lyb"></div></aside>
     </div>
   </div>
 </div>
 
+<div id="cx" class="cx" hidden><div class="cx-bg"></div></div>
 <div id="sheet" class="sheet" hidden><div class="sheet-body" id="sheet-body" role="dialog"></div></div>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <div id="djcap" class="djcap" hidden aria-live="polite"><span class="djcap-k">DJ</span><span id="djcap-t"></span></div>
@@ -2880,6 +2946,7 @@ const I = {
   disc: S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/>'),
   person: S('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/>'),
   plist: S('<path d="M3 6h12M3 11h12M3 16h6"/><path d="M17 17.5V8.5l4-1.2"/>') + '<circle cx="15" cy="17.5" r="2.2"/>',
+  share: S('<path d="M12 3.5v11M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8 10.5H6.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H16"/>'),
   out: S('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
   close: S('<path d="M6 6l12 12M18 6L6 18"/>'),
   horse: '<g transform="translate(0 -.3) scale(.12)"><path fill-rule="evenodd" d="M66 6 L82 38 L100 30 L118 38 L134 6 L146 44 L156 70 L152 92 L136 124 L132 146 L141 166 L133 188 L100 197 L67 188 L59 166 L68 146 L64 124 L48 92 L44 70 L54 44 Z M48 74 L76 80 L71 89 L55 86 Z M145 86 L129 89 L124 80 L152 74 Z M63 154 L73 150 L83 165 L77 172 L68 166 Z M132 166 L123 172 L117 165 L127 150 L137 154 Z M100 76 L106 86 L107 110 L104 134 L108 150 L104 166 L100 171 L96 166 L92 150 L96 134 L93 110 L94 86 Z"/></g>',
@@ -4181,7 +4248,7 @@ async function loadGenreArt() {
         if (r.status !== 'fulfilled') { if (/429/.test(String(r.reason && (r.reason.status || r.reason.message)))) stop = true; return; }
         const items = (((r.value || {}).artists || {}).items || []).filter(x => x && x.id && pic(x.images, 300));
         const ranked = items.map((x, j) => ({ x, j })).sort((p, q) => ((q.x.popularity ?? -1) - (p.x.popularity ?? -1)) || (((q.x.followers || {}).total || 0) - ((p.x.followers || {}).total || 0)) || (p.j - q.j));
-        cache[part[k]] = { t: Date.now(), list: ranked.slice(0, 5).map(({ x }) => ({ id: x.id, n: x.name, img: pic(x.images, 320) })) };
+        cache[part[k]] = { t: Date.now(), list: ranked.slice(0, 10).map(({ x }) => ({ id: x.id, n: x.name, img: pic(x.images, 320) })) };
       });
       store.set('gart', JSON.stringify(cache)); paintGenreArt(cache);
       if (stop) break;
@@ -4235,6 +4302,52 @@ const routes = [
   [/^artist\/([A-Za-z0-9]+)$/, m => viewArtist(m[1])],
 ];
 let renderSeq = 0, navCount = 0, lastTab = 'home';
+/* ---------- Apple Music feel: navigation ---------- */
+let routeCur = '', navBack = false, tabJump = false;
+const scrollMem = new Map(), tabStack = {};
+const TAB_ROOTS = ['home', 'music', 'workout', 'nutrition', 'search'];
+const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || !!window.__whStandalone;
+let tbMin = false, lastSY = 0;
+function setTbMin(v) {
+  if (v === tbMin) return; tbMin = v; document.body.classList.toggle('tb-min', v);
+}
+let navT = null;
+function navbarSetup() {
+  const h = curHash();
+  navT = h === 'workout' || h === 'nutrition' ? null : $('#view h1');
+  const t = $('#navbar-t'); if (t) t.textContent = navT ? navT.textContent.trim() : '';
+  navbarCheck();
+}
+function navbarCheck() {
+  const nb = $('#navbar'); if (!nb) return;
+  const on = !!navT && navT.isConnected && innerWidth < 900 && navT.getBoundingClientRect().bottom < nb.offsetHeight - 4;
+  nb.classList.toggle('on', on);
+}
+let progScroll = 0;   // a scroll the app made itself (returning to your place) doesn't fold the tab bar
+addEventListener('scroll', () => {
+  const y = window.scrollY, dy = y - lastSY; lastSY = y;
+  navbarCheck();
+  if (innerWidth >= 900 || Date.now() < progScroll) return;
+  if (y < 40 || !$('.tabs a.on') || document.body.classList.contains('np-on')) return setTbMin(false);
+  if (dy > 6) setTbMin(true); else if (dy < -10) setTbMin(false);
+}, { passive: true });
+/* tab taps: a tab remembers where you were; tapping the tab you're on goes back to its first page, then to the top */
+document.addEventListener('click', e => {
+  const a = e.target.closest && e.target.closest('.tabs a[data-tab], .tab-search');
+  if (!a) return;
+  e.preventDefault();
+  if (tbMin && a.closest('.tabs')) { setTbMin(false); return; }
+  const tab = a.dataset.tab, h = curHash();
+  if (tab === lastTab && TAB_ROOTS.includes(tab)) {
+    if (h !== tab && !(tab === 'search' && h.startsWith('search'))) location.hash = '#' + tab;
+    else window.scrollTo({ top: 0, behavior: 'smooth' });
+    return;
+  }
+  const dest = tabStack[tab] || tab;
+  lastTab = tab;   // the page you return to belongs to this tab
+  if (dest === h) { updateNav(h); return; }
+  tabJump = true; location.hash = '#' + dest;
+}, true);
 function updateNav(h) {
   const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' ? 'home' : (h === 'music' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
   lastTab = tab;
@@ -4246,6 +4359,7 @@ function updateNav(h) {
 let tabIndReady = false;
 function placeTabInd(instant) {
   const ind = $('.tab-ind'), on = $('.tabs a.on');
+  if (ind && !on) { ind.style.opacity = '0'; return; }
   if (!ind || !on || !on.offsetWidth) return;
   const jump = instant || !tabIndReady;
   if (jump) ind.style.transition = 'none';
@@ -4256,6 +4370,7 @@ function placeTabInd(instant) {
   tabIndReady = true;
 }
 addEventListener('resize', () => placeTabInd(true));
+document.addEventListener('transitionend', e => { if (e.target && e.target.classList && e.target.classList.contains('tabs') && e.propertyName === 'right' && !tbMin) placeTabInd(true); });
 async function route() {
   const h = curHash();
   const seq = ++renderSeq;
@@ -4264,14 +4379,20 @@ async function route() {
   const view = $('#view');
   const match = routes.map(([re, fn]) => [h.match(re), fn]).find(([m]) => m);
   if (!match) { location.hash = '#home'; return; }
+  // like Apple Music: going back, or back to a tab, returns you to where you were on that page
+  if (routeCur) scrollMem.set(routeCur, window.scrollY);
+  routeCur = h; tabStack[lastTab] = h;
+  const restoreY = navBack || tabJump ? scrollMem.get(h) : null;
+  navBack = false; tabJump = false;
   view.innerHTML = skeleton();
-  window.scrollTo(0, 0);
+  window.scrollTo(0, 0); setTbMin(false);
   try {
     const html = await match[1](match[0]);
     if (seq !== renderSeq) return;
     view.innerHTML = html;
     view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
     afterRender();
+    if (restoreY) { const go = () => { progScroll = Date.now() + 400; window.scrollTo(0, restoreY); }; requestAnimationFrame(go); setTimeout(() => { if (Math.abs(window.scrollY - restoreY) > 4 && seq === renderSeq) go(); }, 450); }
   } catch (e) {
     if (seq !== renderSeq) return;
     view.innerHTML = errorBlock(e);
@@ -4291,6 +4412,7 @@ function afterRender() {
   if ($('#votd')) loadVotd();
   if ($('#hockey')) loadHockey();
   if ($('.tile[data-g]')) loadGenreArt();
+  navbarSetup();
 }
 function afterRenderLite() { highlightRows(); refreshSaveButtons();
 }
@@ -4993,6 +5115,128 @@ async function viewDJ() {
   return backBtn() + `<div class="dj-page">${djCard(true)}${djModesHtml()}${djNextHtml()}<section class="sec"><h2>Voice &amp; Style</h2><div class="djs djs-page" id="djs-box">${djSettingsBody()}</div></section><p class="djs-n dj-foot">He talks while White Horse is open on your screen. If you lock your phone or switch apps, the music keeps playing through the set without him.</p></div>`;
 }
 
+/* ---------- Apple Music feel: touch ----------
+   Haptics: iPhone gives a tap when a switch flips, so a hidden switch is flipped for menus and hearts (iOS 18+). */
+let hapEl = null;
+function haptic() {
+  try {
+    if (!/iPhone|iPad/.test(navigator.userAgent)) { if (navigator.vibrate) navigator.vibrate(8); return; }
+    if (!hapEl) { hapEl = document.createElement('label'); hapEl.setAttribute('aria-hidden', 'true'); hapEl.style.cssText = 'position:fixed;left:-60px;top:0;width:1px;height:1px;overflow:hidden;opacity:0'; hapEl.innerHTML = '<input type="checkbox" switch tabindex="-1">'; document.body.append(hapEl); }
+    hapEl.click();
+  } catch {}
+}
+let suppressClick = 0;
+document.addEventListener('click', e => { if (hapEl && hapEl.contains(e.target)) return; if (suppressClick && Date.now() < suppressClick) { e.preventDefault(); e.stopImmediatePropagation(); suppressClick = 0; } }, true);
+
+/* long-press menus on songs, albums, playlists, artists and the mini player */
+const LP_SEL = '.trow,.scell,.stile,.card,.mini';
+function ctxFor(el) {
+  if (el.classList.contains('mini')) return ps && ps.uri ? { kind: 'track', np: true, d: { uri: ps.uri, name: ps.name, album: ps.album && ps.album.id, artist: ((ps.artists || [])[0] || {}).id, url: ps.url } } : null;
+  const mb = el.querySelector('[data-act="more"]');
+  if (mb) return { kind: 'track', d: mb.dataset };
+  if (el.classList.contains('card')) {
+    const m = (el.getAttribute('href') || '').match(/^#(album|playlist|artist)\/(.+)$/); if (!m) return null;
+    const id = decodeURIComponent(m[2]);
+    return { kind: m[1], id, uri: `spotify:${m[1]}:${id}`, name: ((el.querySelector('.ct') || {}).textContent || '').trim(), url: `https://open.spotify.com/${m[1]}/${id}` };
+  }
+  if (el.dataset.uri) { const id = el.dataset.uri.split(':').pop(); return { kind: 'track', d: { uri: el.dataset.uri, name: ((el.querySelector('.ct,.t1') || {}).textContent || '').trim(), url: 'https://open.spotify.com/track/' + id } }; }
+  return null;
+}
+function ctxItems(c) {
+  const B = (act, attrs, label, icon, id) => `<button class="cx-i"${id ? ` id="${id}"` : ''} data-act="${act}"${Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(v || '')}"`).join('')}><span>${label}</span>${ic(icon)}</button>`;
+  const L = (href, label, icon, ext) => `<a class="cx-i" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span>${label}</span>${ic(icon)}</a>`;
+  if (c.kind === 'track') {
+    const d = c.d, url = safeUrl(d.url);
+    return B('queue-add', { uri: d.uri }, 'Add to Queue', 'queue') + B('lib-toggle', { uri: d.uri }, 'Add to Library', 'heartO', 'cx-lib')
+      + '<div class="cx-gap"></div>'
+      + (d.album ? L('#album/' + d.album, 'Go to Album', 'disc') : '') + (d.artist ? L('#artist/' + d.artist, 'Go to Artist', 'person') : '')
+      + (url ? B('share', { url, name: d.name }, 'Share Song…', 'share') : '')
+      + (c.np ? '<div class="cx-gap"></div>' + B('sleep', {}, sleepT ? 'Sleep Timer · On' : 'Sleep Timer', 'moon') + B('sound', {}, 'Equalizer &amp; Crossfade', 'sliders') : '')
+      + (url ? L(url, 'Open in Spotify', 'out', 1) : '');
+  }
+  const word = c.kind === 'artist' ? 'Artist' : c.kind === 'album' ? 'Album' : 'Playlist';
+  return B('playctx', { ctx: c.uri }, 'Play', 'play') + (c.kind === 'artist' ? '' : B('ctx-shuffle', { ctx: c.uri }, 'Shuffle', 'shuffle'))
+    + '<div class="cx-gap"></div>'
+    + B('lib-toggle', { uri: c.uri, kind: c.kind }, c.kind === 'artist' ? 'Follow' : 'Add to Library', c.kind === 'artist' ? 'plus' : 'heartO', 'cx-lib')
+    + (c.kind === 'artist' ? L('#artist/' + c.id, 'Go to Artist', 'person') : '')
+    + B('share', { url: c.url, name: c.name }, `Share ${word}…`, 'share') + L(c.url, 'Open in Spotify', 'out', 1);
+}
+function openCtx(el) {
+  const c = ctxFor(el); if (!c) return false;
+  const box = $('#cx'); box.querySelectorAll('.cx-pv,.cx-m').forEach(x => x.remove());
+  const r = el.getBoundingClientRect();
+  const pv = el.cloneNode(true); pv.removeAttribute('id'); pv.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  pv.classList.remove('lp-press'); pv.classList.add('cx-pv'); pv.setAttribute('aria-hidden', 'true');
+  Object.assign(pv.style, { left: r.left + 'px', top: r.top + 'px', width: r.width + 'px', height: r.height + 'px' });
+  const m = document.createElement('div'); m.className = 'cx-m'; m.setAttribute('role', 'menu'); m.innerHTML = ctxItems(c);
+  box.append(pv, m); box.hidden = false;
+  const mh = m.offsetHeight, mw = m.offsetWidth, vh = innerHeight, vw = innerWidth, gap = 10;
+  let top = r.bottom + gap, origin = 'top';
+  if (top + mh > vh - 16) { if (r.top - gap - mh > 16) { top = r.top - gap - mh; origin = 'bottom'; } else { top = Math.max(16, vh - 16 - mh); } }
+  const right = r.left + r.width / 2 > vw / 2;
+  const left = right ? Math.max(16, Math.min(r.right, vw - 16) - mw) : Math.min(Math.max(16, r.left), vw - 16 - mw);
+  Object.assign(m.style, { top: top + 'px', left: left + 'px', transformOrigin: `${right ? 'right' : 'left'} ${origin}` });
+  requestAnimationFrame(() => box.classList.add('open'));
+  const lib = $('#cx-lib');
+  api('/me/library/contains?uris=' + encodeURIComponent(lib.dataset.uri)).then(x => {
+    if (!x || !x[0] || !lib.isConnected) return;
+    lib.dataset.saved = '1'; lib.innerHTML = `<span>${c.kind === 'artist' ? 'Unfollow' : 'Remove from Library'}</span>` + ic(c.kind === 'artist' ? 'check' : 'heart');
+  }).catch(() => {});
+  return true;
+}
+function closeCtx() {
+  const box = $('#cx'); if (!box || box.hidden) return;
+  box.classList.remove('open'); setTimeout(() => { if (!box.classList.contains('open')) { box.hidden = true; box.querySelectorAll('.cx-pv,.cx-m').forEach(x => x.remove()); } }, 220);
+}
+{
+  let lp = null;
+  const cancelLP = () => { if (!lp) return; clearTimeout(lp.timer); clearTimeout(lp.press); lp.el.classList.remove('lp-press'); lp = null; };
+  document.addEventListener('touchstart', e => {
+    cancelLP();
+    if (e.touches.length !== 1) return;
+    const el = e.target.closest && e.target.closest(LP_SEL);
+    if (!el || el.closest('.cx') || e.target.closest('input,textarea,select')) return;
+    const t = e.touches[0];
+    lp = { el, x: t.clientX, y: t.clientY, press: setTimeout(() => el.classList.add('lp-press'), 140), timer: setTimeout(() => { const x = lp && lp.el; cancelLP(); if (x && openCtx(x)) { suppressClick = Date.now() + 900; haptic(); } }, 480) };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => { if (!lp) return; const t = e.touches[0]; if (Math.abs(t.clientX - lp.x) > 9 || Math.abs(t.clientY - lp.y) > 9) cancelLP(); }, { passive: true });
+  document.addEventListener('touchend', cancelLP, { passive: true });
+  document.addEventListener('touchcancel', cancelLP, { passive: true });
+  document.addEventListener('contextmenu', e => { const el = e.target.closest && e.target.closest(LP_SEL); if (el && !el.closest('.cx') && openCtx(el)) e.preventDefault(); });
+  document.addEventListener('click', e => {
+    const box = $('#cx'); if (!box || box.hidden || !box.contains(e.target)) return;
+    if (e.target.closest('.cx-i')) setTimeout(closeCtx, 10); else if (!e.target.closest('.cx-m')) { e.preventDefault(); e.stopPropagation(); closeCtx(); }
+  }, true);
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#cx').hidden) { e.stopPropagation(); closeCtx(); } }, true);
+}
+
+/* swipe from the left edge to go back (in the Home Screen app, where iPhone has no back gesture of its own) */
+{
+  let s = null;
+  document.addEventListener('touchstart', e => {
+    s = null;
+    if (!isStandalone() || innerWidth >= 900 || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    if (t.clientX > 24 || TAB_ROOTS.includes(curHash()) || document.body.classList.contains('np-on') || !$('#sheet').hidden || !$('#cx').hidden) return;
+    s = { x: t.clientX, y: t.clientY, dx: 0, t: Date.now(), on: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!s) return;
+    const t = e.touches[0], dx = t.clientX - s.x, dy = t.clientY - s.y, v = $('#view');
+    if (!s.on) { if (Math.abs(dy) > 12 && Math.abs(dy) > Math.abs(dx)) { s = null; return; } if (dx < 10) return; s.on = true; v.style.transition = 'none'; document.body.classList.add('eb-drag'); }
+    s.dx = Math.max(0, dx); v.style.transform = `translateX(${s.dx}px)`;
+  }, { passive: true });
+  document.addEventListener('touchend', () => {
+    const st = s; s = null; if (!st || !st.on) return;
+    const v = $('#view'), go = st.dx > innerWidth * .33 || st.dx / Math.max(1, Date.now() - st.t) > .55;
+    v.style.transition = 'transform .26s cubic-bezier(.2,.8,.2,1)'; v.style.transform = go ? `translateX(${innerWidth}px)` : '';
+    setTimeout(() => {
+      document.body.classList.remove('eb-drag');
+      if (go) acts.back();
+      v.style.transition = 'none'; v.style.transform = ''; requestAnimationFrame(() => { v.style.transition = ''; });
+    }, 260);
+  }, { passive: true });
+}
 /* ---------- sheets ---------- */
 function openSheet(html) {
   const s = $('#sheet'); $('#sheet-body').innerHTML = html; s.hidden = false;
@@ -6173,6 +6417,7 @@ const acts = {
     cmd(() => api('/me/player/repeat?state=' + n, { method: 'PUT' }));
   },
   async heart() {
+    haptic();
     if (!ps || !ps.uri) return;
     const u = ps.uri, was = liked;
     liked = !was; renderHeart();
@@ -6180,6 +6425,12 @@ const acts = {
     catch (e) { liked = was; renderHeart(); toast(e.message); }
   },
   playctx(el) { playCtx({ context_uri: el.dataset.ctx }); },
+  'ctx-shuffle'(el) { playCtx({ context_uri: el.dataset.ctx }, true); },
+  async share(el) {
+    const url = el.dataset.url, title = el.dataset.name || 'White Horse';
+    try { if (navigator.share) { await navigator.share({ title, url }); return; } } catch (e) { if (e && e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(url); toast('Link copied'); } catch { toast(url); }
+  },
   playtrack(el) { const c = el.dataset.ctx; playCtx(c ? { context_uri: c, offset: { uri: el.dataset.uri } } : { uris: [el.dataset.uri] }); },
   playall(el) { playFrom(ctxs.get(el.dataset.c), 0, false); },
   shuffleall(el) { const c = ctxs.get(el.dataset.c); if (!c) return; const n = (c.uris || []).length; playFrom(c, n ? Math.floor(Math.random() * n) : 0, true); },
@@ -6214,7 +6465,9 @@ const acts = {
   },
   'close-sheet'() { closeSheet(); },
   'np-open'() {
-    const n = $('#np'); n.classList.add('open'); n.setAttribute('aria-hidden', 'false'); document.body.classList.add('np-on');
+    const n = $('#np'); const from = !n.classList.contains('open') && npMorphRect();
+    if (from) npMorph(n, from, true); else n.classList.add('open');
+    n.setAttribute('aria-hidden', 'false'); document.body.classList.add('np-on'); setTbMin(false);
     if (n.classList.contains('q')) loadQueue();
     if (n.classList.contains('ly')) { if (((ps && ps.uri) || '') !== lyKey) loadLyrics(); else setTimeout(() => syncLyrics(true), 60); }
     renderSleep();
@@ -6316,7 +6569,7 @@ const acts = {
   },
   signout() { closeSheet(); signOut(''); },
   forget() { closeSheet(); store.set('clientId', null); signOut(''); },
-  back() { if (navCount > 0) history.back(); else location.hash = '#home'; },
+  back() { navBack = true; if (navCount > 0) history.back(); else location.hash = '#home'; },
   retry() { cache.clear(); route(); },
   async loadmore(el) {
     if (!pager) return;
@@ -6345,7 +6598,48 @@ const acts = {
 };
 function closeNP() {
   const n = $('#np'); if (!n.classList.contains('open')) return;
-  n.classList.remove('open'); n.setAttribute('aria-hidden', 'true'); document.body.classList.remove('np-on');
+  const to = !n.dataset.drag && npMorphRect();
+  if (to) npMorph(n, to, false); else n.classList.remove('open');
+  n.setAttribute('aria-hidden', 'true'); document.body.classList.remove('np-on');
+}
+/* the mini player's spot on screen, if Now Playing should grow out of it (phones, motion allowed) */
+function npMorphRect() {
+  const m = $('.mini');
+  if (!m || innerWidth >= 900 || matchMedia('(prefers-reduced-motion: reduce)').matches || getComputedStyle(m).display === 'none') return null;
+  const r = m.getBoundingClientRect(); return r.width ? r : null;
+}
+let npMorphT = 0;
+function npMorph(n, r, opening) {
+  clearTimeout(npMorphT);
+  const art = $('.np-art'), ma = $('.mini-art');
+  n.classList.add('morph', 'morph-a');
+  const top = n.getBoundingClientRect().top, W = innerWidth, H = innerHeight;
+  const small = `inset(${Math.max(0, r.top - top)}px ${Math.max(0, W - r.right)}px ${Math.max(0, H - r.bottom)}px ${Math.max(0, r.left)}px round ${r.height / 2}px)`;
+  const big = 'inset(0px 0px 0px 0px round 18px 18px 0px 0px)';
+  const flip = () => {   // where the artwork sits in the mini player, relative to where it sits in Now Playing
+    if (!art || !ma || !ma.offsetWidth || !art.offsetWidth) return '';
+    const A = art.getBoundingClientRect(), M = ma.getBoundingClientRect(), s = M.width / art.offsetWidth;
+    return `translate(${M.left + M.width / 2 - (A.left + A.width / 2)}px,${M.top + M.height / 2 - (A.top + A.height / 2)}px) scale(${s})`;
+  };
+  if (opening) {
+    n.style.clipPath = small; n.classList.add('open'); void n.offsetWidth;
+    const f = flip(); if (art && f) { art.style.transition = 'none'; art.style.transform = f; art.style.borderRadius = '50%'; void art.offsetWidth; }
+    requestAnimationFrame(() => {
+      n.style.clipPath = big; n.classList.remove('morph-a');
+      if (art) { art.style.transition = 'transform .6s var(--spring),border-radius .45s'; art.style.transform = ''; art.style.borderRadius = ''; }
+    });
+    npMorphT = setTimeout(() => { n.classList.remove('morph'); n.style.clipPath = ''; if (art) art.style.transition = ''; }, 620);
+  } else {
+    n.style.clipPath = big; void n.offsetWidth;
+    const f = flip();
+    n.style.clipPath = small;
+    if (art && f) { art.style.transition = 'transform .5s var(--spring),border-radius .4s'; art.style.transform = f; art.style.borderRadius = '50%'; }
+    npMorphT = setTimeout(() => {
+      n.style.transition = 'none'; n.classList.remove('open', 'morph', 'morph-a'); n.style.clipPath = '';
+      if (art) { art.style.transition = 'none'; art.style.transform = ''; art.style.borderRadius = ''; }
+      void n.offsetWidth; n.style.transition = ''; if (art) requestAnimationFrame(() => { art.style.transition = ''; });
+    }, 430);
+  }
 }
 
 /* ---------- Web Playback SDK (desktop browsers) ---------- */
@@ -6429,7 +6723,36 @@ function bind() {
     if (fn) { e.preventDefault(); e.stopPropagation(); fn(t, e); }
   });
   $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
-  window.addEventListener('hashchange', () => { navCount++; closeNP(); closeSheet(); nClosePage(); LiftLog.leave(); route(); });
+  {
+    const sb = $('#sheet-body'); let s = null;
+    sb.addEventListener('touchstart', e => { s = sb.scrollTop > 0 || e.target.closest('input,textarea,select') ? null : { y: e.touches[0].clientY, dy: 0, t: Date.now(), on: false }; }, { passive: true });
+    sb.addEventListener('touchmove', e => {
+      if (!s) return; const dy = e.touches[0].clientY - s.y;
+      if (!s.on) { if (dy < 6) { if (dy < -4) s = null; return; } s.on = true; sb.style.transition = 'none'; }
+      s.dy = Math.max(0, dy); sb.style.transform = `translateY(${s.dy}px)`;
+    }, { passive: true });
+    sb.addEventListener('touchend', () => {
+      const st = s; s = null; if (!st || !st.on) return;
+      sb.style.transition = ''; sb.style.transform = '';
+      if (st.dy > 110 || st.dy / Math.max(1, Date.now() - st.t) > .6) closeSheet();
+    }, { passive: true });
+  }
+  {
+    const mini = $('.mini'); let s = null;
+    mini.addEventListener('touchstart', e => { s = e.target.closest('.mini-b') ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY, dx: 0, on: false }; }, { passive: true });
+    mini.addEventListener('touchmove', e => {
+      if (!s) return; const dx = e.touches[0].clientX - s.x, dy = e.touches[0].clientY - s.y, t = $('#mini-t');
+      if (!s.on) { if (Math.abs(dy) > 10) { s = null; return; } if (Math.abs(dx) < 12) return; s.on = true; t.style.transition = 'none'; }
+      s.dx = dx; t.style.transform = `translateX(${dx * .6}px)`; t.style.opacity = String(Math.max(.15, 1 - Math.abs(dx) / 150));
+    }, { passive: true });
+    mini.addEventListener('touchend', () => {
+      const st = s; s = null; if (!st || !st.on) return;
+      suppressClick = Date.now() + 500;
+      const t = $('#mini-t'); t.style.transition = 'transform .3s var(--spring),opacity .25s'; t.style.transform = ''; t.style.opacity = '';
+      if (st.dx < -60) acts.next(); else if (st.dx > 60) acts.prev();
+    }, { passive: true });
+  }
+  window.addEventListener('hashchange', () => { navCount++; closeCtx(); closeNP(); closeSheet(); nClosePage(); LiftLog.leave(); route(); });
 
   document.addEventListener('input', e => {
     const t = e.target;
@@ -6488,7 +6811,7 @@ function bind() {
   np.addEventListener('touchend', () => {
     if (y0 == null) return;
     np.style.transition = ''; np.style.transform = '';
-    if (dy > 110) closeNP();
+    if (dy > 110) { np.dataset.drag = '1'; closeNP(); delete np.dataset.drag; }
     y0 = null;
   });
 
