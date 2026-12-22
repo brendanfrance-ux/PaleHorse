@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-5">
+<meta name="ph-version" content="2026.12.22-6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1175,6 +1175,19 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .hm-h h2{margin:0}
 .hm-x{width:44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center;color:var(--ink2)}
 .hm-x .i{width:20px;height:20px}
+.hm-x,.hm-td{touch-action:manipulation}
+.hm-x:disabled{opacity:.3}
+.hm-nav{display:flex;align-items:center;flex:none;margin:-8px -12px -8px 0}
+.hm-nav .hm-x{margin:0}
+.hm-td{height:44px;padding:0 8px;font-size:14px;font-weight:600;color:var(--accent)}
+.hm-h h2 span{white-space:nowrap}
+.hm-day{display:flex;flex-direction:column;gap:12px}
+.hm-day.in-r{animation:hm-r .28s cubic-bezier(.2,.8,.2,1)}
+.hm-day.in-l{animation:hm-l .28s cubic-bezier(.2,.8,.2,1)}
+@keyframes hm-r{from{opacity:0;transform:translateX(22px)}}
+@keyframes hm-l{from{opacity:0;transform:translateX(-22px)}}
+@media (prefers-reduced-motion:reduce){.hm-day{animation:none!important}}
+.hm-old{font-size:13px}
 .hm-p{margin:0;font-size:14px;line-height:1.4;color:var(--ink2)}
 .hm-b{display:flex;gap:10px}
 .hm-b .pill{height:44px;font-size:15px}
@@ -3300,7 +3313,8 @@ function saveHealth(o){
   doc.at=new Date().toISOString();writeDoc('readiness/'+localDate(),doc);render();return n;
 }
 function openCheckin(){ensureData();ensureLayer();const cur=S.ready[localDate()]||{};S.sheet={type:'checkin',v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:Object.assign({},cur.q||{})};renderSheet()}
-return {readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
+function sleepEnd(t){const m=String(t||'').split(/cal\s*=/i)[0].match(/end\s*[=:]([\s\S]*)$/i);const d=m?healthDates(m[1].replace(/[\u00a0\u202f\u2009\u200a]/g,' '),Date.now()):[];return d.length?Math.max(...d):null}
+return {sleepEnd,readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
 })();
 /* ===== end Lift Log ===== */
 
@@ -4109,22 +4123,51 @@ function calParse(t) {
   when.forEach((d, i) => ev.push({ d: dayKey(d), t: d.getHours() * 60 + d.getMinutes(), n: names[i] || 'Untitled' }));
   return { ev: ev.sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t) };
 }
-/* saves the schedule from pasted text: 'ok', 'none' (no calendar part), 'old' (another day's) or 'bad' */
+/* saves the schedule from pasted text: 'ok', 'none' (no calendar part), 'old' (another day's) or 'bad'.
+   A paste can hold just today or a couple of weeks around it. Whatever span it covers is replaced; days before that stay,
+   so past days build up on their own (60 days). "days" remembers which days are known, so an empty day and a day that never
+   came over read differently. */
+const dAdd = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d + n)); };
 function calTake(t) {
   const c = calParse(t); if (!c) return 'none'; if (c.bad) return 'bad';
-  if (c.ev.length && !c.ev.some(e => e.d >= dayKey())) return 'old';
-  calD = { d: dayKey(), ev: c.ev.slice(0, 200) }; store.set('cal', JSON.stringify(calD)); homeTiles(); return 'ok';
+  const day = dayKey(), p = calD || {}, ev = c.ev;
+  if (ev.length && !p.bk && !ev.some(e => e.d >= day)) return 'old';
+  const bk = !!p.bk || ev.some(e => e.d < day), fw = !!p.fw || ev.some(e => e.d > day), first = ev.length ? ev[0].d : day, last = ev.length ? ev[ev.length - 1].d : day;
+  let lo = bk ? dAdd(day, -6) : day, hi = fw ? dAdd(day, 6) : day; if (first < lo) lo = first; if (last > hi) hi = last;
+  const cut = dAdd(day, -60), days = new Set((p.days || (p.d ? [p.d] : [])).filter(d => d >= cut)); for (let d = lo, n = 0; d <= hi && n < 400; d = dAdd(d, 1), n++) if (d >= cut) days.add(d);
+  calD = { d: day, bk, fw, days: [...days].sort(), ev: (p.ev || []).filter(e => e.d >= cut && (e.d < lo || e.d > hi || (ev.length && e.d === first && first < day && e.t < ev[0].t))).concat(ev.filter(e => e.d >= cut)).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t).slice(0, 1500) };
+  calDay = null; store.set('cal', JSON.stringify(calD)); homeTiles(); return 'ok';
 }
+let calDay = null, calSeen = dayKey();   // the day on show; null is today
+const calSpan = () => { const day = dayKey(), ev = calD ? calD.ev : [], lo = dAdd(day, -7), hi = dAdd(day, 7), f = ev.length ? ev[0].d : lo, l = ev.length ? ev[ev.length - 1].d : hi; return [f < lo ? f : lo, l > hi ? l : hi]; };
+function calGo(n) {
+  if (!calD) return; const day = dayKey(), to = n ? dAdd(calDay || day, n) : day, [lo, hi] = calSpan(); if (to < lo || to > hi) return;
+  const dir = to > (calDay || day) ? 'r' : 'l'; calDay = to === day ? null : to;
+  const box = $('#hm-cal'); if (!box) return; const k = document.activeElement && box.contains(document.activeElement) ? document.activeElement.dataset.n : null;
+  box.outerHTML = schedHtml(dir); if (k != null) { const b = $(`#hm-cal [data-act="cal-day"][data-n="${k}"]`); if (b && !b.disabled) b.focus({ preventScroll: true }); }
+}
+/* swipe the tile: left for the next day, right for the day before (the screen's left edge still swipes back) */
+let calT = null;
+document.addEventListener('touchstart', e => { const s = e.target.closest && e.target.closest('#hm-cal'), p = e.touches[0]; calT = s && e.touches.length === 1 && p.clientX > 28 ? [p.clientX, p.clientY] : null; }, { passive: true });
+document.addEventListener('touchend', e => { if (!calT) return; const p = e.changedTouches[0], dx = p.clientX - calT[0], dy = p.clientY - calT[1]; calT = null; if (Math.abs(dx) > 48 && Math.abs(dx) > 1.6 * Math.abs(dy)) calGo(dx < 0 ? 1 : -1); }, { passive: true });
 const scRun = () => 'shortcuts://run-shortcut?name=' + encodeURIComponent(LiftLog.SC_NAME);
 const calTime = m => m === 0 ? 'All day' : new Date(2026, 0, 5, Math.floor(m / 60), m % 60).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
-function schedHtml() {
-  const day = dayKey(), ev = calD ? calD.ev.filter(e => e.d === day) : [], fresh = calD && (calD.d === day || ev.length);
-  const label = new Date().toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' });
-  const body = !calD ? `<p class="hm-p">See today’s events here, from your iPhone’s calendar.</p><div class="hm-b"><button class="pill pri" data-act="cal-setup">Set Up</button><button class="pill" data-act="home-paste">${ic('paste')}Paste</button></div>`
-    : !fresh ? `<p class="hm-p">Not updated yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><a class="pill" href="${scRun()}">Run Shortcut</a></div>`
-    : ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>`
-    : '<p class="hm-p">Nothing on your calendar today.</p>';
-  return `<section class="hm" id="hm-cal" aria-label="Today’s schedule"><div class="hm-h"><h2 class="tc-e">${ic('cal')}${esc(label)}</h2>${fresh ? `<button class="hm-x" data-act="home-paste" aria-label="Paste an update from your shortcut">${ic('paste')}</button>` : ''}</div>${body}</section>`;
+function schedHtml(dir) {
+  const now = dayKey(), day = calDay || now, off = day !== now, ev = calD ? calD.ev.filter(e => e.d === day) : [];
+  const known = calD && (calD.d === day || ev.length || (calD.days || []).includes(day)), at = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d); };
+  const date = at(day).toLocaleDateString([], { month: 'short', day: 'numeric' }), wd = k => at(k).toLocaleDateString([], { weekday: 'long' });
+  const label = (day === dAdd(now, 1) ? 'Tomorrow' : day === dAdd(now, -1) ? 'Yesterday' : wd(day)) + ', ' + date;
+  const wide = day > now ? calD && calD.fw : calD && calD.bk;
+  const list = ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>` : `<p class="hm-p">Nothing on your calendar${off ? '' : ' today'}.</p>`;
+  const stale = known && calD.d !== now && day >= now ? `<p class="hm-p hm-old">Last updated ${calD.d === dAdd(now, -1) ? 'yesterday' : esc(at(calD.d).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }))}.</p>` : '';
+  const body = !calD ? `<p class="hm-p">See your events here, from your iPhone’s calendar.</p><div class="hm-b"><button class="pill pri" data-act="cal-setup">Set Up</button><button class="pill" data-act="home-paste">${ic('paste')}Paste</button></div>`
+    : known ? list + stale
+    : !off ? `<p class="hm-p">Not updated yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><a class="pill" href="${scRun()}">Run Shortcut</a></div>`
+    : wide ? `<p class="hm-p">${day > now ? 'This day hasn’t come over yet. Run the shortcut and paste to update.' : 'No events saved for this day.'}</p>`
+    : `<p class="hm-p">Your shortcut only sends today so far. A small change brings in the days around it.</p><div class="hm-b"><button class="pill pri" data-act="cal-week">Show Me How</button></div>`;
+  const [lo, hi] = calSpan(), arrow = (n, i, l, dis) => `<button class="hm-x" data-act="cal-day" data-n="${n}" aria-label="${l}"${dis ? ' disabled' : ''}>${ic(i)}</button>`;
+  const nav = calD ? `<span class="hm-nav">${off ? '<button class="hm-td" data-act="cal-day" data-n="0">Today</button>' : known ? `<button class="hm-x" data-act="home-paste" aria-label="Paste an update from your shortcut">${ic('paste')}</button>` : ''}${arrow(-1, 'chevL', 'Previous day', day <= lo)}${arrow(1, 'chevR', 'Next day', day >= hi)}</span>` : '';
+  return `<section class="hm" id="hm-cal" aria-label="Schedule for ${esc(wd(day))}, ${esc(date)}"><div class="hm-h"><h2 class="tc-e">${ic('cal')}<span>${esc(label)}</span></h2>${nav}</div><div class="hm-day${dir ? ' in-' + dir : ''}">${body}</div></section>`;
 }
 function readyHtml() {
   let r = null; try { r = LiftLog.readyNow(); } catch {}
@@ -4138,27 +4181,42 @@ function readyHtml() {
     : `<p class="hm-p">No numbers yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><button class="pill" data-act="home-check">Check In</button></div>`;
   return `<section class="hm" id="hm-ready" aria-label="Ready to train"><div class="hm-h"><h2 class="tc-e">${ic('pulse')}Ready to Train</h2>${r ? `<button class="tpill r-${esc(r.level)}" data-act="home-check" aria-label="${esc(r.title)}. Edit your check-in"><i></i>${esc(r.level === 'green' ? 'Ready' : r.title)}</button>` : ''}</div>${grid}${foot}</section>`;
 }
-function homeTiles() { const c = $('#hm-cal'), r = $('#hm-ready'); if (c) c.outerHTML = schedHtml(); if (r) r.outerHTML = readyHtml(); }
+function homeTiles() { if (calSeen !== dayKey()) { calSeen = dayKey(); calDay = null; } const c = $('#hm-cal'), r = $('#hm-ready'); if (c) c.outerHTML = schedHtml(); if (r) r.outerHTML = readyHtml(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) homeTiles(); });   // a new day clears yesterday's
 async function homePaste() {
   let t = ''; try { t = await navigator.clipboard.readText(); } catch { toast('iPhone didn’t allow the paste. Tap Paste again, then tap the Paste bubble.'); return; }
   const c = calTake(t); if (c === 'old') { toast('That’s from another day. Run the shortcut, then paste again.'); return; }
+  const he = LiftLog.sleepEnd(t);   // sleep that ended before today means these aren't last night's numbers
+  if (he && dayKey(new Date(he)) < dayKey()) { toast(c === 'ok' ? 'Schedule updated. Last night’s sleep isn’t in there, so readiness didn’t change.' : 'Those numbers aren’t from last night. Run the shortcut, then paste again.'); return; }
   const n = LiftLog.saveHealth(LiftLog.parseHealth(t)); homeTiles();
   toast(c === 'bad' ? (n ? 'Readiness updated, but the event names and times don’t line up' : 'The event names and times don’t line up. Check the shortcut’s last Text step.')
     : c === 'ok' && n ? 'Schedule and readiness updated' : c === 'ok' ? 'Schedule updated' : n ? 'Readiness updated. No calendar in that paste yet.' : 'Nothing from your shortcut to paste. Run it first, then come back.');
 }
 function calSetup() {
   openSheet(`<div class="sh-h">Calendar on Home</div><div class="lfm-b">
-    <p>A web app can’t read your iPhone’s calendar, but your ${esc(LiftLog.SC_NAME)} shortcut can. Add three steps to the end of it. After that, one Paste each morning fills in your schedule and your readiness.</p>
+    <p>A web app can’t read your iPhone’s calendar, but your ${esc(LiftLog.SC_NAME)} shortcut can. Add three steps to the end of it. After that, one Paste each morning fills in your schedule for the days around today, plus your readiness.</p>
     <ol class="steps">
       <li>Open <b>${esc(LiftLog.SC_NAME)}</b> and scroll to the bottom, below <b>Copy to Clipboard</b>.</li>
-      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> and make it <b>Start Date is today</b>.</li>
+      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> and make it <b>Start Date is in the last 7 days</b>. Tap <b>Add Filter</b> again and make that one <b>Start Date is in the next 7 days</b>. Then change <b>All</b> at the top to <b>Any</b>.</li>
       <li>Add <b>Text</b>. Tap <b>Clipboard</b> above the keyboard, then type <b>&nbsp;cal=</b> and tap <b>Calendar Events</b>, then type <b>&nbsp;at=</b> and tap <b>Calendar Events</b> again. Tap that second one and choose <b>Start Date</b>.</li>
       <li>Add another <b>Copy to Clipboard</b>. Run it once and allow calendar access.</li>
       <li>Come back here and tap <b>Paste</b>.</li>
     </ol>
     <a class="pill lfm-save" href="shortcuts://open-shortcut?name=${encodeURIComponent(LiftLog.SC_NAME)}">Open the Shortcut</a>
     <p class="hm-p">If Find turns into “Filter,” tap the word after it and choose Clear Variable. Your events stay on this phone.</p>
+  </div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+function calWeek() {
+  openSheet(`<div class="sh-h">Bring In More Days</div><div class="lfm-b">
+    <p>Your shortcut only looks at today. This makes it send the 7 days before and after too. The rest of the shortcut stays the same.</p>
+    <ol class="steps">
+      <li>Open <b>${esc(LiftLog.SC_NAME)}</b> and scroll down to <b>Find Calendar Events</b>.</li>
+      <li>Tap <b>is today</b> and choose <b>is in the last</b>. Set it to <b>7 days</b>.</li>
+      <li>Tap <b>Add Filter</b>. Make the new line <b>Start Date is in the next 7 days</b>.</li>
+      <li>At the top of that block, tap <b>All</b> and choose <b>Any</b>. If you skip this, nothing comes over.</li>
+      <li>Run it, then come back here and tap <b>Paste</b>.</li>
+    </ol>
+    <a class="pill lfm-save" href="shortcuts://open-shortcut?name=${encodeURIComponent(LiftLog.SC_NAME)}">Open the Shortcut</a>
   </div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
 }
 function todayHtml() {
@@ -4176,7 +4234,7 @@ function todayHtml() {
 }
 async function viewHome() {
   let h = head('Home', `<span class="hbtns"><button data-act="account" aria-label="Account">${avatar()}</button></span>`);
-  h += schedHtml() + readyHtml();
+  calDay = null; h += schedHtml() + readyHtml();
   if (VOTD_ON) h += votdHtml();
   h += section('Today', todayHtml());
   h += relHtml();
@@ -7507,6 +7565,8 @@ const acts = {
   'home-paste'() { homePaste(); },
   'home-check'() { LiftLog.openCheckin(); },
   'cal-setup'() { calSetup(); },
+  'cal-week'() { calWeek(); },
+  'cal-day'(b) { calGo(+b.dataset.n); },
   'votd-ver'() { votdVerSheet(); },
   'votd-set'(b) { store.set('votdv', b.dataset.v); closeSheet(); const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
   'votd-retry'() { votdErr = false; const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
