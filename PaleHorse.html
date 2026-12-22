@@ -14,13 +14,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),t=localStorage.getItem("palehorse.tfont"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f)d.setAttribute("data-font",f);if(t)d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;var l=document.createElement("link");l.rel="stylesheet";l.id="wh-font-"+k;l.href="https://fonts.googleapis.com/css2?family="+G[k]+":wght@400;500;600;700;800&display=swap";document.head.appendChild(l)})}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),t=localStorage.getItem("palehorse.tfont"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f)d.setAttribute("data-font",f);if(t)d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-2">
+<meta name="ph-version" content="2026.12.22-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -860,7 +860,73 @@ html[data-tfont="avenir"]{--mark:"Avenir Next","Avenir",-apple-system,BlinkMacSy
   .back.over{width:44px;padding:0;justify-content:center;gap:0}
   .back.over span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 }
+/* ---------- 2026.12.22-3 ---------- */
+html[data-tfont="cinzel"]{--mark:"Cinzel",Georgia,serif;--mark-w:700;--mark-ls:0}
+html[data-tfont="playfair"]{--mark:"Playfair Display",Georgia,serif;--mark-w:800;--mark-ls:-.01em}
+html[data-tfont="anton"]{--mark:"Anton","Impact",sans-serif;--mark-w:400;--mark-ls:.012em}
+/* artist pages: the photo fills the strip behind the clock. The page is longer by that strip and rests scrolled past
+   it, and the strip's own color comes from the top of the photo, so there is never a band of page color above it. */
+@media(max-width:899px){
+  html:has(body.artpg),body.artpg{background:var(--hero-top,var(--bg))}
+  body.artpg #view{background:var(--bg)}
+  .hero{height:calc(min(126vw,640px) + var(--sbi,0px))}
+  .hero-scrim{display:none}
+}
+/* the player's color moves with the song: --mx is how fast one song's colors melt into the next, --amp the pulse */
+.mesh-l{transition:opacity var(--mx,1.6s) ease}
+.mesh-beat{position:absolute;inset:0;pointer-events:none;opacity:0;background:radial-gradient(120% 80% at 50% 42%,rgba(255,255,255,.55),rgba(255,255,255,0) 70%);mix-blend-mode:soft-light;animation:mesh-beat var(--beat,1.2s) cubic-bezier(.2,.6,.3,1) infinite;animation-play-state:paused}
+.np.open.beating .mesh-beat{animation-play-state:running}
+@keyframes mesh-beat{0%{opacity:var(--amp,0)}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){.mesh-beat{animation:none!important}}
+/* next games */
+.gm{display:flex;flex-direction:column;gap:8px;margin:0 0 14px}
+.gm-c{display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:16px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);color:var(--ink)}
+.gm-c img{flex:none;width:44px;height:44px;object-fit:contain}
+.gm-tx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.gm-tx b{font-size:16px;font-weight:600}
+.gm-tx small{font-size:13px;line-height:1.3;color:var(--ink2)}
+.gm-w{flex:none;text-align:right;display:flex;flex-direction:column;gap:2px;font-variant-numeric:tabular-nums}
+.gm-w b{font-size:15px;font-weight:600}.gm-w small{font-size:13px;color:var(--ink2)}
+.gm-w .live{color:var(--accent)}
+/* trending news */
+.nw{list-style:none;margin:0;padding:0}
+.nw a{display:flex;gap:14px;padding:12px 0;color:var(--ink);text-decoration:none}
+.nw li+li a{border-top:1px solid var(--sep)}
+.nw .rk{flex:none;width:22px;text-align:center;font-size:17px;font-weight:700;color:var(--ink2);font-variant-numeric:tabular-nums}
+.nw b{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.nw small{display:block;margin-top:3px;font-size:13px;color:var(--ink2)}
+
+.cl{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
+.cl-log{display:flex;flex-direction:column;gap:8px}
+.cl-log:not(:empty){margin-bottom:10px}
+.cl-m{max-width:92%;padding:10px 13px;border-radius:18px;font-size:15.5px;line-height:1.42;overflow-wrap:anywhere}
+.cl-m.u{align-self:flex-end;background:var(--accent-bg);color:var(--on-accent);border-bottom-right-radius:6px;white-space:pre-wrap}
+.cl-m.a{align-self:flex-start;background:var(--bg2);color:var(--ink);border-bottom-left-radius:6px}
+.cl-m.e{align-self:stretch;max-width:none;background:none;box-shadow:inset 0 0 0 1px var(--sep);color:var(--ink)}
+.cl-m p{margin:0}.cl-m p+p,.cl-m ul+p,.cl-m p+ul{margin-top:8px}.cl-m ul{margin:0;padding-left:18px}.cl-m li+li{margin-top:4px}
+.cl-sv{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--ink2);padding:0 4px}
+.cl-in{display:flex;align-items:flex-end;gap:8px}
+.cl-in textarea.cl-q{flex:1;min-width:0;width:auto;min-height:44px;height:44px;max-height:140px;margin:0;padding:11px 14px;border-radius:22px;border:1px solid var(--sep);background:var(--bg2);color:var(--ink);font:inherit;font-size:16px;line-height:1.3;resize:none}
+.cl-send{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--on-accent);cursor:pointer}
+.cl-send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cl-send[disabled]{opacity:.45}
+.cl-lk{border:0;background:none;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+.cl-n{margin:8px 2px 0;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.cl-dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--ink2);animation:cl-d 1.1s infinite}
+.cl-dots i:nth-child(2){animation-delay:.18s}.cl-dots i:nth-child(3){animation-delay:.36s}
+@keyframes cl-d{0%,70%,100%{opacity:.25}35%{opacity:1}}
 /* ---------- color schemes, equalizer, notes ---------- */
+.gl-h{display:flex;justify-content:space-between}
+.gl-h span{text-transform:none;letter-spacing:0;font-size:13px;font-weight:600}
+.gl-pv{position:relative;height:84px;margin:2px 14px 6px;border-radius:16px;overflow:hidden;display:grid;place-items:center;background:repeating-linear-gradient(115deg,var(--accent-bg) 0 18px,var(--mC) 18px 36px,var(--mF) 36px 54px,var(--bg2) 54px 72px)}
+.gl-pv b{padding:12px 24px;border-radius:999px;font-size:16px;font-weight:600;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}
+.gl-pv span{position:absolute;left:22%;font-size:60px;font-weight:800;color:var(--ink);opacity:.8}
+.reduce-transparency .gl-pv b{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.gl-r{display:flex;align-items:center;gap:12px;padding:4px 18px 8px}
+.gl-r small{font-size:13px;color:var(--ink2)}
+.gl-r input[type=range]{flex:1;height:36px;--fill:var(--accent-bg)}
+.gl-r input[type=range]::-webkit-slider-runnable-track{height:6px}
+.gl-r input[type=range]::-webkit-slider-thumb{opacity:1;width:28px;height:28px;margin-top:-11px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.28),0 0 0 .5px rgba(0,0,0,.12)}
 /* fonts from the avatar menu (iPhone's own San Francisco is the default) */
 html[data-font="noto"]{--font:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif}
 html[data-font="avenir"]{--font:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,sans-serif}
@@ -1174,6 +1240,38 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .np-sw.on{background:var(--accent-bg)}.np-sw.on i{transform:translateX(20px)}
 .np-reset{align-self:center;font-size:15px}
 @media (max-width:360px){.np-dn{font-size:10.5px}.np-kc{font-size:11.5px}.np-stack i{font-size:9.5px}}
+.nu-v .art{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;color:#fff;border-radius:12px;--a1:var(--accent-bg);--a2:var(--mF);background:radial-gradient(110% 90% at 12% 8%,color-mix(in oklab,var(--a1) 88%,#fff),transparent 62%),radial-gradient(120% 110% at 95% 100%,color-mix(in oklab,var(--a2) 78%,#000),transparent 65%),color-mix(in oklab,var(--a1) 62%,#000);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.nu-v .art svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.nu-v .art.v1{--a1:var(--mF);--a2:var(--mP)}.nu-v .art.v2{--a1:var(--mC);--a2:var(--accent-bg)}.nu-v .art.v3{--a1:var(--mP);--a2:var(--mC)}.nu-v .art.v4{--a1:var(--accent2);--a2:var(--mF)}.nu-v .art.v5{--a1:var(--mF);--a2:var(--mC)}.nu-v .art.v6{--a1:var(--mC);--a2:var(--mF)}
+
+/* ---------- the food log as Apple Music would draw it: a featured card on top, each meal a playlist, each food a song ---------- */
+.nu-v{gap:14px}
+.nu-date .nu-dt b{font-size:22px;font-weight:700;letter-spacing:-.01em}
+.nu-dn{background:none}
+.nu-v .nu-sum-c{padding:18px;border-radius:22px;color:#fff;background:radial-gradient(110% 100% at 8% 0,color-mix(in oklab,var(--accent-bg) 82%,#fff 4%),transparent 62%),radial-gradient(120% 120% at 100% 100%,color-mix(in oklab,var(--mF) 62%,#000),transparent 65%),color-mix(in oklab,var(--accent-bg) 48%,#000);box-shadow:0 14px 34px rgba(0,0,0,.2),inset 0 0 0 .5px rgba(255,255,255,.14)}
+.nu-sum-c .nu-sum{gap:16px}
+.nu-sum-c .nu-kc b{font-size:44px;text-shadow:0 1px 8px rgba(0,0,0,.25)}
+.nu-sum-c .nu-kc span,.nu-sum-c .nu-kc small,.nu-sum-c .nu-bl,.nu-sum-c .nu-bl span:first-child{color:#fff}
+.nu-sum-c .nu-kc small{font-size:14px}
+.nu-sum-c .nu-bt{background:rgba(255,255,255,.26)}
+.nu-sum-c .nu-bt i,.nu-sum-c .nu-bar i{background:#fff!important}
+.nu-meal{padding:6px 0 0}
+.nu-mh{gap:12px;padding:6px 0 10px;border-bottom:0}
+.nu-mh .art{width:56px;height:56px;border-radius:11px}
+.nu-mt b{font-size:20px}
+.nu-mt small{font-size:13.5px}
+.nu-ib.add{background:var(--bg2);color:var(--accent)}
+.nu-meal .nu-row{position:relative;min-height:56px;padding:8px 0 8px 68px;border-bottom:0;border-radius:0}
+.nu-meal .nu-row::before{content:"";position:absolute;left:68px;right:0;top:0;border-top:.5px solid var(--sep)}
+.nu-meal .nu-rt b{font-weight:400;font-size:17px}
+.nu-meal .nu-rk b{font-weight:500;font-size:16px}
+.nu-meal .nu-empty span{font-weight:400;font-size:17px}
+.nu-typebox{border-radius:14px;background:var(--bg2);box-shadow:none}
+.nu-card{border-radius:20px}
+.nu-card h3{font-size:20px;letter-spacing:-.01em}
+.nu-card .t2,.nu-pad .t2{white-space:normal}
+.nu-card>.pill,.nu-card .nu-pbody>.pill{flex:none;width:max-content;padding:0 22px;margin-top:12px}
+.nu-setup .pill{max-width:none}
 </style>
 </head>
 <body>
@@ -1281,7 +1379,7 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 </div>
 
 <div id="np" class="np" aria-hidden="true" role="dialog" aria-label="Now Playing">
-  <div class="np-bgw"><img id="np-bg" alt="" hidden><div class="np-mesh" id="np-mesh" aria-hidden="true"><div class="mesh-spin"><div class="mesh-spin2"><div class="mesh-l"><i></i><i></i><i></i><i></i><i></i></div><div class="mesh-l"><i></i><i></i><i></i><i></i><i></i></div></div></div></div></div>
+  <div class="np-bgw"><img id="np-bg" alt="" hidden><div class="np-mesh" id="np-mesh" aria-hidden="true"><div class="mesh-spin"><div class="mesh-spin2"><div class="mesh-l"><i></i><i></i><i></i><i></i><i></i></div><div class="mesh-l"><i></i><i></i><i></i><i></i><i></i></div></div></div><div class="mesh-beat"></div></div></div>
   <div class="np-in">
     <div class="np-top"><button class="np-close" data-act="np-close" aria-label="Close"><i data-i="chevD"></i></button><button class="np-sleep" id="np-sleep" data-act="sleep" hidden aria-label="Sleep timer"><i data-i="moon"></i><span id="np-sleep-t"></span></button></div>
     <div class="np-body">
@@ -1698,6 +1796,105 @@ a.big{text-decoration:none}
 .wnote .big{margin:0}
 .wnote .small{font-size:12.5px;margin:10px 0 0;line-height:1.35}
 .wnote-t{white-space:pre-wrap;margin:6px 0 0}
+
+.cl{margin-top:12px;padding-top:12px;border-top:1px solid var(--sep)}
+.cl-log{display:flex;flex-direction:column;gap:8px}
+.cl-log:not(:empty){margin-bottom:10px}
+.cl-m{max-width:92%;padding:10px 13px;border-radius:18px;font-size:15.5px;line-height:1.42;overflow-wrap:anywhere}
+.cl-m.u{align-self:flex-end;background:var(--accent-bg);color:var(--on-accent);border-bottom-right-radius:6px;white-space:pre-wrap}
+.cl-m.a{align-self:flex-start;background:var(--bg2);color:var(--ink);border-bottom-left-radius:6px}
+.cl-m.e{align-self:stretch;max-width:none;background:none;box-shadow:inset 0 0 0 1px var(--sep);color:var(--ink)}
+.cl-m p{margin:0}.cl-m p+p,.cl-m ul+p,.cl-m p+ul{margin-top:8px}.cl-m ul{margin:0;padding-left:18px}.cl-m li+li{margin-top:4px}
+.cl-sv{align-self:flex-start;font-size:12.5px;font-weight:600;color:var(--ink2);padding:0 4px}
+.cl-in{display:flex;align-items:flex-end;gap:8px}
+.cl-in textarea.cl-q{flex:1;min-width:0;width:auto;min-height:44px;height:44px;max-height:140px;margin:0;padding:11px 14px;border-radius:22px;border:1px solid var(--sep);background:var(--bg2);color:var(--ink);font:inherit;font-size:16px;line-height:1.3;resize:none}
+.cl-send{flex:none;width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--on-accent);cursor:pointer}
+.cl-send svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.cl-send[disabled]{opacity:.45}
+.cl-lk{border:0;background:none;padding:6px 0;font:inherit;font-size:14px;font-weight:600;color:var(--accent);cursor:pointer}
+.cl-n{margin:8px 2px 0;font-size:12.5px;line-height:1.35;color:var(--ink2)}
+.cl-dots i{display:inline-block;width:7px;height:7px;margin-right:4px;border-radius:50%;background:var(--ink2);animation:cl-d 1.1s infinite}
+.cl-dots i:nth-child(2){animation-delay:.18s}.cl-dots i:nth-child(3){animation-delay:.36s}
+@keyframes cl-d{0%,70%,100%{opacity:.25}35%{opacity:1}}
+
+.llnav button{font-size:13px;padding:0;letter-spacing:-.01em}
+.gcard{padding:16px}
+.gcard h3{margin:0 0 6px;font-size:18px}
+.gcard h3 small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;color:var(--accent)}
+.gcard p{margin:0 0 10px;line-height:1.42}
+.gcard .small{font-size:12.5px;margin:10px 0 0}
+.gcard .g-c{padding:10px 12px;border-radius:12px;background:var(--warn-soft)}
+.gcard textarea{width:100%;min-height:120px;margin:4px 0 12px;padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--surface-2);color:var(--ink);font:inherit;font-size:16px;line-height:1.4;resize:vertical}
+.gcard .field{margin-bottom:10px}
+.gcard a{color:var(--accent);font-weight:600}
+.g-i,.g-q{margin:0;padding:0;list-style:none}
+.g-i li{display:flex;flex-direction:column;gap:2px;padding:10px 0;border-top:1px solid var(--line)}
+.g-i span{font-size:15px}.g-i small{font-size:13px;color:var(--muted)}
+.g-q li{padding:8px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.4}
+.g-now{font-weight:600}
+.art{position:relative;flex:none;display:grid;place-items:center;overflow:hidden;color:#fff;border-radius:12px;--a1:var(--accent-bg);--a2:var(--mF);background:radial-gradient(110% 90% at 12% 8%,color-mix(in oklab,var(--a1) 88%,#fff),transparent 62%),radial-gradient(120% 110% at 95% 100%,color-mix(in oklab,var(--a2) 78%,#000),transparent 65%),color-mix(in oklab,var(--a1) 62%,#000);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.art svg{width:44%;height:44%;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 1px 4px rgba(0,0,0,.35))}
+.art.v1{--a1:var(--mF);--a2:var(--mP)}.art.v2{--a1:var(--mC);--a2:var(--accent-bg)}.art.v3{--a1:var(--mP);--a2:var(--mC)}.art.v4{--a1:var(--accent2);--a2:var(--mF)}.art.v5{--a1:var(--mF);--a2:var(--mC)}.art.v6{--a1:var(--mC);--a2:var(--mF)}
+
+/* ---------- as Apple Music would draw it: cover, title, two buttons, then a track list ---------- */
+.dayhead{gap:12px}
+.hero-w{display:flex;flex-direction:column;align-items:center;gap:14px;padding-top:4px;text-align:center}
+.cover{width:min(52vw,216px);aspect-ratio:1;border-radius:14px;box-shadow:0 14px 34px rgba(0,0,0,.26),inset 0 0 0 .5px rgba(255,255,255,.16)}
+.hw-t{display:flex;flex-direction:column;gap:1px;min-width:0}
+.dayhead .hw-t h2{font-size:23px;line-height:1.2}
+.hw-s{font-size:19px;color:var(--accent)}
+.hw-m{margin-top:3px;font-size:13px;color:var(--muted)}
+.hero-w.on{flex-direction:row;text-align:left}
+.hero-w.on .cover{width:92px;border-radius:10px;box-shadow:0 6px 16px rgba(0,0,0,.2)}
+.hw-b{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.hw-btn{height:50px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:17px;font-weight:600;color:var(--accent);background:var(--surface-2);transition:transform .3s var(--spring)}
+.hw-btn:active{transform:scale(.96)}
+.hw-btn svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.hw-btn svg.f{fill:currentColor;stroke:none;width:19px;height:19px}
+.dayhead p.dn-notes{font-size:14px;line-height:1.42}
+.dayhead .target{border-radius:14px;padding:12px 14px;background:var(--surface)}
+.daychip{border-radius:999px;min-width:0;padding:8px 15px;background:var(--surface-2);box-shadow:none}
+.daychip .dk{font-size:15px;font-weight:600}
+.daychip .dn,.daychip .tday{display:none}
+.daychip.on{background:var(--accent-bg);color:var(--accent-ink)}
+.daychip .live{top:3px;right:3px;box-shadow:0 0 0 2px var(--bg)}
+/* track list */
+.trk{border-top:.5px solid var(--line)}
+.trk .ex{border-radius:0;background:none;box-shadow:none;overflow:visible;position:relative}
+.trk .ex::after{content:"";position:absolute;left:40px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
+.trk .exhead{padding:11px 0;gap:12px;min-height:60px}
+.trk .exhead .ord{width:28px;height:28px;background:none;font-size:16px;font-weight:500;color:var(--muted)}
+.trk .exhead .ord.done{background:none;color:var(--accent)}
+.trk .ord svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.trk .exhead .name{font-weight:400;line-height:1.25}
+.trk .open .exhead .name{font-weight:600;color:var(--accent)}
+.trk .exhead .cnt{font-size:14px;font-weight:500}
+.eqz{display:flex;align-items:flex-end;gap:2px;height:16px}
+.eqz i{width:3px;height:100%;border-radius:1.5px;background:var(--accent);transform-origin:bottom;animation:eqz 1s ease-in-out infinite alternate}
+.eqz i:nth-child(1){animation-duration:.7s}.eqz i:nth-child(2){animation-duration:1.1s;animation-delay:-.4s}.eqz i:nth-child(3){animation-duration:.85s;animation-delay:-.7s}.eqz i:nth-child(4){animation-duration:1.25s;animation-delay:-.2s}
+@keyframes eqz{from{transform:scaleY(.25)}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){.eqz i{animation:none;transform:scaleY(.6)}}
+.trk .exbody{margin:2px 0 14px;padding:14px;border-radius:18px;background:var(--surface);box-shadow:inset 0 0 0 .5px var(--hair)}
+.trk .editctl{margin-left:auto}
+.trk-f{margin:2px 0 4px;font-size:13px;line-height:1.5;color:var(--muted)}
+/* history, records and lifts read like albums and songs */
+.lh{padding:12px 0 6px;font-family:var(--font);font-size:22px;font-weight:700;letter-spacing:-.01em}
+.list{gap:0}
+.list .card.item{border-radius:0;background:none;box-shadow:none;padding:9px 0;gap:14px;position:relative;min-height:66px}
+.list .card.item::after{content:"";position:absolute;left:66px;right:0;bottom:0;border-bottom:.5px solid var(--line)}
+.list .item .t b{font-weight:400;font-size:17px;line-height:1.25}
+.list .item .t small{font-size:13.5px}
+.list .item .r .n{font-size:16px;font-weight:500;color:var(--muted)}
+.art.sm{width:52px;height:52px;border-radius:9px}
+.date.art{width:52px;height:52px;border-radius:9px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.date.art .m{font-size:10px;color:#fff;opacity:.92}.date.art .d{font-size:21px}
+.list .card.rec{margin-bottom:12px;border-radius:18px}
+.rec .art.sm{width:44px;height:44px}
+.list .card.session{margin-bottom:10px}
+.fchip{border:0;background:var(--surface-2);color:var(--ink);font-size:14px;padding:8px 15px}
+.fchip.on{background:var(--accent-bg);color:var(--accent-ink)}
+.big{border-radius:16px}
+.gcard h3{font-size:20px;letter-spacing:-.01em}
 `;
 const LiftLog=(function(){
 'use strict';
@@ -1978,6 +2175,7 @@ function render(){
   const v=$('#view');if(!v){renderSheet();renderToast();return}
   let html='';
   if(S.view==='train') html=renderTrain();
+  else if(S.view==='goals') html=renderGoals();
   else if(S.view==='history') html=renderHistory();
   else if(S.view==='records') html=renderRecords();
   else if(S.view==='lifts') html=renderLifts();
@@ -2004,6 +2202,92 @@ function loadingNote(){
   return `<div class="banner"><p>Loading your program…</p></div>`;
 }
 
+/* ---------- Goals: you describe them, Claude researches and writes a program ---------- */
+const GOAL_F=[['days','Days a week','4'],['mins','Minutes per workout','60'],['equip','Equipment','Full gym, bike, hockey stick'],['limits','Injuries or limits','Right ankle, sore elbow'],['when','Target date','Playoffs in March']];
+let gRun=null;
+const goalDoc=()=>LS.get('doc:goals/current')||{};
+function goalSave(){const o={t:Date.now()};qa('[data-goal]').forEach(e=>{o[e.dataset.goal]=e.value.trim()});write('goals/current',o)}
+function goalPrompt(g){
+  const L=[`My goals: ${g.text}`];
+  for(const [k,l] of GOAL_F) if(g[k]) L.push(`${l}: ${g[k]}`);
+  L.push('',`About me: ${S.settings.about||'(not given)'} Bodyweight about ${S.settings.bw} lb.`,'','My current week:');
+  for(const d of templateDays()) L.push(`${d.key} · ${d.name}: ${d.items.map(it=>getEx(it.ex).name+(it.note?` (${it.note})`:'')).join('; ')||'rest'}${d.notes?' | '+d.notes:''}`);
+  const ws=finished().slice(-10);if(ws.length){L.push('','Recent workouts:');for(const w of ws) L.push(`${w.date}: ${(w.exercises||[]).map(x=>`${x.name||getEx(x.ex).name} ${(x.sets||[]).map(s=>fmtSet(getEx(x.ex),s)).join(', ')}`).join('; ')}`)}
+  L.push('','My lift library (id = name):',Object.keys(S.exercises).map(k=>`${k} = ${S.exercises[k].name}`).join('\n'));
+  return L.join('\n');
+}
+const PROG_TOOL={name:'submit_program',description:'Hand the finished weekly program to White Horse. Call exactly once, after the research.',input_schema:{type:'object',required:['title','summary','days','progression','why'],properties:{
+  title:{type:'string'},summary:{type:'string',description:'2-3 plain sentences: what this program does for the goals.'},weeks:{type:'integer'},
+  progression:{type:'array',items:{type:'string'},description:'How to progress week to week, including deloads. 3-6 short lines.'},
+  cautions:{type:'array',items:{type:'string'},description:'Injury or recovery cautions for this person.'},
+  why:{type:'array',description:'4-8 findings that shaped the program.',items:{type:'object',required:['point'],properties:{point:{type:'string',description:'The finding in your own words and how the program uses it.'},source:{type:'string',description:'Study or source title'},url:{type:'string',description:'Exact URL from your search results'}}}},
+  days:{type:'array',description:'All seven days in order. Rest days have an empty items list.',items:{type:'object',required:['key','name','items'],properties:{key:{type:'string',enum:DAYS.map(d=>d[0])},name:{type:'string',description:'Short, like Lower · Power'},notes:{type:'string'},items:{type:'array',items:{type:'object',required:['name','type','dose'],properties:{id:{type:'string',description:'The lift library id if this lift is already there'},name:{type:'string',description:'Full proper name, Title Case'},type:{type:'string',enum:Object.keys(TYPES),description:Object.keys(TYPES).map(k=>k+' = '+TYPES[k].label).join('; ')},dose:{type:'string',description:'Sets, reps, load or effort, like 4 × 5 at about 80%'},cue:{type:'string'},rest:{type:'integer',description:'Rest between sets in seconds'}}}}}}}}}};
+function goalStatus(){const el=$('#g-stat');if(el&&gRun) el.innerHTML=goalStatHtml()}
+function goalStatHtml(){const q=gRun.q;return `<p class="g-now"><span class="cl-dots"><i></i><i></i><i></i></span> ${gRun.writing?'Writing your program…':q.length?'Reading research…':'Planning the research…'}</p>${q.length?`<ul class="g-q">${q.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}`}
+async function goalBuild(){
+  goalSave();const g=goalDoc();
+  if(!g.text){toast('Type your goals first');const t=$('[data-goal="text"]');t&&t.focus();return}
+  if(!clKey()){openClaude();return}
+  if(gRun&&gRun.busy) return;
+  const run=gRun={busy:true,q:[],writing:false,ctl:{},urls:new Map(),err:''};render();window.scrollTo(0,0);try{keepAwake(true)}catch(e){}
+  let plan=null;const h={ctl:run.ctl,
+    onBlock:(b,end)=>{if(b.type==='server_tool_use'&&end&&b.input&&b.input.query){run.q.push(b.input.query);goalStatus()}
+      if(b.type==='web_search_tool_result'&&Array.isArray(b.content)) for(const r of b.content) if(r&&r.url) run.urls.set(r.url,r.title||'');
+      if(b.type==='tool_use'&&!end){run.writing=true;goalStatus()}},
+    tools:{submit_program:p=>{const n=(p.days||[]).reduce((s,d)=>s+((d.items||[]).length),0);if(!n) return {err:'days must include at least one workout. Send the whole program again.'};plan=p;return {done:true}}}};
+  const body={max_tokens:32000,
+    system:`You are a strength and conditioning coach who builds programs from research. Today is ${localDate()}.
+First search the web, 6 to 12 focused searches, for the best evidence on this person's goals: meta-analyses, systematic reviews, randomized trials and position stands first; then respected coaching sources. Cover training frequency, volume, intensity, exercise choice, conditioning, concurrent training and recovery as they apply, plus safe loading for any injury mentioned. Read beyond the first result and note where evidence is weak or conflicting.
+Then call submit_program once with a full week. Fit their days, time, equipment, sport schedule and limits. Build on what they already lift: reuse lift library ids whenever the lift is there, and base loads on their logged numbers. Be specific and realistic. Only cite URLs that appeared in your search results, and don't claim more than a source shows. This is training guidance, not medical care: for painful areas pick conservative options and say when to see a professional.`,
+    messages:[{role:'user',content:goalPrompt(g)}],tools:[{type:'web_search_20260318',name:'web_search',max_uses:12,allowed_callers:['direct']},PROG_TOOL]};
+  try{
+    let r=await clRun(body,h);let cost=r.cost;
+    if(!plan){body.messages=[...r.messages,...(r.messages[r.messages.length-1].role==='user'&&r.content.length?[{role:'assistant',content:r.content}]:[]),{role:'user',content:'Now call submit_program with the complete program.'}];r=await clRun(body,h);cost+=r.cost}
+    if(!plan) throw Object.assign(new Error('Claude finished without a program. Try again, or add more detail to your goals.'),{said:true});
+    plan.why=(plan.why||[]).map(w=>({point:w.point,source:w.source||run.urls.get(w.url)||'',url:run.urls.has(w.url)&&/^https:\/\//.test(w.url)?w.url:''}));
+    write('goals/plan',{plan,t:Date.now(),cost,searches:run.q.length,goal:g.text});gRun=null;toast('Your program is ready');
+  }catch(e){gRun={busy:false,err:e.stopped?'':e.said?e.message:'Something went wrong. Try again.'}}
+  try{keepAwake(!!sleepT)}catch(e){}
+  if(S.view==='goals'){render();window.scrollTo(0,0)}
+}
+function goalUse(){
+  const G=LS.get('doc:goals/plan');if(!G) return;
+  if(S.active){toast('Finish or discard your open workout first');return}
+  write('goals/prev',{template:clone(S.template),targets:clone(S.targets),t:Date.now()});
+  const byName={};for(const k of Object.keys(S.exercises)) byName[S.exercises[k].name.toLowerCase()]=k;
+  const days=DAYS.map(([key,label])=>{const d=(G.plan.days||[]).find(x=>x.key===key)||{};
+    return {key,name:d.name||label,notes:d.notes||'',items:(d.items||[]).map(it=>{
+      const name=tidyName(it.name);let id=it.id&&S.exercises[it.id]?it.id:byName[name.toLowerCase()];
+      if(!id){id=slug(name)||'lift';while(S.exercises[id]) id+='-2';const tp=TYPES[it.type]||TYPES.wr;const ex={name,bodyPart:'Other',fields:tp.fields,rest:+it.rest||0};if(tp.timer) ex.timer=true;writeDoc('exercises/'+id,ex);byName[name.toLowerCase()]=id}
+      const o={ex:id,note:[it.dose,it.cue].filter(Boolean).join('. ')};if(+it.rest>0) o.rest=+it.rest;return o})}});
+  for(const k of Object.keys(S.targets)) writeDoc('targets/'+k,null);
+  writeDoc('config/template',{days});write('goals/plan',Object.assign({},G,{used:Date.now()}));
+  S.sheet=null;S.day=todayKey();go('train');toast('New program is on your Train tab');
+}
+function goalUndo(){
+  const p=LS.get('doc:goals/prev');if(!p||!p.template) return;
+  if(S.active){toast('Finish or discard your open workout first');return}
+  writeDoc('config/template',p.template);for(const k of Object.keys(S.targets)) writeDoc('targets/'+k,null);for(const k of Object.keys(p.targets||{})) writeDoc('targets/'+k,p.targets[k]);
+  write('goals/prev',null);const G=LS.get('doc:goals/plan');if(G) write('goals/plan',Object.assign({},G,{used:0}));render();toast('Your old program is back');
+}
+function renderGoals(){
+  const g=goalDoc(),G=LS.get('doc:goals/plan'),prev=LS.get('doc:goals/prev');
+  if(gRun&&gRun.busy) return `<div class="section"><div class="card gcard"><h3>Building Your Program</h3><div id="g-stat">${goalStatHtml()}</div><p class="muted small">This usually takes a few minutes. Keep White Horse open: iPhone cuts the connection if you switch apps or lock the phone.</p><button class="big ghost" data-act="gstop">Stop</button></div></div>`;
+  let h='<div class="section">';
+  if(gRun&&gRun.err) h+=`<div class="banner warn"><p>${esc(gRun.err)}</p></div>`;
+  if(G&&G.plan){const p=G.plan;
+    h+=`<div class="card gcard"><h3>${esc(p.title||'Your Program')}</h3><p>${esc(p.summary||'')}</p>${(p.cautions||[]).length?`<p class="g-c">${p.cautions.map(esc).join(' ')}</p>`:''}
+    ${G.used?`<p class="muted small">In use since ${esc(fmtDate(localDate(new Date(G.used)),{month:'short',day:'numeric'}))}.</p>${prev?'<button class="big ghost" data-act="gundo">Bring Back My Old Program</button>':''}`:'<button class="big" data-act="guse">Use This Program</button>'}</div>
+    ${DAYS.map(([k,l])=>{const d=(p.days||[]).find(x=>x.key===k);return `<div class="card gcard"><h3><small>${esc(l)}</small>${esc(d&&d.items&&d.items.length?d.name:'Rest')}</h3>${d&&d.notes?`<p>${esc(d.notes)}</p>`:''}${d&&d.items&&d.items.length?`<ul class="g-i">${d.items.map(it=>`<li><b>${esc(tidyName(it.name))}</b><span>${esc(it.dose||'')}${it.rest?` · rest ${esc(fmtClock(it.rest))}`:''}</span>${it.cue?`<small>${esc(it.cue)}</small>`:''}</li>`).join('')}</ul>`:''}</div>`}).join('')}
+    ${(p.progression||[]).length?`<div class="card gcard"><h3>How to Progress${p.weeks?` · ${esc(p.weeks)} weeks`:''}</h3><ul class="g-q">${p.progression.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+    ${p.why.length?`<div class="card gcard"><h3>Why It’s Built This Way</h3><ul class="g-q">${p.why.map(w=>`<li>${esc(w.point)}${w.url?` <a href="${esc(w.url)}" target="_blank" rel="noopener">${esc(w.source||'Source')}</a>`:''}</li>`).join('')}</ul><p class="muted small">Claude ran ${G.searches} search${G.searches===1?'':'es'} on ${esc(fmtDate(localDate(new Date(G.t)),{month:'short',day:'numeric'}))}. Cost about ${esc(clMoney(G.cost||0))}. Open the links to check anything that matters to you.</p></div>`:''}`;
+  }
+  h+=`<div class="card gcard"><h3>${G?'Change Your Goals':'Your Goals'}</h3><textarea data-goal="text" rows="5" placeholder="What do you want? The more detail, the better. Like: faster first three strides by playoffs, keep my bench, fix my right ankle.">${esc(g.text||'')}</textarea>
+    ${GOAL_F.map(([k,l,ph])=>`<label class="field">${l}<input type="text" data-goal="${k}" placeholder="${esc(ph)}" value="${esc(g[k]||'')}"></label>`).join('')}
+    <button class="big" data-act="gbuild">${G?'Research a New Program':'Research and Build My Program'}</button>
+    <p class="muted small">Claude searches current research, then writes a full week around your goals, lifts and logged numbers. Nothing changes in Train until you choose Use This Program.${clKey()?'':' Needs a Claude key, which it will ask for.'}</p></div>`;
+  return h+'</div>';
+}
 /* ----- Train ----- */
 /* ---------- notes and questions: one note per workout day, saved on this phone (and in backups) ---------- */
 let noteT=0;
@@ -2011,7 +2295,7 @@ function noteDate(){const a=S.active;if(a&&a.dayKey===S.day) return a.date;retur
 function noteText(date){const n=LS.get('doc:wnote/'+date);return (n&&n.text)||''}
 function saveNote(t){clearTimeout(noteT);const d=t.dataset.date;if(!d) return;const v=t.value.trim();if(v===noteText(d)) return;write('wnote/'+d,v?{text:v,t:Date.now()}:null)}
 function noteHtml(date){
-  return `<div class="card wnote"><h3>Notes &amp; Questions</h3><textarea id="wnote" data-date="${esc(date)}" rows="3" placeholder="How it felt, pain, swaps, or a question for Claude">${esc(noteText(date))}</textarea><a class="big ghost" data-act="ask" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a><p class="muted small">Saved on this phone with ${esc(fmtDate(date,{month:'short',day:'numeric'}))}’s workout. Ask Claude copies your note with today’s plan, targets and sets.</p></div>`;
+  return `<div class="card wnote"><h3>Notes &amp; Questions</h3><textarea id="wnote" data-date="${esc(date)}" rows="3" placeholder="How it felt, pain, swaps">${esc(noteText(date))}</textarea><p class="muted small" style="margin-top:0">Saved on this phone with ${esc(fmtDate(date,{month:'short',day:'numeric'}))}’s workout.</p>${clChatHtml('w',date)}${clKey()?'':'<a class="big ghost" data-act="ask" href="https://claude.ai/new" target="_blank" rel="noopener" style="margin-top:10px">Ask in the Claude App</a>'}</div>`;
 }
 function wAskPrompt(date,note){
   const a=S.active&&S.active.date===date?S.active:null;
@@ -2034,12 +2318,14 @@ function askClaude(b){
   b.href='https://claude.ai/new?q='+encodeURIComponent(p);
   toast('Copied. If Claude opens empty, paste it.');
 }
+const ART_LIFT='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4M6 7v10M18 7v10M21 10v4M6 12h12"/></svg>';
+const artHtml=(v,cls,inner)=>`<span class="art v${v} ${cls||''}" aria-hidden="true">${inner||ART_LIFT}</span>`;
+const artOf=b=>Math.max(0,BODY.indexOf(b||'Other'))%7;
 function renderTrain(){
   const days=templateDays();const d=dayOf(S.day);const tk=todayKey();
   const act=S.active;const here=act&&act.dayKey===S.day;
   let h=`<div class="days" id="days">${days.map(x=>`<button class="daychip ${x.key===S.day?'on':''}" data-act="day" data-day="${x.key}"><span class="dk">${SHORT[x.key]}</span><span class="dn">${esc(x.name&&x.name!==SHORT[x.key]?x.name:(x.items.length?x.items.length+' lifts':'Rest'))}</span>${act&&act.dayKey===x.key?'<i class="live" title="In progress"></i>':(x.key===tk?'<span class="tday">Today</span>':'')}</button>`).join('')}</div>`;
   h+=`<div class="section">${loadingNote()}`;
-  if(S.day===tk&&S.loaded&&!S.editDay) h+=readyCard();
   if(act&&!here){
     h+=`<div class="banner warn"><p><b>${esc(act.dayName||SHORT[act.dayKey])}</b> workout from ${fmtDate(act.date)} is still open.</p><button class="textbtn" data-act="day" data-day="${act.dayKey}">Go to it</button></div>`;
   }
@@ -2049,9 +2335,10 @@ function renderTrain(){
         <label class="field">Notes<input id="daynotes" type="text" value="${esc(d.notes||'')}" data-act="daynotes"></label>`;
   }else{
     const tg=S.targets[S.day];
-    h+=`<div class="row"><h2>${esc(d.name)}</h2>${here?'<span class="chip acc"><i></i>In progress</span>':''}</div>${d.notes?`<p>${esc(d.notes)}</p>`:''}${tg&&tg.summary?`<p class="target"><b>Coach notes from ${fmtDate(tg.date,{month:'short',day:'numeric'})}</b>${esc(tg.summary)}</p>`:''}`;
+    h+=`${heroHtml(d,here)}${d.notes?`<p class="dn-notes">${esc(d.notes)}</p>`:''}${tg&&tg.summary?`<p class="target"><b>Coach notes from ${fmtDate(tg.date,{month:'short',day:'numeric'})}</b>${esc(tg.summary)}</p>`:''}`;
   }
   h+=`<div class="row"><button class="textbtn" data-act="editday">${S.editDay?'Done editing':'Edit this day'}</button></div></div>`;
+  if(S.day===tk&&S.loaded&&!S.editDay) h+=readyCard();
   const items=d.items.map((it,i)=>Object.assign({},it,{idx:i}));
   if(here) for(const exId of (act.extras||[])) if(!items.find(it=>it.ex===exId)) items.push({ex:exId,extra:true});
   if(!items.length){
@@ -2059,7 +2346,8 @@ function renderTrain(){
   }
   let openId=S.open[S.day];
   if(openId===undefined){const f=items.find(it=>!(here&&(act.entries[it.ex]||[]).length));openId=f?f.ex:null}
-  items.forEach((it,i)=>{h+=exCard(it,i,items.length,openId===it.ex,here)});
+  if(items.length){h+='<div class="trk">';items.forEach((it,i)=>{h+=exCard(it,i,items.length,openId===it.ex,here)});h+='</div>'}
+  if(items.length&&!S.editDay) h+=trackFoot(d,items);
   h+=`<div class="addrow"><button class="big ghost" data-act="add">+ Add lift</button></div>`;
   if(here&&!S.editDay){
     const n=Object.values(act.entries||{}).reduce((a,s)=>a+s.length,0);
@@ -2067,6 +2355,17 @@ function renderTrain(){
   }
   {const nd0=noteDate();if(nd0&&!S.editDay) h+=noteHtml(nd0);}
   return h+'</div>';
+}
+/* the top of a workout, laid out like an album: cover, title, day, and two big buttons */
+function heroHtml(d,here){
+  const i=DAYS.findIndex(x=>x[0]===S.day),n=d.items.length,when=S.day===todayKey()?'Today':DAYS[i][1];
+  const left=n?d.items.filter(it=>!(here&&(S.active.entries[it.ex]||[]).length)).length:0;
+  return `<div class="hero-w${here?' on':''}">${artHtml(Math.max(0,i),'cover',n?'':'<svg viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z"/></svg>')}<div class="hw-t"><h2>${esc(d.name)}</h2><span class="hw-s">${esc(when)}</span><span class="hw-m">${here?`In progress · ${n-left} of ${n} done`:n?`${n} lift${n===1?'':'s'}`:'Rest day'}</span></div></div>${n?`<div class="hw-b"><button class="hw-btn" data-act="gonext"><svg viewBox="0 0 24 24" class="f" aria-hidden="true"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2a.8.8 0 0 0-1.2.7z"/></svg>${here?'Next Lift':'Start'}</button><button class="hw-btn" data-act="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8"/></svg>Rest</button></div>`:''}`;
+}
+function trackFoot(d,items){
+  const w=finished().filter(x=>x.dayKey===S.day||x.dayName===d.name).pop();if(!w) return `<p class="trk-f">${items.length} lift${items.length===1?'':'s'}</p>`;
+  const n=(w.exercises||[]).reduce((s,e)=>s+(e.sets||[]).length,0),v=volume(w);
+  return `<p class="trk-f">${items.length} lift${items.length===1?'':'s'}<br>Last time: ${esc(fmtDate(w.date,{month:'long',day:'numeric'}))}, ${n} sets${v?', '+fmtNum(v)+' lb':''}</p>`;
 }
 function exCard(it,i,n,open,here){
   const ex=getEx(it.ex);const sets=here?(S.active.entries[it.ex]||[]):[];
@@ -2080,7 +2379,7 @@ function exCard(it,i,n,open,here){
     return h+`<div class="exhead"><span class="ord">${i+1}</span><span class="t"><span class="name">${esc(ex.name)}</span><span class="sub">${esc(note||ex.bodyPart)}</span></span>
       <span class="editctl"><button data-act="mv" data-i="${it.idx}" data-d="-1" aria-label="Move up" ${it.idx===0?'disabled':''}>${ICON.up}</button><button data-act="mv" data-i="${it.idx}" data-d="1" aria-label="Move down">${ICON.down}</button><button data-act="rm" data-i="${it.idx}" aria-label="Remove">${ICON.x}</button></span></div></section>`;
   }
-  h+=`<button class="exhead" data-act="toggle" data-ex="${esc(it.ex)}" aria-expanded="${open}"><span class="ord ${sets.length?'done':''}">${i+1}</span><span class="t"><span class="name">${esc(ex.name)}${hold?' <span class="tag">On hold</span>':''}</span><span class="sub num">${esc(sub)}</span></span>${sets.length?`<span class="cnt num">${sets.length}</span>`:''}</button>`;
+  h+=`<button class="exhead" data-act="toggle" data-ex="${esc(it.ex)}" aria-expanded="${open}"><span class="ord ${sets.length?'done':''}">${open?'<i class="eqz"><i></i><i></i><i></i><i></i></i>':sets.length?'<svg viewBox="0 0 24 24" aria-label="Done"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>':i+1}</span><span class="t"><span class="name">${esc(ex.name)}${hold?' <span class="tag">On hold</span>':''}</span><span class="sub num">${esc(sub)}</span></span>${sets.length?`<span class="cnt num">${sets.length} set${sets.length===1?'':'s'}</span>`:''}</button>`;
   if(!open) return h+'</section>';
   h+='<div class="exbody">';
   if(hold) h+=`<p class="hold">${esc(hold)}</p>`;
@@ -2127,11 +2426,11 @@ function renderHistory(){
   h+='<div class="list">';
   for(const w of ws){
     const mm=fmtDate(w.date,{month:'long',year:'numeric'});
-    if(mm!==month){month=mm;h+=`<div class="muted" style="font-size:12px;font-weight:700;text-transform:var(--caps,uppercase);letter-spacing:.07em;padding:8px 2px 0">${mm}</div>`}
+    if(mm!==month){month=mm;h+=`<h3 class="lh">${mm}</h3>`}
     const nSets=(w.exercises||[]).reduce((a,e)=>a+(e.sets||[]).length,0);
     const prs=Object.values(fl[w.id]||{}).reduce((a,o)=>a+Object.values(o).reduce((b,l)=>b+l.length,0),0);
     const vol=volume(w);
-    h+=`<button class="card item" data-act="openw" data-id="${esc(w.id)}"><span class="date"><div class="m">${fmtDate(w.date,{weekday:'short'})}</div><div class="d num">${parseDate(w.date).getDate()}</div></span><span class="t"><b>${esc(w.dayName||'Workout')}</b><small class="num">${(w.exercises||[]).length} lifts · ${nSets} sets${vol?' · '+fmtNum(vol)+' lb':''}</small></span>${prs?`<span class="badge">${prs} PR${prs>1?'s':''}</span>`:''}${ICON.chev}</button>`;
+    h+=`<button class="card item" data-act="openw" data-id="${esc(w.id)}"><span class="date art v${Math.max(0,DAYS.findIndex(x=>x[0]===w.dayKey))}"><div class="m">${fmtDate(w.date,{weekday:'short'})}</div><div class="d num">${parseDate(w.date).getDate()}</div></span><span class="t"><b>${esc(w.dayName||'Workout')}</b><small class="num">${(w.exercises||[]).length} lifts · ${nSets} sets${vol?' · '+fmtNum(vol)+' lb':''}</small></span>${prs?`<span class="badge">${prs} PR${prs>1?'s':''}</span>`:''}${ICON.chev}</button>`;
   }
   return h+'</div></div>';
 }
@@ -2354,7 +2653,7 @@ function readBackup(file){
   fr.onload=()=>{
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote)\/[^/]{1,80}$/.test(k));
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals)\/[^/]{1,80}$/.test(k));
     if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
@@ -2383,7 +2682,7 @@ function renderRecords(){
   h+='<div class="list">';
   for(const id of ids){
     const ex=getEx(id);const ms=metricsFor(ex);
-    h+=`<button class="card rec" data-act="openlift" data-id="${esc(id)}"><div class="hd"><b>${esc(ex.name)}</b><span class="tag">${esc(ex.bodyPart||'Other')}</span></div><div class="recgrid">${ms.filter(m=>best[id][m.k]).map(m=>`<div><small>${m.label}${m.k==='e1rm'&&ex.bw?' (incl. BW)':''}</small><span class="n num">${fmtMetric(m,best[id][m.k].v,ex)}${m.unit&&m.k!=='sec'?`<span style="font-size:13px;color:var(--muted)"> ${m.unit}</span>`:''}</span><em>${fmtDate(best[id][m.k].date,{month:'short',day:'numeric',year:'2-digit'})}</em></div>`).join('')}</div></button>`;
+    h+=`<button class="card rec" data-act="openlift" data-id="${esc(id)}"><div class="hd">${artHtml(artOf(ex.bodyPart),'sm')}<b>${esc(ex.name)}</b><span class="tag">${esc(ex.bodyPart||'Other')}</span></div><div class="recgrid">${ms.filter(m=>best[id][m.k]).map(m=>`<div><small>${m.label}${m.k==='e1rm'&&ex.bw?' (incl. BW)':''}</small><span class="n num">${fmtMetric(m,best[id][m.k].v,ex)}${m.unit&&m.k!=='sec'?`<span style="font-size:13px;color:var(--muted)"> ${m.unit}</span>`:''}</span><em>${fmtDate(best[id][m.k].date,{month:'short',day:'numeric',year:'2-digit'})}</em></div>`).join('')}</div></button>`;
   }
   return h+'</div></div>';
 }
@@ -2403,7 +2702,7 @@ function liftList(){
   const all=Object.values(S.exercises).filter(e=>(S.filter==='All'||(e.bodyPart||'Other')===S.filter)&&(!q||e.name.toLowerCase().includes(q)||(e.bodyPart||'').toLowerCase().includes(q)));
   all.sort((a,b)=>((st[b.id]||{}).last||'').localeCompare((st[a.id]||{}).last||'')||a.name.localeCompare(b.name));
   if(!all.length) return `<div class="card empty"><p>${Object.keys(S.exercises).length?'No lifts match.':'No lifts yet.'}</p></div>`;
-  return all.map(e=>{const s=st[e.id];return `<button class="card item" data-act="openlift" data-id="${esc(e.id)}"><span class="t"><b>${esc(e.name)}</b><small>${esc(e.bodyPart||'Other')}${s?' · last '+fmtDate(s.last,{month:'short',day:'numeric'}):' · not logged yet'}</small></span><span class="r"><span class="n num">${s?s.n:0}</span><small>session${s&&s.n===1?'':'s'}</small></span></button>`}).join('');
+  return all.map(e=>{const s=st[e.id];return `<button class="card item" data-act="openlift" data-id="${esc(e.id)}">${artHtml(artOf(e.bodyPart),'sm')}<span class="t"><b>${esc(e.name)}</b><small>${esc(e.bodyPart||'Other')}${s?' · last '+fmtDate(s.last,{month:'short',day:'numeric'}):' · not logged yet'}</small></span><span class="r"><span class="n num">${s?s.n:0}</span><small>session${s&&s.n===1?'':'s'}</small></span></button>`}).join('');
 }
 function renderLift(){
   const ex=getEx(S.liftId);const ms=metricsFor(ex);
@@ -2494,6 +2793,8 @@ function renderSheet(){
     <button class="big ghost" data-act="timer">Rest Timer</button>
     <button class="big ghost" data-act="wake">Keep Screen On</button>
     <button class="big ghost" data-act="close">Close</button>`;
+  }else if(sh.type==='guse'){
+    b=`<h3>Use This Program?</h3><p class="info">It replaces the week on your Train tab and clears the coach targets. Your history, records and lifts stay. You can bring the old program back from Goals.</p><button class="big" data-act="guseok">Replace My Program</button><button class="big ghost" data-act="close">Cancel</button>`;
   }else if(sh.type==='timer'){
     const st=S.settings;
     const sw=(k,l,sub)=>{const on=k==='wpause'?!!st[k]:st[k]!==false;return `<button class="swrow" data-act="tset" data-k="${k}" role="switch" aria-checked="${on}"><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span><i class="tsw${on?' on':''}"></i></button>`};
@@ -2706,6 +3007,12 @@ const onClick=e=>{
     case 'restgo': unlockAudio();startRest(+b.dataset.s,'');S.sheet=null;renderSheet();break;
     case 'restcustom': {const inp=$('#rt-min');const v=parseFloat(inp&&inp.value);if(!(v>0)){inp&&inp.focus();break}unlockAudio();startRest(Math.round(v*60),'');S.sheet=null;renderSheet();break;}
     case 'tset': {const k=b.dataset.k;const cur=k==='wpause'?!!S.settings[k]:S.settings[k]!==false;writeDoc('config/settings',Object.assign({},S.settings,{[k]:!cur}));renderSheet();break;}
+    case 'gonext': {const d=dayOf(S.day),en=S.active&&S.active.dayKey===S.day?S.active.entries:{};const it=d.items.find(x=>!(en[x.ex]||[]).length)||d.items[0];if(!it) break;S.open[S.day]=it.ex;render();const c=byId('card-'+it.ex);c&&c.scrollIntoView({block:'center',behavior:'smooth'});break;}
+    case 'gbuild': goalBuild();break;
+    case 'gstop': if(gRun&&gRun.ctl.abort) gRun.ctl.abort();break;
+    case 'guse': S.sheet={type:'guse'};renderSheet();break;
+    case 'guseok': goalUse();break;
+    case 'gundo': goalUndo();break;
     case 'testwhistle': unlockAudio();setTimeout(()=>{alarm()},120);break;
     case 'finish': S.sheet={type:'finish'};renderSheet();break;
     case 'askdiscard': S.sheet.confirmDiscard=true;renderSheet();break;
@@ -2774,6 +3081,7 @@ const onClick=e=>{
 };
 const onInput=e=>{
   const t=e.target;const act=t.dataset&&t.dataset.act;
+  if(t.dataset&&t.dataset.goal){clearTimeout(noteT);noteT=setTimeout(goalSave,400);return}
   if(t.id==='wnote'){clearTimeout(noteT);noteT=setTimeout(()=>saveNote(t),400);return}
   if(t.dataset&&t.dataset.f&&t.dataset.ex){const n=parseFloat(t.value);(S.entry[t.dataset.ex]=S.entry[t.dataset.ex]||{})[t.dataset.f]=isNaN(n)?0:n}
   if(act==='liftq'){S.query=t.value;$('#liftlist').innerHTML=liftList()}
@@ -2789,7 +3097,7 @@ const onChange=e=>{
 };
 
 const HANDLERS={click:onClick,input:onInput,change:onChange,focusout:onFocusOut};
-const NAV=[['train','Train'],['history','History'],['records','Records'],['lifts','Lifts']];
+const NAV=[['train','Train'],['goals','Goals'],['history','History'],['records','Records'],['lifts','Lifts']];
 function mount(host){
   if(!host||host.shadowRoot) return;
   R=host.attachShadow({mode:'open'});
@@ -2837,7 +3145,7 @@ function restorePick(){ensureLayer();let inp=byId('restore-file');if(!inp){inp=d
 function leave(){R=null;if(S.sheet){S.sheet=null;renderSheet()}}
 function openSettings(){S.sheet={type:'settings'};renderSheet()}
 function busy(){const a=activeEl();return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!S.sheet}
-return {mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick};
+return {mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
 })();
 /* ===== end Lift Log ===== */
 
@@ -2871,11 +3179,28 @@ const THEMES = {
 };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 const themeNow = () => ({ p: THEMES[store.get('pal')] ? store.get('pal') : 'mine', m: ['light', 'dark'].includes(store.get('mode')) ? store.get('mode') : 'auto' });
+/* Liquid Glass slider: 0 is solid, 50 is the original look, 100 is the clearest. Only set once you've moved it. */
+const glassNow = () => { const v = store.get('glass'); return v == null || v === '' ? (store.get('rt') === '1' ? 0 : 50) : Math.max(0, Math.min(100, +v || 0)); };
+function applyGlass() {
+  const s = document.documentElement.style, v = store.get('glass'), t = glassNow();
+  if (v == null || v === '' || t === 0) { ['--glass', '--glass-sheet', '--glass-fx'].forEach(k => s.removeProperty(k)); return; }
+  const mix = o => `color-mix(in srgb,var(--solid-bar) ${o.toFixed(1)}%,transparent)`;
+  s.setProperty('--glass', mix(100 - .8 * t)); s.setProperty('--glass-sheet', mix(100 - .36 * t));
+  s.setProperty('--glass-fx', `blur(${(28 - .2 * t).toFixed(1)}px) saturate(175%) brightness(${document.documentElement.classList.contains('dk') ? .92 : 1.04})`);
+}
+function setGlass(t) {
+  store.set('glass', String(t)); const solid = t === 0;
+  if ((store.get('rt') === '1') !== solid) { store.set('rt', solid ? '1' : null); document.documentElement.classList.toggle('reduce-transparency', solid); ['ll-host', 'll-layer'].forEach(i => { const e = document.getElementById(i); if (e) e.toggleAttribute('data-rt', solid); }); }
+  applyGlass();
+}
+document.addEventListener('input', e => { const t = e.target; if (!t || t.id !== 'glass-r') return; t.style.setProperty('--p', t.value + '%'); setGlass(+t.value); const l = $('#glass-v'); if (l) l.textContent = glassWord(+t.value); });
+const glassWord = t => t === 0 ? 'Solid' : t < 35 ? 'Frosted' : t <= 65 ? 'Glass' : t < 90 ? 'Clear' : 'Clearest';
 function applyTheme() {
   const d = document.documentElement, { p, m } = themeNow();
   if (p === 'mine') d.removeAttribute('data-pal'); else d.setAttribute('data-pal', p);
   if (m === 'auto') d.removeAttribute('data-mode'); else d.setAttribute('data-mode', m);
   d.classList.toggle('dk', m === 'dark' || (m === 'auto' && darkMQ.matches));
+  applyGlass();
   const bg = getComputedStyle(d).getPropertyValue('--bg').trim();
   document.querySelectorAll('meta[name="theme-color"]').forEach(x => { x.removeAttribute('media'); if (bg) x.setAttribute('content', bg); });
 }
@@ -2902,17 +3227,24 @@ function applyFont() { const k = fontNow(), d = document.documentElement; if (k 
    (the paper doesn't rank that group). */
 const TFONTS = {
   old: { n: 'Old English', s: 'The White Horse blackletter', f: '"UnifrakturMaguntia"' },
+  cinzel: { n: 'Cinzel', s: 'Carved-stone Roman capitals', f: '"Cinzel"', w: 700, g: 'Cinzel:wght@700' },
+  playfair: { n: 'Playfair Display', s: 'Sharp, elegant magazine lettering', f: '"Playfair Display"', w: 800, g: 'Playfair+Display:wght@800' },
+  anton: { n: 'Anton', s: 'Tall, heavy poster lettering', f: '"Anton","Impact"', w: 400, g: 'Anton' },
   noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study', f: '"Noto Sans"', w: 700 },
   times: { n: 'Times New Roman', s: 'Picked as the favorite as often as Noto Sans', f: '"Times New Roman",Times', w: 700 },
   avenir: { n: 'Avenir Next', s: 'Among the next best-liked, and built into iPhone', f: '"Avenir Next","Avenir"', w: 700 },
 };
+function tfontLink(k) {
+  const g = TFONTS[k] && TFONTS[k].g; if (!g || document.getElementById('wh-tfont-' + k)) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'wh-tfont-' + k; l.href = `https://fonts.googleapis.com/css2?family=${g}&display=swap`; document.head.appendChild(l);
+}
 const tfontNow = () => TFONTS[store.get('tfont')] ? store.get('tfont') : 'old';
-function applyTFont() { const k = tfontNow(), d = document.documentElement; if (k === 'noto') fontLink('noto'); if (k === 'old') d.removeAttribute('data-tfont'); else d.setAttribute('data-tfont', k); }
+function applyTFont() { const k = tfontNow(), d = document.documentElement; if (k === 'noto') fontLink('noto'); tfontLink(k); if (k === 'old') d.removeAttribute('data-tfont'); else d.setAttribute('data-tfont', k); }
 function fontSheet() {
   const cur = fontNow(), tc = tfontNow();
   return `<div class="sh-h">Fonts</div><div class="sh-h2" style="padding-top:2px">Titles</div><div class="fnt-list">${Object.entries(TFONTS).map(([k, x]) => `<button class="fnt${k === tc ? ' on' : ''}" data-act="tfont-pick" data-f="${k}" aria-pressed="${k === tc}"><span class="fnt-tx"><b class="fnt-big" style="font-family:${x.f.replace(/"/g, "'")},serif;font-weight:${x.w || 400}">Workout</b><small>${esc(x.n)} · ${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
     <div class="sh-h2">Text</div><div class="fnt-list">${Object.entries(FONTS).map(([k, x]) => `<button class="fnt${k === cur ? ' on' : ''}" data-act="font-pick" data-f="${k}" aria-pressed="${k === cur}"><span class="fnt-tx" style="font-family:${x.f ? x.f.replace(/"/g, "'") + ',' : ''}-apple-system,BlinkMacSystemFont,sans-serif"><b>${esc(x.n)}</b><span>Barbell Romanian Deadlift · 225 × 5 · 2,450 kcal</span><small>${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
-    <p class="sh-note">Titles are the big page names, like Home and Workout. Old English under Text puts blackletter on everything else too. In the study these come from, the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
+    <p class="sh-note">Titles are the big page names, like Home and Workout. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 function themeSheet() {
@@ -2922,6 +3254,9 @@ function themeSheet() {
     <div class="thm-list">${Object.entries(THEMES).map(([k, t]) => `<button class="thm${k === p ? ' on' : ''}" data-act="theme-pick" data-p="${k}" aria-pressed="${k === p}"><span class="thm-pv" aria-hidden="true">${pv(t.l)}${pv(t.d)}</span><span class="thm-tx"><b>${esc(t.n)}</b><small>${esc(t.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
     <div class="sh-h2">Appearance</div>
     <div class="seg" role="radiogroup" aria-label="Appearance">${[['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => `<button class="${k === m ? 'on' : ''}" data-act="theme-mode" data-m="${k}" role="radio" aria-checked="${k === m}">${l}</button>`).join('')}</div>
+    <div class="sh-h2 gl-h">Liquid Glass<span id="glass-v">${glassWord(glassNow())}</span></div>
+    <div class="gl-pv" aria-hidden="true"><span>Aa</span><b>White Horse</b></div>
+    <div class="gl-r"><small>Solid</small><input id="glass-r" type="range" min="0" max="100" step="1" value="${glassNow()}" style="--p:${glassNow()}%" aria-label="Liquid Glass transparency"><small>Clear</small></div>
     <p class="sh-note">Automatic follows your iPhone’s Light and Dark setting. Most-Liked Colors is built on color-preference research: people rate saturated blues highest and dark yellows and olives lowest (Palmer &amp; Schloss, 2010), so it uses blue, cyan and violet and leaves out yellow-browns.</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
@@ -2981,6 +3316,7 @@ const I = {
   more: '<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',
   plus: S('<path d="M12 5v14M5 12h14"/>'),
   check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  spark: S('<path d="M12 3v18M3 12h18M5.8 5.8l12.4 12.4M18.2 5.8 5.8 18.2"/>'),
   note: S('<path d="M9 18V6.5l11-2.5v12"/>') + '<circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/>',
   disc: S('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.6"/>'),
   person: S('<circle cx="12" cy="8" r="4"/><path d="M4.5 20.5c.7-3.8 3.8-6 7.5-6s6.8 2.2 7.5 6"/>'),
@@ -3512,7 +3848,45 @@ function utahNews(j) {
     img: safeUrl(a.images && a.images[0] && a.images[0].url), type: a.type || '',
   })).filter(n => n.url);
 }
+/* the next two Mammoth games, from ESPN's schedule (the NHL's own if ESPN won't load) */
+const GAMES_URL = 'https://www.espn.com/nhl/team/schedule/_/name/utah/utah-mammoth';
+let games = (() => { try { return JSON.parse(store.get('games') || 'null'); } catch { return null; } })(), gamesErr = false, gamesBusy = false;
+function gamesEspn(j) {
+  return ((j && j.events) || []).map(e => {
+    const c = (e.competitions || [])[0] || {}, cs = c.competitors || [], me = cs.find(x => +((x.team || {}).id) === UTA_ESPN || /mammoth/i.test((x.team || {}).displayName || '')), op = cs.find(x => x !== me);
+    if (!me || !op) return null;
+    const st = ((c.status || e.status || {}).type) || {}, tm = op.team || {};
+    if (st.completed || /POSTPONED|CANCEL/i.test(st.name || '')) return null;
+    return { at: e.date, tbd: c.timeValid === false || e.timeValid === false, home: me.homeAway === 'home', opp: tm.displayName || tm.abbreviation || '', logo: safeUrl(((tm.logos || [])[0] || {}).href || tm.logo), venue: (c.venue && c.venue.fullName) || '', tv: [...new Set((c.broadcasts || []).map(b => (b.media && b.media.shortName) || (b.names || [])[0]).filter(Boolean))].slice(0, 3).join(', ') };
+  }).filter(Boolean);
+}
+function gamesNhl(j) {
+  const nm = t => [(t.placeName || {}).default, (t.commonName || {}).default].filter(Boolean).join(' ') || t.abbrev || '';
+  return ((j && j.games) || []).filter(g => !/OFF|FINAL/.test(g.gameState || '') && !/PPD|CNCL/.test(g.gameScheduleState || '')).map(g => { const home = (g.homeTeam || {}).abbrev === 'UTA', op = (home ? g.awayTeam : g.homeTeam) || {}; return { at: g.startTimeUTC, tbd: g.gameScheduleState === 'TBD', home, opp: nm(op), logo: safeUrl(op.logo), venue: (g.venue || {}).default || '', tv: (g.tvBroadcasts || []).map(b => b.network).slice(0, 3).join(', ') }; });
+}
+const gamesNext = () => ((games && games.list) || []).filter(g => Date.parse(g.at) + 3 * 3600e3 > Date.now()).slice(0, 2);
+async function loadGames(force) {
+  if (gamesBusy || (!force && games && Date.now() - games.t < 3 * 3600e3 && gamesNext().length)) return;
+  gamesBusy = true; gamesErr = false;
+  try {
+    const list = (await getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/${UTA_ESPN}/schedule`, 15000).then(j => { const l = gamesEspn(j); if (!l.length) throw new Error('empty'); return l; })
+      .catch(() => getJSON('https://api-web.nhle.com/v1/club-schedule-season/UTA/now').then(gamesNhl)))
+      .filter(g => Date.parse(g.at) + 3 * 3600e3 > Date.now()).sort((x, y) => Date.parse(x.at) - Date.parse(y.at)).slice(0, 8);
+    games = { t: Date.now(), list }; store.set('games', JSON.stringify(games));
+  } catch { gamesErr = true; }
+  gamesBusy = false;
+  const b = $('#games'); if (b) b.outerHTML = gamesHtml();
+}
+function gamesHtml() {
+  const l = gamesNext();
+  if (!l.length) return `<div id="games" class="gm">${gamesErr || games ? `<p class="t2">${gamesErr ? 'Couldn’t load the schedule.' : 'No upcoming games listed.'} <a href="${GAMES_URL}" target="_blank" rel="noopener" style="color:var(--accent)">See it on ESPN</a></p>` : '<div class="hk-sk"><i></i><i></i></div>'}</div>`;
+  const now = new Date(), dk = d => d.toDateString(), tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
+  return `<div id="games" class="gm">${l.map(g => { const d = new Date(g.at), live = d <= now;
+    const day = dk(d) === dk(now) ? 'Today' : dk(d) === dk(tmr) ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    return `<div class="gm-c">${g.logo ? `<img src="${esc(g.logo)}" alt="" referrerpolicy="no-referrer">` : ''}<span class="gm-tx"><b>${g.home ? 'vs.' : 'at'} ${esc(g.opp)}</b><small>${esc([g.venue, g.tv].filter(Boolean).join(' · '))}</small></span><span class="gm-w"><b>${esc(day)}</b><small${live ? ' class="live"' : ''}>${live ? 'Started' : g.tbd ? 'Time TBD' : esc(d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}</small></span></div>`; }).join('')}</div>`;
+}
 async function loadHockey(force) {
+  loadGames(force);
   if (hockeyLoading) return;
   if (!force && hockey && Date.now() - hockey.t < 15 * 60000) return;
   hockeyLoading = true;
@@ -3552,7 +3926,7 @@ function standingsHtml() {
   return confHtml(ts, 'W', 'Western Conference') + confHtml(ts, 'E', 'Eastern Conference') + `<p class="hk-foot">Top three in each division make the playoffs, plus two wild cards per conference. <a href="https://www.nhl.com/standings/wildcard" target="_blank" rel="noopener">NHL.com</a></p>`;
 }
 function hockeyHtml() {
-  return `<div id="hockey">${section('Utah Mammoth', newsHtml())}${section('NHL Standings', standingsHtml())}</div>`;
+  return `<div id="hockey">${section('Utah Mammoth', gamesHtml() + newsHtml())}${section('NHL Standings', standingsHtml())}</div>`;
 }
 /* ===== end Home extras ===== */
 
@@ -3738,14 +4112,42 @@ function noteSearchTap(e) {
   }
 }
 
+/* ---------- Trending News: Google News' top 10 US stories, or Wikipedia's In the News if that won't load ---------- */
+let news = (() => { try { const c = JSON.parse(store.get('news') || 'null'); return c && Date.now() - c.t < 12 * 3600e3 ? c : null; } catch { return null; } })(), newsErr = false, newsBusy = false;
+async function loadNews(force) {
+  if (newsBusy || (!force && news && Date.now() - news.t < 20 * 60000)) return;
+  newsBusy = true; newsErr = false;
+  try {
+    let list, src = 'Google News';
+    try {
+      const j = await getJSON('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent('https://news.google.com/rss?hl=en-US&gl=US&ceid=US:en'));
+      list = ((j && j.items) || []).map(x => { const t = plainText(x.title || ''), k = t.lastIndexOf(' - '); return { t: k > 0 ? t.slice(0, k) : t, s: k > 0 ? t.slice(k + 3) : '', u: safeUrl(x.link), at: x.pubDate ? x.pubDate.replace(' ', 'T') + 'Z' : '' }; }).filter(x => x.t && x.u);
+      if (!list.length) throw new Error('empty');
+    } catch {
+      const d = new Date(), z = n => String(n).padStart(2, '0'); src = 'Wikipedia';
+      const j = await getJSON(`https://api.wikimedia.org/feed/v1/wikipedia/en/featured/${d.getUTCFullYear()}/${z(d.getUTCMonth() + 1)}/${z(d.getUTCDate())}`);
+      list = ((j && j.news) || []).map(x => ({ t: plainText(x.story || ''), s: 'Wikipedia', at: '', u: safeUrl((((x.links || [])[0] || {}).content_urls || {}).mobile && x.links[0].content_urls.mobile.page) })).filter(x => x.t && x.u);
+      if (!list.length) throw new Error('empty');
+    }
+    news = { t: Date.now(), src, list: list.slice(0, 10) }; store.set('news', JSON.stringify(news));
+  } catch { newsErr = true; }
+  newsBusy = false;
+  const b = $('#news'); if (b) b.outerHTML = trendNewsHtml();
+}
+function trendNewsHtml() {
+  const l = news && news.list;
+  const body = l ? `<ol class="nw">${l.map((x, i) => `<li><a href="${esc(x.u)}" target="_blank" rel="noopener"><span class="rk">${i + 1}</span><span><b>${esc(x.t)}</b><small>${esc([x.s, agoShort(x.at)].filter(Boolean).join(' · '))}</small></span></a></li>`).join('')}</ol><p class="t2">Top stories from ${esc(news.src)}.</p>`
+    : newsErr ? '<p class="t2">Couldn’t load the news.</p><button class="pill" data-act="news-retry">Try Again</button>' : '<div class="hk-sk"><i></i><i></i><i></i></div>';
+  return `<div id="news">${section('Trending News', body)}</div>`;
+}
 async function viewSearch() {
   setTimeout(() => { if (searchQ) runSearch(searchQ); else { loadTrending(); if (!matchMedia('(min-width:900px)').matches) { const q = $('#q'); if (q) q.focus(); } } }, 0);
-  return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Music, lifts, foods" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search music, workouts and foods"></label><div id="sres">${histHtml()}${trendHtml()}</div>`;
+  return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Music, lifts, foods" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search music, workouts and foods"></label><div id="sres">${histHtml()}${trendHtml()}${trendNewsHtml()}</div>`;
 }
 async function runSearch(q) {
   const box = $('#sres'); if (!box) return;
   q = (q || '').trim();
-  if (!q) { ++sSeq; box.innerHTML = histHtml() + trendHtml(); afterRender(); if (!trend) loadTrending(); return; }
+  if (!q) { ++sSeq; box.innerHTML = histHtml() + trendHtml() + trendNewsHtml(); afterRender(); if (!trend) loadTrending(); return; }
   const seq = ++sSeq;
   const loc = localResults(q);
   if (loc) box.innerHTML = loc + '<p class="t2">Searching music…</p>';
@@ -4158,6 +4560,140 @@ async function loadArtistExtra(box) {
   if (t && t.scrollHeight <= t.clientHeight + 2) { const m = box.querySelector('.bio-more'); if (m) m.remove(); }
 }
 
+/* ---------- Claude, inside White Horse ----------
+   Uses your own Claude API key, kept only on this phone (never in the page's code or in backups). Questions go straight
+   from the phone to Anthropic with the day's numbers. Prices are per million tokens, to show what each answer cost. */
+const CL_MODEL = 'claude-sonnet-5-6', CL_IN = 2, CL_OUT = 10, CL_SEARCH = .01;
+const clKey = () => store.get('claude') || '';
+const clCost = u => ((+u.input_tokens || 0) * CL_IN + (+u.cache_creation_input_tokens || 0) * CL_IN * 1.25 + (+u.cache_read_input_tokens || 0) * CL_IN * .1 + (+u.output_tokens || 0) * CL_OUT) / 1e6 + (+((u.server_tool_use || {}).web_search_requests) || 0) * CL_SEARCH;
+const clMoney = c => c < .01 ? 'less than 1¢' : c < 1 ? Math.round(c * 100) + '¢' : '$' + c.toFixed(2);
+function clErr(status, msg) {
+  if (status === 401) return 'That Claude key wasn’t accepted. Check it under your picture → Claude.';
+  if (/credit balance/i.test(msg)) return 'Your Claude API account is out of credit. Add some at platform.claude.com.';
+  if (status === 429) return 'Claude is busy with your account right now. Try again in a minute.';
+  if (status === 529 || status >= 500) return 'Claude is overloaded right now. Try again in a minute.';
+  return 'Claude couldn’t answer: ' + (msg || 'error ' + status);
+}
+async function clStream(body, h) {
+  const c = new AbortController(); if (h.ctl) h.ctl.abort = () => { h.ctl.stopped = true; c.abort(); };
+  let idle = 0; const beat = () => { clearTimeout(idle); idle = setTimeout(() => c.abort(), 120000); }; beat();
+  const out = [], parts = {}; let usage = {}, stop = '';
+  const ev = d => {
+    if (d.type === 'message_start') usage = { ...((d.message || {}).usage || {}) };
+    else if (d.type === 'content_block_start') { out[d.index] = JSON.parse(JSON.stringify(d.content_block)); parts[d.index] = ''; if (h.onBlock) h.onBlock(out[d.index], false); }
+    else if (d.type === 'content_block_delta') {
+      const b = out[d.index], x = d.delta || {}; if (!b) return;
+      if (x.type === 'text_delta') { b.text = (b.text || '') + x.text; if (h.onText) h.onText(x.text); }
+      else if (x.type === 'input_json_delta') parts[d.index] += x.partial_json || '';
+      else if (x.type === 'thinking_delta') b.thinking = (b.thinking || '') + x.thinking;
+      else if (x.type === 'signature_delta') b.signature = (b.signature || '') + x.signature;
+      else if (x.type === 'citations_delta') (b.citations = b.citations || []).push(x.citation);
+    } else if (d.type === 'content_block_stop') { const b = out[d.index]; if (b && parts[d.index]) { try { b.input = JSON.parse(parts[d.index]); } catch { b.bad = true; } } if (b && h.onBlock) h.onBlock(b, true); }
+    else if (d.type === 'message_delta') { stop = (d.delta || {}).stop_reason || stop; for (const [k, v] of Object.entries(d.usage || {})) if (v != null) usage[k] = v; }
+    else if (d.type === 'error') throw Object.assign(new Error(clErr(/overload/.test((d.error || {}).type || '') ? 529 : 500, (d.error || {}).message)), { said: true });
+  };
+  try {
+    const r = await fetch('https://api.anthropic.com/v1/messages', { method: 'POST', signal: c.signal, body: JSON.stringify({ model: CL_MODEL, stream: true, ...body }),
+      headers: { 'content-type': 'application/json', 'x-api-key': clKey(), 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+    if (!r.ok) { let m = ''; try { m = ((await r.json()).error || {}).message || ''; } catch {} throw Object.assign(new Error(clErr(r.status, m)), { said: true }); }
+    const rd = r.body.getReader(), td = new TextDecoder(); let buf = '';
+    for (;;) {
+      const { done, value } = await rd.read(); if (done) break; beat();
+      buf += td.decode(value, { stream: true }); let k;
+      while ((k = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, k).trim(); buf = buf.slice(k + 1); if (line.startsWith('data:')) { let d; try { d = JSON.parse(line.slice(5)); } catch { continue; } ev(d); } }
+    }
+    if (!stop) throw new Error('cut');
+  } catch (e) {
+    if (h.ctl && h.ctl.stopped) throw Object.assign(new Error('Stopped.'), { said: true, stopped: true });
+    if (e.said) throw e;
+    throw Object.assign(new Error('The connection to Claude dropped. Keep White Horse open while Claude works, then try again.'), { said: true });
+  } finally { clearTimeout(idle); }
+  return { content: out.filter(Boolean), stop, usage };
+}
+/* runs a whole answer: continues paused searches and carries out Claude's app actions (h.tools) */
+async function clRun(body, h = {}) {
+  const messages = body.messages.slice(); let cost = 0, r;
+  for (let n = 0; n < 14; n++) {
+    r = await clStream({ ...body, messages }, h); cost += clCost(r.usage); h.spent = cost;
+    if (r.stop === 'pause_turn') { messages.push({ role: 'assistant', content: r.content }); continue; }
+    const uses = r.content.filter(b => b.type === 'tool_use');
+    if (r.stop !== 'tool_use' || !uses.length) break;
+    messages.push({ role: 'assistant', content: r.content.map(({ bad, ...b }) => b) });
+    const res = []; let done = false;
+    for (const u of uses) { let o; try { o = u.bad ? { err: 'The input was not valid JSON. Send it again.' } : await h.tools[u.name](u.input || {}); } catch (e) { o = { err: String(e.message || e) }; } if (o && o.done) done = true; res.push({ type: 'tool_result', tool_use_id: u.id, content: (o && (o.err || o.ok)) || 'Done', ...(o && o.err ? { is_error: true } : {}) }); }
+    if (done) break;
+    messages.push({ role: 'user', content: res });
+  }
+  return { ...r, cost, messages };
+}
+const clMd = t => { let h = '', ul = false; const inl = s => esc(s).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/(^|\s)\*(\S[^*]*)\*/g, '$1<i>$2</i>');
+  for (const raw of String(t || '').split(/\n/)) { const l = raw.trim(), m = l.match(/^(?:[-•*]|\d+[.)])\s+(.*)$/); if (m) { if (!ul) { h += '<ul>'; ul = true; } h += `<li>${inl(m[1])}</li>`; continue; } if (ul) { h += '</ul>'; ul = false; } if (l) h += `<p>${inl(l.replace(/^#+\s*/, ''))}</p>`; } return h + (ul ? '</ul>' : ''); };
+const CL_UP = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5.5 11.5 12 5l6.5 6.5"/></svg>';
+const clLive = {}, clDraft = {};
+const clId = (kind, date) => (kind === 'w' ? 'wchat/' : 'nchat/') + date;
+const clMsgs = id => (nd.get(id) || {}).msgs || [];
+const clSave = (id, msgs) => nd.set(id, msgs.length ? { msgs: msgs.slice(-40), t: Date.now() } : null);
+function clLog(id) {
+  const L = clLive[id];
+  return clMsgs(id).map(m => m.r === 'u' ? `<div class="cl-m u">${esc(m.t)}</div>` : `<div class="cl-m a">${clMd(m.t)}</div>${m.saved ? '<span class="cl-sv">Added to your notes</span>' : ''}`).join('')
+    + (L && L.busy ? `<div class="cl-m a">${L.text ? clMd(L.text) : '<span class="cl-dots" role="status" aria-label="Claude is thinking"><i></i><i></i><i></i></span>'}</div>` : '')
+    + (L && L.err ? `<div class="cl-m e">${esc(L.err)}<br><button class="cl-lk" data-cl="retry">Try Again</button></div>` : '');
+}
+function clChatHtml(kind, date) {
+  const id = clId(kind, date), on = !!clKey(), busy = clLive[id] && clLive[id].busy;
+  return `<div class="cl" data-cid="${esc(id)}" data-kind="${kind}" data-date="${esc(date)}"><div class="cl-log" aria-live="polite">${clLog(id)}</div><div class="cl-in"><textarea class="cl-q" rows="1" enterkeyhint="send" aria-label="Message Claude" placeholder="Ask Claude">${esc(clDraft[id] || '')}</textarea><button class="cl-send" data-cl="send" aria-label="Send"${busy ? ' disabled' : ''}>${CL_UP}</button></div>${on ? `<p class="cl-n">Claude sees this day’s numbers and your notes, and can add to your notes when you ask.${clMsgs(id).length ? ' <button class="cl-lk" data-cl="clear" style="padding:0;font-size:12.5px">Clear chat</button>' : ''}</p>` : '<p class="cl-n">Claude answers right here once you add a Claude key. <button class="cl-lk" data-cl="setup" style="padding:0;font-size:12.5px">Set it up</button></p>'}</div>`;
+}
+const clRoots = () => [document, ($('#ll-host') || {}).shadowRoot].filter(Boolean);
+function clPaint(id) {
+  for (const r of clRoots()) r.querySelectorAll('.cl').forEach(el => { if (el.dataset.cid !== id) return; el.querySelector('.cl-log').innerHTML = clLog(id); el.querySelector('.cl-send').disabled = !!(clLive[id] && clLive[id].busy); });
+}
+function clNote(kind, date, text) {
+  const id = (kind === 'w' ? 'wnote/' : 'nnote/') + date;
+  let ta = null; for (const r of clRoots()) ta = ta || r.querySelector(kind === 'w' ? '#wnote' : '#nu-note');
+  if (ta && kind === 'w' && ta.dataset.date !== date) ta = null; if (ta && kind === 'n' && nut.day !== date) ta = null;
+  const cur = (ta ? ta.value : (nd.get(id) || {}).text || '').trim(), v = (cur ? cur + '\n' : '') + text.trim();
+  nd.set(id, { text: v, t: Date.now() }); if (ta) ta.value = v;
+}
+async function clSend(kind, date, text) {
+  const id = clId(kind, date); if (clLive[id] && clLive[id].busy) return;
+  if (text) clSave(id, [...clMsgs(id), { r: 'u', t: text, at: Date.now() }]);
+  const hist = clMsgs(id).slice(-14); while (hist.length && hist[0].r !== 'u') hist.shift(); if (!hist.length) return;
+  const L = clLive[id] = { busy: true, text: '', err: '' }; clPaint(id);
+  let saved = false;
+  try {
+    const ctx = kind === 'w' ? LiftLog.askContext(date) : nAskPrompt(date, (nd.get('nnote/' + date) || {}).text || '');
+    const r = await clRun({ max_tokens: 8000, messages: hist.map(m => ({ role: m.r === 'u' ? 'user' : 'assistant', content: m.t })),
+      system: `You are the ${kind === 'w' ? 'strength and conditioning' : 'nutrition'} coach inside White Horse, the user's own phone app. Reply in plain, friendly language for a small screen: usually 1-4 short sentences or a few bullets, no headings or tables. Use the numbers below. Never invent numbers. If something sounds like an injury or a medical problem that needs a professional, say so plainly.\nWhen the user tells you something worth keeping (pain, how a set felt, a swap, hunger, a plan) or asks you to note it, call save_note with a short note in the user's own words, then reply. Don't save plain questions.\n\nThe day's details (their written note is included):\n${ctx}`,
+      tools: [{ name: 'save_note', description: 'Add a line to the user\'s own notes for this day in White Horse.', input_schema: { type: 'object', properties: { text: { type: 'string', description: 'The note, one or two short sentences, first person.' } }, required: ['text'] } }] },
+      { onText: x => { L.text += x; clearTimeout(L.pt); L.pt = setTimeout(() => clPaint(id), 60); }, tools: { save_note: ({ text: t }) => { if (!t) return { err: 'Empty note' }; clNote(kind, date, String(t)); saved = true; if (L.text) L.text += '\n\n'; return { ok: 'Saved to the notes for this day.' }; } } });
+    clearTimeout(L.pt); const t = L.text.trim() || (saved ? 'Noted.' : r.stop === 'refusal' ? 'I can’t help with that one.' : 'I didn’t get an answer. Try asking again.');
+    clSave(id, [...clMsgs(id), { r: 'a', t, at: Date.now(), ...(saved ? { saved: 1 } : {}) }]); clLive[id] = null;
+  } catch (e) { clearTimeout(L.pt); clLive[id] = { busy: false, text: '', err: e.said ? e.message : 'Something went wrong. Try again.' }; }
+  clPaint(id);
+}
+document.addEventListener('input', e => { const t = e.composedPath()[0]; if (t && t.classList && t.classList.contains('cl-q')) { const w = t.closest('.cl'); clDraft[w.dataset.cid] = t.value; t.style.height = '44px'; t.style.height = Math.min(140, t.scrollHeight + 2) + 'px'; } });
+document.addEventListener('click', e => {
+  const x = e.composedPath()[0], b = x && x.closest && x.closest('[data-cl]'); if (!b) return;
+  const w = b.closest('.cl'), act = b.dataset.cl; if (act === 'setup') return openClaude(); if (!w) return;
+  const { kind, date, cid } = w.dataset, q = w.querySelector('.cl-q');
+  if (act === 'clear') { clSave(cid, []); clLive[cid] = null; clPaint(cid); b.remove(); return; }
+  if (!clKey()) return openClaude(q.value.trim() ? { kind, date } : null);
+  if (act === 'retry') return void clSend(kind, date, '');
+  const t = q.value.trim(); if (!t) { q.focus(); return; }
+  if (clLive[cid] && clLive[cid].busy) return;
+  q.value = ''; q.style.height = '44px'; clDraft[cid] = ''; q.blur(); clSend(kind, date, t);
+});
+function openClaude() {
+  const on = !!clKey();
+  openSheet(`<div class="sh-h">Claude in White Horse</div><div class="lfm-b">
+    <p>Lets Claude answer and take notes right in Workout and Nutrition, and research a program in Goals. It needs your own Claude API key, which is billed by use, separately from a Claude subscription. Max plans can include monthly API credits you can claim on claude.ai under Billing.</p>
+    <ol class="steps"><li>Open <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> and sign in.</li><li>Add credit under Billing, and set a monthly spend limit you’re comfortable with.</li><li>Under API Keys, create a key named <b>White Horse</b>, copy it and paste it here.</li></ol>
+    <input id="cl-key" class="lfm-in" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${on ? 'Key saved. Paste a new one to replace it' : 'Paste your Claude API key'}">
+    <button class="pill lfm-save" data-act="claude-save">${on ? 'Replace Key' : 'Connect Claude'}</button>
+    ${on ? `<button class="sh-i" data-act="claude-remove">${ic('close')}<span>Remove Key</span></button>` : ''}
+    <p class="t2">The key stays on this phone and isn’t in your backups. What you ask is sent to Anthropic with that day’s workout or food, your notes and recent readiness.</p>
+  </div><button class="sh-i cancel" data-act="close-sheet">${on ? 'Done' : 'Cancel'}</button>`);
+}
 /* ---------- Equalizer & Crossfade ----------
    White Horse plays through the Spotify app, and Spotify doesn't let other apps change its sound, so these are
    settings to dial into Spotify's own 6-band equalizer (60 Hz, 150 Hz, 400 Hz, 1 kHz, 2.4 kHz, 15 kHz).
@@ -4461,6 +4997,8 @@ function afterRender() {
   if ($('#hockey')) loadHockey();
   if ($('.tile[data-g]')) loadGenreArt();
   navbarSetup();
+  heroSetup();
+  if ($('#news')) loadNews();
 }
 function afterRenderLite() { highlightRows(); refreshSaveButtons();
 }
@@ -4522,6 +5060,52 @@ function npMesh(url) {
     box.classList.add('ready');
   }).catch(() => {});
 }
+/* ---------- how hard the song hits ----------
+   Spotify no longer shares a song's energy and tempo with personal apps, so they come from ReccoBeats (free, looked up
+   by Spotify ID). If a song isn't there, the artist's genre decides. Lyric timing then adds the shape of the song:
+   calmer in the intro and the last seconds, harder where the words come fastest. The pulse runs at the song's tempo
+   but can't lock onto its beats, because no app can hear what Spotify is playing. */
+const vibes = new Map(), VIBE_G = { deathcore: .88, metalcore: .76, death: .94, djent: .74, nu: .62, black: .9, doom: .38, thrash: .84 };
+const clamp01 = v => Math.max(0, Math.min(1, v));
+let vibeNow = .55;
+async function loadVibe(t) {
+  const id = String(t.uri || '').split(':').pop(); if (vibes.has(id)) return;
+  const v = { i: .55, bpm: 0, src: '' }; vibes.set(id, v);
+  try {
+    const j = await getJSON('https://api.reccobeats.com/v1/audio-features?ids=' + encodeURIComponent(id)), f = ((j && j.content) || [])[0];
+    if (!f || f.energy == null) throw new Error('none');
+    v.bpm = +f.tempo || 0; v.src = 'song';
+    v.i = clamp01(.68 * Math.pow(+f.energy, 2.4) + .17 * clamp01((v.bpm - 70) / 110) + .15 * clamp01(((+f.loudness || -8) + 14) / 11));
+  } catch {
+    try { const ar = (t.artists || [])[0], r = ar && ar.id ? await get('/artists/' + ar.id, 86400000) : null, k = eqFor((r && r.genres) || []); if (k) { v.i = VIBE_G[k] || .55; v.src = 'genre'; } } catch {}
+  }
+  lyFetch({ uri: t.uri, name: t.name, artists: t.artists, album: t.album, duration: t.duration }).catch(() => {});
+}
+function vibeAt(t, p) {
+  const v = vibes.get(String(t.uri || '').split(':').pop()); let i = v ? v.i : .55;
+  const ly = lyCache.get(t.uri);
+  if (ly && ly.kind === 'synced') {
+    if (!ly.dens) { const ws = ly.lines.map(l => [l.t, l.text ? l.text.split(/\s+/).length : 0]), sum = (x, y) => ws.reduce((n, w) => n + (w[0] >= x && w[0] < y ? w[1] : 0), 0), first = (ws.find(w => w[1]) || [0])[0], last = ws.length ? ws[ws.length - 1][0] : 0; ly.dens = { sum, first, avg: sum(first, last + 1) / Math.max(1, (last - first) / 1000) }; }
+    const D = ly.dens, now = D.sum(p - 5000, p + 5000) / 10;
+    if (p < D.first - 1500) i -= .12; else if (D.avg && now) i += Math.max(-.14, Math.min(.16, (now / D.avg - 1) * .16));
+  }
+  if (p < 5000) i -= .1; if (t.duration && t.duration - p < 10000) i -= .25;
+  return clamp01(i);
+}
+function vibeTick() {
+  const n = $('#np'), box = $('#np-mesh'); if (!n || !box || !n.classList.contains('open') || !ps || !ps.uri || document.hidden) return;
+  loadVibe(ps);
+  const v = vibes.get(ps.uri.split(':').pop()) || { bpm: 0 };
+  vibeNow += (vibeAt(ps, curProgress()) - vibeNow) * .45;
+  const i = vibeNow, rate = ps.playing ? .3 + 2.3 * Math.pow(i, 1.4) : .15;
+  try { box.getAnimations({ subtree: true }).forEach(x => { if (/^mesh-(a|b|c|spin)$/.test(x.animationName || '') && Math.abs(x.playbackRate - rate) > .02) x.updatePlaybackRate(rate); }); } catch {}
+  let beat = v.bpm ? 60 / v.bpm : 0; while (beat && beat < .42) beat *= 2;   // never faster than about 2 pulses a second
+  box.style.setProperty('--mx', (3 - 2.5 * i).toFixed(2) + 's');
+  box.style.setProperty('--amp', beat ? (Math.pow(i, 2) * .5).toFixed(2) : '0');
+  if (beat && box.dataset.beat !== beat.toFixed(3)) { box.dataset.beat = beat.toFixed(3); box.style.setProperty('--beat', beat.toFixed(3) + 's'); }
+  n.classList.toggle('beating', !!(beat && ps.playing)); box.dataset.vibe = i.toFixed(2); box.dataset.rate = rate.toFixed(2);
+}
+setInterval(vibeTick, 700);
 function heroTint(url, el) {
   const im = new Image();
   im.crossOrigin = 'anonymous';
@@ -4538,7 +5122,42 @@ function heroTint(url, el) {
     } catch {}
   };
   im.src = url;
+  const it = new Image(); it.crossOrigin = 'anonymous';
+  it.onload = () => { try {
+    const c = document.createElement('canvas'); c.width = 8; c.height = 2; const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(it, 0, 0, it.naturalWidth, it.naturalHeight * .1, 0, 0, 8, 2);
+    const d = x.getImageData(0, 0, 8, 2).data; let r = 0, g = 0, b = 0; for (let i = 0; i < d.length; i += 4) { r += d[i]; g += d[i + 1]; b += d[i + 2]; }
+    if (!el.isConnected) return;
+    const col = `rgb(${[r, g, b].map(v => Math.round(v / 16)).join(', ')})`;
+    document.documentElement.style.setProperty('--hero-top', col);
+    document.querySelectorAll('meta[name="theme-color"]').forEach(m => m.setAttribute('content', col));
+  } catch {} };
+  it.src = url;
 }
+/* In the Home Screen app iPhone starts the page below the clock, but shows whatever is scrolled up behind it. So an
+   artist page is made taller by that strip and rests scrolled past it, which puts the photo at the edge of the screen. */
+function statusInset() {
+  if (window.__whInset != null) return window.__whInset;
+  if (!isStandalone() || !/iPhone/.test(navigator.userAgent) || innerWidth > innerHeight) return 0;
+  const p = document.createElement('div'); p.style.cssText = 'position:fixed;visibility:hidden;height:env(safe-area-inset-top)'; document.body.append(p); const env = p.offsetHeight; p.remove();
+  const d = Math.round(screen.height - innerHeight); return env < 10 && d >= 20 && d <= 70 ? d : 0;
+}
+let heroInset = 0, heroTouch = false, heroT = 0;
+function heroSetup() {
+  const on = !!$('.ahead .hero-img'), was = document.body.classList.contains('artpg');
+  document.body.classList.toggle('artpg', on);
+  heroInset = on ? statusInset() : 0;
+  document.documentElement.style.setProperty('--sbi', heroInset + 'px');
+  if (!on) { if (was) { document.documentElement.style.removeProperty('--hero-top'); applyTheme(); } return; }
+  if (heroInset && window.scrollY < heroInset) { progScroll = Date.now() + 400; window.scrollTo(0, heroInset); }
+}
+function heroRest() {
+  clearTimeout(heroT); if (!heroInset) return;
+  heroT = setTimeout(() => { if (heroInset && !heroTouch && window.scrollY < heroInset - 1) { progScroll = Date.now() + 500; window.scrollTo({ top: heroInset, behavior: 'smooth' }); } }, 90);
+}
+addEventListener('scroll', heroRest, { passive: true });
+addEventListener('touchstart', () => { heroTouch = true; }, { passive: true });
+['touchend', 'touchcancel'].forEach(t => addEventListener(t, () => { heroTouch = false; heroRest(); }, { passive: true }));
 
 /* saved-state buttons (albums, artists) */
 function setSaveBtn(b, saved) {
@@ -5408,6 +6027,7 @@ const r5 = v => Math.round((+v || 0) / 5) * 5;
 const nMean = a => a.reduce((x, y) => x + y, 0) / (a.length || 1);
 const nUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
+const MEAL_ART = ['<path d="M4 18h16M7 18a5 5 0 0 1 10 0M12 5.5v3M5 9.5l1.8 1.8M19 9.5l-1.8 1.8"/>', '<circle cx="12" cy="12" r="4"/><path d="M12 3.5v2M12 18.500v2M3.500 12h2M18.500 12h2M6 6l1.400 1.400M16.600 16.600 18 18M6 18l1.400-1.400M16.600 7.400 18 6"/>', '<path d="M19.500 14.500A8 8 0 0 1 9.500 4.500a8 8 0 1 0 10 10z"/>', '<path d="M12 8c-1.500-1.500-6-1.800-6 4 0 4 2.500 7.500 4.500 7.500.8 0 1-.4 1.500-.4s.7.4 1.500.4c2 0 4.500-3.500 4.500-7.500 0-5.800-4.500-5.500-6-4zM12 8c0-2 .8-3.500 2.500-4"/>'].map(p => `<svg viewBox="0 0 24 24">${p}</svg>`);
 const ACTIVITY = [[1.2, 'Mostly sitting'], [1.375, 'Light', '1–3 workouts a week'], [1.55, 'Active', '3–5 workouts a week'], [1.725, 'Very active', '6+ hard sessions a week']];
 const DIETS = { balanced: ['Balanced', .8, .3], highprotein: ['High protein', 1.0, .25], lowfat: ['Low fat', .9, .2], lowcarb: ['Low carb', .9, .4], keto: ['Keto', .8, null] };
 const GOALS = { lose: ['Lose fat', [.5, 1, 1.5]], maintain: ['Maintain', [0]], gain: ['Build muscle', [.25, .5]] };
@@ -5744,7 +6364,7 @@ function nDiaryHtml() {
   if (!p || !tg) h += `<section class="nu-card nu-setup"><h3>Set your targets</h3><p>Answer a few questions and White Horse sets your calories, protein, carbs and fat. Check in once a week and it adjusts them from what you eat and how your weight moves, like Carbon.</p><button class="pill pri" data-act="nu-setup">Get Started</button></section>`;
   if (tg && nCheckinDue() && d === today) h += `<button class="nu-card nu-due" data-act="nu-view" data-v="coach"><b>Your weekly check-in is ready</b><span>See how your week went and update your targets.</span>${ic('chevR')}</button>`;
   const t = nTotals(d);
-  if (tg) h += `<section class="nu-card">${nSummary(t, tg)}</section>`;
+  if (tg) h += `<section class="nu-card nu-sum-c">${nSummary(t, tg)}</section>`;
   h += `<button class="nu-card nu-typebox" data-act="nu-type">${ic('plus')}<span>Type what you ate, like “170 g chicken, 1 cup rice”</span></button>`;
   const w = nd.get('nweight/' + d), tr = nTrendAt(nTrend(), d);
   h += `<button class="nu-card nu-wt" data-act="nu-weight"><span><b>Weight</b><small>${w ? `${w.lb} lb${tr ? ` · trend ${tr.toFixed(1)}` : ''}` : 'Weigh in first thing in the morning'}</small></span><span class="nu-wb">${w ? 'Edit' : 'Log'}</span></button>`;
@@ -5752,13 +6372,13 @@ function nDiaryHtml() {
   MEALS.forEach((name, m) => {
     const list = (day.meals && day.meals[m]) || [];
     const mt = list.reduce((a, e) => ({ kcal: a.kcal + (+e.kcal || 0), p: a.p + (+e.p || 0), c: a.c + (+e.c || 0), f: a.f + (+e.f || 0) }), { kcal: 0, p: 0, c: 0, f: 0 });
-    h += `<section class="nu-meal"><div class="nu-mh"><div class="nu-mt"><b>${name}</b>${list.length ? `<small class="num">${nNum(mt.kcal)} kcal · ${nRowMac(mt)}</small>` : ''}</div><button class="nu-ib" data-act="nu-mealmenu" data-m="${m}" aria-label="${name} options">${ic('more')}</button><button class="nu-ib add" data-act="nu-add" data-m="${m}" aria-label="Add food to ${name}">${ic('plus')}</button></div>`;
+    h += `<section class="nu-meal"><div class="nu-mh"><span class="art v${m}" aria-hidden="true">${MEAL_ART[m]}</span><div class="nu-mt"><b>${name}</b><small class="num">${list.length ? `${nNum(mt.kcal)} kcal · ${nRowMac(mt)}` : 'Nothing yet'}</small></div><button class="nu-ib" data-act="nu-mealmenu" data-m="${m}" aria-label="${name} options">${ic('more')}</button><button class="nu-ib add" data-act="nu-add" data-m="${m}" aria-label="Add food to ${name}">${ic('plus')}</button></div>`;
     h += list.length ? list.map((e, i) => `<button class="nu-row" data-act="nu-edit" data-m="${m}" data-i="${i}"><span class="nu-rt"><b>${esc(e.name)}</b><small>${esc([nQtyText(e), e.brand].filter(Boolean).join(' · '))}</small></span><span class="nu-rk"><b class="num">${nNum(e.kcal)}</b><small class="num">${nRowMac(e)}</small></span></button>`).join('')
       : `<button class="nu-row nu-empty" data-act="nu-add" data-m="${m}"><span>Add food</span></button>`;
     h += '</section>';
   });
   const note = (nd.get('nnote/' + d) || {}).text || '';
-  h += `<section class="nu-card nu-note"><b>Notes &amp; Questions</b><textarea id="nu-note" rows="3" placeholder="Hunger, cravings, energy, or a question for Claude">${esc(note)}</textarea><a class="pill pri nu-ask" href="https://claude.ai/new" target="_blank" rel="noopener">Ask Claude</a><small>Saved on this phone for ${esc(nFmt(d, { month: 'short', day: 'numeric' }))}. Ask Claude copies your note with this day’s food, targets and weight.</small></section>`;
+  h += `<section class="nu-card nu-note"><b>Notes &amp; Questions</b><textarea id="nu-note" rows="3" placeholder="Hunger, cravings, energy">${esc(note)}</textarea><small>Saved on this phone for ${esc(nFmt(d, { month: 'short', day: 'numeric' }))}.</small>${clChatHtml('n', d)}${clKey() ? '' : '<a class="pill nu-ask" href="https://claude.ai/new" target="_blank" rel="noopener">Ask in the Claude App</a>'}</section>`;
   return h;
 }
 /* notes and questions for a day of eating; Ask Claude copies them with the day's numbers and opens Claude */
@@ -6435,6 +7055,7 @@ const acts = {
   'votd-ver'() { votdVerSheet(); },
   'votd-set'(b) { store.set('votdv', b.dataset.v); closeSheet(); const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
   'votd-retry'() { votdErr = false; const box = $('#votd'); if (box) box.outerHTML = votdHtml(); loadVotd(true); },
+  'news-retry'() { newsErr = false; const b = $('#news'); if (b) b.outerHTML = trendNewsHtml(); loadNews(true); },
   'hk-retry'() { if (hockey) hockey.stErr = false; const box = $('#hockey'); if (box) box.outerHTML = hockeyHtml(); loadHockey(true); },
   'dj-preview'() { speak(`${greet()} This is your White Horse DJ. ${when()} we ride heavy.`); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); dj.nextBreak = djEvery(); },
@@ -6521,6 +7142,17 @@ const acts = {
     renderSleep();
   },
   'np-close'() { closeNP(); },
+  'claude-setup'() { openClaude(); },
+  async 'claude-save'(b) {
+    const v = ($('#cl-key').value || '').trim(); if (!v) { $('#cl-key').focus(); return; }
+    const old = clKey(); b.disabled = true; b.textContent = 'Checking…'; store.set('claude', v);
+    try {
+      const r = await fetchT('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': v, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
+      if (r.status === 401 || r.status === 403) throw new Error('bad');
+    } catch (e) { store.set('claude', old || null); b.disabled = false; b.textContent = 'Connect Claude'; toast(e.message === 'bad' ? 'That key wasn’t accepted. Copy it again.' : 'Couldn’t reach Claude. Check your connection.'); return; }
+    closeSheet(); toast('Claude is connected'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {}
+  },
+  'claude-remove'() { store.set('claude', null); closeSheet(); toast('Claude key removed'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {} },
   'lfm-setup'() { openLfm(); },
   async 'lfm-save'(b) {
     const key = (($('#lfm-key') || {}).value || '').trim();
@@ -6590,11 +7222,12 @@ const acts = {
   account() {
     const th = themeNow();
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
-      <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'}</small></span></button>
+      <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
       <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
+      <button class="sh-i" data-act="claude-setup">${ic('spark')}<span class="dev-n">Claude<small>${clKey() ? 'Connected' : 'Answers, notes and programs in the app'}</small></span></button>
       <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · most-played top songs' : 'Optional · most-played top songs'}</small></span></button>
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
@@ -6603,7 +7236,7 @@ const acts = {
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   appearance() { openSheet(themeSheet()); },
-  fonts() { Object.keys(FONTS).forEach(fontLink); openSheet(fontSheet()); },
+  fonts() { Object.keys(FONTS).forEach(fontLink); Object.keys(TFONTS).forEach(tfontLink); openSheet(fontSheet()); },
   'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'old' ? null : b.dataset.f); applyTFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
   'font-pick'(b) { store.set('font', b.dataset.f === 'sys' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
   'theme-pick'(b) { store.set('pal', b.dataset.p === 'mine' ? null : b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
@@ -6612,8 +7245,7 @@ const acts = {
   'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
   'toggle-rt'(b) {
     const on = !document.documentElement.classList.contains('reduce-transparency');
-    document.documentElement.classList.toggle('reduce-transparency', on);
-    store.set('rt', on ? '1' : null);
+    setGlass(on ? 0 : 50);
     b.setAttribute('aria-checked', on); const sw = b.querySelector('.sw'); if (sw) sw.classList.toggle('on', on);
   },
   signout() { closeSheet(); signOut(''); },
