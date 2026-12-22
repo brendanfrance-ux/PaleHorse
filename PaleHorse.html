@@ -14,13 +14,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"}[f];if(f)d.setAttribute("data-font",f);if(G){var l=document.createElement("link");l.rel="stylesheet";l.id="wh-font-"+f;l.href="https://fonts.googleapis.com/css2?family="+G+":wght@400;500;600;700;800&display=swap";document.head.appendChild(l)}}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),t=localStorage.getItem("palehorse.tfont"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f)d.setAttribute("data-font",f);if(t)d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;var l=document.createElement("link");l.rel="stylesheet";l.id="wh-font-"+k;l.href="https://fonts.googleapis.com/css2?family="+G[k]+":wght@400;500;600;700;800&display=swap";document.head.appendChild(l)})}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-1">
+<meta name="ph-version" content="2026.12.22-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -101,7 +101,7 @@ html[data-pal="science"].dk{
   --mP:#86aaff;--mC:#5fc8d4;--mF:#b59cff;--okc:#6fd3a5;--surf2:#243047;--prc:#3c6be0;
 }
 /* Old English for titles; small text stays in a clean sans for readability */
-.ph h1,.hero h1,.gh h1,.lg h1,#np-t,.tile{font-family:var(--mark);font-weight:400!important;letter-spacing:.01em!important;font-synthesis:none}
+.ph h1,.hero h1,.gh h1,.lg h1,#np-t,.tile{font-family:var(--mark);font-weight:var(--mark-w,400)!important;letter-spacing:var(--mark-ls,.01em)!important;font-synthesis:none}
 /* press feedback: quick scale down, spring back */
 .card,.tile,.stile-b,.pill,.pill-s,.pill-ic,.hero-play,.top-play,.mini-b,.lm,.sbtn,.btn-accent,.back,.np-ib,.top{transition:transform 300ms var(--spring)}
 .card:active,.tile:active,.stile-b:active,.pill:active,.pill-s:active,.pill-ic:active,.hero-play:active,.top-play:active,.mini-b:active,.lm:active,.sbtn:active,.btn-accent:active,.back:active,.np-ib:active,.top:active{transform:scale(.96);transition:transform 120ms ease-out}
@@ -124,7 +124,7 @@ html[data-pal="science"].dk{
 .stat-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.62),rgba(0,0,0,.18) 45%,transparent 70%)}
 .stat-hero-tx{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;color:#f3ede2}
 .stat-hero-tx small{font-size:13px;font-weight:600;letter-spacing:.02em;opacity:.85}
-.stat-hero-tx b{font-family:var(--mark);font-weight:400;font-size:clamp(34px,10vw,54px);line-height:1.08;text-wrap:balance}
+.stat-hero-tx b{font-family:var(--mark);font-weight:var(--mark-w,400);font-size:clamp(34px,10vw,54px);line-height:1.08;text-wrap:balance}
 .stat-share{margin:0 0 26px}
 @media(min-width:900px){.stat-hero{aspect-ratio:auto;height:340px;max-width:880px}}
 .rank{list-style:none;margin:0;padding:0}
@@ -255,7 +255,7 @@ input{font:inherit;color:inherit}
 .eq i:nth-child(4){height:75%;animation-delay:-.15s}
 body.is-playing .now .eq i,.boot .eq i{animation:eq .9s ease-in-out infinite}
 @keyframes eq{0%,100%{height:25%}50%{height:100%}}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--mark);font-weight:400;font-size:28px;letter-spacing:0;line-height:1}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--mark);font-weight:var(--mark-w,400);font-size:28px;letter-spacing:0;line-height:1}
 .brand .eq{height:17px}
 .boot{position:fixed;inset:0;display:grid;place-items:center}
 .boot .eq{height:30px}.boot .eq i{width:5px}
@@ -556,7 +556,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .djc.on .djc-tag{background:rgba(229,82,63,.18);color:#f3b8a6}
 .djc.on .djc-tag i{animation:onair 1.6s ease-out infinite}
 @keyframes onair{0%{box-shadow:0 0 0 0 rgba(229,82,63,.6)}70%{box-shadow:0 0 0 9px rgba(229,82,63,0)}100%{box-shadow:0 0 0 0 rgba(229,82,63,0)}}
-.djc-k{margin:12px 0 8px;font-family:var(--mark);font-size:clamp(40px,11vw,54px);line-height:.92}
+.djc-k{margin:12px 0 8px;font-family:var(--mark);font-weight:var(--mark-w,400);letter-spacing:var(--mark-ls,0);font-size:clamp(40px,11vw,54px);line-height:.92}
 .djc-t{max-width:15.5em;margin:0 0 16px;color:rgba(236,229,214,.8);font-size:14px;line-height:1.35}
 .djc-t b{display:block;color:#ece5d6;font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .djc-b{display:flex;gap:10px;flex-wrap:nowrap}
@@ -788,12 +788,13 @@ input[type=range]:disabled{opacity:.4;cursor:default}
   body.tb-min .mini [data-act="next"]{display:none}
 }
 @media (prefers-contrast:more){:root .tab-search{background:var(--bg3);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--ink)}}
-/* the big title folds into a small one at the top as it scrolls away */
-.navbar{position:fixed;top:0;left:0;right:0;z-index:11;height:calc(env(safe-area-inset-top) + 52px);padding:env(safe-area-inset-top) 104px 0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .22s}
-.navbar::before{content:"";position:absolute;inset:0 0 -22px;z-index:-1;background:linear-gradient(to bottom,var(--bg) 0%,color-mix(in srgb,var(--bg) 84%,transparent) 58%,transparent);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);-webkit-mask-image:linear-gradient(to bottom,#000 55%,transparent);mask-image:linear-gradient(to bottom,#000 55%,transparent)}
-.navbar span{font-family:var(--font);font-size:17px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transform:translateY(8px);transition:transform .35s var(--spring)}
-.navbar.on{opacity:1}
-.navbar.on span{transform:none}
+/* the big title folds into a floating glass pill at the top, the same material as Workout's tabs */
+.navbar{position:fixed;top:calc(env(safe-area-inset-top) + 8px);left:50%;z-index:12;height:44px;max-width:calc(100vw - 216px);padding:0 20px;display:flex;align-items:center;justify-content:center;border-radius:22px;pointer-events:none;opacity:0;transform:translate(-50%,-8px) scale(.94);transition:opacity .2s,transform .4s var(--spring);background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}
+.navbar::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.22),rgba(255,255,255,0) 45%);mix-blend-mode:soft-light;opacity:.7}
+.navbar span{position:relative;z-index:1;font-family:var(--font);font-size:16px;font-weight:600;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.navbar.on{opacity:1;transform:translate(-50%,0)}
+.reduce-transparency .navbar{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+@media (prefers-contrast:more){:root .navbar{background:var(--bg3);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:0 0 0 1px var(--ink)}}
 @media(min-width:900px){.navbar{display:none}}
 /* long-press menus */
 .cx{position:fixed;inset:0;z-index:90;opacity:0;transition:opacity .2s}
@@ -833,6 +834,32 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 /* the page slides with your thumb when you swipe back from the left edge */
 html,body{overscroll-behavior-x:none}
 body.eb-drag #view{box-shadow:-8px 0 24px rgba(0,0,0,.18)}
+/* title font from the avatar menu: Old English (default) or the three best-liked fonts in Wallace et al. 2022 */
+html[data-tfont="noto"]{--mark:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
+html[data-tfont="times"]{--mark:"Times New Roman",Times,Georgia,serif;--mark-w:700;--mark-ls:-.005em}
+html[data-tfont="avenir"]{--mark:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
+.fnt-tx b.fnt-big{font-size:28px;line-height:1.1;margin-bottom:2px}
+/* artist pages like Apple Music: the photo runs to the very top of the screen, under the clock, with the name and
+   buttons centered over its fade. Only a light veil sits behind the clock so it stays readable. */
+.hero-ic{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#f3ede2;background:rgba(255,255,255,.14);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.28);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+.hero-ic .i{width:22px;height:22px}
+@media(max-width:899px){
+  .hero{height:min(126vw,640px)}
+  .hero-scrim{height:calc(env(safe-area-inset-top) + 30px);background:linear-gradient(to bottom,color-mix(in oklab,var(--bg) 62%,transparent),transparent)}
+  .hero-in{left:16px;right:16px;bottom:22px;flex-direction:column;align-items:center;gap:16px;text-align:center}
+  .hero-tx{display:flex;flex-direction:column;align-items:center;max-width:100%}
+  .hero h1{text-align:center}
+  .hero-g{text-align:center;max-width:100%}
+  .hero-b{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;width:100%;max-width:340px}
+  .hero-b>:first-child{justify-self:end}
+  .hero-b>:last-child{justify-self:start}
+  .hero-play{width:64px;height:64px}
+  .hero-play .i{width:28px;height:28px}
+  .hero .pill-s{height:46px;min-width:96px;padding:0 18px;-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
+  /* over a photo, Back is a round glass button with just the arrow */
+  .back.over{width:44px;padding:0;justify-content:center;gap:0}
+  .back.over span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
 /* ---------- color schemes, equalizer, notes ---------- */
 /* fonts from the avatar menu (iPhone's own San Francisco is the default) */
 html[data-font="noto"]{--font:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif}
@@ -1505,7 +1532,7 @@ main{padding-bottom:calc(var(--tabh) + 120px + env(safe-area-inset-bottom,0px))}
 body{font-family:var(--font);font-size:16px}
 h1,h2,h3{font-family:var(--font);text-transform:none;letter-spacing:-.01em}
 /* titles in Old English, like PaleHorse Music; everything else stays in a clean sans */
-.detailhead h2{font-family:var(--mark)!important;font-weight:400!important;text-transform:none!important;letter-spacing:.01em!important;font-synthesis:none}
+.detailhead h2{font-family:var(--mark)!important;font-weight:var(--mark-w,400)!important;text-transform:none!important;letter-spacing:.01em!important;font-synthesis:none}
 .dayhead h2{font-family:var(--font);font-weight:700;font-size:26px;line-height:1.15;text-transform:none;letter-spacing:-.015em}
 .detailhead h2{font-size:34px;line-height:1.08}
 .sheet h3,.audit h3,.empty h3{font-family:var(--font);font-weight:700;font-size:22px;text-transform:none;letter-spacing:-.01em}
@@ -2870,10 +2897,22 @@ function fontLink(k) {
   l.href = `https://fonts.googleapis.com/css2?family=${g}:wght@400;500;600;700;800&display=swap`; document.head.appendChild(l);
 }
 function applyFont() { const k = fontNow(), d = document.documentElement; if (k === 'sys') d.removeAttribute('data-font'); else { fontLink(k); d.setAttribute('data-font', k); } }
+/* Title fonts: Old English, or the three best-liked fonts in Wallace et al. 2022. Noto Sans had the highest win rate
+   and rating; Times was picked as the overall favorite as often as Noto Sans; Avenir Next was among the next group
+   (the paper doesn't rank that group). */
+const TFONTS = {
+  old: { n: 'Old English', s: 'The White Horse blackletter', f: '"UnifrakturMaguntia"' },
+  noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study', f: '"Noto Sans"', w: 700 },
+  times: { n: 'Times New Roman', s: 'Picked as the favorite as often as Noto Sans', f: '"Times New Roman",Times', w: 700 },
+  avenir: { n: 'Avenir Next', s: 'Among the next best-liked, and built into iPhone', f: '"Avenir Next","Avenir"', w: 700 },
+};
+const tfontNow = () => TFONTS[store.get('tfont')] ? store.get('tfont') : 'old';
+function applyTFont() { const k = tfontNow(), d = document.documentElement; if (k === 'noto') fontLink('noto'); if (k === 'old') d.removeAttribute('data-tfont'); else d.setAttribute('data-tfont', k); }
 function fontSheet() {
-  const cur = fontNow();
-  return `<div class="sh-h">Font</div><div class="fnt-list">${Object.entries(FONTS).map(([k, x]) => `<button class="fnt${k === cur ? ' on' : ''}" data-act="font-pick" data-f="${k}" aria-pressed="${k === cur}"><span class="fnt-tx" style="font-family:${x.f ? x.f.replace(/"/g, "'") + ',' : ''}-apple-system,BlinkMacSystemFont,sans-serif"><b>${esc(x.n)}</b><span>Barbell Romanian Deadlift · 225 × 5 · 2,450 kcal</span><small>${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
-    <p class="sh-note">Titles keep the White Horse blackletter. Old English puts it on everything else too. In that study, the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
+  const cur = fontNow(), tc = tfontNow();
+  return `<div class="sh-h">Fonts</div><div class="sh-h2" style="padding-top:2px">Titles</div><div class="fnt-list">${Object.entries(TFONTS).map(([k, x]) => `<button class="fnt${k === tc ? ' on' : ''}" data-act="tfont-pick" data-f="${k}" aria-pressed="${k === tc}"><span class="fnt-tx"><b class="fnt-big" style="font-family:${x.f.replace(/"/g, "'")},serif;font-weight:${x.w || 400}">Workout</b><small>${esc(x.n)} · ${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
+    <div class="sh-h2">Text</div><div class="fnt-list">${Object.entries(FONTS).map(([k, x]) => `<button class="fnt${k === cur ? ' on' : ''}" data-act="font-pick" data-f="${k}" aria-pressed="${k === cur}"><span class="fnt-tx" style="font-family:${x.f ? x.f.replace(/"/g, "'") + ',' : ''}-apple-system,BlinkMacSystemFont,sans-serif"><b>${esc(x.n)}</b><span>Barbell Romanian Deadlift · 225 × 5 · 2,450 kcal</span><small>${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
+    <p class="sh-note">Titles are the big page names, like Home and Workout. Old English under Text puts blackletter on everything else too. In the study these come from, the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 function themeSheet() {
@@ -3026,7 +3065,7 @@ async function handleCallback() {
   history.replaceState(null, '', location.pathname + location.hash);
   if (p.get('error')) { loginError = p.get('error') === 'access_denied' ? 'Sign-in was cancelled.' : 'Spotify returned an error: ' + p.get('error'); return; }
   if (!p.get('state') || p.get('state') !== store.get('pkce_state')) { loginError = 'The sign-in check didn’t match. Please try again.'; return; }
-  const r = await fetch(ACC + '/api/token', {
+  const r = await fetchT(ACC + '/api/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'authorization_code', code: p.get('code'), redirect_uri: REDIRECT, client_id: store.get('clientId') || '', code_verifier: store.get('pkce_verifier') || '' }),
   });
@@ -3049,7 +3088,7 @@ async function getToken(force) {
 async function refreshToken() {
   const rt = store.get('refresh');
   if (!rt) { signOut(''); throw new Error('Signed out'); }
-  const r = await fetch(ACC + '/api/token', {
+  const r = await fetchT(ACC + '/api/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
     body: new URLSearchParams({ grant_type: 'refresh_token', refresh_token: rt, client_id: store.get('clientId') || '' }),
   });
@@ -3072,16 +3111,23 @@ function signOut(msg) {
 const fmtWait = sec => sec < 90 ? 'a minute' : sec < 3600 ? Math.round(sec / 60) + ' minutes' : (Math.round(sec / 360) / 10) + ' hours';
 const whyText = e => !e ? '' : e.status === 429 ? `Spotify is limiting White Horse’s requests${e.retryAfter ? ' for about ' + fmtWait(e.retryAfter) : ''} (429).` : e.status ? `Spotify answered ${e.status}${e.message && !/^Spotify error/.test(e.message) ? ': ' + e.message : ''}.` : 'Couldn’t reach Spotify (no connection).';
 class ApiError extends Error { constructor(status, msg, reason) { super(msg || ('Spotify error ' + status)); this.status = status; this.reason = reason; } }
+/* A request that gets no answer (a phone waking up on a bad connection) gives up after 15 s instead of leaving the
+   page loading forever. When Spotify says to slow down, short waits are retried once; longer ones show the reason. */
+let rlUntil = 0;
+function fetchT(url, opt, ms = 15000) {
+  const c = new AbortController(), t = setTimeout(() => c.abort(), ms);
+  return fetch(url, { ...opt, signal: c.signal }).catch(e => { throw e && e.name === 'AbortError' ? Object.assign(new TypeError('Spotify didn’t answer in time'), { timeout: true }) : e; }).finally(() => clearTimeout(t));
+}
 async function api(path, { method = 'GET', body, retry = true, waits = 0 } = {}) {
   const url = path.startsWith('http') ? path : API + path;
   const token = await getToken();
-  const r = await fetch(url, {
+  const r = await fetchT(url, {
     method,
     headers: { Authorization: 'Bearer ' + token, ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}) },
     body: body !== undefined ? JSON.stringify(body) : undefined,
   });
   if (r.status === 401 && retry) { await getToken(true); return api(path, { method, body, retry: false }); }
-  if (r.status === 429 && waits < 2) { const ra = +r.headers.get('Retry-After') || 2; if (ra <= 20) { await sleep(ra * 1000); return api(path, { method, body, retry, waits: waits + 1 }); } }
+  if (r.status === 429) { const ra = +r.headers.get('Retry-After') || 2; rlUntil = Math.max(rlUntil, Date.now() + Math.max(ra, 30) * 1000); if (waits < 1 && ra <= 5) { await sleep(ra * 1000); return api(path, { method, body, retry, waits: waits + 1 }); } }
   const text = await r.text();
   let data = null;
   if (text) { try { data = JSON.parse(text); } catch { data = null; } }
@@ -3109,7 +3155,7 @@ const regCtx = c => { const id = 'c' + (++ctxSeq); ctxs.set(id, c); return id; }
 
 /* ---------- building blocks ---------- */
 const head = (title, right = '') => `<header class="ph"><h1>${esc(title)}</h1>${right}</header>`;
-const backBtn = over => over ? `<div class="back-float"><button class="back over" data-act="back">${ic('chevL')}<span>Back</span></button></div>` : `<button class="back" data-act="back">${ic('chevL')}<span>Back</span></button>`;
+const backBtn = over => over ? `<div class="back-float"><button class="back over" data-act="back" aria-label="Back">${ic('chevL')}<span>Back</span></button></div>` : `<button class="back" data-act="back">${ic('chevL')}<span>Back</span></button>`;
 const section = (title, body, link) => `<section class="sec"><h2>${link ? `<a href="${link}">${esc(title)}${ic('chevR')}</a>` : esc(title)}</h2>${body}</section>`;
 const shelf = cards => `<div class="shelf">${cards.join('')}</div>`;
 const emptyMsg = (t, s = '') => `<div class="empty"><div class="empty-t">${esc(t)}</div>${s ? `<p>${esc(s)}</p>` : ''}</div>`;
@@ -3945,7 +3991,7 @@ async function viewArtist(id) {
   const big = pic(a.images, 1000), small = pic(a.images, 160);
   const photo = big ? `<img class="hero-blur" src="${esc(big)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(big)}" alt="" decoding="async">` : art('');
   const gl = (a.genres || []).slice(0, 3).join(' · ');
-  let h = backBtn(true) + `<div class="ahead"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero">${photo}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(a.name)}</h1>${gl ? `<p class="hero-g">${esc(gl)}</p>` : ''}</div><div class="hero-b"><button class="pill-s" data-act="save" data-save="${esc(a.uri)}" data-kind="artist">Follow</button><button class="hero-play" data-act="playall" data-c="${cid}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div></div></div><div class="hero-tail"></div></div>`;
+  let h = backBtn(true) + `<div class="ahead"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero">${photo}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(a.name)}</h1>${gl ? `<p class="hero-g">${esc(gl)}</p>` : ''}</div><div class="hero-b"><button class="pill-s" data-act="save" data-save="${esc(a.uri)}" data-kind="artist">Follow</button><button class="hero-play" data-act="playall" data-c="${cid}" aria-label="Play ${esc(a.name)}">${ic('play')}</button><button class="hero-ic" data-act="share" data-url="${esc('https://open.spotify.com/artist/' + a.id)}" data-name="${esc(a.name)}" aria-label="Share ${esc(a.name)}">${ic('share')}</button></div></div></div><div class="hero-tail"></div></div>`;
   // most-played order needs real play counts; Spotify removed those, so Last.fm supplies them when connected
   let byPlays = false;
   if (lfmKey()) {
@@ -4237,11 +4283,13 @@ async function loadGenreArt() {
   const cache = gartCache();
   paintGenreArt(cache);
   const need = [...new Set(tiles.map(t => t.dataset.g))].filter(g => !cache[g] || Date.now() - cache[g].t > GART_TTL);
-  if (gartBusy || !need.length) return;
+  if (gartBusy || !need.length || Date.now() < rlUntil) return;
   gartBusy = true;
   try {
-    for (let i = 0; i < need.length; i += 3) {
-      const part = need.slice(i, i + 3);
+    for (let i = 0; i < need.length; i += 1) {
+      if (i) await sleep(350);
+      if (Date.now() < rlUntil || !$('.tile[data-g]')) break;
+      const part = need.slice(i, i + 1);
       const res = await Promise.allSettled(part.map(g => get('/search?type=artist&limit=10&q=' + encodeURIComponent('genre:"' + g + '"'), 86400000)));
       let stop = false;
       res.forEach((r, k) => {
@@ -6543,7 +6591,7 @@ const acts = {
     const th = themeNow();
     openSheet(`<div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'}</small></span></button>
-      <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Font<small>${esc(FONTS[fontNow()].n)}</small></span></button>
+      <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
@@ -6556,7 +6604,8 @@ const acts = {
   },
   appearance() { openSheet(themeSheet()); },
   fonts() { Object.keys(FONTS).forEach(fontLink); openSheet(fontSheet()); },
-  'font-pick'(b) { store.set('font', b.dataset.f === 'sys' ? null : b.dataset.f); applyFont(); $('#sheet-body').innerHTML = fontSheet(); },
+  'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'old' ? null : b.dataset.f); applyTFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
+  'font-pick'(b) { store.set('font', b.dataset.f === 'sys' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
   'theme-pick'(b) { store.set('pal', b.dataset.p === 'mine' ? null : b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
   'theme-mode'(b) { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
   sound() { openSheet(soundSheet()); loadEqSug(); },
