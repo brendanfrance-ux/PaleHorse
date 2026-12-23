@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-8">
+<meta name="ph-version" content="2026.12.22-9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -932,7 +932,8 @@ html[data-tfont="anton"]{--mark:"Anton","Impact",sans-serif;--mark-w:400;--mark-
    it, and the strip's own color comes from the top of the photo, so there is never a band of page color above it. */
 @media(max-width:899px){
   html:has(body.artpg),body.artpg{background:var(--hero-top,var(--bg))}
-  body.artpg #view{background:var(--bg)}
+  body.artpg .main{padding-bottom:0}
+  body.artpg #view{background:var(--bg);min-height:100vh;padding-bottom:calc(170px + env(safe-area-inset-bottom))}
   .hero{height:calc(min(126vw,640px) + var(--sbi,0px))}
   .hero-scrim{display:none}
 }
@@ -1189,6 +1190,10 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 @media (prefers-reduced-motion:reduce){.hm-day{animation:none!important}}
 .hm-warn{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .hm-old{font-size:13px}
+.sim-c{display:block;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center}
+.sim-c .cover,.sim-c .ct{display:block}
+.sim-c.busy{opacity:.45}
+.sim-src{margin:8px 0 0;font-size:13px;color:var(--ink2)}
 .hm-au{align-self:flex-start;font-size:14px;padding:8px 0;margin:-6px 0 -8px}
 .gh-key{-webkit-text-security:disc}
 .gh-msg{color:var(--rr)!important;font-size:14px!important}.gh-msg:empty{display:none}
@@ -4916,6 +4921,7 @@ async function viewArtist(id) {
   const dc = discCached(id);
   h += `<div id="artist-rel" data-id="${esc(id)}" data-name="${esc(a.name)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
   h += `<div id="artist-extra" data-name="${esc(a.name)}"></div>`;
+  h += `<div id="artist-sim" data-id="${esc(id)}" data-name="${esc(a.name)}" data-g="${esc((a.genres || [])[0] || '')}" data-t="${esc(JSON.stringify(tracks.slice(0, 3).map(t => t.name.replace(/\s*[-(\[].*$/, '').trim()).filter(Boolean)))}"></div>`;
   const url = safeUrl(a.external_urls && a.external_urls.spotify);
   if (url) h += `<div class="foot"><a href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a></div>`;
   return h;
@@ -5045,6 +5051,62 @@ async function wikiBio(name) {
   } catch {}
   bioCache.set(name, out);
   return out;
+}
+/* ---------- Similar Artists ----------
+   Spotify closed its related-artists list to personal apps. Deezer's is open and needs no key, so the names and photos come
+   from there; the artist is matched by one of their songs, because plenty of bands share a name. Last.fm (if connected) and
+   then Spotify's own list for the subgenre stand in if Deezer doesn't answer. Tapping one finds that artist on Spotify. */
+const simMem = new Map(), simIds = new Map();
+const simKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^\p{L}\p{N}]+/gu, '');
+const dz = path => jsonp('https://api.deezer.com/' + path + (path.includes('?') ? '&' : '?') + 'output=jsonp', 8000).then(r => { if (!r || r.error) throw new Error('deezer'); return r.data || []; });
+async function simDeezer(name, songs) {
+  const k = simKey(name); let id = 0;
+  for (const s of songs.slice(0, 2)) {
+    const hit = (await dz('search?limit=8&q=' + encodeURIComponent(`artist:"${name}" track:"${s}"`))).find(x => x && x.artist && simKey(x.artist.name) === k);
+    if (hit) { id = hit.artist.id; break; }
+  }
+  if (!id) { const m = (await dz('search/artist?limit=10&q=' + encodeURIComponent(name))).filter(x => x && simKey(x.name) === k).sort((x, y) => (y.nb_fan || 0) - (x.nb_fan || 0))[0]; if (m) id = m.id; }
+  if (!id) return [];
+  return (await dz(`artist/${id}/related?limit=20`)).filter(x => x && x.name).map(x => ({ n: x.name, img: /\/artist\/\//.test(x.picture_medium || '') ? '' : safeUrl(x.picture_medium) }));
+}
+async function simLoad(name, songs, genre, self) {
+  const k = simKey(name), out = [], seen = new Set([k]), add = l => { for (const x of l) { const q = simKey(x.n); if (q && !seen.has(q) && out.length < 14) { seen.add(q); out.push(x); } } };
+  let src = '';
+  try { add(await simDeezer(name, songs)); if (out.length) src = 'Deezer'; } catch {}
+  if (out.length < 6 && lfmKey()) { try { const r = await lfm('artist.getsimilar', { artist: name, autocorrect: 1, limit: 14 }), n = out.length; add((((r || {}).similarartists || {}).artist || []).map(x => ({ n: x.name, img: '' }))); if (out.length > n) src = src ? src + ' and Last.fm' : 'Last.fm'; } catch {} }
+  if (out.length < 3 && genre) { try { const r = await get('/search?type=artist&limit=10&q=' + encodeURIComponent('genre:"' + genre + '"'), 86400000); const l = (((r || {}).artists || {}).items || []).filter(x => x && x.id && x.id !== self); l.forEach(x => simIds.set(simKey(x.name), x.id)); if (l.length) { out.length = 0; seen.clear(); seen.add(k); add(l.map(x => ({ n: x.name, img: pic(x.images, 300) }))); src = 'genre'; } } catch {} }
+  return { list: out, src };
+}
+function simHtml(r, genre) {
+  if (!r || r.list.length < 2) return '';
+  return section(r.src === 'genre' ? 'More ' + gTitle(genre) : 'Similar Artists', shelf(r.list.map(x => `<button class="card sim-c" data-act="sim-open" data-n="${esc(x.n)}"><span class="cover round">${art(x.img)}</span><span class="ct center">${esc(x.n)}</span></button>`)) + (r.src === 'genre' ? '' : `<p class="sim-src">From ${esc(r.src)} listeners</p>`));
+}
+function simWatch(box) {
+  if (box.dataset.on) return; box.dataset.on = '1';
+  const id = box.dataset.id, go = async () => {
+    let r = simMem.get(id);
+    if (!r) { let songs = []; try { songs = JSON.parse(box.dataset.t || '[]'); } catch {} r = await simLoad(box.dataset.name, songs, box.dataset.g, id); if (r.list.length > 1) simMem.set(id, r); }
+    if (box.isConnected) box.innerHTML = simHtml(r, box.dataset.g);
+  };
+  if (simMem.has(id) || !('IntersectionObserver' in window)) { go(); return; }
+  const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '900px 0px' }); io.observe(box);
+}
+async function simOpen(b) {
+  const n = b.dataset.n, k = simKey(n); if (b.classList.contains('busy')) return;
+  let id = simIds.get(k);
+  if (!id) {
+    b.classList.add('busy');
+    try {
+      for (const q of [`artist:"${n}"`, n]) {
+        const m = ((((await get('/search?type=artist&limit=10&q=' + encodeURIComponent(q), 86400000)) || {}).artists || {}).items || []).filter(x => x && x.id && simKey(x.name) === k);
+        const best = m.find(x => (x.genres || []).some(g => /metal|core|djent|punk|rock|grind/i.test(g))) || m[0]; if (best) { id = best.id; break; }
+      }
+      if (id) simIds.set(k, id);
+    } catch { b.classList.remove('busy'); toast('Spotify didn’t answer. Try again in a moment.'); return; }
+    b.classList.remove('busy');
+  }
+  if (!id) { toast(`${n} isn’t on Spotify`); return; }
+  if (b.isConnected) location.hash = '#artist/' + id;
 }
 async function loadArtistExtra(box) {
   const name = box.dataset.name;
@@ -5513,6 +5575,7 @@ function afterRender() {
   if ($('#nu-root')) nAfter();
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
+  const sm = $('#artist-sim'); if (sm) simWatch(sm);
   const ad = $('#artist-rel'); if (ad && !ad.dataset.done) loadDisc(ad);
   if ($('#rel') && !rel) loadReleases();
   if ($('#votd')) loadVotd();
@@ -7701,6 +7764,7 @@ const acts = {
   'home-check'() { LiftLog.openCheckin(); },
   'logs-hide'() { store.set('lognote', '1'); const b = $('#hm-logs'); if (b) b.remove(); },
   async update() { closeSheet(); toast('Checking…'); const r = await checkUpdate(true); if (r !== 'new') toast(r === 'same' ? 'You have the newest version' : r === 'wait' ? 'A new version is on its way. Try again in a few minutes.' : 'Couldn’t check right now. Try again in a minute.'); },
+  'sim-open'(b) { simOpen(b); },
   'cal-auto'() { calAuto(); },
   'gh-connect'() { ghConnect(); },
   'gh-steps'() { calAutoSc(); },
