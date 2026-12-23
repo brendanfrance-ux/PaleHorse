@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-7">
+<meta name="ph-version" content="2026.12.23-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -5098,78 +5098,87 @@ async function mvSave() {
 }
 
 /* ---------- shows near you ----------
-   Ticketmaster's free event search, with your own key. It covers Ticketmaster and Live Nation rooms, so a show sold only
-   through a small venue's own site can be missing. Metal comes in whole; rock only when it's a band you play. */
-let tixKey = store.get('tix') || '', shows = (() => { try { return JSON.parse(store.get('shows') || 'null'); } catch { return null; } })(), shBusy = false, shErr = '';
-const SH_MI = [25, 50, 100, 200, 400], shMi = () => +store.get('showmi') || 100, TRIB = /\btribute|salute to|experience\b|celebrating|vs\.? the|cover band/i;
-async function tix(q, key = tixKey) {
-  const r = await fetchT('https://app.ticketmaster.com/discovery/v2/events.json?' + new URLSearchParams({ apikey: key, locale: '*', ...q }), { credentials: 'omit' }, 15000);
-  if (!r.ok) throw Object.assign(new Error('Ticketmaster ' + r.status), { status: r.status }); return ((await r.json())._embedded || {}).events || [];
-}
-const shPic = (im, min = 500) => { const l = (im || []).filter(i => i.url && !i.fallback), w = l.filter(i => /16_9|3_2/.test(i.ratio || '')); return safeUrl(((w.length ? w : l.length ? l : im || []).slice().sort((a, b) => Math.abs((a.width || 0) - min) - Math.abs((b.width || 0) - min))[0] || {}).url); };
-function shSlim(e) {
-  const d = ((e.dates || {}).start) || {}, v = (((e._embedded || {}).venues) || [])[0] || {}, at = (((e._embedded || {}).attractions) || []).map(a => a.name).filter(Boolean), st = (((e.dates || {}).status) || {}).code || '';
-  if (!d.localDate || /cancel/i.test(st)) return null; const big = (((e._embedded || {}).attractions) || [])[0];
-  return { id: e.id, n: at[0] || e.name, t: e.name, b: at.slice(0, 12), d: d.localDate, h: d.noSpecificTime || d.timeTBA ? '' : d.localTime || '', v: v.name || '', c: [(v.city || {}).name, (v.state || {}).stateCode || (v.country || {}).countryCode].filter(Boolean).join(', '), mi: v.distance != null ? Math.round(v.distance) : null, u: safeUrl(e.url), p: shPic(e.images) || shPic(big && big.images), s: /postpon/i.test(st) ? 'Postponed' : /offsale/i.test(st) ? 'Off sale' : '' };
-}
+   Concert data by JamBase, which is free for hobby projects. JamBase wants its key kept off phones and web pages, so the key
+   sits in your private GitHub repo's secrets, and a small job there looks up shows once a day and leaves a list White Horse
+   reads. The job stops itself at 500 lookups a month; the free plan includes 1,000. */
+const SH_JOB = "// Made by White Horse: looks up shows near you once a day. The JamBase key stays in this repo's secrets.\n(async () => {\n  const { KEY, GH_TOKEN: TOKEN, GITHUB_REPOSITORY: R } = process.env, day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);\n  const gh = (f, o = {}) => fetch('https://api.github.com/repos/' + R + '/contents/shows/' + f, { ...o, headers: { authorization: 'Bearer ' + TOKEN, accept: 'application/vnd.github+json' } });\n  const read = async f => { const r = await gh(f); if (!r.ok) return {}; const j = await r.json(); return { sha: j.sha, v: JSON.parse(Buffer.from(j.content, 'base64').toString()) }; };\n  const c = (await read('config.json')).v, old = await read('shows.json'), was = old.v || {};\n  if (!c) return console.log('White Horse has not saved your area yet.');\n  let n = was.m === month ? was.n || 0 : 0, err = '', ev = [];\n  const jb = p => fetch('https://api.data.jambase.com/v3/' + p, { headers: { authorization: 'Bearer ' + KEY, accept: 'application/json', 'user-agent': 'WhiteHorse/1.0' } });\n  if (!KEY) err = 'nokey';\n  else {\n    const q = await jb('quota').catch(() => null), j = q && q.ok ? await q.json() : {};\n    if (q && [401, 403].includes(q.status)) err = 'key';\n    else if (n >= 500 || (j.usedCalls || 0) >= 850) err = 'quota';   // the free plan includes 1,000 a month; never get near it\n  }\n  if (!err) loop: for (const [g, max] of [['metal', 3], ['punk', 1], ['rock', 3]]) for (let p = 1; p <= max; p++) {\n    const r = await jb('events?' + new URLSearchParams({ geoLatitude: c.lat, geoLongitude: c.lon, geoRadiusAmount: c.mi, geoRadiusUnits: 'mi', genreSlug: g, perPage: 100, page: p }));\n    if (!r.ok) { console.log(r.status, (await r.text()).slice(0, 300)); err = [401, 403].includes(r.status) ? 'key' : 'net'; break loop; }\n    n++; const j = await r.json(); for (const e of j.events || []) ev.push([g, e]); if (p >= ((j.pagination || {}).totalPages || 1)) break;\n  }\n  const seen = {}, out = [];\n  for (const [g, e] of ev) {\n    if (/cancel/i.test(e.eventStatus || '') || e.deletionStatus) continue; if (seen[e.identifier]) { seen[e.identifier].g += ' ' + g; continue; }\n    const L = e.location || {}, A = L.address || {}, S = A.addressRegion || {}, P = (e.performer || []).slice().sort((a, b) => !!b['x-isHeadliner'] - !!a['x-isHeadliner'] || (a['x-performanceRank'] || 99) - (b['x-performanceRank'] || 99)), O = e.offers || [], o = O.find(x => /primary/i.test(x.category || '')) || O[0] || {};\n    const x = { id: e.identifier, t: e.name, n: (P[0] || {}).name || e.name, b: P.slice(0, 30).map(q => q.name), d: String(e.startDate || '').slice(0, 10), h: /T\\d\\d:\\d\\d/.test(e.startDate || '') ? e.startDate.slice(11, 16) : '', v: L.name || '', c: [A.addressLocality, S.alternateName || S.name].filter(Boolean).join(', ').replace('US-', ''), geo: L.geo ? [L.geo.latitude, L.geo.longitude] : null, u: o.url || e.url, p: e.image || (P[0] || {}).image || '', s: /postpon/i.test(e.eventStatus || '') ? 'Postponed' : '', f: e['@type'] === 'Festival' ? 1 : 0, g };\n    if (x.d >= day) { seen[e.identifier] = x; out.push(x); }\n  }\n  const v = err ? { ...was, err, m: month, n } : { t: Date.now(), lat: c.lat, lon: c.lon, mi: c.mi, m: month, n, err: '', l: out };\n  const w = await gh('shows.json', { method: 'PUT', body: JSON.stringify({ message: err ? 'Shows: ' + err : 'Shows: ' + out.length, content: Buffer.from(JSON.stringify(v)).toString('base64'), ...(old.sha ? { sha: old.sha } : {}) }) });\n  console.log(err || out.length + ' shows', w.status); if (!w.ok) process.exit(1);\n})().catch(e => { console.error(e); process.exit(1); });\n", SH_YML = "name: Shows near me\non:\n  schedule:\n    - cron: '23 10 * * *'\n  workflow_dispatch:\n  push:\n    paths: ['shows/config.json']\npermissions:\n  contents: write\njobs:\n  shows:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    env:\n      KEY: ${{ secrets.JAMBASE_KEY }}\n      GH_TOKEN: ${{ github.token }}\n    steps:\n      - run: |\n          gh api \"repos/$GITHUB_REPOSITORY/contents/shows/job.js\" -H \"Accept: application/vnd.github.raw+json\" > job.js\n          node job.js\n";
+const shRepo = () => `https://github.com/${encodeURIComponent(ghC.o)}/${GH_REPO}`, shHash = moveSum(SH_JOB);
+['tix'].forEach(k => store.set(k, null));   // the Ticketmaster version never took hobby projects
+let shC = (() => { try { return JSON.parse(store.get('showset') || 'null'); } catch { return null; } })(), shows = (() => { try { const v = JSON.parse(store.get('shows') || 'null'); return v && v.src ? v : null; } catch { return null; } })(), shBusy = false, shErr = '', shT = 0;
+const shKeep = () => store.set('showset', shC ? JSON.stringify(shC) : null), SH_MI = [25, 50, 100, 200, 400], shMi = () => +store.get('showmi') || 100, TRIB = /\btribute|salute to|experience\b|celebrating|cover band/i;
+const miles = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return Math.round(7918 * Math.asin(Math.sqrt(x))); };
 const shMine = () => { const m = new Map(); for (const [id, e] of Object.entries(rw.a)) if (e.k !== 'd') m.set(simKey(e.n), id); return m; };
 function shTag(l) { const m = shMine(); return l.map(x => { const i = x.b.findIndex(n => m.has(simKey(n))), me = i >= 0 ? x.b[i] : m.has(simKey(x.n)) ? x.n : ''; return { ...x, me, aid: me ? m.get(simKey(me)) : '' }; }); }
-async function loadShows(force) {
-  if (!tixKey || !wx || !wx.at || shBusy || (!force && shows && shows.mi === shMi() && Date.now() - shows.t < 12 * 3600e3)) return; shBusy = true; shErr = '';
+/* save where you are, and the job itself, to the private repo; a changed area makes GitHub run the job right away */
+async function shPush(again) {
+  if (!ghC || !wx || !wx.at) return 'loc'; const c = { lat: wx.at[0], lon: wx.at[1], mi: shMi() }, put = (f, t, sha, m) => bkAt('/contents/shows/' + f, { method: 'PUT', body: JSON.stringify({ message: m, content: b64u(t), ...(sha ? { sha } : {}) }) });
   try {
-    const q = { latlong: wx.at.join(','), radius: shMi(), unit: 'miles', sort: 'date,asc', size: 100, startDateTime: new Date().toISOString().slice(0, 19) + 'Z' };
-    const metal = await tix({ ...q, classificationName: 'metal' }); await sleep(260); const rock = []; for (let p = 0; p < 3; p++) { const r = await tix({ ...q, size: 200, page: p, classificationName: 'rock' }).catch(() => []); rock.push(...r); if (r.length < 200) break; await sleep(260); }
-    const mine = shMine(), pool = new Set(rwPool.map(b => simKey(b.n))), seen = new Set(), out = []; let i = 0;
-    for (const e of [...metal, ...rock]) {
-      const x = shSlim(e), m = i++ < metal.length; if (!x) continue; const known = [x.n, ...x.b].some(n => mine.has(simKey(n)) || pool.has(simKey(n))), k = simKey(x.n) + x.d;
-      if (seen.has(k) || (!m && !known) || (!known && TRIB.test(x.t)) || /parking|vip (package|upgrade)|add-?on|suite/i.test(x.t)) continue; seen.add(k); out.push(x);
-    }
-    shows = { t: Date.now(), mi: shMi(), l: out.sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 80) }; store.set('shows', JSON.stringify(shows));
-  } catch (e) { shErr = e && e.status === 401 ? 'key' : 'net'; }
+    const l = await bkAt('/contents/shows'), k = l.ok ? await l.json() : []; if (!l.ok && l.status !== 404) return l.status === 401 ? 'key' : 'perm'; const sha = f => (k.find(x => x.name === f) || {}).sha;
+    if (!shC || shC.jv !== shHash || !sha('job.js')) { const r = await put('job.js', SH_JOB, sha('job.js'), 'White Horse: shows job'); if (!r.ok) return r.status === 403 ? 'perm' : 'net'; }
+    const r = await put('config.json', JSON.stringify({ ...c, at: again ? Date.now() : 0 }), sha('config.json'), 'White Horse: show area'); if (!r.ok) return r.status === 403 ? 'perm' : 'net';
+    shC = { on: 1, jv: shHash, ...c, t: Date.now() }; shKeep(); return 'ok';
+  } catch { return 'net'; }
+}
+const shWait = () => shC && Date.now() - shC.t < 6 * 60000 && !(shows && shows.t > shC.t);
+async function loadShows(force) {
+  if (!shC || !shC.on || !ghC || shBusy || (!force && Date.now() - shT < (shWait() ? 15000 : shows ? 3600e3 : 60000))) return; shBusy = true; shT = Date.now();
+  try {
+    if (wx && wx.at && (shC.mi !== shMi() || shC.jv !== shHash || miles([shC.lat, shC.lon], wx.at) > 15)) await shPush();
+    const r = await bkAt('/contents/shows/shows.json', {}, true); if (r.ok) { const v = JSON.parse(await r.text()); shErr = v.err || ''; if (v.l) { shows = { t: v.t, src: 'jambase', mi: v.mi, at: [v.lat, v.lon], l: v.l }; store.set('shows', JSON.stringify(shows)); } }
+    else shErr = r.status === 404 ? (shWait() ? '' : 'none') : r.status === 401 ? 'gh' : 'net';
+  } catch { shErr = shows ? '' : 'net'; }
   shBusy = false; swapIn('#shows', showsHtml()); if ($('#showsl')) $('#showsl').innerHTML = showsList(); sumDraw();
 }
+setInterval(() => { if (shWait() && !document.hidden && ($('#shows') || $('#showsl'))) loadShows(); }, 8000);
 const shDay = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-US', o || { weekday: 'short', month: 'short', day: 'numeric' }), shTime = h => h ? new Date('2026-01-05T' + h).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
 const shPicH = x => x.p ? `<img src="${esc(x.p)}" alt="" loading="lazy" decoding="async">` : `<span class="up-c"><b>${esc(x.n)}</b></span>`;
 const shCard = x => { const d = new Date(x.d + 'T12:00'); return `<button class="shc" data-act="show" data-id="${esc(x.id)}" aria-label="${esc(`${x.me || x.n}, ${shDay(x.d)}, ${x.v}`)}"><span class="shc-p">${shPicH(x)}<span class="shc-d"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span></span><span class="ct">${esc(x.me || x.n)}</span><span class="cs">${x.me && simKey(x.me) !== simKey(x.n) ? 'with ' + esc(x.n) + ' · ' : ''}${esc(x.v)}</span><span class="cs">${esc(x.c)}${x.mi != null ? ` · ${x.mi} mi` : ''}</span></button>`; };
-const shNow = () => shTag(((shows && shows.l) || []).filter(x => x.d >= dayKey()));
+function shNow() {   // metal comes in whole; rock and punk only when it's a band you play or a known metal act
+  if (!shows) return []; const mine = shMine(), pool = new Set(rwPool.map(b => simKey(b.n))), seen = new Set(), at = wx && wx.at || shows.at;
+  return shTag(shows.l.filter(x => {
+    if (x.d < dayKey() || !x.id) return false; const all = [x.n, ...x.b].map(simKey), known = all.some(k => mine.has(k) || pool.has(k)), k = simKey(x.n) + x.d;
+    if (seen.has(k) || (!/\bmetal\b/.test(x.g || '') && !known) || (!known && TRIB.test(x.t))) return false; seen.add(k); return true;
+  }).map(x => ({ ...x, u: safeUrl(x.u), p: safeUrl(x.p), mi: x.geo && at ? miles(at, x.geo) : null }))).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0);
+}
+const shBy = '<p class="upd">Concert data by <a href="https://www.jambase.com" target="_blank" rel="nofollow noopener">JamBase</a></p>';
+const SH_BAD = { nokey: 'GitHub ran the job, but there’s no JamBase key saved there yet.', key: 'JamBase stopped accepting the key. If your 14-day trial ended, switch to its free Developer plan and save the new key on GitHub.', quota: 'White Horse paused lookups for this month, well before JamBase’s free limit. They start again next month.', none: 'GitHub hasn’t sent a list yet. Check that the key and the job are both saved there.', gh: 'GitHub stopped accepting your key.', net: 'Couldn’t load shows. Check your connection and try again.' };
 function showsHtml() {
   const card = (p, act, b) => `<div id="shows">${section('Shows Near You', `<div class="lfm-card"><p>${p}</p><button class="pill" data-act="${act}">${b}</button></div>`)}</div>`;
-  if (!tixKey || shErr === 'key') return card(shErr === 'key' ? 'Ticketmaster stopped accepting your key. Paste a new one to get your shows back.' : 'See when bands you play come through town, plus every metal show nearby. It takes a free key from Ticketmaster.', 'tix-setup', 'Set Up');
+  if (!shC || !shC.on) return card('See when bands you play come through town, plus every metal show nearby. It takes a free JamBase key and your private GitHub repo.', 'tix-setup', 'Set Up');
   if (!wx || !wx.at) return card('White Horse needs to know roughly where you are to find shows.', 'wx-on', 'Use My Location');
-  if (!shows) return `<div id="shows">${section('Shows Near You', shErr ? '<p class="t2">Couldn’t load shows. Pull down to try again.</p>' : `<div class="shelf shshelf">${'<div class="shc"><span class="shc-p"></span><span class="ct">&nbsp;</span></div>'.repeat(3)}</div>`)}</div>`;
+  const bad = SH_BAD[shErr]; if (bad && !shNow().length) return card(bad, shErr === 'net' ? 'sh-again' : 'tix-setup', shErr === 'net' ? 'Try Again' : 'Fix It');
+  if (!shows) return `<div id="shows">${section('Shows Near You', `<div class="shelf shshelf">${'<div class="shc"><span class="shc-p"></span><span class="ct">&nbsp;</span></div>'.repeat(3)}</div><p class="hm-p">GitHub is looking up shows. The first list takes a minute or two.</p>`)}</div>`;
   const l = shNow(), mine = l.filter(x => x.me), rest = l.filter(x => !x.me);
-  return `<div id="shows">${section('Shows Near You', l.length ? `<div class="shelf shshelf">${[...mine, ...rest].slice(0, 14).map(shCard).join('')}</div>` : `<p class="t2">No metal shows listed within ${shMi()} miles right now.</p>`, '#shows')}</div>`;
+  return `<div id="shows">${section('Shows Near You', l.length ? `<div class="shelf shshelf">${[...mine, ...rest].slice(0, 14).map(shCard).join('')}</div>` : `<p class="t2">No metal shows listed within ${shMi()} miles right now.</p>`, '#shows')}${bad && shErr !== 'net' ? `<p class="hm-p" style="margin:-10px 0 14px">${bad} <button class="lnk" data-act="tix-setup">Fix It</button></p>` : ''}${shBy}</div>`;
 }
 const shRow = x => `<button class="shr" data-act="show" data-id="${esc(x.id)}"><span class="shr-p">${shPicH(x)}</span><span class="ttxt"><span class="t1">${esc(x.town ? x.c : x.me || x.n)}</span><span class="t2">${esc(x.town ? x.v : [x.v, x.c].filter(Boolean).join(', '))}</span><span class="upr-d">${esc(shDay(x.d))}${x.h ? ' · ' + esc(shTime(x.h)) : ''}${x.mi != null ? ` · ${x.mi} mi` : ''}</span></span>${ic('chevR')}</button>`;
-function showsList() { const l = shNow(), m = l.filter(x => x.me), r = l.filter(x => !x.me); return (m.length ? section('Bands You Play', m.map(shRow).join('')) : '') + (r.length ? section('More Metal Nearby', r.map(shRow).join('')) : '') || emptyMsg('No shows listed', shErr ? 'Couldn’t reach Ticketmaster. Try again in a minute.' : `Nothing within ${shMi()} miles right now.`); }
+function showsList() { const l = shNow(), m = l.filter(x => x.me), r = l.filter(x => !x.me); return (m.length ? section('Bands You Play', m.map(shRow).join('')) : '') + (r.length ? section('More Metal Nearby', r.map(shRow).join('')) : '') || emptyMsg('No shows listed', `Nothing within ${shMi()} miles right now.`); }
 async function viewShows() {
-  if (!tixKey || !wx || !wx.at) return backBtn() + head('Shows') + showsHtml(); setTimeout(() => loadShows(), 0);
-  return backBtn() + head('Shows') + `<div class="shm" role="group" aria-label="Distance">${SH_MI.map(m => `<button class="chip${m === shMi() ? ' on' : ''}" data-act="show-mi" data-m="${m}" aria-pressed="${m === shMi()}">${m} mi</button>`).join('')}</div><div id="showsl">${showsList()}</div><p class="foot">From Ticketmaster. Smaller rooms that sell their own tickets may not be listed.</p>`;
+  if (!shC || !shC.on || !wx || !wx.at || !shows) return backBtn() + head('Shows') + showsHtml(); setTimeout(() => loadShows(), 0);
+  return backBtn() + head('Shows') + `<div class="shm" role="group" aria-label="Distance">${SH_MI.map(m => `<button class="chip${m === shMi() ? ' on' : ''}" data-act="show-mi" data-m="${m}" aria-pressed="${m === shMi()}">${m} mi</button>`).join('')}</div><div id="showsl">${showsList()}</div><p class="foot">Concert data by <a href="https://www.jambase.com" target="_blank" rel="nofollow noopener">JamBase</a>. Checked once a day, up to six months out.</p>`;
 }
 const shPool = new Map();
 function showOpen(id) {
   const x = shNow().find(e => e.id === id) || shPool.get(id); if (!x) return; const m = shMine();
-  openSheet(`<div class="sho"><span class="sho-p">${shPicH(x)}</span><b class="sho-n">${esc(x.t)}</b><p>${esc(shDay(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}${x.h ? ' at ' + esc(shTime(x.h)) : ''}<br>${esc([x.v, x.c].filter(Boolean).join(', '))}${x.mi != null ? `, about ${x.mi} miles away` : ''}${x.s ? `<br><b>${x.s}</b>` : ''}</p>${x.b.length ? `<div class="sho-b">${x.b.map(n => `<a class="chip${m.has(simKey(n)) ? ' on' : ''}" data-act="sho-go" href="${m.has(simKey(n)) ? '#artist/' + esc(m.get(simKey(n))) : '#search/' + esc(encodeURIComponent(n))}">${esc(n)}</a>`).join('')}</div>` : ''}${x.u ? `<a class="pill lfm-save" href="${esc(x.u)}" target="_blank" rel="noopener">See Tickets</a>` : ''}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+  openSheet(`<div class="sho"><span class="sho-p">${shPicH(x)}</span><b class="sho-n">${esc(x.t)}</b><p>${esc(shDay(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}${x.h ? ' at ' + esc(shTime(x.h)) : ''}<br>${esc([x.v, x.c].filter(Boolean).join(', '))}${x.mi != null ? `, about ${x.mi} miles away` : ''}${x.s ? `<br><b>${x.s}</b>` : ''}</p>${x.b.length ? `<div class="sho-b">${x.b.map(n => `<a class="chip${m.has(simKey(n)) ? ' on' : ''}" data-act="sho-go" href="${m.has(simKey(n)) ? '#artist/' + esc(m.get(simKey(n))) : '#search/' + esc(encodeURIComponent(n))}">${esc(n)}</a>`).join('')}</div>` : ''}${x.u ? `<a class="pill lfm-save" href="${esc(x.u)}" target="_blank" rel="nofollow noopener">See Tickets</a>` : ''}${shBy}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
 }
-async function artistShows(name) {   // real dates on an artist's page
-  if (!tixKey) return ''; const k = simKey(name); let l = [];
-  try { l = (await tix({ keyword: name, classificationName: 'music', sort: 'date,asc', size: 60, ...(wx && wx.at ? {} : { countryCode: 'US' }) })).map(shSlim).filter(x => x && x.d >= dayKey() && x.b.some(n => simKey(n) === k)); } catch { return ''; }
-  const seen = new Set(); l = l.filter(x => { const q = x.d + x.v; if (seen.has(q)) return false; seen.add(q); return true; }).map(x => ({ ...x, me: name, town: 1 })); if (!l.length) return ''; l.forEach(x => shPool.set(x.id, x));
-  return l.slice(0, 5).map(shRow).join('') + (l.length > 5 ? `<details class="shx"><summary class="pill-s">All ${l.length} Dates</summary>${l.slice(5).map(shRow).join('')}</details>` : '');
+async function artistShows(name) {   // dates near you, on an artist's page
+  const k = simKey(name), l = shNow().filter(x => [x.n, ...x.b].some(n => simKey(n) === k)).map(x => ({ ...x, me: name, town: 1 })); l.forEach(x => shPool.set(x.id, x)); return l.length ? l.slice(0, 6).map(shRow).join('') + shBy : '';
 }
-function tixSetup() {
-  openSheet(`<div class="sh-h">Shows Near You</div><div class="lfm-b"><p>Shows come from Ticketmaster’s free event search. It needs a key of your own, which takes about two minutes and costs nothing.</p>
-    <ol class="steps"><li><a href="https://developer-acct.ticketmaster.com/user/register" target="_blank" rel="noopener">Make a free developer account</a> and confirm the email they send you. If it asks for a website, use <b>${esc(location.host + location.pathname.replace(/[^/]*$/, ''))}</b></li>
-    <li>Open <a href="https://developer-acct.ticketmaster.com/user/login" target="_blank" rel="noopener">My Apps</a> and tap the app that’s already there.</li>
-    <li>Copy the <b>Consumer Key</b> and paste it here. Leave the secret alone.</li></ol>
-    <input id="tix-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Consumer Key" aria-label="Ticketmaster Consumer Key"><p id="tix-msg" class="gh-msg" role="alert"></p>
-    <button class="pill lfm-save" id="tix-go" data-act="tix-save">Show My Shows</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+function tixSetup(msg) {
+  if (!ghC || !bk || !bk.on || ['perm', 'key', 'gone'].includes(bk.err)) return openSheet(`<div class="sh-h">Shows Near You</div><div class="lfm-b"><p>Shows use the same private GitHub repo as your backups. Turn on Automatic Backups first, then come back here.</p><button class="pill lfm-save" data-act="bk">Automatic Backups</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+  const yml = shRepo() + '/new/main?' + new URLSearchParams({ filename: '.github/workflows/shows.yml', value: SH_YML });
+  openSheet(`<div class="sh-h">Shows Near You</div><div class="lfm-b"><p>JamBase knows the shows. A small job in your private GitHub repo asks it once a day, so your key never touches this phone.</p>
+    <ol class="steps"><li><a href="https://data.jambase.com/checkout/api/trial" target="_blank" rel="noopener">Start JamBase’s free trial</a>. It doesn’t ask for a card. Copy the <b>API key</b> from your dashboard. It starts with <b>jbd_</b></li>
+    <li>Open <a href="${esc(shRepo())}/settings/secrets/actions/new" target="_blank" rel="noopener">New secret on GitHub</a>. For <b>Name</b>, use <b>JAMBASE_KEY</b> <button class="lnk" data-act="sh-copy" data-w="name">Copy</button>. Paste your key under <b>Secret</b> and tap <b>Add secret</b>.</li>
+    <li><a href="${esc(yml)}" target="_blank" rel="noopener">Add the daily job</a>. It’s filled in, so just tap <b>Commit changes</b>, twice. If the page is blank, <button class="lnk" data-act="sh-copy" data-w="job">copy the job</button> and paste it in.</li></ol>
+    <p id="tix-msg" class="gh-msg" role="alert">${msg ? esc(msg) : ''}</p><button class="pill lfm-save" id="tix-go" data-act="tix-save">${shC && shC.on ? 'Check Again' : 'Turn On Shows'}</button>
+    <p class="hm-p">After 14 days, JamBase’s free Developer plan needs a card on file. It’s $0 for up to 1,000 lookups a month, then 5¢ each. White Horse uses about 200 a month and stops itself at 500.</p></div>${shC && shC.on ? `<button class="sh-i" data-act="sh-off">${ic('close')}<span>Turn Off</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
 }
 async function tixSave() {
-  const msg = $('#tix-msg'), b = $('#tix-go'), k = $('#tix-key').value.trim(); if (!/^[A-Za-z0-9]{24,48}$/.test(k)) { msg.textContent = 'That doesn’t look like a Consumer Key. It’s 32 letters and numbers.'; return; }
-  b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
-  try { await tix({ size: 1, classificationName: 'metal' }, k); tixKey = k; shErr = ''; shows = null; store.set('tix', k); closeSheet(); swapIn('#shows', showsHtml()); if (!wx || !wx.at) wxLocate(); else { toast('Finding shows…'); loadShows(true); } }
-  catch (e) { b.disabled = false; b.textContent = 'Show My Shows'; msg.textContent = e && e.status === 401 ? 'Ticketmaster didn’t accept that key. New keys can take a few minutes to wake up.' : 'Couldn’t reach Ticketmaster. Try again in a minute.'; }
+  const msg = $('#tix-msg'), b = $('#tix-go'), t = b.textContent; if (!wx || !wx.at) { wxLocate(); msg.textContent = 'Allow your location, then tap the button again. It’s only saved roughly, to your private repo.'; return; } b.disabled = true; b.textContent = 'Saving…'; msg.textContent = '';
+  const r = await shPush(true); if (r === 'ok') { shErr = ''; shT = 0; closeSheet(); toast('Looking for shows. This takes a minute or two.'); swapIn('#shows', showsHtml()); return; }
+  b.disabled = false; b.textContent = t; msg.textContent = r === 'perm' ? 'Your GitHub key can’t save files yet. Fix that under Automatic Backups.' : r === 'key' ? 'GitHub stopped accepting your key.' : 'Couldn’t reach GitHub. Try again in a minute.';
 }
 
 /* ---------- Movie Log ----------
@@ -5294,7 +5303,7 @@ async function loadWx(force) {
 }
 function wxLocate() {
   if (!navigator.geolocation) return toast('This phone didn’t share a location.');
-  navigator.geolocation.getCurrentPosition(p => { const r = n => Math.round(n * 100) / 100; wx = { ...(wx || {}), at: [r(p.coords.latitude), r(p.coords.longitude)] }; store.set('wx', JSON.stringify(wx)); loadWx(true); if (tixKey) { shows = null; swapIn('#shows', showsHtml()); loadShows(true); } },
+  navigator.geolocation.getCurrentPosition(p => { const r = n => Math.round(n * 100) / 100; wx = { ...(wx || {}), at: [r(p.coords.latitude), r(p.coords.longitude)] }; store.set('wx', JSON.stringify(wx)); loadWx(true); if (shC && shC.on) { swapIn('#shows', showsHtml()); loadShows(true); } },
     e => toast(e && e.code === 1 ? 'Location is off for White Horse. In Settings, open Privacy & Security, Location Services, Safari Websites, and choose While Using the App.' : 'Couldn’t find your location. Try again in a moment.'), { maximumAge: 6e5, timeout: 15000 });
 }
 function wxBody() {
@@ -5350,7 +5359,7 @@ const bkWhen = t => { const d = new Date(t), k = dayKey(d); return (k === dayKey
 const bkLine = () => !bk || !bk.on ? 'Off · saves your logs to your private GitHub' : bk.err === 'more' ? 'Paused · GitHub has a fuller copy' : bk.err ? 'Needs a fix' : bk.t ? 'On · saved ' + bkWhen(bk.t) : 'On';
 const bkKeyLink = () => 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'White Horse', description: 'Lets White Horse save its schedule and backups', expires_in: '365', actions_variables: 'write', contents: 'write' });
 function bkSheet(note) {
-  const on = bk && bk.on, e = note || (on && bk.err) || '', perm = `<ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">your GitHub keys</a> and tap <b>White Horse Schedule</b>, then <b>Edit</b>.</li><li>Under <b>Repository permissions</b>, find <b>Contents</b> and set it to <b>Read and write</b>.</li><li>Tap <b>Update</b> at the bottom, then come back and tap the button below.</li></ol>`;
+  const on = bk && bk.on, e = note || (on && bk.err) || '', perm = `<ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">your GitHub keys</a> and tap <b>White Horse Schedule</b>. Tap <b>Edit</b>, next to “Access on ${esc(ghC ? ghC.o : 'your account')}”.</li><li>Under <b>Permissions</b>, tap the <b>+</b> and check <b>Contents</b>. Tap outside the list, then change Contents from Read-only to <b>Read and write</b>. Leave Variables alone.</li><li>Tap <b>Update</b>, then come back and tap the button below.</li></ol>`;
   const body = !ghC ? `<p>Backups go to a private place on your own GitHub. Set up a key once and White Horse saves by itself.</p><ol class="steps"><li><a href="https://github.com/new?${new URLSearchParams({ name: GH_REPO, visibility: 'private', description: 'Private storage for White Horse' })}" target="_blank" rel="noopener">Make the private repo</a> if you don’t have it yet. Check that it says <b>Private</b>.</li><li><a href="${esc(bkKeyLink())}" target="_blank" rel="noopener">Make the key</a>. Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${GH_REPO}</b>. Tap <b>Generate token</b> and copy it.</li><li>Paste it here.</li></ol><input id="gh-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub key"><p id="gh-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" id="gh-go" data-act="bk-connect">Connect</button><p class="hm-p">Treat the key like a password: don’t send it to anyone or show it in a screenshot.</p>`
     : e === 'perm' || e === 'gone' ? `<p>Your GitHub key can read your schedule but can’t save files yet. It takes one change:</p>${perm}<button class="pill lfm-save" id="bk-go" data-act="bk-on">Turn On Backups</button>`
     : e === 'key' ? `<p>GitHub stopped accepting the key. It may have expired.</p><button class="pill lfm-save" data-act="cal-auto">Put In a New Key</button>`
@@ -10097,8 +10106,10 @@ const acts = {
   'mlv-step'(b) { const i = $('#mlv'); i.value = Math.max(0, Math.min(10, +i.value + +b.dataset.n)); i.dispatchEvent(new Event('input', { bubbles: true })); haptic(); },
   'mlv-save'() { if (!mlCur) return; const r = +$('#mlv').value; mlPut({ ...(mlCur.id ? { id: mlCur.id } : {}), n: mlCur.n, y: mlCur.y || 0, p: mlCur.p || '', r }); closeSheet(); toast(`${mlCur.n}: ${mlNum(r)}`); const q = $('#ml-q'); if (q && q.value) { q.value = ''; $('#ml-r').innerHTML = ''; } if (!mlCur.id) mlMatch(); },
   'ml-del'() { const d = mlDoc(), i = mlHit(d.l, mlCur); if (i >= 0) d.l.splice(i, 1); nd.set('movies/log', d); closeSheet(); mlDraw(); toast('Removed'); },
-  'tix-setup'() { tixSetup(); }, 'tix-save'() { tixSave(); }, show(b) { showOpen(b.dataset.id); }, 'sho-go'(b) { closeSheet(); location.hash = b.getAttribute('href'); },
-  'show-mi'(b) { store.set('showmi', b.dataset.m); $$('[data-act="show-mi"]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#showsl').innerHTML = '<p class="t2">Looking for shows…</p>'; loadShows(true); },
+  'tix-setup'() { tixSetup(shErr && SH_BAD[shErr]); }, 'tix-save'() { tixSave(); }, show(b) { showOpen(b.dataset.id); }, 'sho-go'(b) { closeSheet(); location.hash = b.getAttribute('href'); },
+  'show-mi'(b) { store.set('showmi', b.dataset.m); $$('[data-act="show-mi"]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#showsl').innerHTML = showsList(); toast('Looking farther out takes a minute or two'); loadShows(true); },
+  'sh-again'() { loadShows(true); }, 'sh-off'() { shC = null; shKeep(); shows = null; store.set('shows', null); closeSheet(); swapIn('#shows', showsHtml()); toast('Shows are off. You can delete the job and key on GitHub.'); },
+  async 'sh-copy'(b) { try { await navigator.clipboard.writeText(b.dataset.w === 'name' ? 'JAMBASE_KEY' : SH_YML); toast('Copied'); } catch { toast('iPhone didn’t allow the copy. Try again.'); } },
   'mv-setup'() { mvSetup(); },
   'mv-save'() { mvSave(); },
   'wx-on'() { wxLocate(); },
