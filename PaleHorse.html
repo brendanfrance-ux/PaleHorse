@@ -14,18 +14,18 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),t=localStorage.getItem("palehorse.tfont"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f)d.setAttribute("data-font",f);if(t)d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="1"){p="mammoth";localStorage.setItem("palehorse.pal",p);localStorage.setItem("palehorse.palv","1")}p=p||"mammoth";if(p!=="mine")d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),t=localStorage.getItem("palehorse.tfont"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f)d.setAttribute("data-font",f);if(t)d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
-<meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-2">
+<meta name="ph-version" content="2026.12.23-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
-<link rel="apple-touch-icon" href="whitehorse-icon.png">
-<link rel="icon" type="image/png" href="whitehorse-icon.png">
+<link rel="apple-touch-icon" href="whitehorse-icon.png?v=2">
+<link rel="icon" type="image/png" href="whitehorse-icon.png?v=2">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -46,7 +46,7 @@
   --shadow:0 10px 30px rgba(43,35,25,.22);
   --side:248px;
   /* logo: middle and edge of its background, two glow colors for the DJ artwork, and a tint for the horse */
-  --lg1:#a24f38;--lg2:#35170f;--lg3:#b98238;--lg4:#2b6a72;--lgh:#ffffff;
+  --lg1:#a24f38;--lg2:#35170f;--lg3:#b98238;--lg4:#2b6a72;--lgh:#ffffff;--lgd:0;--lgg:0;--lgs:0;--lgb:none;
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
   --mark:"UnifrakturMaguntia","Old English Text MT","Grenze Gotisch",Georgia,serif;
   /* Liquid Glass (regular variant): navigation layer only */
@@ -75,7 +75,7 @@ html.dk{
 }
 /* color schemes from the avatar menu: Utah Mammoth and Most-Liked Colors, each light and dark */
 html[data-pal="mammoth"]{
-  --lg1:#24506f;--lg2:#07090c;--lg3:#6cace4;--lg4:#2f6fa5;--lgh:#edf6ff;
+  --lg1:#2f73a6;--lg2:#08121c;--lg3:#6cace4;--lg4:#2f6fa5;--lgh:#f1f7ff;--lgd:.88;
   --accent:#1a6aa8;--accent-bg:#6cace4;--accent2:#3b4756;--on-accent:#05070a;
   --bg:#f3f5f7;--bg2:#e6eaee;--bg3:#ffffff;--raise:#ffffff;--side-bg:#eaedf1;
   --ink:#0b0d10;--ink2:#4b5563;--ink3:#b4bdc8;--sep:rgba(11,13,16,.12);--mat:rgba(243,245,247,.86);--hover:rgba(11,13,16,.05);
@@ -90,7 +90,7 @@ html[data-pal="mammoth"].dk{
   --mP:#6cace4;--mC:#c9d1da;--mF:#6b7684;--okc:#7fcf9a;--surf2:#212429;--prc:#6cace4;
 }
 html[data-pal="science"]{
-  --lg1:#2f62d8;--lg2:#0f1c52;--lg3:#7a55d0;--lg4:#0fa3b8;--lgh:#eff5ff;
+  --lg1:#2f62d8;--lg2:#0f1c52;--lg3:#7a55d0;--lg4:#0fa3b8;--lgh:#eff5ff;--lgd:.8;
   --accent:#2453c2;--accent-bg:#2f62d8;--accent2:#0e7c8a;--on-accent:#ffffff;
   --bg:#f1f4fa;--bg2:#e2e8f3;--bg3:#fafbfe;--raise:#fafbfe;--side-bg:#e7ecf5;
   --ink:#131a2a;--ink2:#4a5672;--ink3:#b5c0d6;--sep:rgba(19,26,42,.12);--mat:rgba(241,244,250,.86);--hover:rgba(19,26,42,.05);
@@ -104,6 +104,31 @@ html[data-pal="science"].dk{
   --shadow:0 10px 30px rgba(0,0,0,.45);--glass:rgba(26,34,52,.58);--glass-sheet:rgba(26,34,52,.8);--tab-on:rgba(255,255,255,.12);--solid-bar:#1a2234;--hair:rgba(255,255,255,.10);
   --mP:#86aaff;--mC:#5fc8d4;--mF:#b59cff;--okc:#6fd3a5;--surf2:#243047;--prc:#3c6be0;
 }
+html[data-pal="synth"]{
+  --lg1:#6a1fb0;--lg2:#12052e;--lg3:#ff4fb8;--lg4:#27d8ff;--lgh:#fff3ff;--lgd:.85;--lgb:#ff2fa6;--lgs:1;
+  --accent:#b0127b;--accent-bg:#c4188a;--accent2:#0a6c88;--on-accent:#ffffff;
+  --bg:#f6effc;--bg2:#e9def6;--bg3:#fdf9ff;--raise:#fdf9ff;--side-bg:#efe5f9;
+  --ink:#231042;--ink2:#5d4880;--ink3:#c3b2dc;--sep:rgba(35,16,66,.12);--mat:rgba(246,239,252,.86);--hover:rgba(35,16,66,.05);
+  --shadow:0 10px 30px rgba(80,20,120,.2);--glass:rgba(252,247,255,.62);--glass-sheet:rgba(252,247,255,.84);--tab-on:rgba(196,24,138,.10);--solid-bar:#fdf9ff;--hair:rgba(35,16,66,.12);
+  --mP:#c4188a;--mC:#0b7fa3;--mF:#7a3fe0;--okc:#0a7560;--surf2:#e9def6;--prc:#c4188a;
+  --rg-bg:rgba(11,132,110,.14);--rg:#0a6451;--ry-bg:rgba(214,120,20,.17);--ry:#824503;--rr-bg:rgba(196,24,138,.13);--rr:#a00f6d;
+  --neon:linear-gradient(100deg,#c4188a,#7a3fe0 55%,#0b7fa3);--neon-sh:none;
+  --hz:radial-gradient(130% 78% at 50% 100%,rgba(255,79,184,.20),rgba(122,63,224,.10) 45%,transparent 75%);
+}
+html[data-pal="synth"].dk{
+  --accent:#ff6ec7;--accent-bg:#ff56bb;--accent2:#3fe3ff;--on-accent:#1a0633;
+  --bg:#150a2c;--bg2:#21123f;--bg3:#2e1b55;--raise:#1d1039;--side-bg:#0f0721;
+  --ink:#f6edff;--ink2:#bfabde;--ink3:#4b3575;--sep:rgba(246,237,255,.11);--mat:rgba(21,10,44,.86);--hover:rgba(246,237,255,.06);
+  --shadow:0 10px 34px rgba(0,0,0,.55);--glass:rgba(38,19,74,.58);--glass-sheet:rgba(32,16,62,.82);--tab-on:rgba(255,110,199,.18);--solid-bar:#21123f;--hair:rgba(255,255,255,.12);
+  --mP:#ff6ec7;--mC:#3fe3ff;--mF:#ffb454;--okc:#5ff0c0;--surf2:#2e1b55;--prc:#ff56bb;
+  --rg-bg:rgba(95,240,192,.15);--rg:#7df5cf;--ry-bg:rgba(255,180,84,.16);--ry:#ffc67d;--rr-bg:rgba(255,110,199,.17);--rr:#ff9ad8;
+  --neon:linear-gradient(100deg,#ff6ec7,#b48cff 55%,#3fe3ff);--neon-sh:drop-shadow(0 0 12px rgba(255,79,184,.42));
+  --hz:radial-gradient(130% 78% at 50% 100%,rgba(255,79,184,.26),rgba(106,31,176,.24) 42%,transparent 76%);
+}
+/* neon lettering for page titles, and the glow of a horizon low on the page */
+html[data-pal="synth"] .ph h1{width:max-content;max-width:100%;padding:0 .08em .06em 0;color:transparent;background:var(--neon);-webkit-background-clip:text;background-clip:text;filter:var(--neon-sh)}
+html[data-pal="synth"] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:-60px;height:calc(60vh + 60px);background:var(--hz);pointer-events:none}
+html[data-pal="synth"] body.np-on::before{display:none}
 /* Old English for titles; small text stays in a clean sans for readability */
 .ph h1,.hero h1,.gh h1,.lg h1,#np-t,.tile{font-family:var(--mark);font-weight:var(--mark-w,400)!important;letter-spacing:var(--mark-ls,.01em)!important;font-synthesis:none}
 /* press feedback: quick scale down, spring back */
@@ -1406,6 +1431,14 @@ button.tpill{border:0}
 .nu-card>.pill,.nu-card .nu-pbody>.pill{flex:none;width:max-content;padding:0 22px;margin-top:12px}
 .nu-setup .pill{max-width:none}
 
+/* ---------- moving to the new icon ---------- */
+.mvi{display:block;width:96px;height:96px;margin:2px auto 14px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+.mvi-ok{margin:10px 0 0!important;color:var(--okc)!important;font-weight:600}
+.lg-mv{margin:0 0 22px;padding:16px;border-radius:18px;background:var(--bg2)}
+.lg-mv b{font-size:17px}.lg-mv p{margin:4px 0 12px;color:var(--ink2);font-size:15px;line-height:1.4}
+.lg-mv .btn-accent{width:100%}
+.lg-mv .gh-msg{margin:10px 0 0}
+
 /* ---------- hockey rows ---------- */
 .gshelf{grid-auto-columns:max-content;align-items:stretch}
 .gt{position:relative;display:flex;flex-direction:column;width:146px;min-height:176px;padding:13px 14px;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);color:var(--ink);transition:transform .3s var(--spring);scroll-snap-align:start}
@@ -1541,7 +1574,7 @@ window.whLogo=function(cv,level,hero){
   if(!gl) return;
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches;
   var vs='attribute vec2 p;varying vec2 z;void main(){z=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}';
-  var fs='precision highp float;varying vec2 z;uniform sampler2D h;uniform float t,amp,nod,px,ar,sc,wide;uniform vec2 of;uniform vec4 b;uniform vec3 c1,c2,c3,c4,ht;'+
+  var fs='precision highp float;varying vec2 z;uniform sampler2D h;uniform float t,amp,nod,px,ar,sc,wide,gd,gg,syn;uniform vec2 of;uniform vec4 b,cb;uniform vec3 c1,c2,c3,c4,ht;'+
   'float crest(float y){return y<.167?.585:y<.32?mix(.585,.42,(y-.167)/.153):y<.53?mix(.42,.29,(y-.32)/.21):mix(.29,.262,clamp((y-.53)/.2,0.,1.));}'+
   'float bar(vec2 q,float x,float c,float hh){float w=.0181;vec2 d=vec2(abs(q.x-x),max(abs(q.y-c)-max(hh-w,0.),0.));return smoothstep(px,-px,length(d)-w);}'+
   'vec4 hs(vec2 u){return u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.?texture2D(h,u):vec4(0.);}'+
@@ -1550,24 +1583,32 @@ window.whLogo=function(cv,level,hero){
   'float a1=smoothstep(.95,.0,length(p-vec2(.12+.22*sin(u*.9),.16+.18*cos(u*.7)))),a2=smoothstep(.98,.0,length(p-vec2(ar*.98+.16*cos(u*.8),.84+.2*sin(u*1.1)))),a3=smoothstep(.62,.0,length(p-vec2(ar*.62+.26*sin(u*.6+2.),.12+.2*cos(u*.9+1.))));'+
   'vec3 g=mix(c2,c1,.5+.4*sin(p.x*1.7+p.y*1.3+u));g=mix(g,c4,a1*.8);g=mix(g,c3,a2*.92);g=mix(g,min(c1*1.45,1.),a3*.45);'+
   'return g+(fract(sin(dot(gl_FragCoord.xy,vec2(12.9898,78.233)))*43758.5453)-.5)/160.;}'+
+  // Synthwave: a striped sun setting behind the horse, over a grid that rolls toward you
+  'vec3 sunset(){float y=z.y,x=(z.x-.5)*ar,hz=.70;vec3 g=mix(c2,c1,smoothstep(0.,.55,y));g=mix(g,c3,smoothstep(.34,hz,y)*.62);'+
+  'vec2 sg=floor(vec2(x+2.,y)*46.),sf=fract(vec2(x+2.,y)*46.)-.5;float st=fract(sin(dot(sg,vec2(41.3,289.1)))*45758.5);g+=step(.972,st)*smoothstep(.16,.0,length(sf))*smoothstep(.5,.05,y)*(.55+.45*sin(t*2.+st*90.));'+
+  'float R=.36,cy=.40,d=length(vec2(x-.02,y-cy));vec3 sun=mix(vec3(1.,.83,.36),c3,smoothstep(cy-R,cy+R*.75,y));float k=(y-cy+.06)/R,bd=fract((y+t*.006)*17.),cut=k>0.?smoothstep(k*.62-.04,k*.62+.04,bd):1.;'+
+  'g+=c3*.34*exp(-max(d-R,0.)*7.)*step(y,hz);g=mix(g,sun,smoothstep(R+.006,R-.006,d)*cut*step(y,hz));'+
+  'if(y>hz){float e=y-hz,w=.16/(e+.012);vec2 gr=vec2(x*w*3.2,w*1.5+t*.5);vec2 a=abs(fract(gr)-.5);float l=max(smoothstep(.5-.022*w*1.6,.5,a.x),smoothstep(.5-.05*w*.9,.5,a.y));g=mix(c2*.9,c1*.55,exp(-e*9.));g=mix(g,mix(c4,c3,exp(-e*7.)),clamp(l,0.,1.)*smoothstep(0.,.05,e)*.85);}'+
+  'g+=mix(c3,vec3(1.),.35)*exp(-abs(y-hz)*90.)*.7;return g;}'+
   'void main(){vec2 v=(z*vec2(ar,1.)-of)/sc,q=v;'+
-  'float r=length((v-vec2(.5,.45))*vec2(1.,.95));vec3 bg=wide>.5?flow():mix(c1,c2,smoothstep(.12,.78,r));'+
+  'float r=length((v-vec2(.5,.45))*vec2(1.,.95));vec3 bg=syn>.5?sunset():wide>.5?flow():mix(c1,c2,smoothstep(.12,.78,r));'+
+  'if(wide<.5)bg=mix(bg,c3,gg*exp(-(pow((v.x-.72)/.42,2.)+pow((v.y-.16)/.34,2.))));'+
   'float n=smoothstep(.44,.74,q.x)*smoothstep(.64,.36,q.y),an=nod*n;vec2 k=q-vec2(.52,.6);q=vec2(k.x*cos(an)-k.y*sin(an),k.x*sin(an)+k.y*cos(an))+vec2(.52,.6);'+
   'float s=crest(q.y)-q.x,w=smoothstep(.01,.36,s);w*=w*.5+.5;'+
   'float f1=sin(s*17.-t*4.2+q.y*5.),f2=sin(s*29.-t*6.1+q.y*11.+1.7);'+
   'q+=w*amp*vec2(.55*f1+.25*f2,1.05*f1+.4*f2);'+
-  'vec2 u=(q-vec2(.12988,.07129))/vec2(.72266,.89453);vec4 c=hs(u);c.rgb=mix(c.rgb,bg*.5,smoothstep(-.02,.1,c.b-c.r));'+   // the eye and nostril take the background's color
+  'vec2 u=(q-vec2(.12988,.07129))/vec2(.72266,.89453);vec4 c=hs(u);float ey=smoothstep(-.02,.1,c.b-c.r);c.rgb=mix(mix(c.rgb,vec3(dot(c.rgb,vec3(.299,.587,.114)))*1.05,gd),(syn>.5?c2:bg)*.5,ey);'+   // the eye and nostril take the background's color
   'if(wide>.5){float d=0.;for(int i=0;i<6;i++){float f=float(i)*1.0472;d+=hs(u+vec2(-.012,-.03)+vec2(cos(f),sin(f))*.032).a;}bg*=1.-.36*d/6.*(1.-c.a);'+   // soft shadow
   'float w2=smoothstep(.2,0.,abs(v.x+v.y*.35-(mod(t*.3,4.6)-.5)));c.rgb+=c.a*w2*.12;}'+                                                                       // light passing over the horse
   'vec3 o=mix(bg,min(c.rgb*ht,1.),c.a);'+
   'float m=max(max(bar(v,.3716,.7388,b.x),bar(v,.4282,.7232,b.y)),max(bar(v,.4849,.7451,b.z),bar(v,.5410,.7168,b.w)));'+
-  'o=mix(o,bg*.97,m);gl_FragColor=vec4(o,1.);}';
+  'o=mix(o,mix(bg*.97,cb.rgb,cb.a),m);gl_FragColor=vec4(o,1.);}';
   function sh(ty,src){var s=gl.createShader(ty);gl.shaderSource(s,src);gl.compileShader(s);return s}
   var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
   if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return;
   gl.useProgram(pr);var bf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,bf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
   var l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);
-  var U={};['t','amp','nod','px','b','ar','sc','wide','of','c1','c2','c3','c4','ht'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+  var U={};['t','amp','nod','px','b','ar','sc','wide','of','c1','c2','c3','c4','ht','gd','gg','syn','cb'].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
   var im=new Image();im.onload=function(){
     gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
     [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});
@@ -1575,6 +1616,8 @@ window.whLogo=function(cv,level,hero){
     function skin(){                                                                    // the colors of the theme that's on right now
       var c=getComputedStyle(cv);[['c1','--lg1'],['c2','--lg2'],['c3','--lg3'],['c4','--lg4'],['ht','--lgh']].forEach(function(x){
         var m=/^#([0-9a-f]{6})$/i.exec(c.getPropertyValue(x[1]).trim()),n=m?parseInt(m[1],16):8421504;gl.uniform3f(U[x[0]],(n>>16)/255,(n>>8&255)/255,(n&255)/255)});
+      [['gd','--lgd'],['gg','--lgg'],['syn','--lgs']].forEach(function(x){gl.uniform1f(U[x[0]],parseFloat(c.getPropertyValue(x[1]))||0)});
+      var bm=/^#([0-9a-f]{6})$/i.exec(c.getPropertyValue('--lgb').trim()),bn=bm?parseInt(bm[1],16):0;gl.uniform4f(U.cb,(bn>>16)/255,(bn>>8&255)/255,(bn&255)/255,bm?1:0);
     }
     function frame(now){
       if(!cv.isConnected){var x=gl.getExtension('WEBGL_lose_context');if(x) x.loseContext();return}
@@ -1612,6 +1655,8 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
     <p class="lg-p">White Horse plays your Spotify library in a player built for heavy music. It needs Spotify Premium and a free Spotify developer app that only you use.</p>
     <p id="file-warn" class="warn" hidden>This is a preview, not a web address, so Spotify can’t sign in here. Open White Horse from an https site (such as GitHub Pages) or from http://127.0.0.1 on your computer. The Redirect URI to use appears here once you do.</p>
     <p id="login-err" class="warn" hidden></p>
+    <div id="mv-in" class="lg-mv" hidden><b>Coming from your old White Horse icon?</b><p>Bring your workouts, food logs, settings and sign-ins with you. In the old icon, tap your picture, then <b style="font-size:inherit">Switch to the New Icon</b>, and copy everything first.</p><button class="btn-accent" data-act="move-in">Bring Everything Over</button><p id="mv-in-msg" class="gh-msg" role="alert"></p></div>
+    <div id="mv-saf" class="lg-mv" hidden><b>Adding the new icon?</b><p style="margin-bottom:0">Tap Share, then Add to Home Screen, then Add. Open White Horse from the new icon, not here.</p></div>
     <div id="step-setup">
       <ol class="steps">
         <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>, sign in with your Spotify account, and create an app. Any name and description work.</li>
@@ -3504,17 +3549,18 @@ const store = {
 };
 // Safari doesn't report the iPhone's Reduce Transparency setting to web pages, so PaleHorse has its own switch.
 if (store.get('rt') === '1') document.documentElement.classList.add('reduce-transparency');
-/* ---------- color schemes: My Palette, Utah Mammoth, Most-Liked Colors, each in light and dark ----------
+/* ---------- color schemes: Utah Mammoth (the main one), My Palette, Synthwave, Most-Liked Colors, each in light and dark ----------
    A small script in <head> applies the saved choice before anything draws, so the wrong colors never flash.
    Most-Liked Colors follows color-preference research (Palmer & Schloss, PNAS 2010): people rate saturated
    blues highest and dark yellows and olives lowest, so it is built from blue, cyan and violet. */
 const THEMES = {
-  mine: { n: 'My Palette', s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
   mammoth: { n: 'Utah Mammoth', s: 'Rock Black, Mountain Blue and Salt White', l: ['#f3f5f7', '#0b0d10', '#6cace4'], d: ['#0c0d0f', '#f4f6f8', '#6cace4'] },
+  mine: { n: 'My Palette', s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
+  synth: { n: 'Synthwave', s: 'Neon pink, electric cyan and a purple night', l: ['#f6effc', '#231042', '#c4188a'], d: ['#150a2c', '#f6edff', '#ff6ec7'] },
   science: { n: 'Most-Liked Colors', s: 'Blue, cyan and violet: the colors people rate highest in preference studies', l: ['#f1f4fa', '#131a2a', '#2f62d8'], d: ['#111726', '#e7ecf7', '#86aaff'] },
 };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
-const themeNow = () => ({ p: THEMES[store.get('pal')] ? store.get('pal') : 'mine', m: ['light', 'dark'].includes(store.get('mode')) ? store.get('mode') : 'auto' });
+const themeNow = () => ({ p: THEMES[store.get('pal')] ? store.get('pal') : 'mammoth', m: ['light', 'dark'].includes(store.get('mode')) ? store.get('mode') : 'auto' });
 /* Liquid Glass slider: 0 is solid, 50 is the original look, 100 is the clearest. Only set once you've moved it. */
 const glassNow = () => { const v = store.get('glass'); return v == null || v === '' ? (store.get('rt') === '1' ? 0 : 50) : Math.max(0, Math.min(100, +v || 0)); };
 function applyGlass() {
@@ -3583,6 +3629,45 @@ function fontSheet() {
     <p class="sh-note">Titles are the big page names, like Home and Workout. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
+/* ---------- moving to a new Home Screen icon ----------
+   iPhone reads an icon only when it's added, and every icon has storage of its own. So the old one copies everything it
+   has to the clipboard (logs, settings, keys, the Spotify sign-in; not things that can be loaded again) and the new one
+   takes it from there. A checksum catches a copy that was cut short, and nothing is ever removed from the old icon. */
+const MOVE = 'WHITEHORSE-MOVE:', MOVE_SKIP = /^palehorse\.(ar:|access$|expires$|wake$|arblock$|sleep$|iconv$|rel2?$|trend|news2?$|hockey$|games|nhls|gart|mv$|radar$)/;
+const moveSum = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+function movePack() {
+  const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(palehorse\.|liftlog:)/.test(k) && !MOVE_SKIP.test(k)) d[k] = localStorage.getItem(k); }
+  const j = JSON.stringify(d); return { text: MOVE + moveSum(j) + ':' + j, d };
+}
+function moveCount(d) {
+  const n = re => Object.keys(d).filter(k => re.test(k)).length, w = n(/^liftlog:doc:workouts\//), f = n(/^liftlog:doc:nday\//), s = (x, a) => `${x} ${a}${x === 1 ? '' : 's'}`;
+  return [s(w, 'workout'), f ? s(f, 'day') + ' of food' : '', 'your settings and sign-ins'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' and ');
+}
+function moveOut() {
+  const at = location.host + location.pathname;
+  openSheet(`<div class="sh-h">Switch to the New Icon</div><div class="lfm-b"><img class="mvi" alt="The new White Horse icon" src="whitehorse-icon.png?v=2">
+    <p>iPhone only shows a new icon when you add White Horse again, and each icon keeps its own logs. This brings yours along. Keep this icon until you’ve seen your logs in the new one.</p>
+    <button class="pill lfm-save" id="mv-copy" data-act="move-copy">Copy Everything</button><p id="mv-out" class="mvi-ok" role="status" hidden></p>
+    <ol class="steps" style="margin-top:14px"><li>Tap <b>Copy Everything</b>. Don’t copy anything else until you’re done.</li>
+    <li><a href="x-safari-${esc(location.protocol)}//${esc(at)}">Open White Horse in Safari</a>. If that does nothing, open Safari and go to <b>${esc(at)}</b></li>
+    <li>In Safari, tap <b>Share</b>, then <b>Add to Home Screen</b>, then <b>Add</b>.</li>
+    <li>Open the new icon and tap <b>Bring Everything Over</b>. If iPhone asks, tap <b>Paste</b>.</li>
+    <li>Look at your Workout and Nutrition tabs. When it’s all there, delete the old icon.</li></ol>
+    <p class="hm-p">The copy includes your keys, so don’t paste it anywhere else.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+async function moveIn() {
+  const msg = $('#mv-in-msg'), say = t => { msg.textContent = t; }; let t = ''; say('');
+  try { t = await navigator.clipboard.readText(); } catch { return say('iPhone didn’t allow the paste. Tap the button again, then tap the Paste bubble.'); }
+  t = (t || '').trim(); if (!t.startsWith(MOVE)) return say('There’s nothing from White Horse to paste. In the old icon, tap your picture, Switch to the New Icon, then Copy Everything.');
+  const i = t.indexOf(':', MOVE.length), j = t.slice(i + 1); let d = null; if (moveSum(j) === t.slice(MOVE.length, i)) { try { d = JSON.parse(j); } catch {} }
+  if (!d) return say('That copy came through incomplete. Go back to the old icon and tap Copy Everything again.');
+  const has = Object.keys(localStorage).some(k => k.startsWith('liftlog:doc:workouts/'));
+  try { for (const k in d) if (/^(palehorse\.|liftlog:)/.test(k) && !(has && k.startsWith('liftlog:') && localStorage.getItem(k) != null)) localStorage.setItem(k, d[k]); }
+  catch { return say('This phone ran out of room partway through. Your old icon still has everything.'); }
+  store.set('iconv', '2'); store.set('moved', moveCount(d)); try { await navigator.clipboard.writeText(' '); } catch {}
+  location.reload();
+}
+function moveDone() { const m = store.get('moved'); if (!m) return; store.set('moved', null); openSheet(`<div class="sh-h">Everything Came Over</div><div class="lfm-b"><img class="mvi" alt="" src="whitehorse-icon.png?v=2"><p>You have ${esc(m)} here. Look through your Workout and Nutrition tabs. When it’s all there, delete the old icon.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`); }
 function themeSheet() {
   const { p, m } = themeNow();
   const pv = c => `<span style="--b:${c[0]};--t:${c[1]};--a:${c[2]}"><i></i><i style="width:55%"></i><b></b></span>`;
@@ -5111,7 +5196,8 @@ async function statsCard() {
   const x = c.getContext('2d');
   try { await document.fonts.load('110px "UnifrakturMaguntia"'); } catch {}
   const BL = '"UnifrakturMaguntia","Old English Text MT",Georgia,serif', SF = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif';
-  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#1f5f6e'); bg.addColorStop(.5, '#173f4a'); bg.addColorStop(1, '#131a23');
+  const tk = themeNow().p, tv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), pop = THEMES[tk].d[2];
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, tk === 'mine' ? '#1f5f6e' : tv('--lg1')); bg.addColorStop(tk === 'mine' ? 1 : .85, tk === 'mine' ? '#131a23' : tv('--lg2'));
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   const horse = await loadImg(HORSE_SRC);
   if (horse) { x.globalAlpha = .13; const hw = 640; x.drawImage(horse, W - hw + 90, 40, hw, hw * horse.height / horse.width); x.globalAlpha = 1; }
@@ -5131,7 +5217,7 @@ async function statsCard() {
   }
   let y = 980;
   const list = (title, rows) => {
-    x.fillStyle = '#e09872'; x.font = `700 40px ${SF}`; x.fillText(title, 76, y); y += 66;
+    x.fillStyle = pop; x.font = `700 40px ${SF}`; x.fillText(title, 76, y); y += 66;
     rows.forEach((r, i) => {
       x.fillStyle = 'rgba(243,237,226,.55)'; x.font = `700 40px ${SF}`; x.fillText(String(i + 1), 76, y);
       x.fillStyle = '#f3ede2'; x.font = `600 42px ${SF}`; x.fillText(fitText(x, r, W - 220), 136, y);
@@ -5782,6 +5868,7 @@ const DEFAULT_GENRES = ['deathcore', 'metalcore', 'death metal', 'black metal', 
 const HEAVY = /metal|core\b|djent|doom|sludge|grind|thrash|screamo|crust|stoner|drone|gothic/i;
 const SWATCHES = {
   mammoth: [['#2c6ea6', '#0f2438'], ['#1d2731', '#0a0e12'], ['#5f8fb8', '#1d3247'], ['#4b5563', '#1b2027'], ['#7fa9cc', '#2b4258'], ['#30353c', '#101215']],
+  synth: [['#c4188a', '#3a0b4e'], ['#4b1f8f', '#170a33'], ['#0b7fa3', '#0b2a4a'], ['#8a3fe0', '#2a1160'], ['#e0567a', '#4a1546'], ['#2e1b55', '#120726']],
   science: [['#2f62d8', '#122456'], ['#1a2a55', '#0b1228'], ['#7a55d0', '#2c1c58'], ['#0f7f8a', '#0a2f3a'], ['#3c8fd0', '#143654'], ['#4a5672', '#1a2234']],
 };
 const SWATCH = [['#1f5f6e', '#0e2c34'], ['#24304a', '#0f141f'], ['#a24f38', '#47200f'], ['#6b6e3f', '#363a20'], ['#b08a4c', '#5a4423'], ['#4a4a4d', '#1e1e20']];
@@ -7428,7 +7515,7 @@ async function refreshPage() {
 }
 /* ---------- sheets ---------- */
 function openSheet(html) {
-  const s = $('#sheet'); $('#sheet-body').innerHTML = html; s.hidden = false;
+  const s = $('#sheet'); const bd = $('#sheet-body'); bd.innerHTML = html; s.hidden = false; bd.scrollTop = 0;
   requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('open')));
 }
 function closeSheet() {
@@ -8798,6 +8885,7 @@ const acts = {
     setTimeout(() => { const c = $('#sheet-body .wl-h canvas'); try { if (c) window.whLogo(c, () => ps && ps.playing ? .55 + .45 * vibeNow : .12); } catch {} }, 0);
     openSheet(`<div class="wl-h"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span></div><div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
+      ${isStandalone() && store.get('iconv') !== '2' ? `<button class="sh-i" data-act="move-out">${ic('horse')}<span class="dev-n">Switch to the New Icon<small>Utah Mammoth colors, and your logs come with you</small></span></button>` : ''}
       <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
@@ -8813,10 +8901,16 @@ const acts = {
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   appearance() { openSheet(themeSheet()); },
+  'move-out'() { moveOut(); },
+  async 'move-copy'(b) {
+    const p = movePack(), o = $('#mv-out'); o.hidden = false;
+    try { await navigator.clipboard.writeText(p.text); o.textContent = 'Copied: ' + moveCount(p.d) + '.'; b.textContent = 'Copy Again'; } catch { o.textContent = 'iPhone didn’t allow the copy. Tap the button again.'; }
+  },
+  'move-in'() { moveIn(); },
   fonts() { Object.keys(FONTS).forEach(fontLink); Object.keys(TFONTS).forEach(tfontLink); openSheet(fontSheet()); },
   'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'old' ? null : b.dataset.f); applyTFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
   'font-pick'(b) { store.set('font', b.dataset.f === 'sys' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
-  'theme-pick'(b) { store.set('pal', b.dataset.p === 'mine' ? null : b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
+  'theme-pick'(b) { store.set('pal', b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
   'theme-mode'(b) { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
   sound() { openSheet(soundSheet()); loadEqSug(); },
   'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
@@ -8928,6 +9022,7 @@ function showLogin(keepSetup) {
   $('#boot').hidden = true; $('#app').hidden = true; $('#login').hidden = false;
   const cid = store.get('clientId');
   $('#redir').textContent = REDIRECT;
+  const ownIcon = isStandalone(); $('#mv-in').hidden = !ownIcon || !!cid; $('#mv-saf').hidden = !!cid || !inBrowser(); if (ownIcon && !cid) store.set('iconv', '2');
   if (!keepSetup) $('#cid').value = cid || '';
   $('#step-setup').hidden = !!cid && !keepSetup;
   $('#step-ready').hidden = !cid || !!keepSetup;
@@ -8964,7 +9059,7 @@ async function showApp() {
   route();
   startPolling();
   if (mobileUA) { if (djSet.here !== false) setTimeout(initSdk, 2500); } else initSdk();   // ready before you tap Start DJ, because iPhone only wakes it during a tap
-  setTimeout(resumeWake, 300);
+  setTimeout(resumeWake, 300); setTimeout(moveDone, 700);
 }
 
 /* ---------- events ---------- */
