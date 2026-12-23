@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-9">
+<meta name="ph-version" content="2026.12.23-10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -597,7 +597,7 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 /* search */
 .sfield{display:flex;align-items:center;gap:8px;height:40px;padding:0 12px;border-radius:11px;background:var(--bg2);color:var(--ink2);margin-bottom:22px}
 .sfield .i{width:19px;height:19px}
-.sfield input{flex:1;border:0;outline:0;background:none;font-size:16px;color:var(--ink);height:100%}
+.sfield input{flex:1;min-width:0;border:0;outline:0;background:none;font-size:16px;line-height:1.5;color:var(--ink);height:100%}
 @media(min-width:900px){.mobile-only{display:none!important}}
 .top{display:flex;align-items:center;gap:16px;padding:16px;border-radius:14px;background:var(--bg2);max-width:540px}
 .top-art{position:relative;width:92px;height:92px;border-radius:8px;overflow:hidden;flex:none;box-shadow:0 4px 14px rgba(0,0,0,.15)}
@@ -1196,7 +1196,7 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .nu-ib .i{width:20px;height:20px;fill:currentColor}
 .nu-ib.add{background:var(--accent-bg);color:var(--on-accent)}
 .nu-ib.add .i{fill:none}
-.nu-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 2px;border-bottom:1px solid var(--sep);text-align:left;border-radius:6px}
+.nu-row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:8px 2px;border-bottom:1px solid var(--sep);text-align:left;border-radius:0}
 .nu-row:active{background:var(--hover)}
 .nu-rt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
 .nu-rt b{font-weight:500;font-size:16px;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
@@ -1577,7 +1577,12 @@ textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-f
 /* ---------- player effects ---------- */
 #np-hz{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.np-art.hz #np-hz{opacity:1}
 .np-fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
+.np-em{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s}.np-em.on{opacity:1}.np.morph .np-em,.np.ly .np-em{opacity:0}
+@property --rx{syntax:"<angle>";inherits:false;initial-value:0deg}@property --ry{syntax:"<angle>";inherits:false;initial-value:0deg}@property --tz{syntax:"<number>";inherits:false;initial-value:1}
+.np.open:not(.ly):not(.morph):not(.fx-drag) .np-artw .np-art.tl{transform:perspective(860px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--tz));transition:box-shadow .55s;will-change:transform}
+.np-shn{position:absolute;inset:-60%;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(118deg,transparent 41%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.24) 50%,rgba(255,255,255,.05) 55%,transparent 59%)}.np-art.tl .np-shn{opacity:1}
 .np-vin,.np-cf{display:none}
+.sheet-body p.t2,.nu-page p.t2,.nu-pbody p.t2{white-space:normal;overflow:visible;text-overflow:clip;display:block;-webkit-line-clamp:none;line-height:1.45}
 @media (max-width:899px){
   .np-artw{position:relative}.np-art{z-index:2}
   .np.fx-flow:not(.ly) .np-art,.np.fx-vin:not(.ly) .np-art,.np-cf,.np-vin{--cw:min(440px,46vh,80%)}
@@ -2022,7 +2027,7 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
     <div class="np-top"><button class="np-close" data-act="np-close" aria-label="Close"><i data-i="chevD"></i></button><button class="np-sleep" id="np-sleep" data-act="sleep" hidden aria-label="Sleep timer"><i data-i="moon"></i><span id="np-sleep-t"></span></button></div>
     <div class="np-body">
       <div class="np-main">
-        <div class="np-artw"><div class="np-cf l" aria-hidden="true"><img alt=""></div><div class="np-cf r" aria-hidden="true"><img alt=""></div><div class="np-vin" aria-hidden="true"><i class="d"><img id="np-vl" alt=""></i><i class="s"></i></div><div class="np-art"><img id="np-art" alt="" hidden><span class="np-ph"><i data-i="note"></i></span><canvas id="np-hz" aria-hidden="true"></canvas></div></div>
+        <div class="np-artw"><div class="np-cf l" aria-hidden="true"><img alt=""></div><div class="np-cf r" aria-hidden="true"><img alt=""></div><div class="np-vin" aria-hidden="true"><i class="d"><img id="np-vl" alt=""></i><i class="s"></i></div><div class="np-art"><img id="np-art" alt="" hidden><span class="np-ph"><i data-i="note"></i></span><canvas id="np-hz" aria-hidden="true"></canvas><i class="np-shn" id="np-shn" aria-hidden="true"></i></div></div>
         <div class="np-info">
           <div class="np-tx"><div id="np-t">Not Playing</div><div id="np-a"></div></div>
           <button class="np-ib" data-act="heart" aria-label="Add to Library"><i data-i="heartO"></i></button>
@@ -2048,6 +2053,7 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
       <aside class="np-lyrics"><div id="np-ly" class="lyb"></div></aside>
     </div>
   </div>
+  <canvas class="np-em" id="np-em" aria-hidden="true"></canvas>
   <canvas class="np-fx" id="np-fx" aria-hidden="true"></canvas>
 </div>
 
@@ -7408,8 +7414,10 @@ function npSky(on, wait = 240) {
    soft color. Colors are mixed in OKLab so two bright ones never meet in a muddy gray. */
 const lyRM = matchMedia('(prefers-reduced-motion: reduce)');
 const mesh = { on: false, raf: 0, gl: null, u: {}, a: null, b: null, mix: 1, last: 0, ph: 4, sp: .8, rate: .8, amp: 0, beat: 0, k: 0 };
-const MESH_FS = `precision highp float;uniform vec2 r;uniform float t,e,k,m,g;uniform vec4 q;uniform sampler2D A,B;uniform vec3 a[5];uniform vec3 b[5];
+const MESH_FS = `precision highp float;uniform vec2 r;uniform float t,e,k,m,g,S,T;uniform vec4 q;uniform sampler2D A,B;uniform vec3 a[5];uniform vec3 b[5];
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
+float N(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
+float Z(vec2 p){float v=0.,a=.53;for(int i=0;i<4;i++){v+=a*N(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return v;}
 void main(){vec2 p=gl_FragCoord.xy/r-.5;p.x*=r.x/r.y;vec2 s=p;
 float L=length(p),n=.6*sin(t*.17)+(.95-L)*(1.2+.9*e)*sin(t*.23+.6);p=mat2(cos(n),-sin(n),sin(n),cos(n))*p;
 p+=.085*vec2(sin(p.y*6.+t*.83),cos(p.x*6.-t*.71))+(.025+.035*e)*vec2(sin(p.y*13.-t*1.21),cos(p.x*12.+t*1.07));
@@ -7421,6 +7429,12 @@ vec3 x=vec3(4.0767416621*l-3.3077115913*c+.2309699292*u,-1.2684380046*l+2.609757
 x=max(x,0.);if(g>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z,N=clamp(P,C-H,C+H),v=(N-C)/(2.*H)*.92+.5;v.y=1.-v.y;
 float D=length(P-N),n2=atan(P.y-C.y,P.x-C.x);vec3 c2=mix(texture2D(A,v).rgb,texture2D(B,v).rgb,m);
 float F=exp(-D*(17.-6.*e-5.*k))*(.8+.34*sin(n2*3.+t*.8)*sin(n2*2.-t*.55))*g;x=x*(1.-.35*min(1.,F))+c2*c2*F*(1.05+1.1*k);}
+if(S>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z;float near=exp(-length(P-clamp(P,C-H,C+H))*5.);
+vec2 y=P*vec2(3.9,2.5);y.y-=T;vec2 w=vec2(Z(y*1.15+vec2(T*.21,0.)),Z(y*1.15+vec2(4.7,1.9-T*.24)))-.5;
+float d=Z(y+2.3*w),d2=smoothstep(.38,.74,d+near*.08)*(1.-.45*P.y+.35*near),rim=smoothstep(.02,.16,d-Z(y+2.3*w+vec2(.10,-.16)));
+float lu=dot(x,vec3(.3,.55,.15));vec3 sm=mix(vec3(lu),x,.82)*(1.45+1.*k)+vec3(.026,.024,.028);sm+=sm*rim*1.25;
+x=mix(x,mix(x*.56,sm,clamp(d2,0.,1.)),S);}
+float fz=max(g,S);if(fz>.01){float ed=q.y-q.w,lo=1.-smoothstep(ed-.16,ed+.05,gl_FragCoord.y/r.y),cp=mix(1.,.24,lo*fz),lm=dot(x,vec3(.2126,.7152,.0722));x*=lm>cp*.7?(cp*.7+(1.-exp(-(lm-cp*.7)/(cp*.3)))*cp*.3)/lm:1.;}   
 x=pow(clamp(x,0.,1.),vec3(.4545));gl_FragColor=vec4(x+(h(gl_FragCoord.xy)-.5)/170.,1.);}`;
 const meshLab = c => { const v = (c.match(/[\d.]+/g) || [.4, 0, 0]).map(Number), h = v[2] * Math.PI / 180; return [v[0] * .86, v[1] * Math.cos(h), v[1] * Math.sin(h)]; };
 function meshInit() {
@@ -7431,7 +7445,7 @@ function meshInit() {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['r', 't', 'e', 'k', 'm', 'a', 'b', 'g', 'q', 'A', 'B']) mesh.u[n] = gl.getUniformLocation(pr, n);
+  for (const n of ['r', 't', 'e', 'k', 'm', 'a', 'b', 'g', 'q', 'A', 'B', 'S', 'T']) mesh.u[n] = gl.getUniformLocation(pr, n);
   mesh.tx = [0, 1].map(i => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const c = mesh.ec && mesh.ec[i]; if (c) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); return x; });
   gl.uniform1i(mesh.u.A, 0); gl.uniform1i(mesh.u.B, 1);
   if (!mesh.on) { mesh.on = true; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); mesh.gl = null; }); cv.addEventListener('webglcontextrestored', () => { meshInit(); meshRun(); }); }
@@ -7446,7 +7460,8 @@ function meshDraw(now) {
   gl.uniform2f(u.r, W, H); gl.uniform1f(u.t, mesh.ph); gl.uniform1f(u.e, Math.min(1, mesh.sp / 2.6)); gl.uniform1f(u.k, mesh.beat ? mesh.amp * Math.exp(-f * 4.5) : 0); gl.uniform1f(u.m, x * x * (3 - 2 * x));
   if (!mesh.qt || !(mesh.n = ((mesh.n || 0) + 1) % 5)) { const a = $('.np-art').getBoundingClientRect(), n = $('#np').getBoundingClientRect(); if (n.width && a.width) mesh.qt = [(a.left + a.width / 2 - n.left) / n.width, 1 - (a.top + a.height / 2 - n.top) / n.height, a.width / 2 / n.width, a.height / 2 / n.height]; }
   const qt = mesh.qt || [.5, .6, .4, .2], z = Math.min(1, dt * 9 || 1); mesh.q = mesh.q ? mesh.q.map((v, i) => v + (qt[i] - v) * z) : qt; mesh.g = (mesh.g || 0) + ((fxOn('edge') && fxShown() && mesh.ec ? ps && ps.playing ? 1 : .5 : 0) - (mesh.g || 0)) * Math.min(1, dt * 4 || 1);
-  gl.uniform4fv(u.q, mesh.q); gl.uniform1f(u.g, mesh.g);
+  mesh.sg = (mesh.sg || 0) + ((fxOn('smoke') && fxShown() ? ps && ps.playing ? 1 : .55 : 0) - (mesh.sg || 0)) * Math.min(1, dt * 2.2 || 1); mesh.st = (mesh.st || Math.random() * 40) + dt * (.05 + .20 * Math.min(1, mesh.sp / 2.6));
+  gl.uniform4fv(u.q, mesh.q); gl.uniform1f(u.g, mesh.g); gl.uniform1f(u.S, mesh.sg); gl.uniform1f(u.T, mesh.st);
   gl.uniform3fv(u.a, mesh.a); gl.uniform3fv(u.b, mesh.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 const meshLive = () => mesh.gl && mesh.b && !document.hidden && $('#np').classList.contains('open');
@@ -7778,12 +7793,13 @@ function renderPlayer() {
 }
 /* ---------- player effects ----------
    Edge Light: the cover's own border colors, spilled into the glow behind it. Vinyl: a record that slides out of the cover
-   and turns while the song plays. Heat Haze: the cover ripples harder as the song gets heavier. Cover Flow: swipe the cover
+   and turns while the song plays. Smoke is part of the same picture as Edge Light. Embers: sparks in front of and behind the cover.
+   3D Tilt: the cover floats, leans away from a finger, and can follow the phone itself. Heat Haze: the cover ripples harder as the song gets heavier. Cover Flow: swipe the cover
    to change songs, with the last and next ones waiting at the sides. Shatter: the old cover breaks apart over the new one.
    The record and side covers are moved by the phone's own compositor, and the rest is drawn by the graphics chip, so none
    of it holds up the controls. All of it steps aside for lyrics. */
-const FX = { edge: ['Edge Light', 'The cover throws its colors past its edges'], vinyl: ['Vinyl', 'A record slides out and spins while it plays'], haze: ['Heat Haze', 'The cover ripples harder as the song gets heavier'], flow: ['Cover Flow', 'Swipe the cover to change songs'], shatter: ['Shatter', 'The old cover breaks apart when the song changes'] };
-const fxS = (() => { const o = Object.fromEntries(Object.keys(FX).map(k => [k, 1])); try { Object.assign(o, JSON.parse(store.get('fx') || '{}')); } catch {} return o; })(), fxOn = k => !!fxS[k] && !(lyRM.matches && (k === 'haze' || k === 'shatter'));
+const FX = { edge: ['Edge Light', 'The cover throws its colors past its edges'], smoke: ['Smoke', 'Smoke rolls out from behind the cover, lit by its colors'], ember: ['Embers', 'Sparks rise past the cover, more of them as the song gets heavier'], vinyl: ['Vinyl', 'A record slides out and spins while it plays'], tilt: ['3D Tilt', 'The cover floats in 3D and leans away from your finger'], haze: ['Heat Haze', 'The cover ripples harder as the song gets heavier'], flow: ['Cover Flow', 'Swipe the cover to change songs'], shatter: ['Shatter', 'The old cover breaks apart when the song changes'] };
+const fxS = (() => { const o = Object.fromEntries(Object.keys(FX).map(k => [k, 1])); try { Object.assign(o, JSON.parse(store.get('fx') || '{}')); } catch {} return o; })(), fxOn = k => !!fxS[k] && !(lyRM.matches && ['haze', 'shatter', 'ember', 'tilt'].includes(k));
 const fxShown = () => { const n = $('#np'); return n.classList.contains('open') && !n.classList.contains('ly') && !(n.classList.contains('q') && innerWidth < 900); };
 const fx = { im: new Map(), lvl: 0, sw: null, swiped: '', p: 0, busy: false };
 function fxImg(url) {   // a decoded copy the graphics chip may read; the last few are kept
@@ -7792,15 +7808,76 @@ function fxImg(url) {   // a decoded copy the graphics chip may read; the last f
   fx.im.set(url, p); while (fx.im.size > 8) fx.im.delete(fx.im.keys().next().value); return p;
 }
 function fxEdge(im, pal) {   // the cover, shrunk to a few dots and brightened, so dark covers glow too
-  if (!im || !mesh.gl) return; const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d', { willReadFrequently: true });
+  if (!im) { em.to = EM_FIRE; return; } const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d', { willReadFrequently: true });
   try {
     x.fillStyle = pal[0]; x.fillRect(0, 0, 1, 1); const b = x.getImageData(0, 0, 1, 1).data; x.drawImage(im, 0, 0, 16, 16); const g = x.getImageData(0, 0, 16, 16), d = g.data;
-    for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]), dim = Math.max(0, 1 - m / 46) * .8, k = Math.min(3.4, 205 / Math.max(m, 1)); for (let j = 0; j < 3; j++) d[i + j] = Math.min(255, d[i + j] * k * (1 - dim) + b[j] * 1.15 * dim); } x.putImageData(g, 0, 0);
-  } catch { return; }
-  const gl = mesh.gl; mesh.ec = [mesh.ec ? mesh.ec[1] : c, c]; mesh.ec.forEach((q, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, mesh.tx[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, q); });
+    for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]), dim = Math.max(0, 1 - m / 46) * .8, k = Math.min(3.4, 205 / Math.max(m, 1)); for (let j = 0; j < 3; j++) d[i + j] = Math.min(255, d[i + j] * k * (1 - dim) + b[j] * 1.15 * dim); }
+    em.to = [0, 1, 2, 3].flatMap(n => { let best = -1, w = [255, 140, 50]; for (let y = 0; y < 8; y++) for (let q = 0; q < 8; q++) { const i = ((n > 1 ? 8 : 0) + y) * 64 + ((n % 2 ? 8 : 0) + q) * 4, hi = Math.max(d[i], d[i + 1], d[i + 2]), v = (hi - Math.min(d[i], d[i + 1], d[i + 2])) * hi; if (v > best) { best = v; w = [d[i], d[i + 1], d[i + 2]]; } } const f = best > 9000 ? .5 : .8; return w.map((v, j) => (v * (1 - f) + EM_FIRE[j] * 255 * f) / 255); });   // the liveliest color in each corner, warmed up
+    x.putImageData(g, 0, 0);
+  } catch { em.to = EM_FIRE; return; }
+  if (!mesh.gl) return; const gl = mesh.gl; mesh.ec = [mesh.ec ? mesh.ec[1] : c, c]; mesh.ec.forEach((q, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, mesh.tx[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, q); });
 }
 const fxProg = (gl, vs, fs) => { const sh = (t, x) => { const o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); return o; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
 const fxTex = (gl, im) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); return x; };
+/* a phone that can't keep up gets a lighter version of whatever is running */
+function fxEase(o, gap) { if (++o.n > 20) { if (gap > 48) o.bad++; if (o.n > 200) { if (o.bad > 26) fx.lvl++; o.n = 20; o.bad = 0; } } }
+/* embers and 3D tilt share one clock */
+const EM_FIRE = [1, .52, .16, 1, .36, .10, 1, .66, .28, 1, .44, .14], EM_N = 96;
+const em = { gl: null, u: {}, a: 0, d: .3, ph: 0, col: EM_FIRE.slice(), to: EM_FIRE }, tl = { x: 0, y: 0, z: 1, g: 0, wait: 0, tch: null, ori: null, base: null, ok: false, asked: false }, fl = { raf: 0, last: 0, n: 0, bad: 0 };
+const EM_VS = `attribute vec4 s,w;uniform vec2 S;uniform vec4 R;uniform float D,t,p,a,d,k;uniform vec3 c[4];varying vec3 C;varying float V,A,B;
+void main(){float q=s.y+p*s.z,n=floor(q),l=q-n,x=fract(s.x+n*.618034+w.x*.37*n);float y=1.05-l*1.14;x=x*1.1-.05+.030*sin(t*(.7+w.x)+w.x*31.)+.055*sin(l*(5.+4.*w.x)+w.x*19.);
+vec2 P=vec2(x,y)*S;gl_Position=vec4(x*2.-1.,1.-y*2.,0.,1.);float f=.66+.34*sin(t*(8.+9.*w.x)+w.x*47.);
+V=smoothstep(0.,.07,l)*(1.-smoothstep(.55+.35*w.x,1.,l))*f*a*smoothstep(w.z-.10,w.z,d)*(P.y>R.w?.62:1.);
+gl_PointSize=s.w*(1.+.45*k)*(1.15-.4*l)*9.*D;C=w.w<.5?c[0]:w.w<1.5?c[1]:w.w<2.5?c[2]:c[3];A=.9*cos(l*(5.+4.*w.x)+w.x*19.)*.55;B=w.y;}`;
+const EM_FS = `precision highp float;uniform vec4 R;uniform vec2 S;uniform float D;varying vec3 C;varying float V,A,B;
+void main(){if(V<.01)discard;if(B>.5){vec2 P=vec2(gl_FragCoord.x/D,S.y-gl_FragCoord.y/D);if(P.x>R.x&&P.x<R.z&&P.y>R.y&&P.y<R.w)discard;}
+vec2 p=gl_PointCoord-.5;float c=cos(A),s=sin(A);p=vec2(p.x*c-p.y*s,p.x*s+p.y*c);float d=length(vec2(p.x*1.7,p.y));
+float o=smoothstep(.105,.035,d),h=max(0.,exp(-d*d*42.)-.004)*.85;vec3 x=(C*h+mix(C,vec3(1.,.90,.70),.72)*o)*V;gl_FragColor=vec4(x,max(max(x.r,x.g),x.b));}`;
+function emInit() {
+  if (em.gl) return true; const cv = $('#np-em'), gl = cv && cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); if (!gl || gl.isContextLost()) return false;
+  const p = fxProg(gl, EM_VS, EM_FS); if (!p) return false; gl.useProgram(p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); gl.clearColor(0, 0, 0, 0);
+  const v = [], r = Math.random; for (let i = 0; i < EM_N; i++) v.push(r(), r(), .045 + r() * r() * .13, 1.25 + Math.pow(r(), 2.2) * 3.4, r(), r() < .3 ? 1 : 0, i / EM_N, i % 4);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.STATIC_DRAW); ['s', 'w'].forEach((n, i) => { const l = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 4, gl.FLOAT, false, 32, i * 16); });
+  for (const n of ['S', 'R', 'D', 't', 'p', 'a', 'd', 'k', 'c']) em.u[n] = gl.getUniformLocation(p, n); if (!em.on) { em.on = true; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); em.gl = null; }); } em.gl = gl; return true;
+}
+const emWant = () => fxOn('ember') && fx.lvl < 5 && fxShown() && !document.hidden, tlWant = () => fxOn('tilt') && fxShown() && !document.hidden && !$('#np-art').hidden, clampN = (v, m) => Math.max(-m, Math.min(m, v));
+function flRun() {
+  const np = $('#np'), art = $('.np-art'); if (fl.raf) return; const play = () => ps && ps.playing; if (!(emWant() && play()) && !(tlWant() && (play() || tl.ok || tl.tch))) return;
+  fl.last = 0; fl.n = fl.bad = 0; tlHear(true);
+  const go = now => {
+    fl.raf = 0; const pl = play(), E = emWant() && (pl || em.a > .012), T = tlWant(), gap = fl.last ? now - fl.last : 16, dt = Math.min(.06, gap / 1000), k = pl && mesh.beat ? mesh.amp * Math.exp(-((now / 1000 / mesh.beat) % 1) * 4.5) : 0; fl.last = now; if (!hz.raf) fxEase(fl, gap);
+    if (fxShown()) { if (!tl.wait) tl.wait = now + 680; } else tl.wait = 0;
+    // sparks
+    const cv = $('#np-em'); if (E && emInit()) {
+      em.a += ((pl ? 1 : 0) - em.a) * Math.min(1, dt * 1.7); em.d += (.30 + .72 * Math.pow(vibeNow, 1.5) - em.d) * Math.min(1, dt * .9); em.ph += dt * (.5 + 1.5 * Math.pow(vibeNow, 1.3)) * (.25 + .75 * em.a); for (let i = 0; i < 12; i++) em.col[i] += (em.to[i] - em.col[i]) * Math.min(1, dt * 1.6);
+      if (!(fx.lvl >= 3 && (fl.odd = !fl.odd))) {
+        const { gl, u } = em, W = np.clientWidth, H = np.clientHeight, D = Math.min(fx.lvl ? 1 : 1.5, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(H * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+        if (!em.R || !(em.n = ((em.n || 0) + 1) % 6)) { const a = art.getBoundingClientRect(), n = np.getBoundingClientRect(); em.R = [a.left - n.left, a.top - n.top, a.right - n.left, a.bottom - n.top]; }
+        gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.S, W, H); gl.uniform4fv(u.R, em.R); gl.uniform1f(u.D, D); gl.uniform1f(u.t, now / 1000 % 600); gl.uniform1f(u.p, em.ph % 4096); gl.uniform1f(u.a, em.a); gl.uniform1f(u.d, em.d); gl.uniform1f(u.k, k); gl.uniform3fv(u.c, em.col); gl.drawArrays(gl.POINTS, 0, EM_N);
+      } cv.classList.add('on');
+    } else { cv.classList.remove('on'); if (!emWant()) em.a = 0; }
+    // the cover
+    const held = (fx.sw && fx.sw.on) || fx.busy || np.classList.contains('morph') || np.classList.contains('drag') || now < tl.wait; let rest = true;
+    if (T && !held) {
+      let y = 0, x = 0, sp = 3; const t = now / 1000, v = .75 + .5 * vibeNow;
+      if (tl.tch) { y = tl.tch.x * 11; x = -tl.tch.y * 9; sp = 11; } else if (tl.ok && tl.ori) { const o = tl.ori; tl.base = tl.base || o.slice(); for (const i of [0, 1]) tl.base[i] += (o[i] - tl.base[i]) * Math.min(1, dt * .3); y = clampN((o[0] - tl.base[0]) * 34, 14); x = clampN((o[1] - tl.base[1]) * 28, 12); sp = 9; if (pl) { y += Math.sin(t * .9) * 1.6 * v; x += Math.cos(t * .7) * 1.2 * v; } } else if (pl) { y = Math.sin(t * .9) * 6.5 * v; x = Math.cos(t * .7) * 4.5 * v; }
+      if (!art.classList.contains('tl')) { tl.z = art.offsetWidth ? art.getBoundingClientRect().width / art.offsetWidth : 1; tl.x = tl.y = 0; art.classList.add('tl'); }
+      const e = Math.min(1, dt * sp); tl.y += (y - tl.y) * e; tl.x += (x - tl.x) * e; tl.z += ((pl ? 1 + .014 * k : .82) - tl.z) * Math.min(1, dt * 9); rest = !pl && !tl.ok && !tl.tch && Math.abs(tl.x) + Math.abs(tl.y) < .05 && Math.abs(tl.z - .82) < .001;
+      art.style.setProperty('--rx', tl.x.toFixed(2) + 'deg'); art.style.setProperty('--ry', tl.y.toFixed(2) + 'deg'); art.style.setProperty('--tz', tl.z.toFixed(4)); $('#np-shn').style.transform = `translate(${(tl.y * 3.4).toFixed(2)}%,${(-tl.x * 2.6).toFixed(2)}%)`;
+    } else { if (!T || np.classList.contains('morph')) art.classList.remove('tl'); if (T) rest = false; }
+    if (rest && T) art.classList.remove('tl');
+    if ((emWant() && (pl || em.a > .012)) || (T && !rest)) fl.raf = requestAnimationFrame(go); else { tl.wait = 0; cv.classList.remove('on'); art.classList.remove('tl'); tlHear(false); }
+  }; fl.raf = requestAnimationFrame(go);
+}
+/* follow the phone: iPhone only shares its motion after a tap and a yes, and may ask again each time the app starts */
+const tlSensor = () => typeof DeviceOrientationEvent !== 'undefined' && navigator.maxTouchPoints > 0;
+const tlTurn = e => { if (e.gamma == null || e.beta == null) return; const b = e.beta * Math.PI / 180, g = e.gamma * Math.PI / 180, c = Math.cos(b); tl.ori = [c * Math.sin(g), c * Math.cos(g)]; };   // which way is down, as the phone sees it: steady even when it's held upright
+function tlHear(on) { on = on && tl.ok && fxOn('tilt') && !!fxS.motion; if (on === !!tl.ear) return; tl.ear = on; (on ? addEventListener : removeEventListener)('deviceorientation', tlTurn); if (!on) tl.ori = tl.base = null; }
+async function tlAsk() {
+  if (!tlSensor()) return false; tl.asked = true;
+  if (DeviceOrientationEvent.requestPermission) { let r = ''; try { r = await DeviceOrientationEvent.requestPermission(); } catch {} if (r !== 'granted') return false; }
+  tl.ok = true; tlHear(true); return true;
+}
 /* heat haze */
 const hz = { gl: null, u: {}, a: null, b: null, url: '', mix: 1, amp: 0, ph: 0, raf: 0, last: 0, on: false, bad: 0, n: 0 };
 const HZ_FS = `precision highp float;uniform sampler2D A,B;uniform float t,a,m,k;varying vec2 v;
@@ -7822,7 +7899,7 @@ function hzRun() {
     hz.raf = 0; const art = $('.np-art'), play = ps && ps.playing; if (!hzWant() || !hz.gl) return art.classList.remove('hz');
     const gap = hz.last ? now - hz.last : 16, dt = Math.min(.06, gap / 1000); hz.last = now;
     if (fx.lvl === 2 && (hz.odd = !hz.odd)) { hz.raf = requestAnimationFrame(go); return; }
-    if (++hz.n > 20) { if (gap > 48) hz.bad++; if (hz.n > 200) { if (hz.bad > 26) fx.lvl++; hz.n = 20; hz.bad = 0; } }   // a phone that can't keep up gets a lighter version
+    fxEase(hz, gap);
     const f = mesh.beat ? (now / 1000 / mesh.beat) % 1 : 1, k = play && mesh.beat ? mesh.amp * Math.exp(-f * 4.5) : 0, to = play ? .0022 + .0175 * Math.pow(vibeNow, 1.9) + .006 * k : 0;
     hz.amp += (to - hz.amp) * Math.min(1, dt * (play ? 5 : 3)); hz.ph += dt * (.55 + .75 * vibeNow); hz.mix = Math.min(1, hz.mix + dt / .4);
     const { gl, u } = hz, cv = gl.canvas, w = Math.round(art.offsetWidth * Math.min(2, devicePixelRatio || 1) * (fx.lvl ? .6 : 1)); if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); }
@@ -7873,13 +7950,13 @@ function fxSides() {
   if (fx.busy || fx.sw) return; const n = fxNear(); for (const k of ['l', 'r']) { const e = $('.np-cf.' + k), im = e.firstElementChild, u = n[k] ? pic(n[k].album.images, 300) : ''; if (e.dataset.u !== u) { e.dataset.u = u; e.classList.toggle('no', !u); if (u) { im.src = u; new Image().src = pic(n[k].album.images, 640); } } }
 }
 function fxApply() { const n = $('#np'), art = !$('#np-art').hidden; n.classList.toggle('fx-vin', !!fxS.vinyl && art); n.classList.toggle('fx-flow', !!fxS.flow && art); if (!fxOn('haze')) $('.np-art').classList.remove('hz'); }
-function fxTick() { const n = $('#np'); if (!n || !n.classList.contains('open') || document.hidden) return; fxApply(); if (fxS.vinyl) fxVinyl(pic((ps && ps.album && ps.album.images) || [], 300)); if (fxS.flow) fxSides(); if (fxShown()) hzArt(rp.art640, true); }
+function fxTick() { flRun(); const n = $('#np'); if (!n || !n.classList.contains('open') || document.hidden) return; fxApply(); if (fxS.vinyl) fxVinyl(pic((ps && ps.album && ps.album.images) || [], 300)); if (fxS.flow) fxSides(); if (fxShown()) hzArt(rp.art640, true); }
 function fxPose(p) {   // -1: next is in the middle, 0: at rest, 1: the last one is
   fx.p = p; const W = $('.np-art').offsetWidth, a = $('.np-art'), l = $('.np-cf.l'), r = $('.np-cf.r'), vin = $('#np').classList.contains('fx-vin'), pz = ps && ps.playing ? 1 : .82, m = Math.min(1, Math.abs(p) * 2.4), rm = lyRM.matches;
-  const put = (e, x, D) => { const q = Math.max(-1, Math.min(1, x)), s = (1 - .2 * Math.min(1, Math.abs(x))) * (e === a ? pz + (1 - pz) * m : 1); e.style.transform = `${e === a ? '' : 'translate(-50%,-50%) '}perspective(820px) translateX(${(x * D * W).toFixed(1)}px) rotateY(${rm ? 0 : (-q * 46).toFixed(1)}deg) scale(${s.toFixed(3)})`; e.style.opacity = (1 - .42 * Math.min(1, Math.abs(x))).toFixed(3); e.style.zIndex = Math.abs(x) < .5 ? 3 : 1; };
+  const put = (e, x, D) => { const q = Math.max(-1, Math.min(1, x)), s = (1 - .2 * Math.min(1, Math.abs(x))) * (e === a ? pz + (1 - pz) * m : 1); e.style.transform = `${e === a ? '' : 'translate(-50%,-50%) '}perspective(820px) translateX(${(x * D * W).toFixed(1)}px) rotateX(${e === a ? (tl.x * (1 - m)).toFixed(2) : 0}deg) rotateY(${rm ? 0 : (-q * 46 + (e === a ? tl.y * (1 - m) : 0)).toFixed(1)}deg) scale(${s.toFixed(3)})`; e.style.opacity = (1 - .42 * Math.min(1, Math.abs(x))).toFixed(3); e.style.zIndex = Math.abs(x) < .5 ? 3 : 1; };
   put(a, p, .8); put(l, p - 1, .8 + (vin ? .02 : -.05) * (1 - m)); put(r, p + 1, .8 + (vin ? .2 : -.05) * (1 - m)); const v = $('.np-vin'); if (vin) { v.classList.toggle('tuck', m > .08); v.style.setProperty('--mx', (p * .8 * W).toFixed(1) + 'px'); v.style.opacity = m > .55 ? 0 : ''; }
 }
-function fxRest() { const v = $('.np-vin'), es = [$('.np-art'), $('.np-cf.l'), $('.np-cf.r'), v]; v.style.removeProperty('--mx'); for (const e of es) { e.style.transition = 'none'; e.style.transform = e.style.opacity = e.style.zIndex = ''; } void es[0].offsetWidth; for (const e of es) e.style.transition = ''; $('#np').classList.remove('fx-drag'); fx.p = 0; fx.sw = null; if (!v.dataset.w) v.classList.remove('tuck'); }
+function fxRest() { const v = $('.np-vin'), es = [$('.np-art'), $('.np-cf.l'), $('.np-cf.r'), v]; v.style.removeProperty('--mx'); for (const e of es) { e.style.transition = 'none'; e.style.transform = e.style.opacity = e.style.zIndex = ''; } void es[0].offsetWidth; for (const e of es) e.style.transition = ''; $('#np').classList.remove('fx-drag'); if (Math.abs(fx.p) > .5) { tl.x = tl.y = 0; tl.z = 1; for (const k of ['--rx', '--ry']) es[0].style.setProperty(k, '0deg'); es[0].style.setProperty('--tz', '1'); } fx.p = 0; fx.sw = null; if (!v.dataset.w) v.classList.remove('tuck'); }
 const fxGlide = (to, ms) => new Promise(done => { const from = fx.p, t0 = performance.now(), go = now => { const q = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - q, 3); fxPose(from + (to - from) * e); if (q < 1) requestAnimationFrame(go); else done(); }; requestAnimationFrame(go); });
 function fxPrev() { if (dj.on && dj.local) return djSkip(dj.cur - 1); if (!dj.on && trail.length) jumpTo(trail.pop(), { back: true }); cmd(() => sdkActive() ? sdkPlayer.previousTrack() : api('/me/player/previous', { method: 'POST' })); }
 async function fxSkip(dir) {   // dir 1: next, -1: the one before
@@ -7902,7 +7979,16 @@ async function fxSkip(dir) {   // dir 1: next, -1: the one before
   const up = async () => { const q = fx.sw; if (!q || !q.on) { fx.sw = null; return; } suppressClick = Date.now() + 350; const W = $('.np-art').offsetWidth, v = fx.p * W / Math.max(60, Date.now() - q.t); if (Math.abs(fx.p) > (q.far || .3) || (Math.abs(v) > .32 && Math.abs(fx.p) > .07)) return fxSkip(fx.p < 0 ? 1 : -1); await fxGlide(0, 240); if (fx.sw === q) fxRest(); };
   w.addEventListener('touchend', up); w.addEventListener('touchcancel', () => { if (fx.sw && fx.sw.on) fxGlide(0, 200).then(fxRest); else fx.sw = null; });
 } }
-function fxSheet() { return `<div class="sh-h">Player Effects</div>${Object.entries(FX).map(([k, x]) => `<button class="sh-i" data-act="fx-tog" data-k="${k}" role="switch" aria-checked="${!!fxS[k]}"><span class="dev-n">${x[0]}<small>${x[1]}</small></span><span class="sw${fxS[k] ? ' on' : ''}"></span></button>`).join('')}<p class="sh-note" style="padding-top:12px">${lyRM.matches ? 'Reduce Motion is on for this iPhone, so Heat Haze and Shatter stay off.' : 'They step aside for lyrics, and ease off by themselves if the phone gets busy.'}</p><button class="sh-i cancel" data-act="close-sheet">Done</button>`; }
+{ const w = $('.np-artw'); if (w) {
+  const at = e => { const t = e.touches[0], r = $('.np-art').getBoundingClientRect(); if (r.width) tl.tch = { x: clampN((t.clientX - r.left) / r.width * 2 - 1, 1.15), y: clampN((t.clientY - r.top) / r.height * 2 - 1, 1.15) }; };
+  w.addEventListener('touchstart', e => { if (!fxOn('tilt') || !fxShown() || e.touches.length !== 1 || !e.target.closest('.np-art')) return; at(e); flRun(); }, { passive: true }); w.addEventListener('touchmove', e => { if (tl.tch) at(e); }, { passive: true });
+  for (const k of ['touchend', 'touchcancel']) w.addEventListener(k, () => { tl.tch = null; });
+} }
+function fxRow(k, n, d, on, act) { return `<button class="sh-i" data-act="${act || 'fx-tog'}" data-k="${k}" role="switch" aria-checked="${!!on}"${k === 'motion' && !(fxS.tilt && tlSensor()) ? ' hidden' : ''}><span class="dev-n">${n}<small>${d}</small></span><span class="sw${on ? ' on' : ''}"></span></button>`; }
+function fxSheet() {
+  const L = ks => ks.map(k => fxRow(k, ...FX[k], fxS[k]) + (k === 'tilt' ? fxRow('motion', 'Follow My iPhone', 'Tilts as you tilt the phone. iPhone asks for motion access, and may ask again each time White Horse opens', fxS.motion && tl.ok, 'fx-motion') : '')).join('');
+  return `<div class="sh-h">Player Effects</div><div class="sh-h2">Behind the Cover</div>${L(['edge', 'smoke', 'ember', 'vinyl'])}<div class="sh-h2">The Cover</div>${L(['tilt', 'haze', 'flow', 'shatter'])}<p class="sh-note" style="padding-top:12px">${lyRM.matches ? 'Reduce Motion is on for this iPhone, so Embers, 3D Tilt, Heat Haze and Shatter stay off.' : 'They step aside for lyrics, and ease off by themselves if the phone gets busy.'}</p><button class="sh-i cancel" data-act="close-sheet">Done</button>`;
+}
 let msUri = '';
 function updateMediaSession() {
   if (!('mediaSession' in navigator) || !ps || !ps.uri) return;
@@ -9419,7 +9505,7 @@ function normFdc(x) {
   if (!kcal && !p && !c && !f) return null;
   const servs = [];
   const unit = String(x.servingSizeUnit || '').toLowerCase();
-  if (x.servingSize > 0 && /^(g|grm|ml|mlt)$/.test(unit)) servs.push({ label: `${x.householdServingFullText ? titleCase(String(x.householdServingFullText)) + ' ' : '1 serving '}(${Math.round(x.servingSize)} ${/^m/.test(unit) ? 'ml' : 'g'})`, g: +x.servingSize });
+  if (x.servingSize > 0 && /^(g|grm|ml|mlt)$/.test(unit)) servs.push({ label: `${x.householdServingFullText ? String(x.householdServingFullText).toLowerCase() + ' ' : '1 serving '}(${Math.round(x.servingSize)} ${/^m/.test(unit) ? 'ml' : 'g'})`, g: +x.servingSize });
   (x.foodMeasures || []).filter(m => m.gramWeight > 0 && m.disseminationText && !/not specified/i.test(m.disseminationText)).slice(0, 4).forEach(m => servs.push({ label: `${m.disseminationText} (${Math.round(m.gramWeight)} g)`, g: +m.gramWeight }));
   const pr = l => /medium/i.test(l) ? 0 : /\b(fruit|whole|large|small|item|piece|slice|egg)\b/i.test(l) ? 1 : 2;
   servs.sort((p, q) => pr(p.label) - pr(q.label));
@@ -9823,7 +9909,7 @@ async function nDbSearch(q, quick) {   // quick = while typing (USDA only); a fu
   let err = '';
   if (a.status === 'rejected') {
     const st = a.reason && a.reason.status;
-    err = (st === 429 || st === 403) ? (nKey() ? `The USDA food database is limiting searches right now (${st}). Try again in a bit.` : `The shared USDA key is used up for now (${st}). Add your own free key for fast, unlimited searching.`)
+    err = (st === 429 || st === 403) ? (nKey() ? `The USDA food database is limiting searches right now (${st}). Try again in a bit.` : 'The shared USDA key is used up for now, so some foods may be missing. Your own free key allows 1,000 searches an hour.')
       : st ? `The USDA food database answered ${st}.` : 'Couldn’t reach the USDA food database (no response).';
   }
   nut.results = { items, err, withOff: !quick };
@@ -10065,7 +10151,8 @@ function nCheckinSheet() {
 function nSettings() {
   const p = nProfile(); nut.sh = { type: 'settings' };
   nSheet('Nutrition Settings', `<h4>Food database key</h4>
-    <p class="t2">Food search uses the USDA’s free FoodData Central database. A shared key works for a few searches an hour; your own free key makes it fast and unlimited. Get one at <a class="lnk" href="${FDC_SIGNUP}" target="_blank" rel="noopener">fdc.nal.usda.gov</a> (it arrives by email in a minute), then paste it here. It stays on this phone.</p>
+    <p class="t2">Food search uses the USDA’s free FoodData Central database. A shared key runs out quickly; your own free key allows 1,000 searches an hour. Tap Get a Free Key, fill in the short form, then copy the key from that page or your email and paste it here. It stays on this phone.</p>
+    ${nKey() ? "" : `<div class="nu-btns"><a class="pill" href="${FDC_SIGNUP}" target="_blank" rel="noopener">Get a Free Key</a></div>`}
     <label class="sfield nu-sf"><input id="nu-key" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste your key" value="${esc(nKey())}"></label>
     <div class="nu-btns"><button class="pill pri" data-act="nu-keysave">Save Key</button>${nKey() ? '<button class="pill" data-act="nu-keydel">Remove</button>' : ''}</div>
     ${p ? `<h4>Goal and targets</h4><div class="nu-btns"><button class="pill" data-act="nu-setup">Edit Goal</button></div>` : ''}
@@ -10410,7 +10497,7 @@ const acts = {
   'np-open'() {
     const n = $('#np'); const from = !n.classList.contains('open') && npMorphRect();
     if (from) npMorph(n, from, true); else n.classList.add('open');
-    n.setAttribute('aria-hidden', 'false'); document.body.classList.add('np-on'); setTbMin(false); npSky(true); lyStay(); npDeep(true); meshRun(); setTimeout(npMarq, 700);
+    n.setAttribute('aria-hidden', 'false'); document.body.classList.add('np-on'); setTbMin(false); npSky(true); lyStay(); npDeep(true); meshRun(); setTimeout(npMarq, 700); if (fxS.motion && fxOn('tilt') && !tl.ok && !tl.asked) tlAsk();
     if (n.classList.contains('q')) loadQueue();
     if (n.classList.contains('ly')) { if (((ps && ps.uri) || '') !== lyKey) loadLyrics(); else setTimeout(() => syncLyrics(true), 60); }
     renderSleep();
@@ -10560,7 +10647,11 @@ const acts = {
   'theme-pick'(b) { haptic(); blend(() => { store.set('pal', b.dataset.p); store.set('font', null); store.set('tfont', null); applyTheme(); applyFont(); applyTFont(); reTheme(); }); },
   'theme-mode'(b) { blend(() => { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); reTheme(); }); },
   fx() { openSheet(fxSheet()); },
-  'fx-tog'(b) { const k = b.dataset.k; fxS[k] = fxS[k] ? 0 : 1; store.set('fx', JSON.stringify(fxS)); b.setAttribute('aria-checked', !!fxS[k]); b.lastElementChild.classList.toggle('on', !!fxS[k]); haptic(); fx.lvl = 0; fxApply(); fxTick(); if (k === 'shatter' && fxOn(k) && fxShown() && rp.art640) fxImg(rp.art640).then(fxShatter).catch(() => {}); },
+  'fx-tog'(b) { const k = b.dataset.k; fxS[k] = fxS[k] ? 0 : 1; store.set('fx', JSON.stringify(fxS)); b.setAttribute('aria-checked', !!fxS[k]); b.lastElementChild.classList.toggle('on', !!fxS[k]); haptic(); fx.lvl = 0; fxApply(); fxTick(); if (k === 'tilt') { const m = $('[data-act="fx-motion"]'); if (m) m.hidden = !(fxS.tilt && tlSensor()); tlHear(true); } if (k === 'shatter' && fxOn(k) && fxShown() && rp.art640) fxImg(rp.art640).then(fxShatter).catch(() => {}); },
+  async 'fx-motion'(b) {
+    const on = !(fxS.motion && tl.ok), ok = on ? await tlAsk() : (tl.ok = false); fxS.motion = on && ok ? 1 : 0; store.set('fx', JSON.stringify(fxS)); tlHear(true); haptic(); b.setAttribute('aria-checked', !!ok); b.lastElementChild.classList.toggle('on', !!ok); flRun();
+    if (on && !ok) toast('No motion access. Close White Horse fully, open it, and try again');
+  },
   sound() { openSheet(soundSheet()); loadEqSug(); },
   'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
   'toggle-rt'(b) {
