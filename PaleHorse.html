@@ -14,19 +14,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="2"){p="synth";localStorage.setItem("palehorse.pal",p);localStorage.removeItem("palehorse.font");localStorage.removeItem("palehorse.tfont");localStorage.setItem("palehorse.palv","2")}p=p||"synth";if(p!=="mine")d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font")||"exo",t=localStorage.getItem("palehorse.tfont")||"wave",G={exo:"Exo+2",noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f!=="sys")d.setAttribute("data-font",f);if(t!=="old")d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={wave:"Audiowide",cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="2"){p="synth";localStorage.setItem("palehorse.pal",p);localStorage.removeItem("palehorse.font");localStorage.removeItem("palehorse.tfont");localStorage.setItem("palehorse.palv","2")}p=p||"synth";if(p!=="mine")d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var K={synth:["wave","exo"],mammoth:["barlowc","barlow"],mine:["old","work"],science:["noto","noto"],frak:["fette","frak"]}[p]||["wave","exo"],f=localStorage.getItem("palehorse.font")||K[1],t=localStorage.getItem("palehorse.tfont")||K[0],G={exo:"Exo+2",barlow:"Barlow",work:"Work+Sans",noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f!=="sys")d.setAttribute("data-font",f);if(t!=="old")d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={wave:"Audiowide",barlowc:"Barlow+Condensed:ital,wght@1,800",cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton",fette:"UnifrakturCook:wght@700"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-5">
+<meta name="ph-version" content="2026.12.23-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
 <link rel="apple-touch-icon" href="whitehorse-icon-synthwave.png">
 <link rel="icon" type="image/png" href="whitehorse-icon-synthwave.png">
-<script>try{var ik={mammoth:"",mine:"-mypalette",science:"-mostliked"}[new URLSearchParams(location.search).get("icon")];if(ik!=null)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"+(ik?"":"?v=3")})}catch(e){}</script>
+<script>try{var ik={mammoth:"",mine:"-mypalette",science:"-mostliked",frak:"-blackletter"}[new URLSearchParams(location.search).get("icon")];if(ik!=null)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"+(ik?"":"?v=3")})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -126,6 +126,28 @@ html[data-pal="synth"].dk{
   --neon:linear-gradient(100deg,#ff6ec7,#b48cff 55%,#3fe3ff);--neon-sh:drop-shadow(0 0 12px rgba(255,79,184,.42));
   --hz:radial-gradient(130% 78% at 50% 100%,rgba(255,79,184,.26),rgba(106,31,176,.24) 42%,transparent 76%);
 }
+html[data-pal="frak"]{
+  --lg1:#de0000;--lg2:#120000;--lg3:#d4af37;--lg4:#6b3a2a;--lgh:#ffffff;--lgd:1;--lgb:#d4af37;--lgc:#de0000;--lge:#0a0000;
+  --accent:#c80000;--accent-bg:#de0000;--accent2:#6b3a2a;--on-accent:#ffffff;
+  --bg:#ffffff;--bg2:#f0f0ef;--bg3:#ffffff;--raise:#f7f7f6;--side-bg:#f3f3f2;
+  --ink:#000000;--ink2:#525e3f;--ink3:#c0c0c0;--sep:rgba(0,0,0,.14);--mat:rgba(255,255,255,.88);--hover:rgba(0,0,0,.05);
+  --shadow:0 10px 30px rgba(40,20,12,.2);--glass:rgba(255,255,255,.62);--glass-sheet:rgba(255,255,255,.86);--tab-on:rgba(222,0,0,.09);--solid-bar:#ffffff;--hair:rgba(0,0,0,.14);
+  --mP:#de0000;--mC:#a8871f;--mF:#5a6745;--okc:#4c5a37;--surf2:#ebebea;--prc:#de0000;
+  --rg-bg:rgba(90,103,69,.17);--rg:#434e32;--ry-bg:rgba(212,175,55,.22);--ry:#6d5410;--rr-bg:rgba(222,0,0,.10);--rr:#b00000;
+  --hz:radial-gradient(130% 62% at 50% 100%,rgba(192,192,192,.42),rgba(192,192,192,.14) 48%,transparent 76%);
+}
+html[data-pal="frak"].dk{
+  --accent:#d4af37;--accent-bg:#de0000;--accent2:#c0c0c0;--on-accent:#ffffff;
+  --bg:#000000;--bg2:#1b1412;--bg3:#2a1d18;--raise:#130e0c;--side-bg:#000000;
+  --ink:#ffffff;--ink2:#c0c0c0;--ink3:#53362b;--sep:rgba(255,255,255,.13);--mat:rgba(0,0,0,.86);--hover:rgba(255,255,255,.07);
+  --shadow:0 10px 30px rgba(0,0,0,.6);--glass:rgba(27,20,18,.6);--glass-sheet:rgba(22,16,14,.84);--tab-on:rgba(212,175,55,.18);--solid-bar:#1b1412;--hair:rgba(255,255,255,.13);
+  --mP:#f0392f;--mC:#d4af37;--mF:#93a474;--okc:#a4b685;--surf2:#2a1d18;--prc:#de0000;
+  --rg-bg:rgba(147,164,116,.18);--rg:#b7c99a;--ry-bg:rgba(212,175,55,.17);--ry:#e6c75e;--rr-bg:rgba(222,0,0,.24);--rr:#ff8a80;
+  --hz:radial-gradient(130% 70% at 50% 100%,rgba(107,58,42,.52),rgba(107,58,42,.18) 46%,transparent 76%);
+}
+html[data-pal="frak"] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:-60px;height:calc(60vh + 60px);background:var(--hz);pointer-events:none}
+html[data-pal="frak"] body.np-on::before{display:none}
+html[data-pal="frak"].dk .ph h1{color:#d4af37}
 /* neon lettering for page titles, and the glow of a horizon low on the page */
 html[data-pal="synth"] .ph h1{width:max-content;max-width:100%;padding:0 .08em .06em 0;color:transparent;background:var(--neon);-webkit-background-clip:text;background-clip:text;filter:var(--neon-sh)}
 html[data-pal="synth"] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:-60px;height:calc(60vh + 60px);background:var(--hz);pointer-events:none}
@@ -942,6 +964,24 @@ body.eb-drag #view{box-shadow:-8px 0 24px rgba(0,0,0,.18)}
 /* title font from the avatar menu: Old English (default) or the three best-liked fonts in Wallace et al. 2022 */
 html[data-tfont="wave"]{--mark:"Audiowide","Avenir Next",-apple-system,sans-serif;--mark-w:400;--mark-ls:-.012em}
 html[data-tfont="wave"] .ph h1{font-size:30px}html[data-tfont="wave"] .hero h1{font-size:clamp(28px,8vw,46px)}html[data-tfont="wave"] #np-t{font-size:22px;line-height:1.25}html[data-tfont="wave"] .np.ly #np-t{font-size:17px}html[data-tfont="wave"] .dvb-t b{font-size:22px}html[data-tfont="wave"] .tile{font-size:18.5px;line-height:1.14}html[data-tfont="wave"] .stat-hero-tx b{font-size:clamp(26px,7.6vw,40px)}
+html[data-tfont="barlowc"]{--mark:"Barlow Condensed","Avenir Next Condensed","Arial Narrow",sans-serif;--mark-w:800;--mark-ls:.004em;--mark-st:italic}
+html[data-tfont="barlowc"] .ph h1{font-size:43px;line-height:.98;text-transform:uppercase;padding-right:.12em}html[data-tfont="barlowc"] .hero h1{font-size:clamp(44px,13vw,72px);line-height:.98;text-transform:uppercase}html[data-tfont="barlowc"] #np-t{font-size:33px;line-height:1.05}html[data-tfont="barlowc"] .np.ly #np-t{font-size:25px}html[data-tfont="barlowc"] .dvb-t b{font-size:33px;line-height:1;text-transform:uppercase}html[data-tfont="barlowc"] .tile{font-size:28px;line-height:.98;text-transform:uppercase}html[data-tfont="barlowc"] .tile small,html[data-tfont="barlowc"] .tile-ar{text-transform:none;font-style:normal}html[data-tfont="barlowc"] .stat-hero-tx b{font-size:clamp(42px,12.5vw,66px);line-height:.98;text-transform:uppercase}
+.ph h1,.hero h1,.gh h1,.lg h1,#np-t,.tile,.brand,.dvb-t b,.stat-hero-tx b{font-style:var(--mark-st,normal)}
+html[data-font="barlow"]{--font:"Barlow",-apple-system,BlinkMacSystemFont,sans-serif}
+html[data-font="work"]{--font:"Work Sans",-apple-system,BlinkMacSystemFont,sans-serif}
+.thm-tx b{font-size:21px;line-height:1.15;letter-spacing:0}.thm-tx b.wave{font-size:18px}.thm-tx b.barlowc{font-size:25px;line-height:1;font-style:italic;text-transform:uppercase}.thm-tx b.old{font-size:23px}.thm-tx b.noto{font-size:18px}
+.thm-tx .thm-f{color:var(--accent);margin-top:1px}.fnt-tx small strong{color:var(--accent);font-weight:600}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.38s}
+/* Fette Fraktur itself is sold by Linotype and isn't in any free web library, so headings use UnifrakturCook, the free bold
+   Fraktur, and text uses UnifrakturMaguntia. Text is set a touch larger, and never in all caps: blackletter needs both. */
+html[data-tfont="fette"]{--mark:"Fette Fraktur","UnifrakturCook","UnifrakturMaguntia",Georgia,serif;--mark-w:700;--mark-ls:.004em}
+html[data-tfont="fette"] .ph h1{font-size:43px;line-height:1.04}html[data-tfont="fette"] .hero h1{font-size:clamp(42px,12.5vw,70px);line-height:1.02}html[data-tfont="fette"] #np-t{font-size:29px;line-height:1.14}html[data-tfont="fette"] .np.ly #np-t{font-size:22px}html[data-tfont="fette"] .dvb-t b{font-size:30px;line-height:1.05}html[data-tfont="fette"] .tile{font-size:25px;line-height:1.04}html[data-tfont="fette"] .stat-hero-tx b{font-size:clamp(40px,12vw,62px)}html[data-tfont="fette"] .cd b{font-size:38px}
+html[data-tfont="fette"] :is(.sec>h2,.sh-h,.sh-h2,.empty-t,.up-c b,.sho-n,.mlo>b,.mv-h b){font-family:var(--mark);font-weight:700;letter-spacing:.004em}html[data-tfont="fette"] .sec>h2{font-size:26px;line-height:30px}html[data-tfont="fette"] .sh-h{font-size:21px}html[data-tfont="fette"] .sh-h2{font-size:19px;text-transform:none}
+html[data-tfont="fette"]{--hf:var(--mark)}html[data-tfont="fette"] #view :is(h2,h3):not(.tc-e){font-family:var(--mark);font-weight:700;letter-spacing:.004em}
+html[data-font="frak"]{--font:"UnifrakturMaguntia",Georgia,serif;--caps:none}
+html[data-font="frak"] body{font-size-adjust:.48;word-spacing:.03em}html[data-font="frak"] :is(.ph h1,.hero h1,#np-t,.tile,.brand,.sec>h2,.sh-h,.sh-h2,.dvb-t b,.stat-hero-tx b,.cd b,.up-c b,.thm-tx,.fnt-tx){font-size-adjust:none}
+html[data-font="frak"] :is(input,textarea){font-size-adjust:none}
+.thm-tx b.fette{font-size:23px}
 html[data-tfont="noto"]{--mark:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
 html[data-tfont="times"]{--mark:"Times New Roman",Times,Georgia,serif;--mark-w:700;--mark-ls:-.005em}
 html[data-tfont="avenir"]{--mark:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
@@ -1437,6 +1477,101 @@ button.tpill{border:0}
 .gen-r .tile{scroll-snap-align:start}
 .sty{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);height:22px;padding:0 8px;border-radius:999px;display:flex;align-items:center;font-size:11.5px;font-weight:600;color:#fff;background:rgba(10,10,14,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
 .rel-w{margin:-14px 0 26px;color:var(--ink2);font-size:13px;line-height:1.4}
+/* ---------- Home: summary and layout ---------- */
+.sm{margin:-2px 0 20px}
+.sm-h{margin:0 0 5px;font-size:15px;font-weight:600;color:var(--ink2)}
+.sm-t{margin:0;font-size:21px;line-height:1.38;letter-spacing:-.012em;font-weight:500;text-wrap:pretty}
+.sm-l{display:inline;padding:0;font:inherit;font-weight:700;color:var(--accent);text-align:left}
+.sm-l:active{opacity:.55}
+.hb-e{display:flex;justify-content:center;margin:6px 0 8px}.hb-e .i{width:17px;height:17px;margin-right:7px}
+.he{display:flex;flex-direction:column;gap:8px;padding:4px 14px 10px;touch-action:pan-y}
+.he-r{display:flex;align-items:center;height:54px;border-radius:14px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--sep);transition:transform .24s var(--spring),box-shadow .2s}
+.he-r>span{flex:1;font-size:17px;font-weight:500}
+.he-r.up{position:relative;z-index:2;transition:box-shadow .2s;box-shadow:0 10px 26px rgba(0,0,0,.34),inset 0 0 0 1.5px var(--accent)}
+.he-g{width:50px;height:54px;display:grid;place-items:center;color:var(--ink2);touch-action:none;cursor:grab}.he-g .i{width:22px;height:22px}
+.he-s{height:54px;padding:0 14px;display:grid;place-items:center}
+/* ---------- swipe on songs ---------- */
+.trow{position:relative;touch-action:pan-y}.trow button,.trow a{touch-action:pan-y}
+.trow.swp{overflow:hidden}
+.trow.swp>*:not(.sw-bg),.trow.swp::before{transform:translateX(var(--sx,0px))}
+.trow.swb>*:not(.sw-bg),.trow.swb::before{transition:transform .28s var(--spring)}
+.sw-bg{position:absolute;inset:0;display:flex;justify-content:space-between;align-items:center;color:var(--ink2);transition:opacity .2s}
+.sw-bg span{position:absolute;top:0;bottom:0;display:flex;align-items:center;gap:8px;padding:0 14px;font-size:15px;font-weight:600;opacity:0;transform:scale(.86);transition:transform .2s var(--spring),color .15s,opacity .15s}
+.sw-bg .l{left:0}.sw-bg .r{right:0}.sw-bg .i{width:22px;height:22px}.sw-bg b{font-weight:600;opacity:0;transition:opacity .15s}
+.trow.swp:not(.sl) .sw-bg .l,.trow.swp.sl .sw-bg .r{opacity:1}
+.trow.hot .sw-bg span{color:var(--accent);transform:scale(1.08)}.trow.hot .sw-bg b{opacity:0}
+/* ---------- coming soon ---------- */
+.upc{position:relative}.upc>a,.upc .cover,.upc .ct,.upc .cs,#soon a.card :is(.cover,.ct,.cs),.shc .ct,.shc .cs{display:block}
+.up-c{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;gap:4px;padding:14px 12px 40px;color:#fff;background:linear-gradient(150deg,var(--lg1),var(--lg2))}
+.up-c b{font-family:var(--mark);font-weight:var(--mark-w,400);font-style:var(--mark-st,normal);letter-spacing:var(--mark-ls,.01em);font-size:18px;line-height:1.12;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.up-c small{font-size:12px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.up-n{position:absolute;left:8px;bottom:8px;height:25px;padding:0 10px;border-radius:999px;display:flex;align-items:center;font-size:13px;font-weight:700;color:#fff;background:rgba(10,10,14,.68);font-variant-numeric:tabular-nums;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.up-s{position:absolute;right:8px;top:8px;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(10,10,14,.6);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);transition:transform .25s var(--spring),background .2s}
+.up-s .i{width:18px;height:18px}.up-s.on{background:var(--accent-bg);color:var(--on-accent)}.up-s:active{transform:scale(.88)}
+.up-s.in{position:static;flex:none;background:var(--bg2);color:var(--accent);-webkit-backdrop-filter:none;backdrop-filter:none}.up-s.in.on{background:var(--accent-bg);color:var(--on-accent)}
+.upr{display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--sep)}.upr>a{flex:1;min-width:0;display:flex;align-items:center;gap:12px;padding:9px 0}.upr .ttxt{min-width:0}
+.upr .lead{width:62px;height:62px;border-radius:8px}.upr .up-c{padding:6px;justify-content:center}.upr .up-c b{font-size:9.5px;-webkit-line-clamp:3}.upr .up-c small{display:none}
+.upr-d{font-size:13px;line-height:18px;color:var(--accent);font-variant-numeric:tabular-nums}
+.upf{margin:0 0 18px}.upf .lfm-in{margin:0;width:100%;font-family:var(--font);font-size:17px;-webkit-appearance:none;appearance:none}
+.upx .hero{height:min(104vw,520px)}.upx .hero-g a{color:inherit;text-decoration:none}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;position:relative}
+.cd>div{display:flex;flex-direction:column;align-items:center;gap:4px;padding:15px 4px 12px;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep)}
+.cd b{font-family:var(--mark);font-weight:var(--mark-w,400);font-style:var(--mark-st,normal);font-size:32px;line-height:1;font-variant-numeric:tabular-nums;color:var(--accent)}
+html[data-tfont="wave"] .cd b{font-size:27px}html[data-tfont="barlowc"] .cd b{font-size:42px}
+.cd span{font-size:12px;color:var(--ink2)}
+.cd-t{margin:14px 0 16px;text-align:center;font-size:17px;font-weight:600}
+.cd-b{display:flex;gap:10px}.cd-b .pill{flex:1 1 auto;gap:8px;padding:0 14px;white-space:nowrap}.cd-b .pill.on{background:var(--accent-bg);color:var(--on-accent)}.cd-b .i{width:18px;height:18px}
+.cd-n{margin:12px 2px 26px;font-size:14px;line-height:1.42;color:var(--ink2);text-wrap:pretty}
+.up-tl{list-style:none;margin:0;padding:0}.up-tl li{display:flex;align-items:center;gap:12px;min-height:48px;border-bottom:1px solid var(--sep);font-size:16px}.up-tl span{width:22px;text-align:right;color:var(--ink2);font-variant-numeric:tabular-nums}.up-tl b{flex:1;font-weight:400}.up-tl small{color:var(--accent);font-weight:600;font-size:13px}
+/* ---------- shows ---------- */
+.shshelf{grid-auto-columns:clamp(210px,62vw,280px)}
+.shc{display:block;text-align:left;min-width:0;transition:transform .3s var(--spring)}.shc:active{transform:scale(.97)}
+.shc-p,.sho-p{position:relative;display:block;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--bg2);margin-bottom:8px}.shc-p img,.sho-p img,.shr-p img{width:100%;height:100%;object-fit:cover;display:block}.shc .up-c{padding:12px}
+.shc-d{position:absolute;left:10px;top:10px;width:46px;padding:5px 0 6px;border-radius:12px;display:flex;flex-direction:column;align-items:center;color:#fff;background:rgba(10,10,14,.68);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.shc-d small{font-size:11px;font-weight:600;line-height:13px}.shc-d b{font-size:19px;line-height:21px}
+.shr{display:flex;align-items:center;gap:12px;width:100%;padding:10px 0;text-align:left;border-bottom:1px solid var(--sep)}.shr-p{position:relative;flex:none;width:84px;height:56px;border-radius:9px;overflow:hidden;background:var(--bg2)}.shr .up-c{padding:6px}.shr .up-c b{font-size:9.5px}.shr .ttxt{flex:1;min-width:0}.shr>.i{flex:none;width:15px;height:15px;color:var(--ink2)}
+.shm{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 16px;padding:0 16px}.shm::-webkit-scrollbar{display:none}
+.shm .chip,.sho-b .chip{flex:none;height:36px;padding:0 15px;border-radius:999px;display:inline-flex;align-items:center;font-size:15px;font-weight:600;background:var(--bg2);color:var(--ink);text-decoration:none;box-shadow:none;border:0}.shm .chip.on,.sho-b .chip.on{background:var(--accent-bg);color:var(--on-accent)}
+.sho{padding:0 18px 12px}.sho-n{display:block;font-size:21px;line-height:1.2;margin:4px 0 6px;text-wrap:balance}.sho p{margin:0 0 14px;color:var(--ink2);font-size:16px;line-height:1.45}.sho-b{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.shx summary{list-style:none;margin-top:14px;cursor:pointer}.shx summary::-webkit-details-marker{display:none}.shx[open] summary{display:none}
+/* ---------- movie log ---------- */
+.ml-t{display:flex;margin:-6px 0 22px}.ml-t .i{width:16px;height:16px;margin-right:6px}
+.mlg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px 12px}.mlg+.mlg{margin-top:16px}
+.mlt{width:100%;padding:0 14px 0 16px;margin:0 0 26px;background:var(--raise);text-align:left}
+.mlr{display:flex;align-items:center;gap:12px;width:100%;padding:8px 0;text-align:left;border-bottom:1px solid var(--sep)}.mlr-p{flex:none;width:42px;height:62px;border-radius:6px;overflow:hidden;background:var(--bg2)}.mlr-p img{width:100%;height:100%;object-fit:cover;display:block}.mlr .ttxt{flex:1;min-width:0}.mlr>.i{width:20px;height:20px;color:var(--accent);margin-right:6px}
+.mlr-r{min-width:52px;text-align:right;font-size:20px;font-weight:700;color:var(--accent);font-variant-numeric:tabular-nums}
+#ml-r:not(:empty){margin:-6px 0 22px}.mls .t2{margin:0 0 6px}
+.mlo{display:flex;flex-direction:column;align-items:center;text-align:center;padding:4px 22px 6px}.mlo img{width:104px;border-radius:10px;margin-bottom:12px;box-shadow:0 8px 22px rgba(0,0,0,.3)}.mlo>b{font-size:20px;line-height:1.2;text-wrap:balance}.mlo small{font-size:15px;color:var(--ink2);margin-top:3px}
+.mlv{display:flex;align-items:center;justify-content:center;gap:18px;margin:14px 0 10px}.mlo .pill{flex:none;width:100%;height:50px}.mlv button{width:48px;height:48px;border-radius:50%;background:var(--hover);box-shadow:inset 0 0 0 1px var(--sep);color:var(--accent);font-size:26px;line-height:1}.mlv output{min-width:118px;font-size:50px;font-weight:700;letter-spacing:-.02em;line-height:1;font-variant-numeric:tabular-nums}
+#mlv{-webkit-appearance:none;appearance:none;width:100%;height:36px;margin:0 0 14px;background:none;touch-action:pan-x}
+#mlv::-webkit-slider-runnable-track{height:8px;border-radius:9px;background:linear-gradient(90deg,var(--accent-bg) var(--p,70%),var(--bg2) var(--p,70%))}#mlv::-webkit-slider-thumb{-webkit-appearance:none;opacity:1;width:28px;height:28px;margin-top:-10px;border-radius:50%;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.4)}
+textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-family:inherit;font-size:16px}
+/* ---------- Lift Mode ---------- */
+#lm{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 18px calc(max(12px,env(safe-area-inset-bottom)) + 2px);background:radial-gradient(120% 62% at 50% -6%,color-mix(in srgb,var(--accent-bg) 34%,var(--bg)),var(--bg) 72%) var(--bg);color:var(--ink);transform:translateY(100%);transition:transform .42s var(--spring);touch-action:pan-y;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
+#lm.on{transform:none}body.lm-on{overflow:hidden}
+.lm-hd{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;min-height:46px}.lm-hd>span{text-align:center;min-width:0}.lm-hd b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lm-hd small{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
+.lm-x{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--hover)}.lm-x .i{width:22px;height:22px}.lm-fn{justify-self:end;height:42px;padding:0 4px;font-size:17px;font-weight:600;color:var(--accent)}.lm-fn:disabled{opacity:.35}
+.lm-sg{display:flex;gap:5px;margin:8px 0 0}.lm-sg button{flex:1;height:26px;display:flex;align-items:center;position:relative}.lm-sg button::before{content:"";position:absolute;left:0;right:0;top:11px;height:5px;border-radius:5px;background:var(--ink3);opacity:.5}.lm-sg button.on::before{opacity:1;box-shadow:0 0 0 1.5px var(--ink2)}.lm-sg i{position:absolute;left:0;top:11px;height:5px;border-radius:5px;background:var(--accent-bg);transition:width .35s var(--spring)}
+.lm-mid{flex:1;min-height:0;display:flex;overflow-y:auto;scrollbar-width:none}.lm-mid::-webkit-scrollbar{display:none}
+.lm-c{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0}.lm-c.in-r{animation:lmr .32s var(--spring)}.lm-c.in-l{animation:lml .32s var(--spring)}@keyframes lmr{from{opacity:0;transform:translateX(46px)}}@keyframes lml{from{opacity:0;transform:translateX(-46px)}}
+.lm-c h1{margin:0;font-family:var(--mark);font-weight:var(--mark-w,400);font-style:var(--mark-st,normal);letter-spacing:var(--mark-ls,.01em);font-size:29px;line-height:1.12;text-wrap:balance}html[data-tfont="barlowc"] .lm-c h1{font-size:40px;line-height:1;text-transform:uppercase}html[data-tfont="wave"] .lm-c h1{font-size:25px}html[data-tfont="fette"] .lm-c h1{font-size:37px;line-height:1.05}
+.lm-s{margin:8px 0 0;font-size:19px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:9px}.lm-top{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-size:14px;font-weight:700}
+.lm-g{margin:10px 0 0;font-size:16px;line-height:1.4;color:var(--ink);text-wrap:balance}.lm-g b{color:var(--accent)}.lm-h{margin:10px 0 0;color:var(--rr);font-size:15px}
+.lm-l{margin:14px 0 0;width:100%}.lm-l small{font-size:14px;color:var(--ink2)}.lm-l div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:7px}.lm-l button{height:36px;padding:0 13px;border-radius:999px;background:var(--hover);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}.lm-l button.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.lm-f{width:100%;display:flex;flex-direction:column;gap:12px;margin:18px 0 0}.lm-f>div{display:grid;grid-template-columns:62px 1fr 62px;align-items:center}.lm-f>div>button{width:62px;height:62px;border-radius:50%;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);font-size:32px;line-height:1;color:var(--accent)}.lm-f>div>button:active{transform:scale(.92)}
+.lm-f label{display:flex;flex-direction:column;align-items:center;min-width:0}.lm-f input{width:100%;height:56px;padding:0;border:0;background:none;text-align:center;font:700 52px/1 var(--font);letter-spacing:-.03em;color:var(--ink);font-variant-numeric:tabular-nums;-webkit-user-select:text;user-select:text}.lm-f input:focus{outline:none;color:var(--accent)}.lm-f span{font-size:14px;color:var(--ink2)}
+.lm-f.n3 input{font-size:38px;height:42px}.lm-f.n3>div>button{width:52px;height:52px}
+.lm-go{width:100%;height:62px;margin:20px 0 0;border-radius:20px;background:var(--accent-bg);color:var(--on-accent);font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center;gap:10px;flex:none;transition:transform .2s var(--spring)}.lm-go:active{transform:scale(.97)}.lm-go.stop{background:var(--ink);color:var(--bg)}
+.lm-d{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 14px;margin:14px 0 0;font-size:16px;font-variant-numeric:tabular-nums;color:var(--ink2)}.lm-d button,.lm-t{height:36px;padding:0 6px;color:var(--accent);font-weight:600;font-size:16px}.lm-t{height:48px;margin-top:8px}
+.lm-ring{position:relative;width:min(66vw,34vh,270px);aspect-ratio:1}.lm-ring svg{width:100%;height:100%;transform:rotate(-90deg)}.lm-ring circle{fill:none;stroke:var(--ink3);stroke-opacity:.4;stroke-width:13}.lm-ring #lm-arc{stroke:var(--accent-bg);stroke-opacity:1;stroke-linecap:round;stroke-dasharray:1;transition:stroke-dashoffset .26s linear}.lm-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}.lm-ring b{font-size:62px;line-height:1;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.lm-ring span{font-size:16px;color:var(--ink2);margin-top:4px}
+.lm-rb{display:flex;gap:12px;margin:18px 0 0}.lm-rb button{min-width:76px;height:50px;border-radius:999px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);font-size:18px;font-weight:600;font-variant-numeric:tabular-nums}.lm-rb .sk{min-width:104px;background:var(--accent-bg);color:var(--on-accent);box-shadow:none}
+.lm-nx{margin:20px 0 0;display:flex;flex-direction:column;align-items:center;gap:3px}.lm-nx small{font-size:14px;color:var(--ink2)}.lm-nx b{font-size:20px;text-wrap:balance}.lm-nx span:not(.lm-top){font-size:16px;color:var(--ink2);font-variant-numeric:tabular-nums}.lm-nx .lm-top{margin-top:6px}
+.lm-st{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 34px;margin:24px 0 10px}.lm-st div{display:flex;flex-direction:column;align-items:center}.lm-st b{font-size:32px;line-height:1.1;font-variant-numeric:tabular-nums}.lm-st span{font-size:15px;color:var(--ink2)}
+.lm-ft{flex:none}.lm-hv{display:flex;align-items:center;justify-content:space-between;width:100%;height:48px;padding:0 4px;font-size:16px;text-align:left}.lm-hv .sw{transform:scale(.88);transform-origin:right}
+.lm-m{display:flex;align-items:center;gap:11px;height:64px;padding:0 8px 0 9px;border-radius:20px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep)}.lm-ma{flex:none;width:46px;height:46px;border-radius:9px;overflow:hidden;display:grid;place-items:center;background:var(--bg2);color:var(--ink2)}.lm-ma img{width:100%;height:100%;object-fit:cover}.lm-mt{flex:1;min-width:0;text-align:left}.lm-mt b,.lm-mt small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lm-mt b{font-size:16px;font-weight:600}.lm-mt small{font-size:14px;color:var(--ink2)}.lm-m button{flex:none;width:46px;height:50px;display:grid;place-items:center}.lm-m button .i{width:27px;height:27px}
+@media(max-height:740px){.lm-ring{width:min(56vw,27vh)}.lm-ring b{font-size:46px}.lm-nx{margin-top:12px}.lm-rb{margin-top:12px}.lm-f input{font-size:42px;height:46px}.lm-f>div>button{width:52px;height:52px}.lm-f>div{grid-template-columns:52px 1fr 52px}.lm-f{gap:8px;margin-top:12px}.lm-go{height:54px;margin-top:14px}.lm-l{margin-top:10px}.lm-hv{height:42px}.lm-m{height:58px}}
+@media(prefers-reduced-motion:reduce){#lm{transition:none}.lm-c.in-r,.lm-c.in-l{animation:none}}
+/* ---------- backups and offline ---------- */
+.bk-r{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 0;text-align:left;border-top:.5px solid var(--sep)}.bk-r b{font-size:17px;font-weight:600}.bk-r small{font-size:14px;color:var(--ink2)}.bk-w{padding:12px 14px;border-radius:14px;background:var(--bg2);line-height:1.5}.bk-ov{width:100%;margin:2px 0 8px;background:none}
+.offn{display:none;margin:-4px 0 16px;padding:11px 15px;border-radius:14px;background:var(--ry-bg);color:var(--ry);font-size:15px;line-height:1.35}body.off .offn{display:block}
 /* ---------- trailers ---------- */
 .trl{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;justify-content:center;background:rgba(4,3,8,.96);color:#fff;opacity:0;transition:opacity .24s}
 .trl.on{opacity:1}
@@ -2201,6 +2336,9 @@ a.big{text-decoration:none}
 .empty .big{max-width:320px}
 .empty .info{margin:2px 0 0}
 .audit .row2{margin-top:2px}
+:host([data-lm]) #rest{display:none!important}
+.hw-btn.lmb{grid-column:1/-1;flex:1 1 100%;width:100%}
+.hw-t h2,.vh,.card h3,.sheet h3{font-family:var(--hf,inherit)}
 :host([data-rt]) .llnav,:host([data-rt]) .sheet,:host([data-rt]) .toast{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
 .toast{top:auto;bottom:calc(150px + env(safe-area-inset-bottom,0px));width:max-content;max-width:min(420px,calc(100vw - 32px))}
 /* morning check-in */
@@ -2832,7 +2970,7 @@ function renderTrain(){
 function heroHtml(d,here){
   const n=d.items.length,when=(FULL[S.day]||'')+(S.day===todayKey()?' · Today':'');
   const left=n?d.items.filter(it=>!(here&&(S.active.entries[it.ex]||[]).length)).length:0;
-  return `<div class="hero-w${here?' on':''}"><div class="hw-t"><h2>${esc(d.name===SHORT[S.day]?(n?FULL[S.day]:'Rest Day'):tcap(d.name))}</h2><span class="hw-s">${esc(when)}</span><span class="hw-m">${here?`In progress · ${n-left} of ${n} done`:n?`${n} lift${n===1?'':'s'}`:'Nothing planned'}</span></div></div>${n?`<div class="hw-b"><button class="hw-btn" data-act="gonext"><svg viewBox="0 0 24 24" class="f" aria-hidden="true"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2a.8.8 0 0 0-1.2.7z"/></svg>${here?'Next Lift':'Start'}</button><button class="hw-btn" data-act="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8"/></svg>Rest</button></div>`:''}`;
+  return `<div class="hero-w${here?' on':''}"><div class="hw-t"><h2>${esc(d.name===SHORT[S.day]?(n?FULL[S.day]:'Rest Day'):tcap(d.name))}</h2><span class="hw-s">${esc(when)}</span><span class="hw-m">${here?`In progress · ${n-left} of ${n} done`:n?`${n} lift${n===1?'':'s'}`:'Nothing planned'}</span></div></div>${n?`<div class="hw-b"><button class="hw-btn" data-act="gonext"><svg viewBox="0 0 24 24" class="f" aria-hidden="true"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2a.8.8 0 0 0-1.2.7z"/></svg>${here?'Next Lift':'Start'}</button><button class="hw-btn" data-act="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8"/></svg>Rest</button></div><div class="hw-b"><button class="hw-btn lmb" data-act="liftmode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M8.5 9.5v5M15.5 9.5v5M8.5 12h7"/></svg>Lift Mode</button></div>`:''}`;
 }
 function trackFoot(d,items){
   const w=finished().filter(x=>x.dayKey===S.day||x.dayName===d.name).pop();if(!w) return `<p class="trk-f">${items.length} lift${items.length===1?'':'s'}</p>`;
@@ -3125,7 +3263,7 @@ function readBackup(file){
   fr.onload=()=>{
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals)\/[^/]{1,80}$/.test(k));
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|upsave)\/[^/]{1,80}$/.test(k));
     if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
@@ -3485,6 +3623,7 @@ const onClick=e=>{
     case 'gundo': goalUndo();break;
     case 'testwhistle': unlockAudio();setTimeout(()=>{alarm()},120);break;
     case 'finish': S.sheet={type:'finish'};renderSheet();break;
+    case 'liftmode': if(S.active&&S.active.dayKey!==S.day) S.day=S.active.dayKey;unlockAudio();lmOpen();break;
     case 'askdiscard': S.sheet.confirmDiscard=true;renderSheet();break;
     case 'nodiscard': S.sheet.confirmDiscard=false;renderSheet();break;
     case 'discard': S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();S.sheet=null;render();toast('Workout discarded');break;
@@ -3497,7 +3636,7 @@ const onClick=e=>{
       {const rd=readiness(a.date)||readiness(date);if(rd) w.readiness={level:rd.level,hrv:rd.hrv||null,rhr:rd.rhr||null,sleep:rd.sleep||null,feel:rd.feel||null,flags:rd.flags}}
       writeDoc('workouts/'+a.id,w);
       const id=a.id;S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();
-      S.sheet=null;S.prev='history';S.workoutId=id;S.view='workout';window.scrollTo(0,0);render();toast('Workout saved');break;}
+      S.sheet=null;S.prev='history';S.workoutId=id;S.view='workout';window.scrollTo(0,0);render();toast('Workout saved');try{window.dispatchEvent(new Event('wh-finished'))}catch(e){}break;}
     case 'close': S.sheet=null;renderSheet();break;
     case 'add': S.sheet={type:'add',q:''};renderSheet();setTimeout(()=>{},0);break;
     case 'pick': {
@@ -3591,13 +3730,39 @@ function ensureLayer(){
   for(const [t,f] of Object.entries(HANDLERS)) L.addEventListener(t,f);
 }
 function ensureData(){if(!S.loaded) loadLocal()}
+/* what the full-screen Lift Mode needs: the day's lifts in order, how many sets are planned, and which one is the top set */
+const lmPlan=t=>{const m=String(t||'').match(/(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:sets?\s*(?:of\s*)?)?[×x]\s*\d/i);return m?Math.max(1,Math.min(12,+(m[2]||m[1]))):0};
+const lm={
+  state(){
+    ensureData();if(S.active) S.day=S.active.dayKey;const d=dayOf(S.day),en=S.active?S.active.entries:{},tg=(S.targets[S.day]||{}).items||{},ids=d.items.map(x=>x.ex);
+    if(S.active) for(const x of (S.active.extras||[]).concat(Object.keys(en))) if(!ids.includes(x)) ids.push(x);
+    const items=ids.map((id,i)=>{
+      const it=d.items.find(x=>x.ex===id)||{},ex=getEx(id),sets=en[id]||[],last=lastTime(id),f=ex.fields||[],note=it.note||ex.note||'',wr=f.includes('w')&&f.includes('r'),W=last?last.sets.map(x=>+x.w||0):[],mx=Math.max(0,...W);
+      const n=Math.max(lmPlan(tg[id])||lmPlan(note)||(last?last.sets.length:3),1),flat=!W.length||W.every(x=>x===mx),top=wr?(flat?n-1:Math.min(n-1,W.lastIndexOf(mx))):-1,reps=wr&&last?(last.sets[W.lastIndexOf(mx)]||{}).r||0:0;
+      return {id,name:ex.name,n,top,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x))}:null,
+        fields:f.filter(k=>!(ex.timer&&k==='sec')).map(k=>({k,v:entryVals(ex,it)[k],label:k==='w'&&ex.bw?'added lb':k==='w'&&ex.perHand?'lb per hand':FIELD[k].label}))};
+    });
+    const a=S.active,fl=H().flags.active||{};return {day:tcap(d.name),items,on:!!a,start:a?Date.parse(a.startedAt):0,rest:S.rest,sw:S.sw,sheet:!!S.sheet,prs:a?Object.values(fl).reduce((n,o)=>n+Object.keys(o).length,0):0,vol:a?volume({exercises:Object.entries(en).map(([ex,sets])=>({ex,sets}))}):0};
+  },
+  sync(id){qa(`#card-${CSS.escape(id)} input[data-f]`).forEach(i=>{if(S.entry[id]&&S.entry[id][i.dataset.f]!=null) i.value=S.entry[id][i.dataset.f]})},
+  set(id,f,v){const ex=getEx(id);const e=entryVals(ex,{});e[f]=Math.max(FIELD[f].min,isFinite(v)?+v:0);lm.sync(id);return e[f]},
+  step(id,f,dir){const ex=getEx(id),e=entryVals(ex,{}),st=ex.step&&ex.step[f]||FIELD[f].step;return lm.set(id,f,Math.round(((+e[f]||0)+dir*st)*100)/100)},
+  fill(id,j){const l=lastTime(id);if(!l||!l.sets[j]) return;const ex=getEx(id),e=entryVals(ex,{});(ex.fields||[]).forEach(f=>{if(l.sets[j][f]!=null) e[f]=l.sets[j][f]});lm.sync(id)},
+  log(id){lm.sync(id);logSet(id,Object.assign({},S.entry[id]))},
+  undo(id){const a=S.active&&S.active.entries[id];if(!a||!a.length) return;a.pop();saveActive();render()},
+  sw(id){if(S.sw&&S.sw.ex===id){const sec=Math.round((Date.now()-S.sw.start)/100)/10;S.sw=null;LS.del('sw');lm.sync(id);logSet(id,Object.assign({},S.entry[id],{sec}))}else{unlockAudio();S.sw={ex:id,start:Date.now()};LS.set('sw',S.sw);keepAwake();if(S.rest){S.rest=null;LS.del('rest')}render()}},
+  rest(d){if(!S.rest) return;S.rest.end+=d*1000;if(S.rest.end>Date.now()) S.rest.alarmed=false;S.rest.total=Math.max(S.rest.total,(S.rest.end-Date.now())/1000);LS.set('rest',S.rest);tick()},
+  skip(){S.rest=null;LS.del('rest');renderRest();idleAudio()},
+  finish(){ensureLayer();S.sheet={type:'finish'};renderSheet()},
+  show(on){ensureLayer();LH.toggleAttribute('data-lm',on);if(on){unlockAudio();keepAwake()}},
+};
 /* what Home and Search need from the Workout tab */
 function today(){
   ensureData();
   const d=dayOf(todayKey());const day=localDate();const rd=readiness(day);
   const act=S.active&&S.active.date===day?Object.values(S.active.entries||{}).reduce((a,s)=>a+s.length,0):null;
   const done=S.workouts.filter(w=>w.date===day);
-  return {dayName:tcap(d.name),lifts:d.items.length,ready:rd?{level:rd.level,title:LEVEL[rd.level][0]}:null,active:act,doneSets:done.reduce((a,w)=>a+(w.totalSets||0),0),done:done.length};
+  return {activeName:S.active?tcap(S.active.dayName||''):'',didName:done.length?tcap(done[done.length-1].dayName||''):'',dayName:tcap(d.name),lifts:d.items.length,ready:rd?{level:rd.level,title:LEVEL[rd.level][0]}:null,active:act,doneSets:done.reduce((a,w)=>a+(w.totalSets||0),0),done:done.length};
 }
 function search(q){
   ensureData();q=String(q||'').trim().toLowerCase();if(!q) return [];
@@ -3626,7 +3791,7 @@ function saveHealth(o){
 }
 function openCheckin(){ensureData();ensureLayer();const cur=S.ready[localDate()]||{};S.sheet={type:'checkin',v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:Object.assign({},cur.q||{})};renderSheet()}
 function sleepEnd(t){const m=String(t||'').split(/cal\s*=/i)[0].match(/end\s*[=:]([\s\S]*)$/i);const d=m?healthDates(m[1].replace(/[\u00a0\u202f\u2009\u200a]/g,' '),Date.now()):[];return d.length?Math.max(...d):null}
-return {sleepEnd,readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
+return {lm,docs:backupDocs,restore:doRestore,sleepEnd,readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
 })();
 /* ===== end Lift Log ===== */
 
@@ -3654,10 +3819,11 @@ if (store.get('rt') === '1') document.documentElement.classList.add('reduce-tran
    Most-Liked Colors follows color-preference research (Palmer & Schloss, PNAS 2010): people rate saturated
    blues highest and dark yellows and olives lowest, so it is built from blue, cyan and violet. */
 const THEMES = {
-  synth: { n: 'Synthwave', s: 'Neon pink, electric cyan and a purple night', l: ['#f6effc', '#231042', '#c4188a'], d: ['#150a2c', '#f6edff', '#ff6ec7'] },
-  mammoth: { n: 'Utah Mammoth', s: 'Rock Black, Mountain Blue and Salt White', l: ['#f3f5f7', '#0b0d10', '#6cace4'], d: ['#0c0d0f', '#f4f6f8', '#6cace4'] },
-  mine: { n: 'My Palette', s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
-  science: { n: 'Most-Liked Colors', s: 'Blue, cyan and violet: the colors people rate highest in preference studies', l: ['#f1f4fa', '#131a2a', '#2f62d8'], d: ['#111726', '#e7ecf7', '#86aaff'] },
+  synth: { n: 'Synthwave', f: ['wave', 'exo'], s: 'Neon pink, electric cyan and a purple night', l: ['#f6effc', '#231042', '#c4188a'], d: ['#150a2c', '#f6edff', '#ff6ec7'] },
+  mammoth: { n: 'Utah Mammoth', f: ['barlowc', 'barlow'], s: 'Rock Black, Mountain Blue and Salt White', l: ['#f3f5f7', '#0b0d10', '#6cace4'], d: ['#0c0d0f', '#f4f6f8', '#6cace4'] },
+  mine: { n: 'My Palette', f: ['old', 'work'], s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
+  science: { n: 'Most-Liked Colors', f: ['noto', 'noto'], s: 'Blue, cyan and violet: the colors people rate highest in preference studies', l: ['#f1f4fa', '#131a2a', '#2f62d8'], d: ['#111726', '#e7ecf7', '#86aaff'] },
+  frak: { n: 'Blackletter', f: ['fette', 'frak'], s: 'Black, red and white with gold, silver, brown and field-grey', l: ['#ffffff', '#000000', '#de0000'], d: ['#000000', '#ffffff', '#d4af37'] },
 };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 const themeNow = () => ({ p: THEMES[store.get('pal')] ? store.get('pal') : 'synth', m: ['light', 'dark'].includes(store.get('mode')) ? store.get('mode') : 'auto' });
@@ -3691,14 +3857,17 @@ applyTheme();
 /* Fonts: iPhone's own, plus the three that did best in Wallace et al., ACM TOCHI 2022 (16 fonts, 352 readers):
    Noto Sans was the best-liked, Avenir Next was near the top for preference, Montserrat was among the fastest to read. */
 const FONTS = {
-  exo: { n: 'Exo 2', s: 'Made for Synthwave: clean, a little futuristic, easy to read small', f: '"Exo 2"', g: 'Exo+2' },
+  exo: { n: 'Exo 2', s: 'Clean and a little futuristic. Comes with Synthwave', f: '"Exo 2"', g: 'Exo+2' },
   sys: { n: 'iPhone', s: 'San Francisco, the system font', f: '' },
-  noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study', f: '"Noto Sans"', g: 'Noto+Sans' },
+  barlow: { n: 'Barlow', s: 'Sturdy and squared, with scoreboard numbers. Comes with Utah Mammoth', f: 'Barlow', g: 'Barlow' },
+  work: { n: 'Work Sans', s: 'Warm, like old shop-poster type. Comes with My Palette', f: '"Work Sans"', g: 'Work+Sans' },
+  noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study. Comes with Most-Liked Colors', f: '"Noto Sans"', g: 'Noto+Sans' },
   avenir: { n: 'Avenir Next', s: 'Built into iPhone, and near the top for preference in the same study', f: '"Avenir Next","Avenir"' },
   mont: { n: 'Montserrat', s: 'One of the fastest to read in the same study', f: 'Montserrat', g: 'Montserrat' },
+  frak: { n: 'Fraktur', s: 'Traditional German blackletter for everything. Comes with Blackletter', f: '"UnifrakturMaguntia"' },
   old: { n: 'Old English', s: 'Blackletter everywhere, like the titles. The hardest of these to read at small sizes', f: '"Grenze Gotisch","UnifrakturMaguntia"', g: 'Grenze+Gotisch' },
 };
-const fontNow = () => FONTS[store.get('font')] ? store.get('font') : 'exo';
+const fontNow = () => FONTS[store.get('font')] ? store.get('font') : THEMES[themeNow().p].f[1];
 function fontLink(k) {
   const g = FONTS[k] && FONTS[k].g; if (!g || document.getElementById('wh-font-' + k)) return;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'wh-font-' + k;
@@ -3709,8 +3878,10 @@ function applyFont() { const k = fontNow(), d = document.documentElement; if (k 
    and rating; Times was picked as the overall favorite as often as Noto Sans; Avenir Next was among the next group
    (the paper doesn't rank that group). */
 const TFONTS = {
-  wave: { n: 'Audiowide', s: 'Made for Synthwave: wide, rounded, straight off an 80s dashboard', f: '"Audiowide"', w: 400, g: 'Audiowide' },
-  old: { n: 'Old English', s: 'The White Horse blackletter', f: '"UnifrakturMaguntia"' },
+  wave: { n: 'Audiowide', s: 'Wide and rounded, straight off an 80s dashboard. Comes with Synthwave', f: '"Audiowide"', w: 400, g: 'Audiowide' },
+  barlowc: { n: 'Barlow Condensed', s: 'Slanted and tight, like hockey sweater lettering. Comes with Utah Mammoth', f: '"Barlow Condensed"', w: 800, i: 1, g: 'Barlow+Condensed:ital,wght@1,800' },
+  fette: { n: 'Bold Fraktur', s: 'Heavy blackletter in the style of Fette Fraktur. Comes with Blackletter', f: '"Fette Fraktur","UnifrakturCook"', w: 700, g: 'UnifrakturCook:wght@700' },
+  old: { n: 'Old English', s: 'The White Horse blackletter. Comes with My Palette', f: '"UnifrakturMaguntia"' },
   cinzel: { n: 'Cinzel', s: 'Carved-stone Roman capitals', f: '"Cinzel"', w: 700, g: 'Cinzel:wght@700' },
   playfair: { n: 'Playfair Display', s: 'Sharp, elegant magazine lettering', f: '"Playfair Display"', w: 800, g: 'Playfair+Display:wght@800' },
   anton: { n: 'Anton', s: 'Tall, heavy poster lettering', f: '"Anton","Impact"', w: 400, g: 'Anton' },
@@ -3722,19 +3893,22 @@ function tfontLink(k) {
   const g = TFONTS[k] && TFONTS[k].g; if (!g || document.getElementById('wh-tfont-' + k)) return;
   const l = document.createElement('link'); l.rel = 'stylesheet'; l.id = 'wh-tfont-' + k; l.href = `https://fonts.googleapis.com/css2?family=${g}&display=swap`; document.head.appendChild(l);
 }
-const tfontNow = () => TFONTS[store.get('tfont')] ? store.get('tfont') : 'wave';
+const tfontNow = () => TFONTS[store.get('tfont')] ? store.get('tfont') : THEMES[themeNow().p].f[0];
 function applyTFont() { const k = tfontNow(), d = document.documentElement; if (k === 'noto') fontLink('noto'); tfontLink(k); if (k === 'old') d.removeAttribute('data-tfont'); else d.setAttribute('data-tfont', k); }
 function fontSheet() {
-  const cur = fontNow(), tc = tfontNow();
-  return `<div class="sh-h">Fonts</div><div class="sh-h2" style="padding-top:2px">Titles</div><div class="fnt-list">${Object.entries(TFONTS).map(([k, x]) => `<button class="fnt${k === tc ? ' on' : ''}" data-act="tfont-pick" data-f="${k}" aria-pressed="${k === tc}"><span class="fnt-tx"><b class="fnt-big" style="font-family:${x.f.replace(/"/g, "'")},serif;font-weight:${x.w || 400}">Workout</b><small>${esc(x.n)} · ${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
-    <div class="sh-h2">Text</div><div class="fnt-list">${Object.entries(FONTS).map(([k, x]) => `<button class="fnt${k === cur ? ' on' : ''}" data-act="font-pick" data-f="${k}" aria-pressed="${k === cur}"><span class="fnt-tx" style="font-family:${x.f ? x.f.replace(/"/g, "'") + ',' : ''}-apple-system,BlinkMacSystemFont,sans-serif"><b>${esc(x.n)}</b><span>Barbell Romanian Deadlift · 225 × 5 · 2,450 kcal</span><small>${esc(x.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
-    <p class="sh-note">Titles are the big page names, like Home and Workout. Audiowide and Exo 2 are the Synthwave pair and the default. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
+  const own = [FONTS[store.get('font')] ? store.get('font') : '', TFONTS[store.get('tfont')] ? store.get('tfont') : ''], th = THEMES[themeNow().p], fam = x => x.f ? x.f.replace(/"/g, "'") + ',' : '', ck = ic('check').replace('class="i"', 'class="i ck"');
+  const T = (k, x, on, line) => `<button class="fnt${on ? ' on' : ''}" data-act="tfont-pick" data-f="${k}" aria-pressed="${on}"><span class="fnt-tx"><b class="fnt-big" style="font-family:${fam(x)}serif;font-weight:${x.w || 400}${x.i ? ';font-style:italic;text-transform:uppercase' : ''}">Workout</b><small>${line}</small></span>${ck}</button>`;
+  const F = (k, x, on, n, line) => `<button class="fnt${on ? ' on' : ''}" data-act="font-pick" data-f="${k}" aria-pressed="${on}"><span class="fnt-tx" style="font-family:${fam(x)}-apple-system,BlinkMacSystemFont,sans-serif"><b>${n}</b><span>Barbell Romanian Deadlift · 225 × 5 · 2,450 kcal</span><small>${line}</small></span>${ck}</button>`;
+  const a = TFONTS[th.f[0]], b = FONTS[th.f[1]];
+  return `<div class="sh-h">Fonts</div><div class="sh-h2" style="padding-top:2px">Titles</div><div class="fnt-list">${T('auto', a, !own[1], `<strong>Match My Theme</strong> · ${esc(a.n)} with ${esc(th.n)}`)}${Object.entries(TFONTS).map(([k, x]) => T(k, x, k === own[1], `${esc(x.n)} · ${esc(x.s)}`)).join('')}</div>
+    <div class="sh-h2">Text</div><div class="fnt-list">${F('auto', b, !own[0], 'Match My Theme', `${esc(b.n)} with ${esc(th.n)}`)}${Object.entries(FONTS).map(([k, x]) => F(k, x, k === own[0], esc(x.n), esc(x.s))).join('')}</div>
+    <p class="sh-note">Titles are the big page names, like Home and Workout. Match My Theme changes the fonts whenever you change the theme. A font you pick here stays until you pick another theme. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 /* ---------- app icons ----------
    The same icon in each color scheme. iPhone lets App Store apps swap icons in place, but a web app only gets the one it was
    added with, so picking another means adding White Horse again and moving everything over. */
-const ICONS = { synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], mammoth: ['Utah Mammoth', 'whitehorse-icon.png?v=3'], mine: ['My Palette', 'whitehorse-icon-mypalette.png'], science: ['Most-Liked Colors', 'whitehorse-icon-mostliked.png'] };
+const ICONS = { synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], mammoth: ['Utah Mammoth', 'whitehorse-icon.png?v=3'], mine: ['My Palette', 'whitehorse-icon-mypalette.png'], science: ['Most-Liked Colors', 'whitehorse-icon-mostliked.png'], frak: ['Blackletter', 'whitehorse-icon-blackletter.png'] };
 const iconAsk = () => { const k = new URLSearchParams(location.search).get('icon'); return ICONS[k] ? k : ''; };
 const iconNow = () => ICONS[store.get('icon')] ? store.get('icon') : store.get('iconv') === '2' ? 'mammoth' : '';
 const iconGrid = act => `<div class="icn">${Object.entries(ICONS).map(([k, x]) => `<button data-act="${act}" data-k="${k}" class="${(inBrowser() ? iconAsk() : iconNow()) === k ? 'on' : ''}"><img src="${x[1]}" alt="">${x[0]}${iconNow() === k && !inBrowser() ? '<small>On your Home Screen</small>' : ''}</button>`).join('')}</div>`;
@@ -3753,7 +3927,7 @@ const iconHere = () => { if (inBrowser() && iconAsk()) openSheet(`<div class="sh
    iPhone reads an icon only when it's added, and every icon has storage of its own. So the old one copies everything it
    has to the clipboard (logs, settings, keys, the Spotify sign-in; not things that can be loaded again) and the new one
    takes it from there. A checksum catches a copy that was cut short, and nothing is ever removed from the old icon. */
-const MOVE = 'WHITEHORSE-MOVE:', MOVE_SKIP = /^palehorse\.(ar:|rw$|icon$|access$|expires$|wake$|arblock$|sleep$|iconv$|rel2?$|trend|news2?$|hockey$|games|nhls|gart|mv$|radar$)/;
+const MOVE = 'WHITEHORSE-MOVE:', MOVE_SKIP = /^palehorse\.(ar:|rw$|icon$|access$|expires$|wake$|arblock$|sleep$|iconv$|rel2?$|trend|news2?$|hockey$|games|nhls|gart|mv$|radar$|up1$|shows$|mlp$|mlk$|bk$)/;
 const moveSum = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
 function movePack() {
   const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(palehorse\.|liftlog:)/.test(k) && !MOVE_SKIP.test(k)) d[k] = localStorage.getItem(k); }
@@ -3788,17 +3962,23 @@ async function moveIn() {
   location.reload();
 }
 function moveDone() { const m = store.get('moved'); if (!m) return; store.set('moved', null); openSheet(`<div class="sh-h">Everything Came Over</div><div class="lfm-b"><img class="mvi" alt="" src="${ICONS[iconNow() || 'synth'][1]}"><p>You have ${esc(m)} here. Look through your Workout and Nutrition tabs. When it’s all there, delete the old icon.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`); }
+/* the whole app fades from one look to the next, where the browser can do that */
+const blend = fn => { if (document.startViewTransition && !lyRM.matches && !document.hidden) { try { document.startViewTransition(fn).finished.catch(() => {}); return; } catch {} } fn(); };
+const reTheme = () => { const b = $('#sheet-body'), y = b.scrollTop; b.innerHTML = themeSheet(); b.scrollTop = y; npMarq(); };
 function themeSheet() {
   const { p, m } = themeNow();
   const pv = c => `<span style="--b:${c[0]};--t:${c[1]};--a:${c[2]}"><i></i><i style="width:55%"></i><b></b></span>`;
-  return `<div class="sh-h">Color Scheme</div>
-    <div class="thm-list">${Object.entries(THEMES).map(([k, t]) => `<button class="thm${k === p ? ' on' : ''}" data-act="theme-pick" data-p="${k}" aria-pressed="${k === p}"><span class="thm-pv" aria-hidden="true">${pv(t.l)}${pv(t.d)}</span><span class="thm-tx"><b>${esc(t.n)}</b><small>${esc(t.s)}</small></span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
+  for (const t of Object.values(THEMES)) { if (t.f[0] === 'noto') fontLink('noto'); else tfontLink(t.f[0]); fontLink(t.f[1]); }   // so each name shows in its own font, and switching is instant
+  const nm = t => { const x = TFONTS[t.f[0]], y = FONTS[t.f[1]]; return `<b style="font-family:${x.f.replace(/"/g, "'")},serif;font-weight:${x.w || 400}" class="${t.f[0]}">${esc(t.n)}</b><small style="font-family:${y.f.replace(/"/g, "'")},var(--font)">${esc(t.s)}</small><small class="thm-f" style="font-family:${y.f.replace(/"/g, "'")},var(--font)">${x.n === y.n ? esc(x.n) : esc(x.n) + ' and ' + esc(y.n)}</small>`; };
+  return `<div class="sh-h">Theme</div>
+    <div class="thm-list">${Object.entries(THEMES).map(([k, t]) => `<button class="thm${k === p ? ' on' : ''}" data-act="theme-pick" data-p="${k}" aria-pressed="${k === p}"><span class="thm-pv" aria-hidden="true">${pv(t.l)}${pv(t.d)}</span><span class="thm-tx">${nm(t)}</span>${ic('check').replace('class="i"', 'class="i ck"')}</button>`).join('')}</div>
     <div class="sh-h2">Appearance</div>
     <div class="seg" role="radiogroup" aria-label="Appearance">${[['auto', 'Automatic'], ['light', 'Light'], ['dark', 'Dark']].map(([k, l]) => `<button class="${k === m ? 'on' : ''}" data-act="theme-mode" data-m="${k}" role="radio" aria-checked="${k === m}">${l}</button>`).join('')}</div>
     <div class="sh-h2 gl-h">Liquid Glass<span id="glass-v">${glassWord(glassNow())}</span></div>
     <div class="gl-pv" aria-hidden="true"><span>Aa</span><b>White Horse</b></div>
     <div class="gl-r"><small>Solid</small><input id="glass-r" type="range" min="0" max="100" step="1" value="${glassNow()}" style="--p:${glassNow()}%" aria-label="Liquid Glass transparency"><small>Clear</small></div>
-    <p class="sh-note">Automatic follows your iPhone’s Light and Dark setting. Most-Liked Colors is built on color-preference research: people rate saturated blues highest and dark yellows and olives lowest (Palmer &amp; Schloss, 2010), so it uses blue, cyan and violet and leaves out yellow-browns.</p>
+    ${isStandalone() && iconNow() !== p ? `<button class="sh-i" data-act="icon-pick" data-k="${p}">${ic('horse')}<span class="dev-n">Get the Matching App Icon<small>${esc(THEMES[p].n)} on your Home Screen, and your logs come along</small></span></button>` : ''}
+    <p class="sh-note">A theme changes the colors, both fonts, the logo and the DJ’s artwork together. To mix your own, open Fonts. Automatic follows your iPhone’s Light and Dark setting. Most-Liked Colors is built on color-preference research: people rate saturated blues highest and dark yellows and olives lowest (Palmer &amp; Schloss, 2010), so it uses blue, cyan and violet and leaves out yellow-browns.</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 // ---------- auto-update: when a newer PaleHorse.html is on GitHub, load it (once per version) ----------
@@ -3814,6 +3994,7 @@ async function checkUpdate(force) {
     if (!r.ok) return 'net';
     const m = (await r.text()).match(/<meta name="ph-version" content="([^"]+)"/);
     if (!m) return 'net'; if (m[1] === PH_VERSION) return 'same';
+    { const a = m[1].split(/[.-]/).map(Number), b = PH_VERSION.split(/[.-]/).map(Number), i = a.findIndex((x, j) => x !== (b[j] || 0)); if (!force && i >= 0 && a[i] < (b[i] || 0)) return 'same'; }   // GitHub can hand out yesterday's page for a few minutes: only go back to an older one when asked
     let t = null; try { t = JSON.parse(sessionStorage.getItem('ph-upd2') || 'null'); } catch {}
     const n = t && t.v === m[1] ? t.n : 0;
     if (!force && n && (n >= 8 || Date.now() - t.t < (window.__phWait || 150000))) return 'wait';   // tried just now: don't loop
@@ -3867,6 +4048,7 @@ const I = {
   more: '<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',
   plus: S('<path d="M12 5v14M5 12h14"/>'),
   check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  grip: S('<path d="M5 8.5h14M5 12h14M5 15.5h14"/>'),
   dig: S('<circle cx="12" cy="12" r="2.2"/><path d="M12 6.6a5.4 5.4 0 0 1 5.4 5.4M12 17.4A5.4 5.4 0 0 1 6.6 12M12 2.6A9.4 9.4 0 0 1 21.4 12M12 21.4A9.4 9.4 0 0 1 2.6 12"/>'),
   spark: S('<path d="M12 3v18M3 12h18M5.8 5.8l12.4 12.4M18.2 5.8 5.8 18.2"/>'),
   note: S('<path d="M9 18V6.5l11-2.5v12"/>') + '<circle cx="6.5" cy="18" r="2.6"/><circle cx="17.5" cy="16" r="2.6"/>',
@@ -4282,6 +4464,7 @@ async function rwCheck(key) {   // one artist: their newest albums and singles
   }
   const cut = Date.now() - 185 * 864e5; for (const k in rw.al) if (rw.al[k].by === key) delete rw.al[k];
   for (const x of items) if (x && x.id && x.album_type !== 'compilation' && relTime(x) > cut && relTime(x) < Date.now() + 864e5) rw.al[x.id] = { ...slimAlbum(x), images: slimAlbum(x).images.filter(i => !i.width || i.width >= 250).slice(-1), by: key };
+  for (const x of items) if (x && x.id && relTime(x) > Date.now() + 864e5 && x.release_date_precision === 'day' && (x.total_tracks > 3 || x.album_type === 'album')) upAdd({ by: e.n, n: x.name, d: x.release_date, img: pic(x.images, 600), tc: x.total_tracks, sid: x.id });
   e.c = Date.now();
 }
 function rwDue(n) {   // the most overdue; on a first run your own artists lead, with a band from your styles mixed in every third time
@@ -4340,6 +4523,118 @@ function relHtml() {
   return `<div id="rel">${h}</div>`;
 }
 const rwDraw = () => { const b = $('#rel'); if (!b) return; swapIn('#rel', relHtml()); afterRenderLite(); };
+
+/* ---------- coming soon ----------
+   Spotify keeps its own countdown pages, and pre-saving, out of reach of personal apps: an album that isn't out can't be
+   looked up or saved. So White Horse finds announced albums itself: MusicBrainz for the bands on your watch list, a couple
+   dozen at a time, and Apple's public catalog for the cover, the exact date and the songs. Save one and White Horse adds the
+   real album to your Spotify library the first time it's open after midnight on release day. */
+const UP_SEED = '2027-01-15|Resolve|Spread My Ashes into Space;2027-01-22|Oceans Ate Alaska|Purge;2027-01-22|Clutch|Wasted Lands;2027-01-22|Saxon|Gods of Thunder;2027-01-29|Silent Planet|Infinite Sleep;2027-01-29|Memoriam|Endgame;2027-02-05|As I Lay Dying|As I Lay Dying;2027-02-05|Impending Doom|At the Throne of God;2027-02-12|Kerry King|The End of All Gods;2027-02-12|Currents|Our Fates Lie in Tandem;2027-02-19|200 Stab Wounds|Lowest Form;2027-02-19|The Halo Effect|The Sum of Us;2027-02-19|Heathen|Lifetime in Hell;2027-03-05|Staind|The Space Between the Darkness and the Light;2027-03-05|TesseracT|Arc_One: Obscura;2027-03-12|Wargasm|Right to Remain Violent;2027-03-19|Breaking Benjamin|Endless;2027-03-19|Bullet For My Valentine|Social Apocalypse;2027-03-19|DragonForce|DragonForce';
+let up = (() => { try { const c = JSON.parse(store.get('up1') || 'null'); if (c && c.l) return c; } catch {} return { l: {}, mb: 0, ar: {}, art: {} }; })(), upBusy = false, upT = 0;
+const upSaveAll = () => { const old = dAdd(dayKey(), -2); for (const k in up.l) if (up.l[k].d < old) delete up.l[k]; try { store.set('up1', JSON.stringify(up)); } catch {} };
+const upName = n => String(n || '').replace(/\s*[([](deluxe|expanded|explicit|bonus|special|anniversary)[^)\]]*[)\]]/ig, '').replace(/\s+-\s+(EP|Single)$/i, '').trim(), upKey = (by, n) => simKey(by) + '~' + simKey(upName(n));
+const upDays = d => { const [y, m, x] = d.split('-').map(Number), a = new Date(); return Math.round((new Date(y, m - 1, x) - new Date(a.getFullYear(), a.getMonth(), a.getDate())) / 864e5); };
+const upAt = d => { const [y, m, x] = d.split('-').map(Number); return +new Date(y, m - 1, x); };
+const upSaved = () => (nd.get('upsave/list') || {}).l || {};
+function upAdd(x) {
+  if (!x || !x.by || !x.n || !/^\d{4}-\d\d-\d\d$/.test(x.d || '')) return null; const k = upKey(x.by, x.n), c = up.l[k]; if (!simKey(x.n)) return null;
+  up.l[k] = { by: x.by, n: upName(x.n), d: x.d, ...(c || {}), ...(x.src === 'apple' || !c ? { d: x.d } : {}), ...Object.fromEntries(['img', 'cid', 'tc', 'url', 'ep', 'sid'].filter(q => x[q]).map(q => [q, x[q]])) }; return k;
+}
+function upList() {
+  if (!up.seed) { UP_SEED.split(';').forEach(l => { const [d, by, n] = l.split('|'); upAdd({ d, by, n }); }); up.seed = 1; }
+  const day = dayKey(), own = new Map(), sv = upSaved(); for (const [id, e] of Object.entries(rw.a)) { const q = simKey(e.n), o = own.get(q); if (!o || e.k !== 'd') own.set(q, { k: e.k, id: e.k === 'd' ? '' : id, w: e.w || 0, s: e.s }); }
+  const all = { ...up.l }; for (const k in sv) all[k] = { ...(all[k] || {}), ...sv[k], d: (all[k] || sv[k]).d };
+  return Object.entries(all).filter(([k, x]) => x.d > day || (sv[k] && !sv[k].done)).map(([k, x]) => { const o = own.get(simKey(x.by)); return { ...x, k, own: !!(o && o.k !== 'd'), aid: o && o.id, w: (o && o.w) || 0, s: (o && o.s) || rwStyle[gNorm(x.by)] || '', saved: !!sv[k] }; }).sort((a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : b.own - a.own);
+}
+const appleGet = (path, q) => jsonp('https://itunes.apple.com/' + path + '?' + new URLSearchParams({ country: 'US', ...q }), 9000).then(r => (r && r.results) || []);
+const appleTake = r => r && r.collectionName && r.releaseDate ? { by: r.artistName, n: r.collectionName, d: r.releaseDate.slice(0, 10), img: safeUrl(String(r.artworkUrl100 || '').replace(/\/\d+x\d+bb/, '/600x600bb')), cid: r.collectionId, tc: r.trackCount, url: safeUrl(r.collectionViewUrl), ep: / - EP$/i.test(r.collectionName) ? 1 : 0, src: 'apple' } : null;
+const APPLE_GAP = window.__upGap == null ? 3300 : window.__upGap, MB_GAP = window.__upGap == null ? 1200 : window.__upGap;
+async function loadUp(force) {
+  if (upBusy || (!force && Date.now() - upT < 5 * 60000)) return; upBusy = true; upT = Date.now(); const day = dayKey(), far = dAdd(day, 300), live = () => !document.hidden; upList();
+  try {
+    if (Date.now() - up.mb > 20 * 3600e3 && Object.keys(rw.a).length > 5) {
+      const mine = Object.values(rw.a).filter(e => e.k !== 'd').sort((a, b) => b.w - a.w).slice(0, 220).map(e => e.n), nm = [...new Set([...mine, ...rwPool.map(b => b.n)])], ok = new Set(nm.map(simKey)); let bad = 0;
+      for (let i = 0; i < nm.length && live() && bad < 3; i += 22) {
+        const q = `firstreleasedate:[${day} TO ${far}] AND primarytype:(album OR ep) AND (${nm.slice(i, i + 22).map(n => `artist:"${n.replace(/["\\]/g, ' ')}"`).join(' OR ')})`;
+        try { const j = await getJSON('https://musicbrainz.org/ws/2/release-group?fmt=json&limit=100&query=' + encodeURIComponent(q), 15000); for (const g of (j && j['release-groups']) || []) { const by = ((g['artist-credit'] || [])[0] || {}).name || ''; if (ok.has(simKey(by)) && !(g['secondary-types'] || []).some(t => /compilation|live|remix/i.test(t))) upAdd({ by, n: g.title, d: g['first-release-date'], ep: /ep/i.test(g['primary-type'] || '') ? 1 : 0 }); } if (i + 22 >= nm.length) up.mb = Date.now(); } catch { bad++; }
+        soonDraw(); await sleep(MB_GAP);
+      } upSaveAll();
+    }
+    // covers and exact dates, soonest first; then the bands you play the most, straight from Apple
+    const need = upList().filter(x => !x.img && !(up.art[x.k] > Date.now() - 2 * 864e5)).sort((a, b) => b.own - a.own || (a.d < b.d ? -1 : 1)).slice(0, 14);
+    for (const x of need) { if (!live()) break; try { const l = await appleGet('search', { term: x.by + ' ' + x.n, entity: 'album', limit: 12 }), m = l.map(appleTake).find(r => r && upKey(r.by, r.n) === x.k); if (m) upAdd(m); up.art[x.k] = Date.now(); } catch {} soonDraw(); await sleep(APPLE_GAP); }
+    const who = Object.entries(rw.a).filter(([id, e]) => e.k !== 'd' && !((up.ar[id] || {}).t > Date.now() - 3 * 864e5)).sort((a, b) => (b[1].k === 'f') - (a[1].k === 'f') || b[1].w - a[1].w).slice(0, 10);
+    for (const [id, e] of who) {
+      if (!live()) break; const c = up.ar[id] || {};
+      try {
+        if (!c.a) { const l = await appleGet('search', { term: e.n, entity: 'musicArtist', limit: 8 }), m = l.find(a => simKey(a.artistName) === simKey(e.n) && /metal|rock|punk|hardcore|alternative/i.test(a.primaryGenreName || 'rock')); c.a = m ? m.artistId : -1; await sleep(APPLE_GAP); }
+        if (c.a > 0) (await appleGet('lookup', { id: c.a, entity: 'album', limit: 8, sort: 'recent' })).map(appleTake).forEach(r => { if (r && r.d > day && simKey(r.by) === simKey(e.n) && (r.tc > 3 || r.ep)) upAdd(r); }); c.t = Date.now(); up.ar[id] = c;
+      } catch {} soonDraw(); await sleep(APPLE_GAP);
+    }
+  } finally { upSaveAll(); upBusy = false; soonDraw(); sumDraw(); }
+}
+setInterval(() => { if (!document.hidden && !$('#app').hidden && !document.body.classList.contains('np-on') && ['home', 'music'].includes(curHash())) loadUp(); }, 5 * 60000);
+/* release day: find the real album and put it in your library */
+let upRel = 0;
+async function upRelease() {
+  const sv = upSaved(), day = dayKey(), l = Object.entries(sv).filter(([, x]) => !x.done && x.d <= day); if (!l.length || !store.get('refresh') || Date.now() < rlUntil || Date.now() - upRel < 10 * 60000) return; upRel = Date.now(); let n = 0;
+  for (const [k, x] of l) {
+    try {
+      const r = await api('/search?type=album&limit=10&q=' + encodeURIComponent(`album:"${x.n}" artist:"${x.by}"`), { waits: 1 }), a = (((r || {}).albums || {}).items || []).filter(q => q && q.id && (q.artists || []).some(z => simKey(z.name) === simKey(x.by)) && simKey(upName(q.name)) === simKey(x.n) && relTime(q) <= Date.now() + 864e5 && relTime(q) > upAt(x.d) - 21 * 864e5).sort((p, q) => (q.total_tracks || 0) - (p.total_tracks || 0))[0];
+      if (!a) continue; await api('/me/library?uris=' + encodeURIComponent('spotify:album:' + a.id), { method: 'PUT' }); sv[k] = { ...x, done: a.id, at: Date.now(), img: pic(a.images, 600) || x.img }; n++; toast(`${x.n} is out, and it’s in your library`);
+    } catch {}
+  }
+  if (n) { nd.set('upsave/list', { l: sv }); dropCache('/me/'); soonDraw(); sumDraw(); }
+}
+setInterval(() => { if (!document.hidden) upRelease(); }, 60000); setTimeout(upRelease, 6000); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(upRelease, 2500); });
+const upLeft = d => { const n = upDays(d); if (n <= 0) return 'Today'; const ms = upAt(d) - Date.now(); if (ms < 864e5) { const t = Math.floor(ms / 1000); return [t / 3600, t / 60 % 60, t % 60].map(v => String(Math.floor(v)).padStart(2, '0')).join(':'); } return n === 1 ? 'Tomorrow' : n + ' days'; };
+const upDate = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-US', o || { month: 'short', day: 'numeric' });
+const upCover = x => x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" decoding="async">` : `<span class="up-c"><b>${esc(x.n)}</b><small>${esc(x.by)}</small></span>`;
+const upBtn = (x, cls) => `<button class="${cls}${x.saved ? ' on' : ''}" data-act="up-save" data-k="${esc(x.k)}" aria-pressed="${!!x.saved}" aria-label="${x.saved ? 'Saved for release day' : 'Save for release day'}">${ic(x.saved ? 'check' : 'plus')}${cls === 'pill' ? `<span>${x.saved ? 'Saved' : 'Save'}</span>` : ''}</button>`;
+const upCard = x => `<div class="card upc"><a href="#soon/${esc(encodeURIComponent(x.k))}"><span class="cover">${upCover(x)}<span class="up-n" data-d="${x.d}">${upLeft(x.d)}</span></span><span class="ct">${esc(x.n)}</span><span class="cs">${esc(x.by)}</span><span class="cs">${upDate(x.d)}${x.own ? '' : x.s ? ' · ' + esc(x.s) : ''}</span></a>${upBtn(x, 'up-s')}</div>`;
+const upOut = () => Object.entries(upSaved()).filter(([, x]) => x.done && Date.now() - x.at < 14 * 864e5).map(([, x]) => x);
+function soonHtml() {
+  const l = upList(), mine = l.filter(x => x.own || x.saved), rest = l.filter(x => !x.own && !x.saved && x.s), show = [...mine, ...rest.slice(0, Math.max(6, 16 - mine.length))].sort((a, b) => a.d < b.d ? -1 : 1), out = upOut();
+  let h = out.length ? section('Out Now, and Yours', shelf(out.map(x => `<a class="card" href="#album/${esc(x.done)}"><span class="cover">${upCover(x)}<button class="cplay" data-act="playctx" data-ctx="spotify:album:${esc(x.done)}" aria-label="Play ${esc(x.n)}">${ic('play')}</button></span><span class="ct">${esc(x.n)}</span><span class="cs">${esc(x.by)}</span><span class="cs">In your library</span></a>`))) : '';
+  if (show.length) h += section('Coming Soon', shelf(show.map(upCard)), '#soon'); return `<div id="soon">${h}</div>`;
+}
+const soonDraw = () => { if ($('#soon')) { swapIn('#soon', soonHtml()); afterRenderLite(); } if ($('#soonl')) { const b = $('#soonl'), h = soonList(); if (b.dataset.h !== h) { b.dataset.h = h; b.innerHTML = h; afterRenderLite(); } } };
+function soonList() {
+  const l = upList(), by = new Map(); l.forEach(x => { const m = x.d.slice(0, 7); if (!by.has(m)) by.set(m, []); by.get(m).push(x); });
+  return [...by].map(([m, r]) => section(new Date(m + '-15T12:00').toLocaleDateString('en-US', { month: 'long', year: 'numeric' }), `<div class="upl">${r.map(x => `<div class="upr"><a href="#soon/${esc(encodeURIComponent(x.k))}"><span class="lead">${upCover(x)}</span><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${esc(x.by)}</span><span class="upr-d">${upDate(x.d, { weekday: 'short', month: 'short', day: 'numeric' })} · <span data-d="${x.d}">${upLeft(x.d)}</span></span></span></a>${upBtn(x, 'up-s in')}</div>`).join('')}</div>`)).join('') || emptyMsg('Nothing announced yet', 'Upcoming albums from bands you play show up here.');
+}
+let upFindR = null;
+async function viewSoon() {
+  setTimeout(() => loadUp(true), 0);
+  return backBtn() + head('Coming Soon') + `<form class="upf" id="upf"><input id="up-q" class="lfm-in" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Look up a band’s next album" aria-label="Look up a band’s next album"></form><div id="up-r"></div><div id="soonl">${soonList()}</div><p class="foot">Dates come from Apple Music, MusicBrainz and the metal press, and labels do move them.</p>`;
+}
+document.addEventListener('submit', async e => {
+  if (e.target.id !== 'upf') return; e.preventDefault(); const q = $('#up-q').value.trim(), b = $('#up-r'); $('#up-q').blur(); if (!q) { b.innerHTML = ''; return; } b.innerHTML = '<p class="t2">Looking…</p>';
+  try {
+    const day = dayKey(), l = await appleGet('search', { term: q, entity: 'album', limit: 60 }), a = l.map(appleTake).filter(r => r && r.d > day), art0 = await appleGet('search', { term: q, entity: 'musicArtist', limit: 3 }).catch(() => []); if (art0[0]) (await appleGet('lookup', { id: art0[0].artistId, entity: 'album', limit: 10, sort: 'recent' }).catch(() => [])).map(appleTake).forEach(r => { if (r && r.d > day) a.push(r); });
+    const ks = [...new Set(a.map(upAdd).filter(Boolean))]; upSaveAll(); const m = upList().filter(x => ks.includes(x.k)); b.innerHTML = m.length ? shelf(m.map(upCard)) : `<p class="t2">No album announced for “${esc(q)}” yet.</p>`; soonDraw();
+  } catch { b.innerHTML = '<p class="t2">Couldn’t look that up. Check your connection and try again.</p>'; }
+});
+async function viewSoonOne(k) {
+  const x = upList().find(q => q.k === k) || (upSaved()[k] ? { ...upSaved()[k], k, saved: true } : null); if (!x) return backBtn() + emptyMsg('That album isn’t on the list anymore', 'It may already be out. Try searching for it.');
+  const sp = x.aid ? 'https://open.spotify.com/artist/' + x.aid : 'https://open.spotify.com/search/' + encodeURIComponent(x.by + ' ' + x.n);
+  const singles = Object.values(rw.al).filter(a => a.album_type === 'single' && (a.artists || []).some(q => simKey(q.name) === simKey(x.by)) && Date.now() - relTime(a) < 220 * 864e5).sort((a, b) => relTime(b) - relTime(a)).slice(0, 8);
+  setTimeout(() => upSongs(x), 0);
+  return backBtn(true) + `<div class="ahead gen upx"${x.img ? ` data-tint="${esc(x.img)}"` : ''}><div class="hero">${x.img ? `<img class="hero-blur" src="${esc(x.img)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(x.img)}" alt="" decoding="async">` : ''}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(x.n)}</h1><p class="hero-g">${x.aid ? `<a href="#artist/${esc(x.aid)}">${esc(x.by)}</a>` : esc(x.by)}</p></div></div></div><div class="hero-tail"></div></div>
+    <div class="cd" data-d="${x.d}" role="timer" aria-label="Out ${esc(upDate(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}">${cdHtml(x.d)}</div><p class="cd-t">Out ${esc(upDate(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}${x.tc ? ` · ${x.tc} songs` : ''}</p>
+    <div class="cd-b">${upBtn(x, 'pill')}<a class="pill" href="${esc(sp)}" target="_blank" rel="noopener">${ic('out')}<span>Pre-Save in Spotify</span></a></div><p class="cd-n" id="up-note">${upNote(x.saved, x.d)}</p>
+    ${singles.length ? section('Out Already', shelf(singles.map(a => radarCard(a)))) : ''}<div id="up-songs"></div>`;
+}
+const upNote = (on, d) => on ? `Saved. White Horse adds it to your Spotify library the first time you open it on or after ${esc(upDate(d, { month: 'long', day: 'numeric' }))}.` : 'Save it here and White Horse puts it in your Spotify library when it’s out. Pre-Save in Spotify opens the band’s page, where Spotify shows its own countdown if there is one.';
+const cdHtml = d => { const t = Math.max(0, Math.floor((upAt(d) - Date.now()) / 1000)); return [[t / 86400, 'Days'], [t / 3600 % 24, 'Hours'], [t / 60 % 60, 'Minutes'], [t % 60, 'Seconds']].map(([v, l], i) => `<div><b>${i ? String(Math.floor(v)).padStart(2, '0') : Math.floor(v)}</b><span>${l}</span></div>`).join(''); };
+async function upSongs(x) {
+  if (!x.cid) return; let l = []; try { l = (await appleGet('lookup', { id: x.cid, entity: 'song', limit: 60 })).filter(r => r.wrapperType === 'track' && r.trackName); } catch {} const b = $('#up-songs'); if (!b || !l.length) return;
+  b.innerHTML = section('Songs', `<ol class="up-tl">${l.sort((a, c) => a.discNumber - c.discNumber || a.trackNumber - c.trackNumber).map(r => `<li><span>${r.trackNumber}</span><b>${esc(r.trackName)}</b>${r.isStreamable ? '<small>Out now</small>' : ''}</li>`).join('')}</ol>`);
+}
+setInterval(() => {   // the clocks
+  if (document.hidden) return; $$('.cd[data-d]').forEach(e => { const n = cdHtml(e.dataset.d); [...e.querySelectorAll('b')].forEach((b, i) => { const v = n.match(/<b>([^<]*)/g)[i].slice(3); if (b.textContent !== v) b.textContent = v; }); });
+  $$('.up-n[data-d],.upr-d [data-d]').forEach(e => { const v = upLeft(e.dataset.d); if (e.textContent !== v) e.textContent = v; });
+}, 1000);
 
 /* ===== Home extras: Verse of the Day and hockey ===== */
 const VOTD_ON = false;   // turned off Dec 22, 2026; set to true to bring it back
@@ -4723,16 +5018,17 @@ function moviesHtml() {
 }
 const TM_NOTE = '<p class="mv-n">This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming services come from JustWatch.</p>';
 async function mvOpen(id, k) {
-  const m = ((mv && (k === 's' ? mv.st : mv.th)) || []).find(x => String(x.id) === id); if (!m) return;
-  const a = mvAge(m.d), when = k === 's' ? `On ${m.sv[0].n} · ${mvDay(m.d, { month: 'long', day: 'numeric' })}` : (a < 0 ? 'Opens ' : a ? 'Opened ' : 'Opens today, ') + mvDay(m.d, { weekday: 'long', month: 'long', day: 'numeric' });
+  const m = (k === 'p' ? mlList() : (mv && (k === 's' ? mv.st : mv.th)) || []).find(x => String(x.id) === id); if (!m) return;
+  const a = k === 'p' ? 0 : mvAge(m.d), when = k === 'p' ? `${m.y} · White Horse’s guess: ${m.g}` : k === 's' ? `On ${m.sv[0].n} · ${mvDay(m.d, { month: 'long', day: 'numeric' })}` : (a < 0 ? 'Opens ' : a ? 'Opened ' : 'Opens today, ') + mvDay(m.d, { weekday: 'long', month: 'long', day: 'numeric' });
   const draw = x => {
     const us = x && (((x.release_dates || {}).results || []).find(r => r.iso_3166_1 === 'US') || {}).release_dates, cert = ((us || []).find(r => r.certification) || {}).certification, v = x && mvSvc(x['watch/providers']);
     const tr = x && ((x.videos || {}).results || []).filter(y => y.site === 'YouTube' && /trailer|teaser/i.test(y.type)).sort((p, q) => (q.type === 'Trailer') - (p.type === 'Trailer') || q.official - p.official)[0];
     const facts = x ? [cert, x.runtime ? `${Math.floor(x.runtime / 60) ? Math.floor(x.runtime / 60) + 'h ' : ''}${x.runtime % 60}m` : '', x.vote_count > 20 ? `${x.vote_average.toFixed(1)} out of 10 on TMDB` : ''].filter(Boolean).join(' · ') : '';
     const cast = x ? ((x.credits || {}).cast || []).slice(0, 4).map(c => c.name).join(', ') : '';
-    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}</div></div>${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}${v.list.length ? v.list.map(p => `<div class="mv-w"><img src="${TM_IMG}w92${esc(p.l)}" alt="">${esc(p.n)}<small>${p.free ? 'Free with ads' : p.add ? 'Channel add-on' : 'Subscription'}</small></div>`).join('') : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
+    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}${k === 'p' && m.why ? `<span>Because you gave ${esc(m.why.n)} a ${mlNum(m.why.r)}</span>` : ''}</div></div>${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}${v.list.length ? v.list.map(p => `<div class="mv-w"><img src="${TM_IMG}w92${esc(p.l)}" alt="">${esc(p.n)}<small>${p.free ? 'Free with ads' : p.add ? 'Channel add-on' : 'Subscription'}</small></div>`).join('') : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
   };
-  openSheet(`<div class="lfm-b" id="mv-s" data-id="${esc(id)}">${draw(null)}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+  const L = mlDoc().l, at = mlHit(L, { id: m.id, n: m.n, y: m.y || +String(m.d).slice(0, 4) }), out = k === 'p' || a >= 0;
+  openSheet(`<div class="lfm-b" id="mv-s" data-id="${esc(id)}">${draw(null)}</div>${out ? `<button class="sh-i" data-act="mv-rate" data-id="${m.id}" data-n="${esc(m.n)}" data-y="${m.y || String(m.d).slice(0, 4)}" data-p="${esc(m.p)}">${ic('check')}<span>${at >= 0 ? `You Gave It ${mlNum(L[at].r)}` : 'I’ve Seen It'}</span></button>` : ''}${k === 'p' ? `<button class="sh-i" data-act="ml-no" data-id="${m.id}">${ic('close')}<span>Not for Me</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   try { const x = await tm('/movie/' + id, { append_to_response: 'videos,credits,watch/providers,release_dates' }), b = $('#mv-s'); if (b && b.dataset.id === id) b.innerHTML = draw(x); } catch { const b = $('#mv-s'); if (b && b.dataset.id === id) b.lastElementChild.textContent = 'Couldn’t load the details. Check your connection.'; }
 }
 /* ---------- trailers ----------
@@ -4797,8 +5093,172 @@ async function mvSave() {
   const f = $('#mv-key'), msg = $('#mv-msg'), b = $('#mv-go'), k = (f.value.trim().match(/^(?:[0-9a-f]{32}|eyJ[\w.\-]{60,})$/i) || [])[0];
   if (!k) { msg.textContent = 'That doesn’t look like a TMDB key. The API Key is 32 letters and numbers.'; return; }
   b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
-  try { await tm('/configuration', {}, k); mvKey = k; mvErr = ''; mv = null; store.set('tmdb', k); closeSheet(); swapIn('#movies', moviesHtml()); toast('Finding horror movies…'); await loadMovies(); }
+  try { await tm('/configuration', {}, k); mvKey = k; mvErr = ''; mv = null; store.set('tmdb', k); closeSheet(); swapIn('#movies', moviesHtml()); mlDraw(); mlMatch().then(() => mlPicks()); toast('Finding horror movies…'); await loadMovies(); }
   catch (e) { b.disabled = false; b.textContent = 'Show My Movies'; msg.textContent = e && e.status === 401 ? 'TMDB didn’t accept that key. Copy it again.' : 'Couldn’t reach TMDB. Try again in a minute.'; }
+}
+
+/* ---------- shows near you ----------
+   Ticketmaster's free event search, with your own key. It covers Ticketmaster and Live Nation rooms, so a show sold only
+   through a small venue's own site can be missing. Metal comes in whole; rock only when it's a band you play. */
+let tixKey = store.get('tix') || '', shows = (() => { try { return JSON.parse(store.get('shows') || 'null'); } catch { return null; } })(), shBusy = false, shErr = '';
+const SH_MI = [25, 50, 100, 200, 400], shMi = () => +store.get('showmi') || 100, TRIB = /\btribute|salute to|experience\b|celebrating|vs\.? the|cover band/i;
+async function tix(q, key = tixKey) {
+  const r = await fetchT('https://app.ticketmaster.com/discovery/v2/events.json?' + new URLSearchParams({ apikey: key, locale: '*', ...q }), { credentials: 'omit' }, 15000);
+  if (!r.ok) throw Object.assign(new Error('Ticketmaster ' + r.status), { status: r.status }); return ((await r.json())._embedded || {}).events || [];
+}
+const shPic = (im, min = 500) => { const l = (im || []).filter(i => i.url && !i.fallback), w = l.filter(i => /16_9|3_2/.test(i.ratio || '')); return safeUrl(((w.length ? w : l.length ? l : im || []).slice().sort((a, b) => Math.abs((a.width || 0) - min) - Math.abs((b.width || 0) - min))[0] || {}).url); };
+function shSlim(e) {
+  const d = ((e.dates || {}).start) || {}, v = (((e._embedded || {}).venues) || [])[0] || {}, at = (((e._embedded || {}).attractions) || []).map(a => a.name).filter(Boolean), st = (((e.dates || {}).status) || {}).code || '';
+  if (!d.localDate || /cancel/i.test(st)) return null; const big = (((e._embedded || {}).attractions) || [])[0];
+  return { id: e.id, n: at[0] || e.name, t: e.name, b: at.slice(0, 12), d: d.localDate, h: d.noSpecificTime || d.timeTBA ? '' : d.localTime || '', v: v.name || '', c: [(v.city || {}).name, (v.state || {}).stateCode || (v.country || {}).countryCode].filter(Boolean).join(', '), mi: v.distance != null ? Math.round(v.distance) : null, u: safeUrl(e.url), p: shPic(e.images) || shPic(big && big.images), s: /postpon/i.test(st) ? 'Postponed' : /offsale/i.test(st) ? 'Off sale' : '' };
+}
+const shMine = () => { const m = new Map(); for (const [id, e] of Object.entries(rw.a)) if (e.k !== 'd') m.set(simKey(e.n), id); return m; };
+function shTag(l) { const m = shMine(); return l.map(x => { const i = x.b.findIndex(n => m.has(simKey(n))), me = i >= 0 ? x.b[i] : m.has(simKey(x.n)) ? x.n : ''; return { ...x, me, aid: me ? m.get(simKey(me)) : '' }; }); }
+async function loadShows(force) {
+  if (!tixKey || !wx || !wx.at || shBusy || (!force && shows && shows.mi === shMi() && Date.now() - shows.t < 12 * 3600e3)) return; shBusy = true; shErr = '';
+  try {
+    const q = { latlong: wx.at.join(','), radius: shMi(), unit: 'miles', sort: 'date,asc', size: 100, startDateTime: new Date().toISOString().slice(0, 19) + 'Z' };
+    const metal = await tix({ ...q, classificationName: 'metal' }); await sleep(260); const rock = []; for (let p = 0; p < 3; p++) { const r = await tix({ ...q, size: 200, page: p, classificationName: 'rock' }).catch(() => []); rock.push(...r); if (r.length < 200) break; await sleep(260); }
+    const mine = shMine(), pool = new Set(rwPool.map(b => simKey(b.n))), seen = new Set(), out = []; let i = 0;
+    for (const e of [...metal, ...rock]) {
+      const x = shSlim(e), m = i++ < metal.length; if (!x) continue; const known = [x.n, ...x.b].some(n => mine.has(simKey(n)) || pool.has(simKey(n))), k = simKey(x.n) + x.d;
+      if (seen.has(k) || (!m && !known) || (!known && TRIB.test(x.t)) || /parking|vip (package|upgrade)|add-?on|suite/i.test(x.t)) continue; seen.add(k); out.push(x);
+    }
+    shows = { t: Date.now(), mi: shMi(), l: out.sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 80) }; store.set('shows', JSON.stringify(shows));
+  } catch (e) { shErr = e && e.status === 401 ? 'key' : 'net'; }
+  shBusy = false; swapIn('#shows', showsHtml()); if ($('#showsl')) $('#showsl').innerHTML = showsList(); sumDraw();
+}
+const shDay = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-US', o || { weekday: 'short', month: 'short', day: 'numeric' }), shTime = h => h ? new Date('2026-01-05T' + h).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }) : '';
+const shPicH = x => x.p ? `<img src="${esc(x.p)}" alt="" loading="lazy" decoding="async">` : `<span class="up-c"><b>${esc(x.n)}</b></span>`;
+const shCard = x => { const d = new Date(x.d + 'T12:00'); return `<button class="shc" data-act="show" data-id="${esc(x.id)}" aria-label="${esc(`${x.me || x.n}, ${shDay(x.d)}, ${x.v}`)}"><span class="shc-p">${shPicH(x)}<span class="shc-d"><small>${d.toLocaleDateString('en-US', { month: 'short' })}</small><b>${d.getDate()}</b></span></span><span class="ct">${esc(x.me || x.n)}</span><span class="cs">${x.me && simKey(x.me) !== simKey(x.n) ? 'with ' + esc(x.n) + ' · ' : ''}${esc(x.v)}</span><span class="cs">${esc(x.c)}${x.mi != null ? ` · ${x.mi} mi` : ''}</span></button>`; };
+const shNow = () => shTag(((shows && shows.l) || []).filter(x => x.d >= dayKey()));
+function showsHtml() {
+  const card = (p, act, b) => `<div id="shows">${section('Shows Near You', `<div class="lfm-card"><p>${p}</p><button class="pill" data-act="${act}">${b}</button></div>`)}</div>`;
+  if (!tixKey || shErr === 'key') return card(shErr === 'key' ? 'Ticketmaster stopped accepting your key. Paste a new one to get your shows back.' : 'See when bands you play come through town, plus every metal show nearby. It takes a free key from Ticketmaster.', 'tix-setup', 'Set Up');
+  if (!wx || !wx.at) return card('White Horse needs to know roughly where you are to find shows.', 'wx-on', 'Use My Location');
+  if (!shows) return `<div id="shows">${section('Shows Near You', shErr ? '<p class="t2">Couldn’t load shows. Pull down to try again.</p>' : `<div class="shelf shshelf">${'<div class="shc"><span class="shc-p"></span><span class="ct">&nbsp;</span></div>'.repeat(3)}</div>`)}</div>`;
+  const l = shNow(), mine = l.filter(x => x.me), rest = l.filter(x => !x.me);
+  return `<div id="shows">${section('Shows Near You', l.length ? `<div class="shelf shshelf">${[...mine, ...rest].slice(0, 14).map(shCard).join('')}</div>` : `<p class="t2">No metal shows listed within ${shMi()} miles right now.</p>`, '#shows')}</div>`;
+}
+const shRow = x => `<button class="shr" data-act="show" data-id="${esc(x.id)}"><span class="shr-p">${shPicH(x)}</span><span class="ttxt"><span class="t1">${esc(x.town ? x.c : x.me || x.n)}</span><span class="t2">${esc(x.town ? x.v : [x.v, x.c].filter(Boolean).join(', '))}</span><span class="upr-d">${esc(shDay(x.d))}${x.h ? ' · ' + esc(shTime(x.h)) : ''}${x.mi != null ? ` · ${x.mi} mi` : ''}</span></span>${ic('chevR')}</button>`;
+function showsList() { const l = shNow(), m = l.filter(x => x.me), r = l.filter(x => !x.me); return (m.length ? section('Bands You Play', m.map(shRow).join('')) : '') + (r.length ? section('More Metal Nearby', r.map(shRow).join('')) : '') || emptyMsg('No shows listed', shErr ? 'Couldn’t reach Ticketmaster. Try again in a minute.' : `Nothing within ${shMi()} miles right now.`); }
+async function viewShows() {
+  if (!tixKey || !wx || !wx.at) return backBtn() + head('Shows') + showsHtml(); setTimeout(() => loadShows(), 0);
+  return backBtn() + head('Shows') + `<div class="shm" role="group" aria-label="Distance">${SH_MI.map(m => `<button class="chip${m === shMi() ? ' on' : ''}" data-act="show-mi" data-m="${m}" aria-pressed="${m === shMi()}">${m} mi</button>`).join('')}</div><div id="showsl">${showsList()}</div><p class="foot">From Ticketmaster. Smaller rooms that sell their own tickets may not be listed.</p>`;
+}
+const shPool = new Map();
+function showOpen(id) {
+  const x = shNow().find(e => e.id === id) || shPool.get(id); if (!x) return; const m = shMine();
+  openSheet(`<div class="sho"><span class="sho-p">${shPicH(x)}</span><b class="sho-n">${esc(x.t)}</b><p>${esc(shDay(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}${x.h ? ' at ' + esc(shTime(x.h)) : ''}<br>${esc([x.v, x.c].filter(Boolean).join(', '))}${x.mi != null ? `, about ${x.mi} miles away` : ''}${x.s ? `<br><b>${x.s}</b>` : ''}</p>${x.b.length ? `<div class="sho-b">${x.b.map(n => `<a class="chip${m.has(simKey(n)) ? ' on' : ''}" data-act="sho-go" href="${m.has(simKey(n)) ? '#artist/' + esc(m.get(simKey(n))) : '#search/' + esc(encodeURIComponent(n))}">${esc(n)}</a>`).join('')}</div>` : ''}${x.u ? `<a class="pill lfm-save" href="${esc(x.u)}" target="_blank" rel="noopener">See Tickets</a>` : ''}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+async function artistShows(name) {   // real dates on an artist's page
+  if (!tixKey) return ''; const k = simKey(name); let l = [];
+  try { l = (await tix({ keyword: name, classificationName: 'music', sort: 'date,asc', size: 60, ...(wx && wx.at ? {} : { countryCode: 'US' }) })).map(shSlim).filter(x => x && x.d >= dayKey() && x.b.some(n => simKey(n) === k)); } catch { return ''; }
+  const seen = new Set(); l = l.filter(x => { const q = x.d + x.v; if (seen.has(q)) return false; seen.add(q); return true; }).map(x => ({ ...x, me: name, town: 1 })); if (!l.length) return ''; l.forEach(x => shPool.set(x.id, x));
+  return l.slice(0, 5).map(shRow).join('') + (l.length > 5 ? `<details class="shx"><summary class="pill-s">All ${l.length} Dates</summary>${l.slice(5).map(shRow).join('')}</details>` : '');
+}
+function tixSetup() {
+  openSheet(`<div class="sh-h">Shows Near You</div><div class="lfm-b"><p>Shows come from Ticketmaster’s free event search. It needs a key of your own, which takes about two minutes and costs nothing.</p>
+    <ol class="steps"><li><a href="https://developer-acct.ticketmaster.com/user/register" target="_blank" rel="noopener">Make a free developer account</a> and confirm the email they send you. If it asks for a website, use <b>${esc(location.host + location.pathname.replace(/[^/]*$/, ''))}</b></li>
+    <li>Open <a href="https://developer-acct.ticketmaster.com/user/login" target="_blank" rel="noopener">My Apps</a> and tap the app that’s already there.</li>
+    <li>Copy the <b>Consumer Key</b> and paste it here. Leave the secret alone.</li></ol>
+    <input id="tix-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Consumer Key" aria-label="Ticketmaster Consumer Key"><p id="tix-msg" class="gh-msg" role="alert"></p>
+    <button class="pill lfm-save" id="tix-go" data-act="tix-save">Show My Shows</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+}
+async function tixSave() {
+  const msg = $('#tix-msg'), b = $('#tix-go'), k = $('#tix-key').value.trim(); if (!/^[A-Za-z0-9]{24,48}$/.test(k)) { msg.textContent = 'That doesn’t look like a Consumer Key. It’s 32 letters and numbers.'; return; }
+  b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
+  try { await tix({ size: 1, classificationName: 'metal' }, k); tixKey = k; shErr = ''; shows = null; store.set('tix', k); closeSheet(); swapIn('#shows', showsHtml()); if (!wx || !wx.at) wxLocate(); else { toast('Finding shows…'); loadShows(true); } }
+  catch (e) { b.disabled = false; b.textContent = 'Show My Shows'; msg.textContent = e && e.status === 401 ? 'Ticketmaster didn’t accept that key. New keys can take a few minutes to wake up.' : 'Couldn’t reach Ticketmaster. Try again in a minute.'; }
+}
+
+/* ---------- Movie Log ----------
+   Your ratings out of 10, kept with your training and nutrition logs so they're backed up with them. Picks come from what
+   TMDB says goes with the ones you rated high, then get a guessed score from the kinds of story you tend to rate up or down. */
+const mlDoc = () => { const d = nd.get('movies/log') || {}; return { l: d.l || [], no: d.no || [], fl: d.fl || 0 }; }, mlKey = x => x.id ? 't' + x.id : 'n' + simKey(x.n) + (x.y || '');
+const mlNum = r => String(Math.round(r * 100) / 100), mlHit = (l, x) => l.findIndex(e => (x.id && e.id === x.id) || ((!x.id || !e.id) && simKey(e.n) === simKey(x.n) && (!x.y || !e.y || Math.abs(x.y - e.y) <= 1)));
+let mlp = (() => { try { return JSON.parse(store.get('mlp') || 'null'); } catch { return null; } })(), mlk = (() => { try { return JSON.parse(store.get('mlk') || '{}') || {}; } catch { return {}; } })(), mlBusy = '', mlSortK = store.get('mlsort') || 'new', mlFound = [];
+function mlPut(x) { const d = mlDoc(), i = mlHit(d.l, x); if (i >= 0) d.l[i] = { ...d.l[i], ...x, t: x.t || Date.now() }; else d.l.push({ ...x, t: x.t || Date.now() }); if (x.id) d.no = d.no.filter(n => n !== x.id); nd.set('movies/log', d); mlDraw(); clearTimeout(mlPut.t); mlPut.t = setTimeout(mlPicks, 1200); }
+const tmSlim = m => ({ id: m.id, n: m.title, y: +String(m.release_date || '').slice(0, 4) || 0, p: m.poster_path || '' });
+async function mlFind(n, y) {   // the film someone means by a title: same name, same year if given, horror first, then the best known
+  const r = (await tm('/search/movie', { query: n, include_adult: 'false', ...(y ? { year: y } : {}) })).results || []; let l = r; if (y && !r.length) l = (await tm('/search/movie', { query: n, include_adult: 'false' })).results || [];
+  const k = simKey(n), sc = m => (simKey(m.title) === k ? 60 : simKey(m.title).startsWith(k) || k.startsWith(simKey(m.title)) ? 25 : 0) + (y && Math.abs(+String(m.release_date).slice(0, 4) - y) <= 1 ? 30 : 0) + ((m.genre_ids || []).includes(27) ? 14 : (m.genre_ids || []).includes(53) ? 6 : 0) + Math.min(20, Math.log2(1 + (m.vote_count || 0)) * 1.4) + (m.poster_path ? 4 : 0);
+  return l.slice().sort((a, b) => sc(b) - sc(a)).filter(m => sc(m) > 25)[0] || null;
+}
+async function mlMatch() {   // titles added without a match get their poster and year
+  if (!mvKey) return; for (let i = 0; i < 80; i += 5) { const d = mlDoc(), t = d.l.filter(x => !x.id && !(x.mt > Date.now() - 7 * 864e5)).slice(0, 5); if (!t.length) return; const r = await Promise.all(t.map(x => mlFind(x.n, x.y).catch(() => undefined))); if (r.every(x => x === undefined)) return;
+    const e = mlDoc(); t.forEach((x, j) => { const at = e.l.findIndex(q => !q.id && q.n === x.n && q.t === x.t); if (at < 0 || r[j] === undefined) return; const m = r[j] && tmSlim(r[j]); if (m && !e.l.some(q => q.id === m.id)) e.l[at] = { ...e.l[at], ...m }; else e.l[at].mt = Date.now(); }); nd.set('movies/log', e); mlDraw(); }
+}
+const mlSig = d => d.l.map(x => (x.id || x.n) + ':' + x.r).join() + '|' + d.no.join() + '|' + d.fl;
+async function mlPicks(force) {
+  const d0 = mlDoc(); if (!mvKey || mlBusy || d0.l.length < 3 || (!force && mlp && mlp.sig === mlSig(d0) && Date.now() - mlp.t < 3 * 864e5)) return; mlBusy = 'Finding movies for you…'; mlDraw();
+  try {
+    await mlMatch(); const d = mlDoc(), have = d.l.filter(x => x.id), sig = mlSig(d), mean = have.reduce((n, x) => n + x.r, 0) / Math.max(1, have.length); if (have.length < 3) throw new Error('few');
+    const each = async (l, f) => { for (let i = 0; i < l.length; i += 6) await Promise.all(l.slice(i, i + 6).map(x => f(x).catch(() => {}))); }, kw = j => ((j.keywords || {}).keywords || j.keywords || []).map(k => k.id).slice(0, 40);
+    const rec = new Map(), src = have.slice().sort((a, b) => b.r - a.r), top = src.filter(x => x.r >= Math.min(8, mean + .3)).slice(0, 22);
+    await each(top, async x => { const j = await tm('/movie/' + x.id, { append_to_response: 'recommendations,similar,keywords' }); mlk[x.id] = kw(j); [[(j.recommendations || {}).results || [], 1], [(j.similar || {}).results || [], .35]].forEach(([l, w]) => l.slice(0, 20).forEach((m, i) => { const e = rec.get(m.id) || { m, v: 0, by: [] }; e.v += w * (x.r - mean + .8) * (1 - i / 30); e.by.push({ n: x.n, r: x.r, w: w * x.r * (1 - i / 40) }); rec.set(m.id, e); })); });
+    await each(have.filter(x => !mlk[x.id]), async x => { mlk[x.id] = kw(await tm('/movie/' + x.id, { append_to_response: 'keywords' })); });
+    await each(d.no.filter(x => !mlk[x]).slice(-30), async x => { mlk[x] = kw(await tm('/movie/' + x, { append_to_response: 'keywords' })); });
+    const eff = new Map(), add = (id, r) => (mlk[id] || []).forEach(k => { const e = eff.get(k) || { s: 0, n: 0 }; e.s += r - mean; e.n++; eff.set(k, e); }); have.forEach(x => add(x.id, x.r)); d.no.forEach(x => add(x, Math.max(1, mean - 2.5)));
+    const good = [...eff].filter(([, e]) => e.n >= 2).sort((a, b) => b[1].s / (b[1].n + 2) - a[1].s / (a[1].n + 2)).slice(0, 8).filter(([, e]) => e.s > 0).map(([k]) => k), lang = d.fl ? {} : { with_original_language: 'en' };
+    if (good.length) for (const page of ['1', '2']) ((await tm('/discover/movie', { with_genres: '27', with_keywords: good.join('|'), 'vote_count.gte': '120', sort_by: 'vote_average.desc', include_adult: 'false', page, ...lang }).catch(() => ({}))).results || []).forEach(m => { if (!rec.has(m.id)) rec.set(m.id, { m, v: 0, by: [] }); });
+    const out = new Set([...have.map(x => x.id), ...d.no]), names = new Set(d.l.map(x => simKey(x.n) + (x.y || ''))), today = dayKey();
+    const pool = [...rec.values()].filter(({ m }) => !out.has(m.id) && m.poster_path && m.release_date && m.release_date <= today && (m.genre_ids || []).includes(27) && (d.fl || m.original_language === 'en') && m.vote_count > 60 && m.vote_average >= 5 && !names.has(simKey(m.title) + String(m.release_date).slice(0, 4))).sort((a, b) => b.v + (b.m.vote_average - 6) * .5 - a.v - (a.m.vote_average - 6) * .5).slice(0, 60);
+    const picks = []; await each(pool, async e => {
+      const j = await tm('/movie/' + e.m.id, { append_to_response: 'keywords,watch/providers' }), ks = kw(j); let s = 0, w = 0; ks.forEach(k => { const f = eff.get(k); if (f) { const v = Math.sqrt(f.n); s += f.s / (f.n + 1.5) * v; w += v; } });
+      const kwv = w ? s / (w + 1.2) * 1.5 : 0, rv = e.v / (e.by.length + 1.6) * .7 + Math.min(.5, e.by.length * .1), raw = kwv + rv + (e.m.vote_average - 6.4) * .45, room = Math.max(1, 9.75 - mean), g = Math.max(1, mean + (raw > 0 ? room * Math.tanh(raw * .62 / room) : raw)), by = e.by.sort((a, b) => b.w - a.w)[0];
+      picks.push({ ...tmSlim(e.m), g: Math.round(g * 4) / 4, v: g, why: by ? { n: by.n, r: by.r } : null, sv: mvSvc(j['watch/providers']).list.slice(0, 3) });
+    });
+    if (picks.length) { mlp = { t: Date.now(), sig, l: picks.sort((a, b) => b.v - a.v).slice(0, 30) }; store.set('mlp', JSON.stringify(mlp)); } const keep = {}; [...have.map(x => x.id), ...d.no].forEach(i => { if (mlk[i]) keep[i] = mlk[i]; }); mlk = keep; store.set('mlk', JSON.stringify(mlk));
+  } catch {} mlBusy = ''; mlDraw();
+}
+const mlList = () => { const d = mlDoc(); return ((mlp && mlp.l) || []).filter(x => !d.no.includes(x.id) && mlHit(d.l, x) < 0); };
+const mlCard = x => `<button class="mv" data-act="mv" data-id="${x.id}" data-k="p" aria-label="${esc(`${x.n}, you’d rate it about ${x.g}`)}"><span class="mv-p" style="display:block"><img src="${TM_IMG}w342${esc(x.p)}" alt="" loading="lazy" decoding="async"><span class="mv-b">${x.g}</span>${x.sv && x.sv[0] ? `<img class="mv-l" src="${TM_IMG}w92${esc(x.sv[0].l)}" alt="">` : ''}</span><span class="ct">${esc(x.n)}</span><span class="cs">${x.why ? 'Like ' + esc(x.why.n) : x.y}</span></button>`;
+function mlogHtml() {
+  const d = mlDoc(), p = mlList(); if (!mvKey) return '<div id="mlog-h"></div>';
+  return `<div id="mlog-h">${d.l.length >= 3 && p.length ? section('Horror Picked for You', `<div class="shelf mvshelf">${p.slice(0, 14).map(mlCard).join('')}</div>`, '#movielog') : `<a class="tour" href="#movielog" style="margin:0 0 26px">${ic('dig')}<span><b>Movie Log</b><small>${d.l.length ? `${d.l.length} rated${mlBusy ? '. Finding movies for you…' : ''}` : 'Rate movies out of 10 and get horror picked for you'}</small></span>${ic('chevR')}</a>`}</div>`;
+}
+const mlSorts = { new: ['Recent', (a, b) => b.t - a.t], top: ['Highest', (a, b) => b.r - a.r || b.t - a.t], low: ['Lowest', (a, b) => a.r - b.r || b.t - a.t], az: ['A to Z', (a, b) => a.n.localeCompare(b.n)] };
+function mlBody() {
+  const d = mlDoc(), p = mlList(), l = d.l.slice().sort(mlSorts[mlSortK][1]), avg = d.l.reduce((n, x) => n + x.r, 0) / (d.l.length || 1);
+  const row = x => `<button class="mlr" data-act="ml-rate" data-k="${esc(mlKey(x))}"><span class="mlr-p">${x.p ? `<img src="${TM_IMG}w154${esc(x.p)}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${x.y || ''}</span></span><b class="mlr-r">${mlNum(x.r)}</b></button>`;
+  let h = ''; if (!mvKey) h += '<div class="lfm-card"><p>Posters and picks come from TMDB. Set up its free key and White Horse finds horror for you from these ratings.</p><button class="pill" data-act="mv-setup">Set Up</button></div>';
+  if (mlBusy && !p.length) h += section('Picked for You', `<p class="t2">${mlBusy}</p>`); else if (p.length) h += section('Picked for You', `<div class="mlg">${p.slice(0, 6).map(mlCard).join('')}</div>${p.length > 6 ? foldMore('mlp', p.length - 6, '', `<div class="mlg">${p.slice(6).map(mlCard).join('')}</div>`, 0) : ''}<p class="upd">The number is White Horse’s guess at your rating.</p>`);
+  h += `<button class="he-r mlt" data-act="ml-fl" role="switch" aria-checked="${!d.fl}"><span>English-language only</span><i class="sw${d.fl ? '' : ' on'}"></i></button>`;
+  if (d.l.length) h += section(`Rated (${d.l.length})`, `<div class="mls"><div class="shm" role="group" aria-label="Sort">${Object.entries(mlSorts).map(([k, v]) => `<button class="chip${k === mlSortK ? ' on' : ''}" data-act="ml-sort" data-s="${k}" aria-pressed="${k === mlSortK}">${v[0]}</button>`).join('')}</div><p class="t2">Your average is ${mlNum(Math.round(avg * 10) / 10)}.</p></div>${l.map(row).join('')}`); else h += emptyMsg('No ratings yet', 'Look up a movie above, or paste a list.');
+  return h;
+}
+const mlDraw = () => { swapIn('#mlog-h', mlogHtml()); const b = $('#ml-b'); if (b) { const y = scrollY; b.innerHTML = mlBody(); if (scrollY !== y) scrollTo(0, y); afterRenderLite(); } };
+async function viewMovieLog() {
+  setTimeout(() => { mlMatch().then(() => mlPicks()); }, 0);
+  return backBtn() + head('Movie Log') + `<form class="upf" id="mlf"><input id="ml-q" class="lfm-in" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Rate a movie" aria-label="Find a movie to rate"></form><div id="ml-r"></div><div class="ml-t"><button class="pill-s" data-act="ml-paste">${ic('plus')}Paste a List</button></div><div id="ml-b">${mlBody()}</div>${TM_NOTE}`;
+}
+let mlQT = 0, mlQN = 0;
+async function mlSearch(q) {
+  const b = $('#ml-r'), n = ++mlQN; if (!b) return; if (!q) { b.innerHTML = ''; return; } const own = `<button class="mlr" data-act="ml-new" data-i="-1"><span class="mlr-p"></span><span class="ttxt"><span class="t1">${esc(q)}</span><span class="t2">Add it by name</span></span>${ic('plus')}</button>`; if (!mvKey) { b.innerHTML = own; return; }
+  let l = []; try { l = ((await tm('/search/movie', { query: q, include_adult: 'false' })).results || []).filter(m => m.release_date).slice(0, 7).map(tmSlim); } catch {} if (n !== mlQN) return; mlFound = l; const d = mlDoc();
+  b.innerHTML = l.map((m, i) => { const at = mlHit(d.l, m); return `<button class="mlr" data-act="ml-new" data-i="${i}"><span class="mlr-p">${m.p ? `<img src="${TM_IMG}w154${esc(m.p)}" alt="">` : ''}</span><span class="ttxt"><span class="t1">${esc(m.n)}</span><span class="t2">${m.y || ''}</span></span>${at >= 0 ? `<b class="mlr-r">${mlNum(d.l[at].r)}</b>` : ic('plus')}</button>`; }).join('') + (l.length ? '' : own);
+}
+document.addEventListener('input', e => {
+  if (e.target.id === 'ml-q') { clearTimeout(mlQT); const v = e.target.value.trim(); mlQT = setTimeout(() => mlSearch(v), v ? 350 : 0); }
+  if (e.target.id === 'mlv') { const v = +e.target.value; $('#mlv-n').textContent = mlNum(v); e.target.style.setProperty('--p', v * 10 + '%'); }
+});
+document.addEventListener('submit', e => { if (e.target.id === 'mlf') { e.preventDefault(); $('#ml-q').blur(); clearTimeout(mlQT); mlSearch($('#ml-q').value.trim()); } });
+let mlCur = null;
+function mlRate(x) {
+  const d = mlDoc(), i = mlHit(d.l, x), c = i >= 0 ? d.l[i] : null; mlCur = { ...(c || {}), ...x }; const v = c ? c.r : 7;
+  openSheet(`<div class="mlo">${mlCur.p ? `<img src="${TM_IMG}w342${esc(mlCur.p)}" alt="">` : ''}<b>${esc(mlCur.n)}</b>${mlCur.y ? `<small>${mlCur.y}</small>` : ''}<div class="mlv"><button data-act="mlv-step" data-n="-.25" aria-label="Lower">−</button><output id="mlv-n">${mlNum(v)}</output><button data-act="mlv-step" data-n=".25" aria-label="Higher">+</button></div><input id="mlv" type="range" min="0" max="10" step=".25" value="${v}" style="--p:${v * 10}%" aria-label="Your rating out of 10"><button class="pill lfm-save" data-act="mlv-save">${c ? 'Update Rating' : 'Save Rating'}</button></div>${c ? `<button class="sh-i danger" data-act="ml-del">${ic('trash')}<span>Remove from Log</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+}
+function mlParse(t) {
+  const ok = [], bad = []; for (const raw of String(t).split(/[\n;]+/)) {
+    const line = raw.replace(/^[\s•*\-–]+/, '').trim(); if (!line) continue; const m = line.match(/^(.+?)[\s:=,–—-]+(\d{1,2}(?:[.,]\d+)?)\s*(?:\/\s*10|out of 10)?\.?$/i); let r = m && +m[2].replace(',', '.'); if (!m || !(r >= 0 && r <= 10)) { bad.push(line); continue; }
+    let n = m[1].trim(), y = 0; const q = n.match(/\s*\((\d{4})\)$/); if (q) { y = +q[1]; n = n.slice(0, q.index).trim(); } ok.push({ n, y, r: Math.round(r * 4) / 4 });
+  } return { ok, bad };
+}
+function mlPaste() { openSheet(`<div class="sh-h">Paste a List</div><div class="lfm-b"><p>One movie per line, or separated by semicolons, with your rating at the end. A year in parentheses helps with remakes.</p><textarea id="ml-ta" class="lfm-in" rows="8" autocapitalize="words" autocorrect="off" placeholder="Hereditary 9&#10;The Amityville Horror (2005) 7.5" aria-label="Movies and ratings"></textarea><p id="ml-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" data-act="ml-import">Add Them</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`); }
+function mlImport() {
+  const { ok, bad } = mlParse($('#ml-ta').value), d = mlDoc(); if (!ok.length) { $('#ml-msg').textContent = 'No ratings found. Put a number from 0 to 10 at the end of each line.'; return; } const t = Date.now(); let nw = 0;
+  ok.forEach((x, j) => { const i = mlHit(d.l, x); if (i >= 0) d.l[i].r = x.r; else { nw++; d.l.push({ ...x, t: t - j }); } }); nd.set('movies/log', d); closeSheet(); mlDraw(); toast(`${nw} movie${nw === 1 ? '' : 's'} added${ok.length - nw ? `, ${ok.length - nw} updated` : ''}${bad.length ? `. ${bad.length} line${bad.length === 1 ? '' : 's'} had no rating` : ''}`); mlMatch().then(() => mlPicks(true));
 }
 
 /* ---------- Home: the weather where you are ----------
@@ -4834,7 +5294,7 @@ async function loadWx(force) {
 }
 function wxLocate() {
   if (!navigator.geolocation) return toast('This phone didn’t share a location.');
-  navigator.geolocation.getCurrentPosition(p => { const r = n => Math.round(n * 100) / 100; wx = { ...(wx || {}), at: [r(p.coords.latitude), r(p.coords.longitude)] }; store.set('wx', JSON.stringify(wx)); loadWx(true); },
+  navigator.geolocation.getCurrentPosition(p => { const r = n => Math.round(n * 100) / 100; wx = { ...(wx || {}), at: [r(p.coords.latitude), r(p.coords.longitude)] }; store.set('wx', JSON.stringify(wx)); loadWx(true); if (tixKey) { shows = null; swapIn('#shows', showsHtml()); loadShows(true); } },
     e => toast(e && e.code === 1 ? 'Location is off for White Horse. In Settings, open Privacy & Security, Location Services, Safari Websites, and choose While Using the App.' : 'Couldn’t find your location. Try again in a moment.'), { maximumAge: 6e5, timeout: 15000 });
 }
 function wxBody() {
@@ -4852,11 +5312,75 @@ function wxBody() {
 const inBrowser = () => /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window.__whStandalone || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches);
 const hasLogs = () => { try { for (let i = 0; i < localStorage.length; i++) if (/^liftlog:doc:(workouts|exercises|nday|nweight|nprofile|ntargets)\//.test(localStorage.key(i) || '')) return true; } catch {} return false; };
 function logsNote() {
-  if (hasLogs() || store.get('lognote') === '1') return '';
+  if (hasLogs()) return !inBrowser() && (!bk || !bk.on) && store.get('bknote') !== '1' ? `<section class="hm" id="hm-bk"><div class="hm-h"><h2 class="tc-e">${ic('sync')}<span>Back up by itself</span></h2><button class="hm-x" data-act="bk-hide" aria-label="Hide this">${ic('close')}</button></div><p class="hm-p">Your logs live only on this phone. White Horse can keep a private copy on your GitHub and update it after every workout.</p><div class="hm-b"><button class="pill" data-act="bk">Set Up Backups</button></div></section>` : '';
+  if (store.get('lognote') === '1') return '';
   return `<section class="hm hm-warn" id="hm-logs"><div class="hm-h"><h2 class="tc-e">${ic('lift')}<span>No logs in this copy</span></h2><button class="hm-x" data-act="logs-hide" aria-label="Hide this">${ic('close')}</button></div>
-    <p class="hm-p">${inBrowser() ? 'This page is open in a browser, which keeps its own storage. Your workouts and food logs are in the White Horse on your Home Screen. Close this page and open it from the icon.' : 'If you’ve logged workouts or food in White Horse before, they’re in another copy, such as Safari or an older icon. Open that copy, save a backup from Nutrition or Workout, then restore it here.'}</p>${inBrowser() ? '' : `<div class="hm-b"><button class="pill" data-act="nu-restore">Restore Backup</button></div>`}</section>`;
+    <p class="hm-p">${inBrowser() ? 'This page is open in a browser, which keeps its own storage. Your workouts and food logs are in the White Horse on your Home Screen. Close this page and open it from the icon.' : 'If you’ve logged workouts or food in White Horse before, they’re in another copy, such as Safari or an older icon. Open that copy, save a backup from Nutrition or Workout, then restore it here.'}</p>${inBrowser() ? '' : `<div class="hm-b"><button class="pill" data-act="bk-list">From GitHub</button><button class="pill" data-act="nu-restore">From a File</button></div>`}</section>`;
 }
 try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}   // ask iPhone not to clear the logs
+/* ---------- automatic backups ----------
+   Your logs, ratings and settings, saved as one file in the same private GitHub repo your schedule uses. Every save is kept
+   as a version you can go back to. Keys and sign-ins are never part of it. */
+const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'showmi', 'eq', 'dvno', 'lmheavy'];
+let bk = (() => { try { return JSON.parse(store.get('bk') || 'null'); } catch { return null; } })(), bkBusy = false, bkTried = 0; const bkKeep = () => store.set('bk', bk ? JSON.stringify(bk) : null);
+const bkAt = (path, o = {}, raw) => fetchT('https://api.github.com/repos/' + encodeURIComponent(ghC.o) + '/' + GH_REPO + path, { cache: 'no-store', ...o, headers: { Authorization: 'Bearer ' + ghC.k, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }, 45000);
+const b64u = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 32768) r += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(r); };
+function bkPack() {
+  const docs = {}, set = {}; for (const [k, v] of Object.entries(LiftLog.docs())) if (BK_RE.test(k)) docs[k] = v; BK_SET.forEach(k => { const v = store.get(k); if (v != null) set[k] = v; });
+  const n = re => Object.keys(docs).filter(k => re.test(k)).length, c = { w: n(/^workouts\//), f: n(/^nday\//), m: ((docs['movies/log'] || {}).l || []).length }; return { docs, set, c, sig: moveSum(JSON.stringify([docs, set])) };
+}
+const bkCount = c => [c.w + (c.w === 1 ? ' workout' : ' workouts'), c.f ? c.f + (c.f === 1 ? ' day of food' : ' days of food') : '', c.m ? c.m + ' movies' : ''].filter(Boolean).join(', '), bkRead = m => { const x = /(\d+) workouts?(?:, (\d+) days? of food)?(?:, (\d+) movies)?/.exec(m || ''); return x ? { w: +x[1], f: +x[2] || 0, m: +x[3] || 0 } : null; };
+/* 'ok' saved, 'same' nothing new, 'more' the one on GitHub has more in it, 'perm' the key can't write files, 'key', 'gone', 'net' */
+async function bkNow(force) {
+  if (!ghC || bkBusy) return 'busy'; const p = bkPack(); if (!force && bk && bk.sig === p.sig) return 'same'; if (!Object.keys(p.docs).length) return 'same'; bkBusy = true; bkTried = Date.now(); let out = 'net';
+  try {
+    let sha = ''; const l = await bkAt('/contents/backup'); if (l.ok) sha = ((await l.json()).find(x => x.path === BK_PATH) || {}).sha || ''; else if (l.status === 401) out = 'key'; else if (l.status === 403) out = 'perm';
+    if (l.ok || l.status === 404) {
+      let more = false; if (sha && force !== 'over' && (!bk || bk.sha !== sha)) { const c = await bkAt('/commits?per_page=1&path=' + encodeURIComponent(BK_PATH)); const r = c.ok && bkRead((((await c.json())[0] || {}).commit || {}).message); more = !!r && (r.w > p.c.w || r.f > p.c.f + 1); }   // another copy saved a fuller one: don't put a thinner one on top
+      if (more) out = 'more'; else {
+        const r = await bkAt('/contents/' + BK_PATH, { method: 'PUT', body: JSON.stringify({ message: 'White Horse backup: ' + bkCount(p.c), content: b64u(JSON.stringify({ app: 'White Horse', version: 2, exported: new Date().toISOString(), docs: p.docs, settings: p.set })), ...(sha ? { sha } : {}) }) });
+        if (r.ok) { const j = await r.json(); bk = { on: 1, t: Date.now(), sig: p.sig, sha: (j.content || {}).sha || '', c: p.c }; out = 'ok'; } else out = r.status === 401 ? 'key' : r.status === 403 ? 'perm' : r.status === 404 ? 'gone' : 'net';
+      }
+    }
+  } catch {} bkBusy = false; if (bk) { bk.err = ['ok', 'net'].includes(out) ? (out === 'net' ? bk.err || '' : '') : out; bkKeep(); } return out;
+}
+const bkTick = soon => { if (!bk || !bk.on || !ghC || document.hidden || bk.err === 'more' || Date.now() - bkTried < (soon ? 4000 : 120000) || (!soon && Date.now() - (bk.t || 0) < 20 * 60000)) return; if (soon ? true : bkPack().sig !== bk.sig) bkNow(); };
+setInterval(bkTick, 60000); setTimeout(() => bkTick(), 9000); window.addEventListener('wh-finished', () => setTimeout(() => bkTick(true), 2500));
+const bkWhen = t => { const d = new Date(t), k = dayKey(d); return (k === dayKey() ? 'today' : k === dAdd(dayKey(), -1) ? 'yesterday' : d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })) + ' at ' + d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); };
+const bkLine = () => !bk || !bk.on ? 'Off · saves your logs to your private GitHub' : bk.err === 'more' ? 'Paused · GitHub has a fuller copy' : bk.err ? 'Needs a fix' : bk.t ? 'On · saved ' + bkWhen(bk.t) : 'On';
+const bkKeyLink = () => 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'White Horse', description: 'Lets White Horse save its schedule and backups', expires_in: '365', actions_variables: 'write', contents: 'write' });
+function bkSheet(note) {
+  const on = bk && bk.on, e = note || (on && bk.err) || '', perm = `<ol class="steps"><li>Open <a href="https://github.com/settings/personal-access-tokens" target="_blank" rel="noopener">your GitHub keys</a> and tap <b>White Horse Schedule</b>, then <b>Edit</b>.</li><li>Under <b>Repository permissions</b>, find <b>Contents</b> and set it to <b>Read and write</b>.</li><li>Tap <b>Update</b> at the bottom, then come back and tap the button below.</li></ol>`;
+  const body = !ghC ? `<p>Backups go to a private place on your own GitHub. Set up a key once and White Horse saves by itself.</p><ol class="steps"><li><a href="https://github.com/new?${new URLSearchParams({ name: GH_REPO, visibility: 'private', description: 'Private storage for White Horse' })}" target="_blank" rel="noopener">Make the private repo</a> if you don’t have it yet. Check that it says <b>Private</b>.</li><li><a href="${esc(bkKeyLink())}" target="_blank" rel="noopener">Make the key</a>. Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${GH_REPO}</b>. Tap <b>Generate token</b> and copy it.</li><li>Paste it here.</li></ol><input id="gh-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub key"><p id="gh-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" id="gh-go" data-act="bk-connect">Connect</button><p class="hm-p">Treat the key like a password: don’t send it to anyone or show it in a screenshot.</p>`
+    : e === 'perm' || e === 'gone' ? `<p>Your GitHub key can read your schedule but can’t save files yet. It takes one change:</p>${perm}<button class="pill lfm-save" id="bk-go" data-act="bk-on">Turn On Backups</button>`
+    : e === 'key' ? `<p>GitHub stopped accepting the key. It may have expired.</p><button class="pill lfm-save" data-act="cal-auto">Put In a New Key</button>`
+    : e === 'more' ? `<p>The backup on GitHub has more in it than this copy of White Horse, so it wasn’t replaced. Restore it first to bring those logs here.</p><button class="pill lfm-save" data-act="bk-list">See Backups</button><button class="pill-s bk-ov" data-act="bk-over">Save This Copy Anyway</button>`
+    : on ? `<p>White Horse saves after each workout, and whenever something has changed since the last save. It needs to be open to do it.</p><p class="bk-w"><b>Last saved ${esc(bkWhen(bk.t))}</b><br>${esc(bkCount(bk.c || {}))}</p><button class="pill lfm-save" id="bk-go" data-act="bk-now">Back Up Now</button>`
+    : `<p>White Horse can save your workouts, food logs, ratings and settings to your private GitHub repo by itself. Your keys and sign-ins are never included.</p><button class="pill lfm-save" id="bk-go" data-act="bk-on">Turn On Backups</button>`;
+  openSheet(`<div class="sh-h">Automatic Backups</div><div class="lfm-b">${body}</div>${ghC && e !== 'key' ? `<button class="sh-i" data-act="bk-list">${ic('sync')}<span>Restore from a Backup</span></button>` : ''}${on ? `<button class="sh-i" data-act="bk-off">${ic('close')}<span>Turn Off</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+async function bkGo(force) {
+  const b = $('#bk-go'); if (b) { b.disabled = true; b.textContent = 'Saving…'; } const r = await bkNow(force); if (r === 'ok') toast('Backed up'); else if (r === 'same') toast(bk ? 'Already up to date' : 'There’s nothing to back up yet'); else if (r === 'net') toast('Couldn’t reach GitHub. Try again in a minute.');
+  if ($('#sheet').classList.contains('open') || b) bkSheet(['perm', 'key', 'more', 'gone'].includes(r) ? r : ''); const n = $('#hm-bk'); if (n && r === 'ok') n.remove();
+}
+async function bkConnect() {
+  const f = $('#gh-key'), msg = $('#gh-msg'), b = $('#gh-go'), say = m => { msg.innerHTML = m; b.disabled = false; b.textContent = 'Connect'; }, k = (f.value.match(/(?:github_pat_|ghp_)\w{20,}/) || [])[0]; if (!k) return say('That doesn’t look like a GitHub key. It starts with <b>github_pat_</b>.'); b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
+  try {
+    const u = await ghAt(k, '/user'); if (u.status === 401) return say('GitHub didn’t accept that key. Copy it again, or make a new one.'); const o = u.ok ? (await u.json()).login : location.hostname.split('.')[0], r = await ghAt(k, `/repos/${encodeURIComponent(o)}/${GH_REPO}`);
+    if (!r.ok) return say(`The key works, but it can’t see <b>${GH_REPO}</b>. Check the repo’s name and the key’s Repository access.`); if (!(await r.json()).private) return say(`<b>${GH_REPO}</b> is public, so anyone could read your logs. Make it private in the repo’s Settings, then tap Connect again.`);
+    ghC = { k, o }; ghSave(); ghPull(true); if (hasLogs()) await bkGo(); else bkList();
+  } catch { say('Couldn’t reach GitHub. Check your connection and try again.'); }
+}
+async function bkList() {
+  if (!ghC) return bkSheet(); const shell = h => `<div class="sh-h">Restore from GitHub</div><div class="lfm-b" id="bk-l">${h}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`; openSheet(shell('<p>Looking…</p>'));
+  let h = ''; try { const r = await bkAt('/commits?per_page=20&path=' + encodeURIComponent(BK_PATH)); if (r.status === 403) h = '<p>The key can’t read files in the repo yet. Turn on backups first.</p>'; else if (!r.ok && r.status !== 409 && r.status !== 404) throw 0; else { const l = r.ok ? await r.json() : []; h = l.length ? l.map(c => { const m = c.commit || {}, d = Date.parse((m.committer || m.author || {}).date); return `<button class="bk-r" data-act="bk-pick" data-s="${esc(c.sha)}"><b>${esc(bkWhen(d).replace(/^./, m => m.toUpperCase()))}</b><small>${esc(String(m.message || '').replace(/^White Horse backup: /, ''))}</small></button>`; }).join('') : '<p>No backups there yet.</p>'; } } catch { h = '<p>Couldn’t reach GitHub. Try again in a minute.</p>'; } const b = $('#bk-l'); if (b) b.innerHTML = h;
+}
+let bkGot = null;
+async function bkPick(sha) {
+  const b = $('#bk-l'); b.innerHTML = '<p>Opening that backup…</p>'; try { const r = await bkAt('/contents/' + BK_PATH + '?ref=' + sha, {}, true); if (!r.ok) throw 0; const j = JSON.parse(await r.text()), docs = {}; for (const k in j.docs || {}) if (BK_RE.test(k)) docs[k] = j.docs[k]; if (!Object.keys(docs).length) throw 0; bkGot = { docs, set: j.settings || {} };
+    const n = re => Object.keys(docs).filter(k => re.test(k)).length; if (b.isConnected) b.innerHTML = `<p>This backup from ${esc(bkWhen(Date.parse(j.exported)))} has ${esc(bkCount({ w: n(/^workouts\//), f: n(/^nday\//), m: ((docs['movies/log'] || {}).l || []).length }))}. Restoring puts them back here. Anything newer that isn’t in the backup stays.</p><button class="pill lfm-save" data-act="bk-do">Restore</button>`; } catch { if (b.isConnected) b.innerHTML = '<p>That backup couldn’t be opened. Try another one.</p>'; }
+}
+function bkDo() { if (!bkGot) return; const { docs, set } = bkGot; bkGot = null; for (const k of BK_SET) if (typeof set[k] === 'string') store.set(k, set[k]); LiftLog.restore(docs); applyTheme(); applyFont(); applyTFont(); applyGlass(); closeSheet(); toast('Restored ' + bkCount({ w: Object.keys(docs).filter(k => /^workouts\//.test(k)).length, f: Object.keys(docs).filter(k => /^nday\//.test(k)).length, m: ((docs['movies/log'] || {}).l || []).length })); if (bk) { bk.err = ''; bk.sha = ''; bkKeep(); } route(); }
 let calD = (() => { try { return JSON.parse(store.get('cal') || 'null'); } catch { return null; } })();
 function calParse(t) {
   const m = String(t || '').replace(/[\u00a0\u202f\u2009\u200a]/g, ' ').match(/cal\s*=([\s\S]*)at\s*=([\s\S]*)$/i); if (!m) return null;
@@ -5095,15 +5619,61 @@ function todayHtml() {
     : `<a class="tcard" href="#nutrition"><span class="tc-e">${ic('food')}Nutrition · Today</span><span class="tc-t">Set your targets</span><span class="tc-s">Calories and macros that adjust every week, like Carbon.</span></a>`;
   return h + '</div>';
 }
+/* ---------- Home, your way ----------
+   Every section of Home, in the order you put them. New sections in later updates slot in after the one they follow here. */
+const HOME = {
+  sum: ['Today at a Glance', () => sumHtml()],
+  sched: ['Schedule', () => schedHtml()],
+  ready: ['Ready to Train', () => readyHtml()],
+  today: ['Workout and Nutrition', () => section('Today', todayHtml())],
+  hockey: ['Mammoth and NHL', () => hockeyHtml()],
+  rel: ['New Releases', () => relHtml()],
+  soon: ['Coming Soon', () => soonHtml()],
+  shows: ['Shows Near You', () => showsHtml()],
+  movies: ['Horror Movies', () => moviesHtml() + mlogHtml()],
+};
+function homeLay() {
+  let o = null; try { o = JSON.parse(store.get('homelay') || 'null'); } catch {} const all = Object.keys(HOME), l = ((o && o.o) || []).filter(k => HOME[k]);
+  all.forEach((k, i) => { if (!l.includes(k)) l.splice(i ? l.indexOf(all[i - 1]) + 1 : 0, 0, k); }); return { o: l, h: ((o && o.h) || []).filter(k => HOME[k]) };
+}
+const homeSave = L => store.set('homelay', JSON.stringify(L));
+/* one short paragraph with the things that matter today; the bold parts are links */
+function sumHtml() {
+  const b = (t, act) => `<button class="sm-l" data-act="sum-go" data-to="${act}">${esc(t)}</button>`, now = new Date(), day = dayKey(), out = [], hi = now.getHours() < 5 ? 'Still up' : now.getHours() < 12 ? 'Good morning' : now.getHours() < 17 ? 'Good afternoon' : 'Good evening', nm = ((me && me.display_name) || '').split(/\s+/)[0];
+  let w = null; try { w = LiftLog.today(); } catch {}
+  if (w) out.push(w.done ? `${b(w.didName || w.dayName, '#workout')} is done, ${w.doneSets} sets logged.` : w.active != null ? `${b(w.activeName || w.dayName, '#workout')} is underway, ${w.active} set${w.active === 1 ? '' : 's'} in.` : w.lifts ? `It’s ${b(w.dayName, '#workout')} day.` : `No lifting planned today.`);
+  try { const n = nutToday(); if (n.set) { const left = Math.round(n.tg.kcal - n.t.kcal), p = Math.round(n.tg.p - n.t.p); out.push(left > 0 ? `You have ${b(nNum(left) + ' kcal', '#nutrition')} left${p > 0 ? `, with ${p} g of protein to go` : ', and your protein is done'}.` : `You’re ${b(nNum(-left) + ' kcal', '#nutrition')} over for the day.`); } } catch {}
+  const mins = now.getHours() * 60 + now.getMinutes(), ev = calD ? calD.ev.filter(e => e.d === day && e.t > mins).sort((x, y) => x.t - y.t)[0] : null; if (ev) out.push(`Next up is ${b(ev.n, 'sched')} at ${calTime(ev.t)}.`);
+  const g = gamesNow().find(x => x.s !== 'post' && (x.s === 'in' || dayKey(new Date(x.at)) === day)); if (g) { const uh = isUta(g.h), op = uh ? g.a : g.h; out.push(g.s === 'in' ? `The ${b('Mammoth', 'hockey')} are playing right now, ${(uh ? g.h : g.a).s}–${op.s} against the ${esc(op.n)}.` : `The ${b('Mammoth', 'hockey')} ${uh ? 'host' : 'visit'} the ${esc(op.n)} at ${esc(gameTime(g))}.`); }
+  const r = rwLists(), fresh = [...r.f, ...r.l].filter(a => Date.now() - relTime(a) < 7 * 864e5), so = upList().find(x => (x.own || x.saved) && upDays(x.d) <= 7);
+  if (fresh.length) out.push(fresh.length === 1 ? `${b(fresh[0].name, '#album/' + fresh[0].id)} by ${esc(names(fresh[0].artists.slice(0, 1)))} is new this week.` : `${b(fresh.length + ' new releases', 'rel')} this week from bands you play.`);
+  if (so) out.push(`${b(so.n, '#soon/' + encodeURIComponent(so.k))} by ${esc(so.by)} comes out ${upDays(so.d) === 1 ? 'tomorrow' : new Date(so.d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' })}.`);
+  return `<section class="sm" id="hm-sum"><p class="sm-h">${hi}${nm && nm.length < 16 ? ', ' + esc(nm) : ''}</p><p class="sm-t">${out.slice(0, 5).join(' ') || 'Nothing on the books yet today.'}</p></section>`;
+}
+const sumDraw = () => { const b = $('#hm-sum'); if (!b) return; const h = sumHtml(); if (b.outerHTML !== h) b.outerHTML = h; };
+setInterval(() => { if (!document.hidden && !document.body.classList.contains('np-on')) sumDraw(); }, 20000);
+function homeEdit() {
+  const L = homeLay();
+  openSheet(`<div class="sh-h">Edit Home</div><p class="sh-note" style="text-align:center">Drag to change the order. Turn off what you don’t use.</p><div class="he" id="he">${L.o.map(k => `<div class="he-r" data-k="${k}"><button class="he-g" aria-label="Move ${esc(HOME[k][0])}" data-act="he-up">${ic('grip')}</button><span>${esc(HOME[k][0])}</span><button class="he-s" role="switch" aria-checked="${!L.h.includes(k)}" aria-label="${esc(HOME[k][0])}" data-act="he-tog"><span class="sw${L.h.includes(k) ? '' : ' on'}"></span></button></div>`).join('')}</div><button class="sh-i" data-act="he-reset">${ic('sync')}<span>Back to the Original Order</span></button><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+  const box = $('#he'); let d = null;
+  const read = () => [...box.children].map(r => r.dataset.k), save = () => { homeSave({ o: read(), h: homeLay().h }); homeSoon(); };
+  box.addEventListener('pointerdown', e => {
+    const g = e.target.closest('.he-g'); if (!g) return; const r = g.closest('.he-r'), rs = [...box.children], H = r.offsetHeight + 8; e.preventDefault(); try { g.setPointerCapture(e.pointerId); } catch {}
+    d = { r, rs, H, i: rs.indexOf(r), to: rs.indexOf(r), y: e.clientY, moved: false }; r.classList.add('up'); haptic();
+  });
+  box.addEventListener('pointermove', e => {
+    if (!d) return; const dy = e.clientY - d.y, to = Math.max(0, Math.min(d.rs.length - 1, d.i + Math.round(dy / d.H))); if (Math.abs(dy) > 4) d.moved = true; d.r.style.transform = `translateY(${Math.max(-d.i * d.H, Math.min((d.rs.length - 1 - d.i) * d.H, dy))}px) scale(1.02)`;
+    if (to !== d.to) { d.to = to; haptic(); d.rs.forEach((x, k) => { if (x !== d.r) x.style.transform = k > d.i && k <= to ? `translateY(${-d.H}px)` : k < d.i && k >= to ? `translateY(${d.H}px)` : ''; }); }
+  });
+  const end = () => { if (!d) return; const x = d; d = null; x.rs.forEach(r => { r.style.transition = 'none'; r.style.transform = ''; }); if (x.to !== x.i) box.insertBefore(x.r, x.to > x.i ? x.rs[x.to].nextSibling : x.rs[x.to]); void box.offsetHeight; x.rs.forEach(r => { r.style.transition = ''; }); x.r.classList.remove('up'); if (x.moved) { suppressClick = Date.now() + 350; save(); } };
+  box.addEventListener('pointerup', end); box.addEventListener('pointercancel', end);
+}
+let hsT = 0; const homeSoon = () => { clearTimeout(hsT); hsT = setTimeout(() => { if (curHash() === 'home') route(); }, 250); };
 async function viewHome() {
   let h = head('Home', `<span class="hbtns">${wxHtml()}<button data-act="account" aria-label="Account">${avatar()}</button></span>`);
-  calDay = null; h += logsNote() + schedHtml() + readyHtml();
-  if (VOTD_ON) h += votdHtml();
-  h += section('Today', todayHtml());
-  h += hockeyHtml();
-  h += relHtml();
-  h += moviesHtml();
-  return h;
+  calDay = null; h += '<p class="offn">No signal. Workout and Nutrition still save on this phone.</p>' + logsNote(); const L = homeLay();
+  for (const k of L.o) if (!L.h.includes(k)) { const b = HOME[k][1](); if (b) h += `<div class="hb" data-b="${k}">${b}</div>`; }
+  return h + `<div class="hb-e"><button class="pill-s" data-act="home-edit">${ic('sliders')}Edit Home</button></div>`;
 }
 async function viewMusic() {
   const res = await Promise.allSettled([
@@ -5519,7 +6089,7 @@ async function statsCard() {
   const s = statsData; if (!s) return null;
   const W = 1080, H = 1920, c = document.createElement('canvas'); c.width = W; c.height = H;
   const x = c.getContext('2d');
-  const TF = TFONTS[tfontNow()], fw = TF.w || 400, big = tfontNow() === 'wave' ? .72 : tfontNow() === 'old' ? 1 : .82, BL = TF.f + ',Georgia,serif'; try { await document.fonts.load(`${fw} 100px ${TF.f}`); } catch {}
+  const TF = TFONTS[tfontNow()], fw = (TF.i ? 'italic ' : '') + (TF.w || 400), big = { wave: .72, old: 1, barlowc: 1.12 }[tfontNow()] || .82, BL = TF.f + ',Georgia,serif'; try { await document.fonts.load(`${fw} 100px ${TF.f}`); } catch {}
   const SF = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif';
   const tk = themeNow().p, tv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), pop = THEMES[tk].d[2];
   const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, tk === 'mine' ? '#1f5f6e' : tv('--lg1')); bg.addColorStop(tk === 'mine' ? 1 : .85, tk === 'mine' ? '#131a23' : tv('--lg2'));
@@ -5656,6 +6226,8 @@ async function viewLib(kind) {
     for (let n = 0; r && r.next && all.length < 500 && n < 30; n++) { try { r = await api(r.next); all = all.concat((r.items || []).filter(x => x && x.album)); } catch { break; } }
     if (!all.length) return h + emptyMsg('No saved albums yet');
     libData.albums = all.map(x => x.album);   // Spotify's own order is most recently added first
+    const sv = Object.entries(upSaved()).filter(([, x]) => !x.done).map(([k, x]) => ({ ...x, ...(up.l[k] || {}), k, saved: true }));
+    if (sv.length) h += section('Saved for Release Day', shelf(sv.sort((a, b) => a.d < b.d ? -1 : 1).map(upCard)));
     return h + libPage('albums');
   }
   if (kind === 'artists') {
@@ -5969,7 +6541,8 @@ async function loadArtistExtra(box) {
   const bio = wiki || (fm && fm.bio ? { src: 'Last.fm', text: fm.bio, url: fm.url } : null);
   let h = '';
   if (bio) h += section('About', `<div class="bio"><p class="bio-t">${esc(bio.text)}</p><button class="bio-more" data-act="bio-more">More</button><a class="bio-src" href="${esc(bio.url)}" target="_blank" rel="noopener">From ${bio.src}</a></div>`);
-  h += section('On Tour', `<a class="tour" href="https://www.google.com/search?q=${encodeURIComponent(name + ' tour dates')}" target="_blank" rel="noopener">${ic('cal')}<span><b>Upcoming Shows</b><small>See where ${esc(name)} plays next</small></span>${ic('out')}</a>`);
+  const sh = await artistShows(name); if (!box.isConnected) return;
+  h += section('On Tour', sh || `<a class="tour" href="https://www.google.com/search?q=${encodeURIComponent(name + ' tour dates')}" target="_blank" rel="noopener">${ic('cal')}<span><b>Upcoming Shows</b><small>See where ${esc(name)} plays next</small></span>${ic('out')}</a>`);
   box.innerHTML = h;
   const t = box.querySelector('.bio-t');
   if (t && t.scrollHeight <= t.clientHeight + 2) { const m = box.querySelector('.bio-more'); if (m) m.remove(); }
@@ -6195,6 +6768,7 @@ const SWATCHES = {
   mammoth: [['#2c6ea6', '#0f2438'], ['#1d2731', '#0a0e12'], ['#5f8fb8', '#1d3247'], ['#4b5563', '#1b2027'], ['#7fa9cc', '#2b4258'], ['#30353c', '#101215']],
   synth: [['#c4188a', '#3a0b4e'], ['#4b1f8f', '#170a33'], ['#0b7fa3', '#0b2a4a'], ['#8a3fe0', '#2a1160'], ['#e0567a', '#4a1546'], ['#2e1b55', '#120726']],
   science: [['#2f62d8', '#122456'], ['#1a2a55', '#0b1228'], ['#7a55d0', '#2c1c58'], ['#0f7f8a', '#0a2f3a'], ['#3c8fd0', '#143654'], ['#4a5672', '#1a2234']],
+  frak: [['#de0000', '#4a0000'], ['#6b3a2a', '#1f0f0a'], ['#5a6745', '#1c2114'], ['#a8871f', '#3a2c08'], ['#4c4c4c', '#0d0d0d'], ['#8f1010', '#1a0202']],
 };
 const SWATCH = [['#1f5f6e', '#0e2c34'], ['#24304a', '#0f141f'], ['#a24f38', '#47200f'], ['#6b6e3f', '#363a20'], ['#b08a4c', '#5a4423'], ['#4a4a4d', '#1e1e20']];
 const gTitle = g => g.replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
@@ -6558,6 +7132,10 @@ const routes = [
   [/^dj$/, () => viewDJ()],
   [/^music$/, () => viewMusic()],
   [/^discovery$/, () => viewDiscovery()],
+  [/^soon$/, () => viewSoon()],
+  [/^shows$/, () => viewShows()],
+  [/^movielog$/, () => viewMovieLog()],
+  [/^soon\/(.+)$/, m => viewSoonOne(decodeURIComponent(m[1]))],
   [/^nutrition$/, () => viewNutrition()],
   [/^workout$/, () => viewLift()],
   [/^lift$/, () => { location.replace('#workout'); return ''; }],
@@ -6700,7 +7278,7 @@ function afterRender() {
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
   const sm = $('#artist-sim'); if (sm) simWatch(sm);
   const ad = $('#artist-rel'); if (ad && !ad.dataset.done) loadDisc(ad);
-  if ($('#rel')) loadReleases();
+  if ($('#rel')) loadReleases(); if ($('#soon')) setTimeout(loadUp, 2500); if ($('#shows')) loadShows(); if ($('#mlog-h')) setTimeout(mlPicks, 3500);
   if ($('#wx')) loadWx();
   if ($('#movies')) loadMovies();
   if ($('#votd')) loadVotd();
@@ -8082,6 +8660,84 @@ function haptic() {
 let suppressClick = 0;
 document.addEventListener('click', e => { if (hapEl && hapEl.contains(e.target)) return; if (suppressClick && Date.now() < suppressClick) { e.preventDefault(); e.stopImmediatePropagation(); suppressClick = 0; } }, true);
 
+async function swQueue(uri) {
+  try { await api('/me/player/queue?uri=' + encodeURIComponent(uri), { method: 'POST' }); toast('Added to Queue'); nq.for = ''; queueSoon(900); } catch (e) { toast(e.status === 404 ? 'Start playing something first, then add to the queue.' : e.message); }
+}
+async function swSave(uri) {
+  if (likedMem.get(uri)) return toast('Already in your library'); likedMem.set(uri, true); if (ps && ps.uri === uri) { liked = true; renderHeart(); }
+  try { await api('/me/library?uris=' + encodeURIComponent(uri), { method: 'PUT' }); dropCache('/me/'); toast('Added to Library'); } catch (e) { likedMem.set(uri, false); if (ps && ps.uri === uri) { liked = false; renderHeart(); } toast(e.message); }
+}
+/* ---------- Lift Mode ----------
+   One lift at a time on the whole screen: log the set, rest, repeat, with your music at the bottom. Everything is saved in
+   the same workout the cards use, so you can go back and forth. "Heavy songs on top sets" rates the songs you play most by
+   energy, tempo and loudness, and starts one of the hardest when the rest before a top set runs out. */
+let lmS = null, lmT = 0;
+const lmClock = s => { s = Math.max(0, Math.floor(s)); const h = Math.floor(s / 3600), m = Math.floor(s / 60) % 60; return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(s % 60).padStart(2, '0'); }, lmHeavyOn = () => store.get('lmheavy') !== '0';
+const lmFull = x => x.sets.length >= x.n, lmResting = st => st.rest && st.rest.end > Date.now();
+function lmOpen() {
+  const st = LiftLog.lm.state(); if (!st.items.length) return toast('Add a lift to this day first.'); if (lmS) return;
+  const i = st.items.findIndex(x => !x.hold && !lmFull(x)); lmS = { i: i < 0 ? 0 : i, used: new Set(), mix: [], on: st.on, fired: 0, dir: '' };
+  const el = document.createElement('div'); el.id = 'lm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lift Mode'); document.body.append(el); document.body.classList.add('lm-on'); LiftLog.lm.show(true); lmDraw(); void el.offsetWidth; el.classList.add('on');
+  let x0 = 0, y0 = 0; el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; if (e.target === document.activeElement && e.target.tagName === 'INPUT') x0 = -1; }, { passive: true });
+  el.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (x0 >= 0 && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) { suppressClick = Date.now() + 350; lmGo(dx < 0 ? 1 : -1); } }, { passive: true });
+  el.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.lmf; if (!f) return; const v = LiftLog.lm.set(LiftLog.lm.state().items[lmS.i].id, f, parseFloat(String(e.target.value).replace(',', '.'))); e.target.value = v; });
+  el.addEventListener('focusin', e => { if (e.target.select) setTimeout(() => { try { e.target.select(); } catch {} }, 30); });
+  clearInterval(lmT); lmT = setInterval(lmTick, 250); lmMix();
+}
+function lmClose() { const el = $('#lm'); clearInterval(lmT); lmS = null; document.body.classList.remove('lm-on'); LiftLog.lm.show(false); LiftLog.refresh(); if (el) { el.classList.remove('on'); setTimeout(() => el.remove(), 320); } }
+function lmGo(d) { const n = LiftLog.lm.state().items.length, i = lmS.i + d; if (i < 0 || i >= n) return; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); lmS.i = i; lmS.dir = d > 0 ? 'r' : 'l'; lmS.sum = false; haptic(); lmDraw(); lmS.dir = ''; }
+const lmNextUp = st => { const c = st.items[lmS.i]; if (c && !lmFull(c)) return lmS.i; for (let k = 1; k <= st.items.length; k++) { const j = (lmS.i + k) % st.items.length, x = st.items[j]; if (!x.hold && !lmFull(x)) return j; } return -1; };
+function lmBar() {
+  const has = ps && ps.uri, im = has && ps.album ? pic(ps.album.images, 120) : '';
+  return `<div class="lm-m"><span class="lm-ma">${im ? `<img src="${esc(im)}" alt="">` : ic('note')}</span><span class="lm-mt"><b>${esc(has ? ps.name : 'Not Playing')}</b><small>${esc(has ? names(ps.artists) : 'Start something in Spotify')}</small></span><button data-act="toggle" aria-label="${has && ps.playing ? 'Pause' : 'Play'}">${ic(has && ps.playing ? 'pause' : 'play')}</button><button data-act="next" aria-label="Next">${ic('next')}</button></div>`;
+}
+function lmDraw() {
+  const el = $('#lm'); if (!el || !lmS) return; const st = LiftLog.lm.state(), x = st.items[lmS.i] || st.items[0], j = x.sets.length, all = st.items.filter(q => !q.hold).every(lmFull) && st.on, rest = lmResting(st), nx = lmNextUp(st), N = st.items[nx], total = st.items.reduce((n, q) => n + q.sets.length, 0);
+  const segs = `<div class="lm-sg">${st.items.map((q, i) => `<button data-act="lm-to" data-i="${i}" class="${i === lmS.i ? 'on' : ''}" aria-label="${esc(q.name)}, ${q.sets.length} of ${q.n} sets"><i style="width:${Math.min(100, q.sets.length / q.n * 100)}%"></i></button>`).join('')}</div>`;
+  const top = i => i.big && i.top >= 0 && i.sets.length === i.top && !lmFull(i), badge = '<span class="lm-top">Top Set</span>';
+  let mid;
+  if (lmS.sum || (all && !rest && nx < 0 && !lmS.more)) mid = `<div class="lm-c lm-sum"><h1>${all ? 'That’s Everything' : 'So Far'}</h1><div class="lm-st"><div><b>${total}</b><span>sets</span></div><div><b>${nNum(Math.round(st.vol))}</b><span>lb moved</span></div><div><b id="lm-e2">${lmClock((Date.now() - st.start) / 1000)}</b><span>time</span></div>${st.prs ? `<div><b>${st.prs}</b><span>PR${st.prs === 1 ? '' : 's'}</span></div>` : ''}</div><button class="lm-go" data-act="lm-finish">Finish Workout</button><button class="lm-t" data-act="lm-more">${all ? 'Add More Sets' : 'Keep Going'}</button></div>`;
+  else if (rest) { const left = (st.rest.end - Date.now()) / 1000; mid = `<div class="lm-c lm-rest"><div class="lm-ring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle id="lm-arc" cx="130" cy="130" r="120" pathLength="1" style="stroke-dashoffset:${(1 - left / st.rest.total).toFixed(3)}"/></svg><div><b id="lm-clk">${lmClock(Math.ceil(left))}</b><span>Rest</span></div></div><div class="lm-rb"><button data-act="lm-rest" data-d="-15">−15</button><button data-act="lm-skip" class="sk">Skip</button><button data-act="lm-rest" data-d="15">+15</button></div><div class="lm-nx">${N ? `<small>Next</small><b>${esc(N.name)}</b><span>Set ${N.sets.length + 1} of ${N.n}${N.fields.length ? ' · ' + esc(lmVals(N)) : ''}</span>${top(N) ? badge : ''}` : '<small>Last one done</small><b>That’s everything on today’s plan</b>'}</div></div>`; }
+  else {
+    const L = x.last, sw = st.sw && st.sw.ex === x.id;
+    mid = `<div class="lm-c${lmS.dir ? ' in-' + lmS.dir : ''}"><h1>${esc(x.name).replace(/[^\s]*-[^\s]*/g, m => `<span style="white-space:nowrap">${m}</span>`)}</h1><p class="lm-s">${lmFull(x) ? `${x.sets.length} of ${x.n} sets done` : `Set ${j + 1} of ${x.n}`}${top(x) ? badge : ''}</p>${x.hold ? `<p class="lm-h">${esc(x.hold)}</p>` : ''}${x.target ? `<p class="lm-g"><b>Target</b> ${esc(x.target)}</p>` : x.note ? `<p class="lm-g">${esc(x.note)}</p>` : ''}
+      ${L ? `<div class="lm-l"><small>Last time, ${esc(L.date)}</small><div>${L.sets.map((q, k) => `<button data-act="lm-fill" data-j="${k}" class="${k === Math.min(j, L.sets.length - 1) ? 'on' : ''}" aria-label="Use ${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : ''}
+      <div class="lm-f n${x.fields.length}">${x.fields.map(f => `<div><button data-act="lm-step" data-f="${f.k}" data-d="-1" aria-label="Less">−</button><label><input type="text" inputmode="decimal" enterkeyhint="done" data-lmf="${f.k}" value="${f.v}" aria-label="${esc(f.label)}"><span>${esc(f.label)}</span></label><button data-act="lm-step" data-f="${f.k}" data-d="1" aria-label="More">+</button></div>`).join('')}</div>
+      <button class="lm-go${sw ? ' stop' : ''}" data-act="${x.timer ? 'lm-sw' : 'lm-log'}">${x.timer ? (sw ? '<span id="lm-sw">0:00</span> Stop and Log' : 'Start Timer') : `Log Set ${j + 1}`}</button>
+      ${j ? `<div class="lm-d">${x.sets.map(q => `<span>${esc(q)}</span>`).join('')}<button data-act="lm-undo">Undo</button></div>` : ''}</div>`;
+  }
+  el.innerHTML = `<div class="lm-hd"><button class="lm-x" data-act="lm-close" aria-label="Leave Lift Mode">${ic('chevD')}</button><span><b>${esc(st.day)}</b><small id="lm-el">${st.on ? lmClock((Date.now() - st.start) / 1000) : 'Ready when you are'}</small></span><button class="lm-fn" data-act="lm-sum"${total ? '' : ' disabled'}>Finish</button></div>${segs}<div class="lm-mid">${mid}</div><div class="lm-ft"><button class="lm-hv" data-act="lm-heavy" role="switch" aria-checked="${lmHeavyOn()}"><span>Heavy songs on top sets</span><i class="sw${lmHeavyOn() ? ' on' : ''}"></i></button><div id="lm-m">${lmBar()}</div></div>`;
+  lmS.key = lmKey(st);
+}
+const lmVals = x => x.fields.map(f => f.k === 'w' ? `${f.v} lb` : f.k === 'r' ? `${f.v} reps` : `${f.v} ${f.label}`).join(', ');
+const lmKey = st => [st.on, st.rest ? lmResting(st) : 0, st.sheet, st.sw ? st.sw.ex : '', st.items.map(x => x.sets.length).join()].join('|');
+function lmTick() {
+  if (!lmS || document.hidden) return; const st = LiftLog.lm.state(), now = Date.now(), T = (id, v) => { const e = $(id); if (e && e.textContent !== v) e.textContent = v; };
+  if (lmS.on && !st.on) { lmClose(); if (curHash() !== 'workout') location.hash = '#workout'; return; } if (st.on) lmS.on = true;
+  if (st.rest && !lmResting(st) && lmS.fired !== st.rest.end) { lmS.fired = st.rest.end; if (now - st.rest.end < 20000) { lmAdvance(st); lmHeavy(st); } else lmAdvance(st); return lmDraw(); }
+  if (lmKey(st) !== lmS.key && !(document.activeElement && document.activeElement.dataset && document.activeElement.dataset.lmf)) return lmDraw();
+  if (st.on) { const e = lmClock((now - st.start) / 1000); T('#lm-el', e); T('#lm-e2', e); } if (st.sw) T('#lm-sw', lmClock((now - st.sw.start) / 1000));
+  if (lmResting(st)) { const left = (st.rest.end - now) / 1000; T('#lm-clk', lmClock(Math.ceil(left))); const a = $('#lm-arc'); if (a) a.style.strokeDashoffset = (1 - left / st.rest.total).toFixed(4); }
+  const m = $('#lm-m'), h = lmBar(); if (m && lmS.bar !== h) { lmS.bar = h; m.innerHTML = h; }
+}
+function lmAdvance(st) { const n = lmNextUp(st || LiftLog.lm.state()); if (n >= 0) lmS.i = n; }
+async function lmMix() {   // the songs you play most, hardest first
+  if (!lmHeavyOn() || lmS.mix.length) return; const me0 = lmS;
+  try {
+    const r = await Promise.allSettled([topTracks('short_term'), topTracks('medium_term'), getPage('/me/tracks', 50)]), seen = new Set(), l = []; [...(r[0].value || []), ...(r[1].value || []), ...(((r[2].value || {}).items || []).map(i => i.track))].forEach(t => { if (t && t.id && !t.is_local && !seen.has(t.id)) { seen.add(t.id); l.push(slimTrack(t)); } });
+    let f = null; try { f = await featOf(l.map(t => t.id)); } catch {} const h = t => { const x = f && f[t.id]; return x ? heavyOf(x[0], x[4], x[5]) : 0; }; l.forEach(t => { t.hv = h(t); });
+    const hot = l.filter(t => t.hv > .62).sort((a, b) => b.hv - a.hv).slice(0, 30); if (lmS === me0) lmS.mix = (hot.length >= 5 ? hot : l.slice(0, 20)).map(t => [Math.random() * .5 + (t.hv || 0), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+  } catch {}
+}
+async function lmHeavy(st) {
+  const x = st.items[lmS.i]; if (!lmHeavyOn() || !x || !x.big || x.sets.length !== x.top || dj.on || !ps || !ps.device || lmS.hot === x.id + x.top) return; lmS.hot = x.id + x.top;
+  const c = ps.uri && feat && feat[ps.uri.split(':').pop()]; if (ps.playing && c && heavyOf(c[0], c[4], c[5]) > .72 && curProgress() < 75000) return;   // a hard one has only just started
+  const t = lmS.mix.find(q => !lmS.used.has(q.uri) && q.uri !== ps.uri); if (!t) return; lmS.used.add(t.uri);
+  try {
+    await api('/me/player/queue?uri=' + encodeURIComponent(t.uri), { method: 'POST' }); const q = ((await api('/me/player/queue')) || {}).queue || []; nq.for = '';
+    if (q[0] && q[0].uri === t.uri) { jumpTo(t); cmd(() => sdkActive() ? sdkPlayer.nextTrack() : api('/me/player/next', { method: 'POST' })); } else toast(`${t.name} is in your queue`);
+  } catch {}
+}
 /* long-press menus on songs, albums, playlists, artists and the mini player */
 const LP_SEL = '.trow,.scell,.stile,.card,.mini';
 function ctxFor(el) {
@@ -8156,6 +8812,26 @@ function closeCtx() {
   document.addEventListener('touchmove', e => { if (!lp) return; const t = e.touches[0]; if (Math.abs(t.clientX - lp.x) > 9 || Math.abs(t.clientY - lp.y) > 9) cancelLP(); }, { passive: true });
   document.addEventListener('touchend', cancelLP, { passive: true });
   document.addEventListener('touchcancel', cancelLP, { passive: true });
+  /* swipe a song right to queue it, left to save it */
+  let sw = null; const SWP = 74;
+  document.addEventListener('touchstart', e => {
+    sw = null; const el = e.target.closest && e.target.closest('.trow'), t = e.touches[0]; if (!el || e.touches.length !== 1 || t.clientX < 26 || !el.dataset.uri || el.closest('.cx') || !/^spotify:track:/.test(el.dataset.uri)) return;
+    sw = { el, x: t.clientX, y: t.clientY, dx: 0, on: false };
+  }, { passive: true });
+  document.addEventListener('touchmove', e => {
+    if (!sw) return; const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
+    if (!sw.on) {
+      if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
+      cancelLP(); sw.on = true; sw.x += dx > 0 ? 12 : -12; const b = document.createElement('div'); b.className = 'sw-bg'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = `<span class="l">${ic('queue')}<b>Queue</b></span><span class="r"><b>${likedMem.get(sw.el.dataset.uri) ? 'Saved' : 'Save'}</b>${ic('heart')}</span>`; sw.el.prepend(b); sw.el.classList.add('swp'); return;
+    }
+    const d = t.clientX - sw.x, a = Math.abs(d), v = Math.sign(d) * (a > SWP ? SWP + (a - SWP) * .45 : a), hot = a >= SWP; sw.dx = d; sw.el.style.setProperty('--sx', v.toFixed(1) + 'px'); sw.el.classList.toggle('sl', d < 0); if (hot !== sw.hot) { sw.hot = hot; sw.el.classList.toggle('hot', hot); if (hot) haptic(); }
+  }, { passive: true });
+  const swEnd = ok => {
+    const s0 = sw; sw = null; if (!s0 || !s0.on) return; suppressClick = Date.now() + 400; const el = s0.el; el.classList.add('swb'); el.style.setProperty('--sx', '0px');
+    setTimeout(() => { el.classList.remove('swp', 'swb', 'hot', 'sl'); el.style.removeProperty('--sx'); const b = el.querySelector('.sw-bg'); if (b) b.remove(); }, 300);
+    if (ok && s0.hot) (s0.dx > 0 ? swQueue : swSave)(el.dataset.uri);
+  };
+  document.addEventListener('touchend', () => swEnd(true), { passive: true }); document.addEventListener('touchcancel', () => swEnd(false), { passive: true });
   document.addEventListener('contextmenu', e => { const el = e.target.closest && e.target.closest(LP_SEL); if (el && !el.closest('.cx') && openCtx(el)) e.preventDefault(); });
   document.addEventListener('click', e => {
     const box = $('#cx'); if (!box || box.hidden || !box.contains(e.target)) return;
@@ -9411,6 +10087,18 @@ const acts = {
   'g-off'() { gKey = ''; gBad = ''; store.set('gkey', null); store.set('gbad', null); djSet.engine = 'phone'; djSave(); closeSheet(); djPaintSet(); toast('Google key removed'); },
   'home-paste'() { homePaste(); },
   mv(b) { mvOpen(b.dataset.id, b.dataset.k); },
+  'mv-rate'(b) { mlRate({ id: +b.dataset.id, n: b.dataset.n, y: +b.dataset.y || 0, p: b.dataset.p }); },
+  'ml-no'(b) { const d = mlDoc(); d.no.push(+b.dataset.id); nd.set('movies/log', d); closeSheet(); mlDraw(); toast('You won’t see that one again'); clearTimeout(mlPut.t); mlPut.t = setTimeout(mlPicks, 4000); },
+  'ml-rate'(b) { const x = mlDoc().l.find(q => mlKey(q) === b.dataset.k); if (x) mlRate(x); },
+  'ml-new'(b) { const i = +b.dataset.i, q = $('#ml-q').value.trim(); if (i >= 0 ? mlFound[i] : q) mlRate(i >= 0 ? mlFound[i] : { n: q, y: 0 }); },
+  'ml-sort'(b) { mlSortK = b.dataset.s; store.set('mlsort', mlSortK); mlDraw(); },
+  'ml-fl'() { const d = mlDoc(); d.fl = d.fl ? 0 : 1; nd.set('movies/log', d); mlDraw(); mlPicks(true); },
+  'ml-paste'() { mlPaste(); }, 'ml-import'() { mlImport(); },
+  'mlv-step'(b) { const i = $('#mlv'); i.value = Math.max(0, Math.min(10, +i.value + +b.dataset.n)); i.dispatchEvent(new Event('input', { bubbles: true })); haptic(); },
+  'mlv-save'() { if (!mlCur) return; const r = +$('#mlv').value; mlPut({ ...(mlCur.id ? { id: mlCur.id } : {}), n: mlCur.n, y: mlCur.y || 0, p: mlCur.p || '', r }); closeSheet(); toast(`${mlCur.n}: ${mlNum(r)}`); const q = $('#ml-q'); if (q && q.value) { q.value = ''; $('#ml-r').innerHTML = ''; } if (!mlCur.id) mlMatch(); },
+  'ml-del'() { const d = mlDoc(), i = mlHit(d.l, mlCur); if (i >= 0) d.l.splice(i, 1); nd.set('movies/log', d); closeSheet(); mlDraw(); toast('Removed'); },
+  'tix-setup'() { tixSetup(); }, 'tix-save'() { tixSave(); }, show(b) { showOpen(b.dataset.id); }, 'sho-go'(b) { closeSheet(); location.hash = b.getAttribute('href'); },
+  'show-mi'(b) { store.set('showmi', b.dataset.m); $$('[data-act="show-mi"]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#showsl').innerHTML = '<p class="t2">Looking for shows…</p>'; loadShows(true); },
   'mv-setup'() { mvSetup(); },
   'mv-save'() { mvSave(); },
   'wx-on'() { wxLocate(); },
@@ -9421,6 +10109,8 @@ const acts = {
   async update() { closeSheet(); toast('Checking…'); const r = await checkUpdate(true); if (r !== 'new') toast(r === 'same' ? 'You have the newest version' : r === 'wait' ? 'A new version is on its way. Try again in a few minutes.' : 'Couldn’t check right now. Try again in a minute.'); },
   'sim-open'(b) { simOpen(b); },
   'cal-auto'() { calAuto(); },
+  bk() { bkSheet(); }, 'bk-on'() { bkGo(true); }, 'bk-now'() { bkGo(true); }, 'bk-over'() { bkGo('over'); }, 'bk-off'() { if (bk) { bk.on = 0; bkKeep(); } closeSheet(); toast('Backups are off. The ones already saved stay on GitHub.'); }, 'bk-connect'() { bkConnect(); }, 'bk-list'() { bkList(); }, 'bk-pick'(b) { bkPick(b.dataset.s); }, 'bk-do'() { bkDo(); }, 'bk-hide'() { store.set('bknote', '1'); const e = $('#hm-bk'); if (e) e.remove(); },
+  'off-set'() { offSheet(); }, async 'off-tog'() { const on = store.get('nosw') === '1'; store.set('nosw', on ? null : '1'); if (on) await offStart(); else await offStop(); offSheet(); },
   'gh-connect'() { ghConnect(); },
   'gh-steps'() { calAutoSc(); },
   'gh-run'() { calAutoRun(); },
@@ -9626,23 +10316,42 @@ const acts = {
     const th = themeNow();
     setTimeout(() => { const c = $('#sheet-body .wl-h canvas'); try { if (c) window.whLogo(c, () => ps && ps.playing ? .55 + .45 * vibeNow : .12); } catch {} }, 0);
     openSheet(`<div class="wl-h"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span></div><div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
-      <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
-      ${isStandalone() || inBrowser() ? `<button class="sh-i" data-act="icons">${ic('horse')}<span class="dev-n">App Icon<small>${iconNow() && !inBrowser() ? esc(ICONS[iconNow()][0]) : 'Four color schemes to pick from'}</small></span></button>` : ''}
-      <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}</small></span></button>
+      <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Theme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
+      ${isStandalone() || inBrowser() ? `<button class="sh-i" data-act="icons">${ic('horse')}<span class="dev-n">App Icon<small>${iconNow() && !inBrowser() ? esc(ICONS[iconNow()][0]) : 'Five color schemes to pick from'}</small></span></button>` : ''}
+      <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>${!store.get('font') && !store.get('tfont') ? 'Matching your theme' : `Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}`}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
       <button class="sh-i" data-act="cal-auto">${ic('cal')}<span class="dev-n">Automatic Schedule<small>${!ghC ? 'Off · updates without pasting' : ghC.err ? 'Needs a new key' : ghC.ok ? 'On · updated ' + esc(ghWhen()) : 'Finish setting up'}</small></span></button>
+      <button class="sh-i" data-act="bk">${ic('sync')}<span class="dev-n">Automatic Backups<small>${esc(bkLine())}</small></span></button>
+      <button class="sh-i" data-act="off-set">${ic('devices')}<span class="dev-n">Works Offline<small>${esc(offLine())}</small></span></button>
       <button class="sh-i" data-act="claude-setup">${ic('spark')}<span class="dev-n">Claude<small>${clKey() ? 'Connected' : 'Answers, notes and programs in the app'}</small></span></button>
       <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · most-played top songs' : 'Optional · most-played top songs'}</small></span></button>
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
       <button class="sh-i" data-act="forget">${ic('close')}<span>Sign Out and Forget Client ID</span></button>
       <button class="sh-i" data-act="update">${ic('sync')}<span class="dev-n">Check for Update<small>You have ${esc(PH_VERSION)}</small></span></button>
-      <p class="sh-note" style="padding-top:12px">Your logs are stored in this Home Screen icon. Deleting the icon deletes them, so save a backup first. Music, artwork and playback come from Spotify.</p>
+      <p class="sh-note" style="padding-top:12px">Your logs are stored in this Home Screen icon. Deleting the icon deletes them, ${bk && bk.on && !bk.err ? 'but you can restore your last automatic backup.' : 'so save a backup first.'} Music, artwork and playback come from Spotify.</p>
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   appearance() { openSheet(themeSheet()); },
+  'home-edit'() { homeEdit(); },
+  'he-up'(b) { const r = b.closest('.he-r'), p = r.previousElementSibling; if (!p) return; r.parentNode.insertBefore(r, p); homeSave({ o: [...r.parentNode.children].map(x => x.dataset.k), h: homeLay().h }); homeSoon(); b.focus({ preventScroll: true }); },
+  'he-tog'(b) { const k = b.closest('.he-r').dataset.k, L = homeLay(), on = L.h.includes(k); L.h = on ? L.h.filter(x => x !== k) : [...L.h, k]; homeSave(L); b.setAttribute('aria-checked', on); b.firstElementChild.classList.toggle('on', on); haptic(); homeSoon(); },
+  'he-reset'() { store.set('homelay', null); homeEdit(); homeSoon(); },
+  'sum-go'(b) { const t = b.dataset.to; if (t[0] === '#') { location.hash = t; return; } const e = $(`.hb[data-b="${t}"]`); if (e) window.scrollTo({ top: e.getBoundingClientRect().top + scrollY - 70, behavior: 'smooth' }); },
+  'up-save'(b) {
+    const k = b.dataset.k, sv = upSaved(), x = upList().find(q => q.k === k), on = !!sv[k]; haptic(); if (on) delete sv[k]; else if (x) { const { own, aid, w, s, saved, ...y } = x; delete y.k; sv[k] = { ...y, t: Date.now() }; } nd.set('upsave/list', { l: sv });
+    toast(on ? 'Removed' : `Saved for ${upDate(x.d, { month: 'long', day: 'numeric' })}`); $$(`[data-act="up-save"][data-k="${CSS.escape(k)}"]`).forEach(e => { const c = e.classList.contains('pill') ? 'pill' : e.classList.contains('in') ? 'up-s in' : 'up-s', d = document.createElement('div'); d.innerHTML = upBtn({ k, saved: !on }, c); e.replaceWith(d.firstElementChild); }); const n = $('#up-note'); if (n && x) n.textContent = upNote(!on, x.d); soonDraw(); sumDraw();
+  },
+  'lm-close'() { lmClose(); }, 'lm-to'(b) { lmGo(+b.dataset.i - lmS.i); }, 'lm-sum'() { lmS.sum = true; lmDraw(); }, 'lm-more'() { lmS.sum = false; lmS.more = true; lmDraw(); }, 'lm-finish'() { LiftLog.lm.finish(); },
+  'lm-step'(b) { const x = LiftLog.lm.state().items[lmS.i], v = LiftLog.lm.step(x.id, b.dataset.f, +b.dataset.d), i = $(`#lm [data-lmf="${b.dataset.f}"]`); if (i) i.value = v; haptic(); },
+  'lm-fill'(b) { const x = LiftLog.lm.state().items[lmS.i]; LiftLog.lm.fill(x.id, +b.dataset.j); haptic(); lmDraw(); },
+  'lm-log'() { const a = document.activeElement; if (a && a.dataset && a.dataset.lmf) a.blur(); const x = LiftLog.lm.state().items[lmS.i]; haptic(); LiftLog.lm.log(x.id); const st = LiftLog.lm.state(); lmS.on = true; if (!lmResting(st)) lmAdvance(st); lmDraw(); },
+  'lm-sw'() { const x = LiftLog.lm.state().items[lmS.i]; haptic(); LiftLog.lm.sw(x.id); const st = LiftLog.lm.state(); if (st.on && !st.sw) { lmS.on = true; if (!lmResting(st)) lmAdvance(st); } lmDraw(); },
+  'lm-undo'() { LiftLog.lm.undo(LiftLog.lm.state().items[lmS.i].id); lmDraw(); }, 'lm-rest'(b) { LiftLog.lm.rest(+b.dataset.d); lmTick(); },
+  'lm-skip'() { const st = LiftLog.lm.state(); if (st.rest) lmS.fired = st.rest.end; lmAdvance(st); LiftLog.lm.skip(); lmHeavy(LiftLog.lm.state()); haptic(); lmDraw(); },
+  'lm-heavy'(b) { const on = !lmHeavyOn(); store.set('lmheavy', on ? '1' : '0'); b.setAttribute('aria-checked', on); b.lastElementChild.classList.toggle('on', on); if (on) lmMix(); },
   discovery() { dv.want = true; if (curHash() === 'discovery') route(); else location.hash = '#discovery'; },
   'dv-dig'() { dvDig(); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   'dv-no'(b) {
@@ -9663,10 +10372,10 @@ const acts = {
   },
   'move-in'() { moveIn(); },
   fonts() { Object.keys(FONTS).forEach(fontLink); Object.keys(TFONTS).forEach(tfontLink); openSheet(fontSheet()); },
-  'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'wave' ? null : b.dataset.f); applyTFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
-  'font-pick'(b) { store.set('font', b.dataset.f === 'exo' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
-  'theme-pick'(b) { store.set('pal', b.dataset.p); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
-  'theme-mode'(b) { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); $('#sheet-body').innerHTML = themeSheet(); },
+  'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'auto' ? null : b.dataset.f); applyTFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
+  'font-pick'(b) { store.set('font', b.dataset.f === 'auto' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
+  'theme-pick'(b) { haptic(); blend(() => { store.set('pal', b.dataset.p); store.set('font', null); store.set('tfont', null); applyTheme(); applyFont(); applyTFont(); reTheme(); }); },
+  'theme-mode'(b) { blend(() => { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); reTheme(); }); },
   sound() { openSheet(soundSheet()); loadEqSug(); },
   'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
   'toggle-rt'(b) {
@@ -9812,12 +10521,28 @@ async function loadSidePlaylists() {
     updateNav(curHash());
   } catch {}
 }
+/* ---------- works with no signal ----------
+   sw.js sits next to this page on GitHub. It keeps a copy of White Horse, its fonts and recent covers on the phone, so the
+   app opens at once and Workout and Nutrition work anywhere. New versions still arrive the usual way. */
+let offS = store.get('nosw') === '1' ? 'off' : 'serviceWorker' in navigator && navigator.serviceWorker.controller ? 'on' : '';
+async function offStart() {
+  if (!('serviceWorker' in navigator) || location.protocol !== 'https:' && !/^(127\.|localhost)/.test(location.host)) { offS = 'no'; return; } if (store.get('nosw') === '1') { offS = 'off'; const l = await navigator.serviceWorker.getRegistrations().catch(() => []); l.forEach(r => r.unregister()); return; }
+  try { await navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }); offS = 'on'; } catch { const k = await navigator.serviceWorker.getRegistration().catch(() => null); offS = k ? 'on' : 'miss'; }
+}
+async function offStop() { try { if (navigator.serviceWorker.controller) navigator.serviceWorker.controller.postMessage('off'); await sleep(120); const un = navigator.serviceWorker.getRegistrations().then(l => Promise.all(l.map(r => r.unregister()))).catch(() => {}); await Promise.race([un, sleep(1200)]); for (const k of await caches.keys()) if (/^wh-/.test(k)) await caches.delete(k); } catch {} offS = 'off'; }
+const offLine = () => offS === 'on' ? (navigator.serviceWorker.controller ? 'Ready · opens with no signal' : 'Ready the next time you open White Horse') : offS === 'miss' ? 'Needs sw.js on GitHub' : offS === 'off' ? 'Off' : offS ? 'Not available here' : 'Getting ready…';
+function offSheet() {
+  openSheet(`<div class="sh-h">Works Offline</div><div class="lfm-b"><p>${offS === 'miss' ? 'White Horse needs one more file to open without a signal. Upload <b>sw.js</b> to the same place on GitHub as PaleHorse.html, then open White Horse again.' : offS === 'no' ? 'This browser can’t keep White Horse for offline use.' : offS === 'off' ? 'White Horse needs a signal to open right now.' : 'White Horse keeps itself on this phone, so it opens right away, even in a basement gym. Workouts, food logs and ratings save on the phone. Music, news and scores fill in when you’re back online.'}</p>${['on', 'off'].includes(offS) ? `<button class="pill lfm-save" data-act="off-tog">${offS === 'on' ? 'Turn Off' : 'Turn On'}</button>` : ''}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+const offMark = () => document.body.classList.toggle('off', navigator.onLine === false);
+addEventListener('offline', offMark); addEventListener('online', () => { offMark(); if (!$('#app').hidden) { cache.clear(); if (['home', 'music'].includes(curHash()) && !document.body.classList.contains('np-on')) route(); pollSoon(); } }); offMark(); setTimeout(offStart, 1500);
 async function showApp() {
   $('#boot').hidden = true; $('#login').hidden = true; $('#app').hidden = false;
+  const meIn = () => { $('#side-nm').textContent = me.display_name || 'Spotify'; $('#side-av').outerHTML = avatar().replace('class="av acct"', 'class="av" id="side-av"'); };
+  const ask = async () => { me = await get('/me', 3600000); store.set('me', JSON.stringify({ id: me.id, display_name: me.display_name, images: me.images, country: me.country, product: me.product })); meIn(); };
+  let kept = null; try { kept = JSON.parse(store.get('me') || 'null'); } catch {}
   try {
-    me = await get('/me', 3600000);
-    $('#side-nm').textContent = me.display_name || 'Spotify';
-    $('#side-av').outerHTML = avatar().replace('class="av acct"', 'class="av" id="side-av"');
+    if (kept && kept.id) { me = kept; meIn(); ask().catch(e => { if (e && e.status === 403) showApp.no(); }); } else await ask();   // known from last time: open right away, signal or not
   } catch (e) {
     if (e && e.status === 403) {
       ['access', 'refresh', 'expires'].forEach(k => store.set(k, null));
@@ -9826,6 +10551,7 @@ async function showApp() {
     }
     if (!store.get('refresh')) return;
   }
+  showApp.no = () => { ['access', 'refresh', 'expires', 'me'].forEach(k => store.set(k, null)); loginError = 'Spotify blocked this account for your developer app. If you aren’t the app’s owner, add this account under User Management in the Spotify dashboard.'; showLogin(); };
   loadSidePlaylists();
   route();
   startPolling();
@@ -9852,7 +10578,7 @@ function bind() {
   $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
   {
     const sb = $('#sheet-body'); let s = null;
-    sb.addEventListener('touchstart', e => { s = sb.scrollTop > 0 || e.target.closest('input,textarea,select') ? null : { y: e.touches[0].clientY, dy: 0, t: Date.now(), on: false }; }, { passive: true });
+    sb.addEventListener('touchstart', e => { s = sb.scrollTop > 0 || e.target.closest('input,textarea,select,.he-g') ? null : { y: e.touches[0].clientY, dy: 0, t: Date.now(), on: false }; }, { passive: true });
     sb.addEventListener('touchmove', e => {
       if (!s) return; const dy = e.touches[0].clientY - s.y;
       if (!s.on) { if (dy < 6) { if (dy < -4) s = null; return; } s.on = true; sb.style.transition = 'none'; }
