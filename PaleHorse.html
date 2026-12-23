@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-7">
+<meta name="ph-version" content="2026.12.22-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -4155,10 +4155,12 @@ function calTake(t, ts) {   // ts: when the automatic copy was saved; pastes lea
   const c = calParse(t); if (!c) return 'none'; if (c.bad) return 'bad';
   const day = dayKey(ts ? new Date(ts) : new Date()), p = calD || {}, ev = c.ev;
   if (ev.length && !ts && !p.bk && !ev.some(e => e.d >= day)) return 'old';
-  const bk = !!p.bk || ev.some(e => e.d < day), fw = !!p.fw || ev.some(e => e.d > day), first = ev.length ? ev[0].d : day, last = ev.length ? ev[ev.length - 1].d : day;
-  let lo = bk ? dAdd(day, -6) : day, hi = fw ? dAdd(day, 6) : day; if (first < lo) lo = first; if (last > hi) hi = last;
+  const back = ev.some(e => e.d < day), fw = !!ts || !!p.fw || ev.some(e => e.d > day), bk = !!ts || !!p.bk || back, first = ev.length ? ev[0].d : day, last = ev.length ? ev[ev.length - 1].d : day;
+  const sv = ts ? new Date(ts) : new Date(), min = sv.getHours() * 60 + sv.getMinutes(), whole = back || !fw || ev.some(e => e.d === day && e.t < min);   // does it hold all of that day, or only what was still to come?
+  let lo = back ? dAdd(day, -6) : day, hi = fw ? dAdd(day, 6) : day; if (first < lo) lo = first; if (last > hi) hi = last;
   const cut = dAdd(day, -60), days = new Set((p.days || (p.d ? [p.d] : [])).filter(d => d >= cut)); for (let d = lo, n = 0; d <= hi && n < 400; d = dAdd(d, 1), n++) if (d >= cut) days.add(d);
-  calD = { d: day, bk, fw, days: [...days].sort(), ev: (p.ev || []).filter(e => e.d >= cut && (e.d < lo || e.d > hi || (ev.length && e.d === first && first < day && e.t < ev[0].t))).concat(ev.filter(e => e.d >= cut)).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t).slice(0, 1500) };
+  const old = (p.ev || []).filter(e => e.d >= cut && (e.d < lo || e.d > hi || (back && e.d === first && e.t < ev[0].t) || (!whole && e.d === day && e.t <= min && !ev.some(x => x.d === e.d && x.t === e.t && x.n === e.n))));
+  calD = { d: day, bk, fw, days: [...days].sort(), ev: old.concat(ev.filter(e => e.d >= cut)).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t).slice(0, 1500), n: ev.length, a: ev.length ? first : null, z: ev.length ? last : null };
   if (!ts) calDay = null; store.set('cal', JSON.stringify(calD)); homeTiles(); return 'ok';
 }
 let calDay = null, calSeen = dayKey();   // the day on show; null is today
@@ -4185,7 +4187,7 @@ async function ghPull(force) {
       else { const t = calTake(j.value, ts || Date.now()); c.v = j.updated_at; c.h = h; c.bad = t === 'bad'; if (t === 'ok') c.ok = true; out = t === 'ok' ? 'ok' : t === 'bad' ? 'bad' : 'wait'; }
     } else if (r.status === 401) out = c.err = 'key'; else if (r.status === 404 || (r.status === 403 && r.headers.get('x-ratelimit-remaining') !== '0')) out = c.err = 'gone';
   } catch {}
-  ghBusy = false; if (ghC !== c) return 'busy'; ghSave(); if (out === 'ok' || was !== (c.err || '')) homeTiles(); return out;
+  ghBusy = false; if (ghC !== c) return 'busy'; ghSave(); if (out === 'ok' || out === 'bad' || was !== (c.err || '')) homeTiles(); return out;
 }
 /* closing Exerp Staff starts the shortcut and it needs a few seconds, so look again shortly after opening */
 let ghT = [];
@@ -4212,7 +4214,7 @@ const ghFix = () => ghC.err === 'key' ? 'GitHub stopped accepting the key. It ma
 function calAuto() {
   if (ghC && !ghC.err) return ghC.ok ? calAutoOn() : calAutoSc();
   const mk = 'https://github.com/new?' + new URLSearchParams({ name: GH_REPO, visibility: 'private', description: 'Private schedule for White Horse' });
-  const kk = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'White Horse Schedule', description: 'Lets White Horse read and save one schedule', expires_in: '366', actions_variables: 'write' });
+  const kk = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'White Horse Schedule', description: 'Lets White Horse read and save one schedule', expires_in: '365', actions_variables: 'write' });
   openSheet(`<div class="sh-h">Automatic Schedule</div><div class="lfm-b">
     ${inBrowser() ? '<p class="gh-msg">You’re in a browser. Set this up in the White Horse on your Home Screen, because each keeps its own settings.</p>' : ''}<p>${ghC ? ghFix() + ' Make a new key and paste it below.' : 'Step 1 of 3. This gives your schedule a private place on GitHub, so your shortcut can save it there and White Horse can read it without pasting.'}</p>
     <ol class="steps">
@@ -4232,7 +4234,7 @@ function calAutoSc() {
     <p>Step 2 of 3. This is a new shortcut, so your health one stays as it is.</p>
     <ol class="steps">
       <li><a href="shortcuts://create-shortcut">Open a new shortcut</a> and name it <b>${SC_CAL}</b>.${cp('name', 'Copy Name')}</li>
-      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b>: <b>Start Date is in the last 7 days</b>. Tap it again: <b>Start Date is in the next 7 days</b>. Then change <b>All</b> at the top to <b>Any</b>.</li>
+      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> and make it <b>Start Date is in the next 7 days</b>.</li>
       <li>Add <b>Text</b>. Type <b>cal=</b> and tap <b>Calendar Events</b>. Type a space and <b>at=</b> and tap <b>Calendar Events</b> again. Tap that second one and choose <b>Start Date</b>.</li>
       <li>Add <b>Get Contents of URL</b>. If there’s a blue word in it, tap that and choose Clear Variable. Paste this address.${cp('url', 'Copy Address')}</li>
       <li>Tap the small arrow on that block. Change <b>Method</b> to <b>PATCH</b>.</li>
@@ -4250,16 +4252,20 @@ function calAutoRun() {
   openSheet(`<div class="sh-h">It Works</div><div class="lfm-b">
     <p>Step 3 of 3. White Horse has your schedule. Now have the shortcut run by itself.</p>
     <ol class="steps">
-      <li>In Shortcuts, open the <b>Automation</b> tab and tap <b>+</b>.</li>
-      <li>Choose <b>App</b>. Pick <b>Calendar</b> and <b>Exerp Staff</b>. Check <b>Is Closed</b> and uncheck <b>Is Opened</b>.</li>
-      <li>Choose <b>Run Immediately</b>, tap <b>Next</b>, then pick <b>${SC_CAL}</b>.</li>
-      <li>Tap <b>+</b> again for a daily one: <b>Time of Day</b>, a time before you get up, <b>Daily</b>, <b>Run Immediately</b>, and the same shortcut.</li>
+      <li>In Shortcuts, touch and hold <b>${SC_CAL}</b> and tap <b>Edit</b>. If it asks you to describe a change, tap <b>Edit</b> again at the top right.</li>
+      <li>In the action list at the bottom, open <b>Automation</b> and add <b>App</b>. Pick <b>Calendar</b> and <b>Exerp Staff</b>, and set it to <b>Is Closed</b> only.</li>
+      <li>Open <b>Automation</b> again and add <b>Time of Day</b>: a time before you get up, <b>Daily</b>.</li>
+      <li>If it says the automation is off, tap the small arrow on the trigger and turn <b>Automation</b> on.</li>
+      <li>Tap <b>ⓘ</b>, look under <b>Privacy</b>, and turn on <b>Allow Running When Locked</b>.</li>
+      <li>Check that the calendar block still says <b>Find Calendar Events</b>, not Filter.</li>
+      <li>On iOS 26, use the <b>Automation</b> tab instead: tap <b>+</b>, choose the trigger, <b>Run Immediately</b>, then this shortcut.</li>
     </ol>
     <p class="hm-p">Add more times of day if bookings change while you’re not in either app.</p>
   </div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
 }
+const calRange = () => { const f = k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString([], { month: 'short', day: 'numeric' }); }; return calD.a === calD.z ? 'all on ' + f(calD.a) : 'from ' + f(calD.a) + ' to ' + f(calD.z); };
 function calAutoOn() {
-  openSheet(`<div class="sh-h">Automatic Schedule</div><div class="lfm-b"><p>On. Last update: ${esc(ghWhen())}. White Horse checks each time you open it.</p>
+  openSheet(`<div class="sh-h">Automatic Schedule</div><div class="lfm-b"><p>On. Last update: ${esc(ghWhen())}. ${calD && calD.n ? `It brought ${calD.n} event${calD.n === 1 ? '' : 's'}, ${esc(calRange())}.` : 'It had no events in it.'} White Horse checks each time you open it.</p>
     <p>Your schedule is saved in <b>${GH_REPO}</b>, your private GitHub repo. Your health numbers aren’t sent there.</p></div>
     <button class="sh-i" data-act="gh-run">${ic('clock')}<span>Set When It Runs</span></button>
     <button class="sh-i" data-act="gh-steps">${ic('paste')}<span>Shortcut Steps</span></button>
@@ -4286,7 +4292,7 @@ function schedHtml(dir) {
   const label = (day === dAdd(now, 1) ? 'Tomorrow' : day === dAdd(now, -1) ? 'Yesterday' : wd(day)) + ', ' + date;
   const wide = day > now ? calD && calD.fw : calD && calD.bk;
   const list = ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>` : `<p class="hm-p">Nothing on your calendar${off ? '' : ' today'}.</p>`;
-  const auto = off ? '' : !ghC ? '<button class="lnk hm-au" data-act="cal-auto">Update this automatically</button>' : ghC.err ? `<p class="hm-p">${ghFix()} <button class="lnk" data-act="cal-auto">Fix It</button></p>` : '';
+  const auto = off ? '' : !ghC ? '<button class="lnk hm-au" data-act="cal-auto">Update this automatically</button>' : ghC.err ? `<p class="hm-p">${ghFix()} <button class="lnk" data-act="cal-auto">Fix It</button></p>` : ghC.bad ? '<p class="hm-p">The last automatic update couldn’t be read, so this is the one before it.</p>' : '';
   const run = ghC && ghC.ok && !ghC.err;
   const stale = known && calD.d !== now && day >= now ? `<p class="hm-p hm-old">Last updated ${calD.d === dAdd(now, -1) ? 'yesterday' : esc(at(calD.d).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }))}.</p>` : '';
   const body = !calD ? `<p class="hm-p">See your events here, from your iPhone’s calendar.</p><div class="hm-b"><button class="pill pri" data-act="cal-setup">Set Up</button><button class="pill" data-act="home-paste">${ic('paste')}Paste</button></div>${auto}`
@@ -4325,10 +4331,10 @@ async function homePaste() {
 }
 function calSetup() {
   openSheet(`<div class="sh-h">Calendar on Home</div><div class="lfm-b">
-    <p>A web app can’t read your iPhone’s calendar, but your ${esc(LiftLog.SC_NAME)} shortcut can. Add three steps to the end of it. After that, one Paste each morning fills in your schedule for the days around today, plus your readiness.</p>
+    <p>A web app can’t read your iPhone’s calendar, but your ${esc(LiftLog.SC_NAME)} shortcut can. Add three steps to the end of it. After that, one Paste each morning fills in your schedule for the week ahead, plus your readiness.</p>
     <ol class="steps">
       <li>Open <b>${esc(LiftLog.SC_NAME)}</b> and scroll to the bottom, below <b>Copy to Clipboard</b>.</li>
-      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> and make it <b>Start Date is in the last 7 days</b>. Tap <b>Add Filter</b> again and make that one <b>Start Date is in the next 7 days</b>. Then change <b>All</b> at the top to <b>Any</b>.</li>
+      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b> and make it <b>Start Date is in the next 7 days</b>.</li>
       <li>Add <b>Text</b>. Tap <b>Clipboard</b> above the keyboard, then type <b>&nbsp;cal=</b> and tap <b>Calendar Events</b>, then type <b>&nbsp;at=</b> and tap <b>Calendar Events</b> again. Tap that second one and choose <b>Start Date</b>.</li>
       <li>Add another <b>Copy to Clipboard</b>. Run it once and allow calendar access.</li>
       <li>Come back here and tap <b>Paste</b>.</li>
@@ -4339,12 +4345,10 @@ function calSetup() {
 }
 function calWeek() {
   openSheet(`<div class="sh-h">Bring In More Days</div><div class="lfm-b">
-    <p>Your shortcut only looks at today. This makes it send the 7 days before and after too. The rest of the shortcut stays the same.</p>
+    <p>Your shortcut only looks at today. This makes it send the next 7 days too. Past days build up on their own. The rest of the shortcut stays the same.</p>
     <ol class="steps">
       <li>Open <b>${esc(LiftLog.SC_NAME)}</b> and scroll down to <b>Find Calendar Events</b>.</li>
-      <li>Tap <b>is today</b> and choose <b>is in the last</b>. Set it to <b>7 days</b>.</li>
-      <li>Tap <b>Add Filter</b>. Make the new line <b>Start Date is in the next 7 days</b>.</li>
-      <li>At the top of that block, tap <b>All</b> and choose <b>Any</b>. If you skip this, nothing comes over.</li>
+      <li>Tap <b>is today</b> and choose <b>is in the next</b>. Set it to <b>7 days</b>.</li>
       <li>Run it, then come back here and tap <b>Paste</b>.</li>
     </ol>
     <a class="pill lfm-save" href="shortcuts://open-shortcut?name=${encodeURIComponent(LiftLog.SC_NAME)}">Open the Shortcut</a>
