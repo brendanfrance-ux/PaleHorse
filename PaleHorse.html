@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.22-6">
+<meta name="ph-version" content="2026.12.22-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1187,7 +1187,13 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 @keyframes hm-r{from{opacity:0;transform:translateX(22px)}}
 @keyframes hm-l{from{opacity:0;transform:translateX(-22px)}}
 @media (prefers-reduced-motion:reduce){.hm-day{animation:none!important}}
+.hm-warn{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .hm-old{font-size:13px}
+.hm-au{align-self:flex-start;font-size:14px;padding:8px 0;margin:-6px 0 -8px}
+.gh-key{-webkit-text-security:disc}
+.gh-msg{color:var(--rr)!important;font-size:14px!important}.gh-msg:empty{display:none}
+.gh-cp{display:flex;align-items:center;gap:8px;min-height:44px;margin-top:8px;padding:0 14px;border-radius:12px;background:var(--bg2);color:var(--accent);font-size:15px;font-weight:600}
+.gh-cp .i{width:18px;height:18px}
 .hm-p{margin:0;font-size:14px;line-height:1.4;color:var(--ink2)}
 .hm-b{display:flex;gap:10px}
 .hm-b .pill{height:44px;font-size:15px}
@@ -2301,7 +2307,7 @@ function changed(k,v){const j=JSON.stringify(v);if(lastSnap[k]===j) return false
 function loadLocal(){
   S.mode='local';S.targets={};S.ready={};
   const ex={},ws=[];
-  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k.startsWith('liftlog:doc:')) continue;const p=k.slice(12).split('/');const v=JSON.parse(localStorage.getItem(k));
+  try{for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith('liftlog:doc:')) continue;const p=k.slice(12).split('/');let v;try{v=JSON.parse(localStorage.getItem(k))}catch(e){continue}if(v==null) continue;
     if(p[0]==='exercises') ex[p[1]]=Object.assign({id:p[1]},v);
     else if(p[0]==='workouts') ws.push(Object.assign({},v,{id:p[1]}));
     else if(p[0]==='config'&&p[1]==='template') S.template=v;
@@ -2819,8 +2825,6 @@ function readBackup(file){
   fr.readAsText(file);
 }
 function doRestore(docs){
-  const cols=new Set(Object.keys(docs).map(k=>k.split('/')[0]));
-  try{const old=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('liftlog:doc:')&&cols.has(k.slice(12).split('/')[0])) old.push(k)}old.forEach(k=>localStorage.removeItem(k))}catch(e){}
   for(const k of Object.keys(docs)) LS.set('doc:'+k,docs[k]);
   S.sheet=null;S.open={};S.entry={};loadLocal();toast('Restored · '+S.workouts.length+' workouts');
   try{window.dispatchEvent(new Event('wh-restored'))}catch(e){}
@@ -2969,7 +2973,7 @@ function renderSheet(){
     <button class="big ghost" data-act="close">Close</button>`;
   }else if(sh.type==='restore'){
     b=sh.err?`<h3>Restore</h3><p class="info">${esc(sh.err)}</p><button class="big ghost" data-act="restorepick">Choose Another File</button><button class="big ghost" data-act="close">Close</button>`
-    :`<h3>Restore Backup</h3><p class="info">${sh.nW} workouts and ${sh.nL} lifts${sh.when?', saved '+esc(fmtDate(localDate(new Date(sh.when)),{month:'short',day:'numeric',year:'numeric'})):''}. ${S.workouts.length||Object.keys(S.exercises).length?'This replaces the workouts and lifts on this phone.':''}</p><button class="big" data-act="dorestore">Restore</button><button class="big ghost" data-act="close">Cancel</button>`;
+    :`<h3>Restore Backup</h3><p class="info">${sh.nW} workouts and ${sh.nL} lifts${sh.when?', saved '+esc(fmtDate(localDate(new Date(sh.when)),{month:'short',day:'numeric',year:'numeric'})):''}. This adds them to what’s on this phone. If something is in both, the backup’s version is kept.</p><button class="big" data-act="dorestore">Restore</button><button class="big ghost" data-act="close">Cancel</button>`;
   }else if(sh.type==='copied'){
     b=sh.ok?`<h3>Copied for Claude</h3><ol class="steps"><li>Open Claude and paste it into a new chat.</li><li>Copy Claude’s reply.</li><li>Come back and tap <b>Paste Reply</b> on this workout.</li></ol><a class="big" href="https://claude.ai/new" target="_blank" rel="noopener" data-act="close">Open Claude</a><button class="big ghost" data-act="close">Done</button>`
     :`<h3>Copy for Claude</h3><p class="info">Select all of this and copy it, then paste it into a chat with Claude.</p><textarea class="copybox" rows="8" readonly>${esc(sh.text)}</textarea><button class="big ghost" data-act="close">Done</button>`;
@@ -3432,24 +3436,31 @@ function themeSheet() {
 // ---------- auto-update: when a newer PaleHorse.html is on GitHub, load it (once per version) ----------
 const PH_VERSION = (document.querySelector('meta[name="ph-version"]') || {}).content || '';
 let updChecked = 0;
-async function checkUpdate() {
-  if (!PH_VERSION || !/^https?:$/.test(location.protocol) || new URLSearchParams(location.search).has('code')) return;
+/* GitHub's servers can keep handing out the old page for several minutes after an upload. A Home Screen app stays open for
+   days, so one failed try must not be the last: it tries again every few minutes, up to 8 times per version. */
+async function checkUpdate(force) {
+  if (!PH_VERSION || !/^https?:$/.test(location.protocol) || new URLSearchParams(location.search).has('code')) return 'skip';
   updChecked = Date.now();
   try {
     const r = await fetch(location.pathname + '?check=' + Date.now(), { cache: 'no-store' });
-    if (!r.ok) return;
+    if (!r.ok) return 'net';
     const m = (await r.text()).match(/<meta name="ph-version" content="([^"]+)"/);
-    if (!m || m[1] === PH_VERSION) return;
-    let tried = null; try { tried = sessionStorage.getItem('ph-upd'); } catch {}
-    if (tried === m[1]) return;                                         // already tried this version: never loop
-    if (typeof dj !== 'undefined' && (dj.on || dj.talking)) return;      // don't cut off the DJ; try again later
-    if (LiftLog.busy()) { updChecked = 0; return; }                    // mid-entry in the Lift Log; try again next time
-    try { sessionStorage.setItem('ph-upd', m[1]); } catch {}
+    if (!m) return 'net'; if (m[1] === PH_VERSION) return 'same';
+    let t = null; try { t = JSON.parse(sessionStorage.getItem('ph-upd2') || 'null'); } catch {}
+    const n = t && t.v === m[1] ? t.n : 0;
+    if (!force && n && (n >= 8 || Date.now() - t.t < (window.__phWait || 150000))) return 'wait';   // tried just now: don't loop
+    if (!force && typeof dj !== 'undefined' && (dj.on || dj.talking)) return 'busy';      // don't cut off the DJ; try again later
+    if (!force && LiftLog.busy()) { updChecked = 0; return 'busy'; }                    // mid-entry in the Lift Log; try again next time
+    try { sessionStorage.setItem('ph-upd2', JSON.stringify({ v: m[1], t: Date.now(), n: n + 1 })); } catch {}
+    const url = location.pathname + '?v=' + encodeURIComponent(m[1]) + (n ? '.' + n : '');   // reload only once that address really has the new page
+    const q = await fetch(url, { cache: 'no-store' }); if (!q.ok || !(await q.text()).includes('<meta name="ph-version" content="' + m[1] + '"')) return 'wait';
     toast('Updating White Horse…');
-    setTimeout(() => location.replace(location.pathname + '?v=' + encodeURIComponent(m[1]) + location.hash), 700);
-  } catch {}
+    setTimeout(() => location.replace(url + location.hash), 700);
+    return 'new';
+  } catch { return 'net'; }
 }
-document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - updChecked > 10 * 60000) checkUpdate(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - updChecked > 60000) checkUpdate(); });
+setInterval(() => { if (!document.hidden && Date.now() - updChecked > (window.__phWait || 300000)) checkUpdate(); }, window.__phWait || 60000);
 // lets iPhone show :active press states
 document.addEventListener('touchstart', () => {}, { passive: true });
 
@@ -3507,6 +3518,7 @@ const I = {
   moon: S('<path d="M19.5 14.6A8 8 0 0 1 9.4 4.5a8 8 0 1 0 10.1 10.1z"/>'),
   cal: S('<rect x="4" y="5.5" width="16" height="14.5" rx="2.5"/><path d="M4 10.2h16M8.5 3.5v4M15.5 3.5v4"/>'),
   palette: S('<path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.6-.7 1.6-1.5 0-.4-.2-.8-.4-1.1-.3-.3-.4-.7-.4-1.1 0-.9.7-1.6 1.6-1.6h2c2.3 0 4.1-1.9 4.1-4.2 0-4.2-3.8-7.5-8.5-7.5z"/><circle cx="7.7" cy="11.2" r="1.2"/><circle cx="10.4" cy="7.4" r="1.2"/><circle cx="14.8" cy="7.6" r="1.2"/>'),
+  sync: S('<path d="M19.6 11.2A7.7 7.7 0 0 0 5.6 7.7L4 9.3M4.4 12.8a7.7 7.7 0 0 0 14 3.5l1.6-1.6"/><path d="M4 4.8v4.5h4.5M20 19.2v-4.5h-4.5"/>'),
   pulse: S('<path d="M3 12.5h3.8L9.5 6l4.7 12.5 2.6-6H21"/>'),
   paste: S('<rect x="5" y="5" width="14" height="15.5" rx="2.5"/><path d="M9 5.5V4.6A1.6 1.6 0 0 1 10.6 3h2.8A1.6 1.6 0 0 1 15 4.6v.9z"/>'),
   book: S('<path d="M12 6.6C10.3 5.3 7.9 4.6 4.5 4.6v13.2c3.4 0 5.8.7 7.5 2 1.7-1.3 4.1-2 7.5-2V4.6c-3.4 0-5.8.7-7.5 2z"/><path d="M12 6.6v13.2"/>'),
@@ -4107,6 +4119,16 @@ function hockeyHtml() {
    Web apps can't read the iPhone's calendar or Apple Health, so the morning shortcut copies both as text and one tap on
    Paste fills both tiles. The calendar part of that text is "cal=<titles> at=<start times>", one per line, in the same
    order. It stays on this phone: it isn't in backups and nothing sends it anywhere. */
+/* The Home Screen icon and Safari each keep their own storage, so White Horse opened from a link looks empty even though the
+   logs are safe in the other copy. Say so instead of showing blank pages. */
+const inBrowser = () => /iPhone|iPad|iPod/.test(navigator.userAgent) && !(window.__whStandalone || navigator.standalone === true || matchMedia('(display-mode: standalone)').matches);
+const hasLogs = () => { try { for (let i = 0; i < localStorage.length; i++) if (/^liftlog:doc:(workouts|exercises|nday|nweight|nprofile|ntargets)\//.test(localStorage.key(i) || '')) return true; } catch {} return false; };
+function logsNote() {
+  if (hasLogs() || store.get('lognote') === '1') return '';
+  return `<section class="hm hm-warn" id="hm-logs"><div class="hm-h"><h2 class="tc-e">${ic('lift')}<span>No logs in this copy</span></h2><button class="hm-x" data-act="logs-hide" aria-label="Hide this">${ic('close')}</button></div>
+    <p class="hm-p">${inBrowser() ? 'This page is open in a browser, which keeps its own storage. Your workouts and food logs are in the White Horse on your Home Screen. Close this page and open it from the icon.' : 'If you’ve logged workouts or food in White Horse before, they’re in another copy, such as Safari or an older icon. Open that copy, save a backup from Nutrition or Workout, then restore it here.'}</p>${inBrowser() ? '' : `<div class="hm-b"><button class="pill" data-act="nu-restore">Restore Backup</button></div>`}</section>`;
+}
+try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist().catch(() => {}); } catch {}   // ask iPhone not to clear the logs
 let calD = (() => { try { return JSON.parse(store.get('cal') || 'null'); } catch { return null; } })();
 function calParse(t) {
   const m = String(t || '').replace(/[\u00a0\u202f\u2009\u200a]/g, ' ').match(/cal\s*=([\s\S]*)at\s*=([\s\S]*)$/i); if (!m) return null;
@@ -4128,17 +4150,122 @@ function calParse(t) {
    so past days build up on their own (60 days). "days" remembers which days are known, so an empty day and a day that never
    came over read differently. */
 const dAdd = (k, n) => { const [y, m, d] = k.split('-').map(Number); return dayKey(new Date(y, m - 1, d + n)); };
-function calTake(t) {
+function calTake(t, ts) {   // ts: when the automatic copy was saved; pastes leave it out
+  if (!ts && ghC && ghC.ok) return 'auto';   // the automatic schedule is newer and wider than a paste
   const c = calParse(t); if (!c) return 'none'; if (c.bad) return 'bad';
-  const day = dayKey(), p = calD || {}, ev = c.ev;
-  if (ev.length && !p.bk && !ev.some(e => e.d >= day)) return 'old';
+  const day = dayKey(ts ? new Date(ts) : new Date()), p = calD || {}, ev = c.ev;
+  if (ev.length && !ts && !p.bk && !ev.some(e => e.d >= day)) return 'old';
   const bk = !!p.bk || ev.some(e => e.d < day), fw = !!p.fw || ev.some(e => e.d > day), first = ev.length ? ev[0].d : day, last = ev.length ? ev[ev.length - 1].d : day;
   let lo = bk ? dAdd(day, -6) : day, hi = fw ? dAdd(day, 6) : day; if (first < lo) lo = first; if (last > hi) hi = last;
   const cut = dAdd(day, -60), days = new Set((p.days || (p.d ? [p.d] : [])).filter(d => d >= cut)); for (let d = lo, n = 0; d <= hi && n < 400; d = dAdd(d, 1), n++) if (d >= cut) days.add(d);
   calD = { d: day, bk, fw, days: [...days].sort(), ev: (p.ev || []).filter(e => e.d >= cut && (e.d < lo || e.d > hi || (ev.length && e.d === first && first < day && e.t < ev[0].t))).concat(ev.filter(e => e.d >= cut)).sort((x, y) => x.d < y.d ? -1 : x.d > y.d ? 1 : x.t - y.t).slice(0, 1500) };
-  calDay = null; store.set('cal', JSON.stringify(calD)); homeTiles(); return 'ok';
+  if (!ts) calDay = null; store.set('cal', JSON.stringify(calD)); homeTiles(); return 'ok';
 }
 let calDay = null, calSeen = dayKey();   // the day on show; null is today
+/* ---------- the schedule, automatically ----------
+   A second shortcut, White Horse Schedule, runs by itself (when Exerp Staff or Calendar closes, and early each morning) and
+   saves the same "cal=… at=…" text to one variable in a private GitHub repo. White Horse reads it whenever it opens. GitHub
+   keeps only the latest copy of a variable. The key only works on that repo, and is kept on this phone and in the shortcut:
+   never in this file, in backups or in anything sent elsewhere. Only the schedule goes there, no health numbers. */
+const GH_REPO = 'white-horse-schedule', GH_VAR = 'SCHEDULE', SC_CAL = 'White Horse Schedule';
+let ghC = (() => { try { return JSON.parse(store.get('ghsync') || 'null'); } catch { return null; } })(), ghLast = 0, ghBusy = false;
+const ghSave = () => store.set('ghsync', ghC ? JSON.stringify(ghC) : null);
+const ghAt = (k, path, opt = {}) => fetchT('https://api.github.com' + path, { cache: 'no-store', ...opt, headers: { Authorization: 'Bearer ' + k, ...(opt.body ? { 'Content-Type': 'application/json' } : {}) } }, 12000);
+const ghVarPath = o => `/repos/${encodeURIComponent(o)}/${GH_REPO}/actions/variables`;
+const ghWhen = () => { const d = new Date(ghC.v), day = dayKey(d), now = dayKey(), tm = d.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }); return (day === now ? '' : day === dAdd(now, -1) ? 'yesterday, ' : d.toLocaleDateString([], { month: 'short', day: 'numeric' }) + ', ') + tm; };
+/* 'ok' new schedule, 'same' nothing newer, 'wait' never sent, 'bad' unreadable, 'key' key refused, 'gone' repo or permission missing, 'net' no connection */
+async function ghPull(force) {
+  if (!ghC || ghBusy || (!force && Date.now() - ghLast < 3000)) return 'busy';
+  ghBusy = true; ghLast = Date.now(); const was = ghC.err || '', c = ghC; let out = 'net';
+  try {
+    const r = await ghAt(c.k, ghVarPath(c.o) + '/' + GH_VAR);
+    if (r.ok) {
+      const j = await r.json(), ts = Date.parse(j.updated_at), h = [...String(j.value)].reduce((n, x) => (n * 31 + x.codePointAt(0)) | 0, 7); c.err = '';
+      if (c.v === j.updated_at && c.h === h) out = c.ok ? 'same' : c.bad ? 'bad' : 'wait';
+      else { const t = calTake(j.value, ts || Date.now()); c.v = j.updated_at; c.h = h; c.bad = t === 'bad'; if (t === 'ok') c.ok = true; out = t === 'ok' ? 'ok' : t === 'bad' ? 'bad' : 'wait'; }
+    } else if (r.status === 401) out = c.err = 'key'; else if (r.status === 404 || (r.status === 403 && r.headers.get('x-ratelimit-remaining') !== '0')) out = c.err = 'gone';
+  } catch {}
+  ghBusy = false; if (ghC !== c) return 'busy'; ghSave(); if (out === 'ok' || was !== (c.err || '')) homeTiles(); return out;
+}
+/* closing Exerp Staff starts the shortcut and it needs a few seconds, so look again shortly after opening */
+let ghT = [];
+function ghWatch() { ghT.forEach(clearTimeout); ghT = []; if (!ghC || document.hidden) return; [0, 4000, 9000, 18000].forEach(ms => ghT.push(setTimeout(() => ghPull(), ms))); }
+document.addEventListener('visibilitychange', () => { if (!document.hidden) ghWatch(); });
+setInterval(() => { if (ghC && !document.hidden && $('#hm-cal')) ghPull(); }, 60000);
+setTimeout(ghWatch, 900);
+async function ghConnect() {
+  const f = $('#gh-key'), msg = $('#gh-msg'), b = $('#gh-go'), say = m => { msg.innerHTML = m; b.disabled = false; b.textContent = 'Connect'; }, k = (f.value.match(/(?:github_pat_|ghp_)\w{20,}/) || [])[0];
+  if (!k) return say('That doesn’t look like a GitHub key. It starts with <b>github_pat_</b>.');
+  b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
+  try {
+    const u = await ghAt(k, '/user'); if (u.status === 401) return say('GitHub didn’t accept that key. Copy it again, or make a new one.');
+    const o = u.ok ? (await u.json()).login : location.hostname.split('.')[0];
+    const r = await ghAt(k, `/repos/${encodeURIComponent(o)}/${GH_REPO}`);
+    if (!r.ok) return say(`The key works, but it can’t see <b>${GH_REPO}</b>. Check that the repo has that exact name, and that the key’s Repository access is set to it.`);
+    if (!(await r.json()).private) return say(`<b>${GH_REPO}</b> is public, so anyone could read your schedule. Make it private in the repo’s Settings, then tap Connect again.`);
+    const v = await ghAt(k, ghVarPath(o), { method: 'POST', body: JSON.stringify({ name: GH_VAR, value: 'waiting' }) });
+    if (!v.ok && v.status !== 409) return say('The key can’t save to that repo. Edit the key on GitHub and set Permissions → <b>Variables</b> to <b>Read and write</b>.');
+    ghC = { k, o }; ghSave(); await ghPull(true); calAutoSc();
+  } catch { say('Couldn’t reach GitHub. Check your connection and try again.'); }
+}
+const ghFix = () => ghC.err === 'key' ? 'GitHub stopped accepting the key. It may have expired.' : 'GitHub can’t find your schedule repo with this key.';
+function calAuto() {
+  if (ghC && !ghC.err) return ghC.ok ? calAutoOn() : calAutoSc();
+  const mk = 'https://github.com/new?' + new URLSearchParams({ name: GH_REPO, visibility: 'private', description: 'Private schedule for White Horse' });
+  const kk = 'https://github.com/settings/personal-access-tokens/new?' + new URLSearchParams({ name: 'White Horse Schedule', description: 'Lets White Horse read and save one schedule', expires_in: '366', actions_variables: 'write' });
+  openSheet(`<div class="sh-h">Automatic Schedule</div><div class="lfm-b">
+    ${inBrowser() ? '<p class="gh-msg">You’re in a browser. Set this up in the White Horse on your Home Screen, because each keeps its own settings.</p>' : ''}<p>${ghC ? ghFix() + ' Make a new key and paste it below.' : 'Step 1 of 3. This gives your schedule a private place on GitHub, so your shortcut can save it there and White Horse can read it without pasting.'}</p>
+    <ol class="steps">
+      ${ghC ? '' : `<li><a href="${mk}" target="_blank" rel="noopener">Make the private repo</a>. The name is filled in. Check that it says <b>Private</b>, then tap <b>Create repository</b>.</li>`}
+      <li><a href="${esc(kk)}" target="_blank" rel="noopener">Make the key</a>. Under <b>Repository access</b>, choose <b>Only select repositories</b> and pick <b>${GH_REPO}</b>. Tap <b>Generate token</b>, then copy it.</li>
+      <li>Paste the key here.</li>
+    </ol>
+    <input id="gh-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="github_pat_…" aria-label="GitHub key">
+    <p id="gh-msg" class="gh-msg" role="alert"></p>
+    <button class="pill lfm-save" id="gh-go" data-act="gh-connect">Connect</button>
+    <p class="hm-p">The key only opens that one repo and lasts a year. Treat it like a password: don’t send it to anyone or show it in a screenshot.</p>
+  </div>${ghC ? `<button class="sh-i" data-act="gh-off">${ic('close')}<span>Turn Off</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+}
+function calAutoSc() {
+  const cp = (what, label) => `<button class="gh-cp" data-act="gh-copy" data-k="${what}">${ic('paste')}<span>${label}</span></button>`;
+  openSheet(`<div class="sh-h">Make the Shortcut</div><div class="lfm-b">
+    <p>Step 2 of 3. This is a new shortcut, so your health one stays as it is.</p>
+    <ol class="steps">
+      <li><a href="shortcuts://create-shortcut">Open a new shortcut</a> and name it <b>${SC_CAL}</b>.${cp('name', 'Copy Name')}</li>
+      <li>Add <b>Find Calendar Events</b>. Tap <b>Add Filter</b>: <b>Start Date is in the last 7 days</b>. Tap it again: <b>Start Date is in the next 7 days</b>. Then change <b>All</b> at the top to <b>Any</b>.</li>
+      <li>Add <b>Text</b>. Type <b>cal=</b> and tap <b>Calendar Events</b>. Type a space and <b>at=</b> and tap <b>Calendar Events</b> again. Tap that second one and choose <b>Start Date</b>.</li>
+      <li>Add <b>Get Contents of URL</b>. If there’s a blue word in it, tap that and choose Clear Variable. Paste this address.${cp('url', 'Copy Address')}</li>
+      <li>Tap the small arrow on that block. Change <b>Method</b> to <b>PATCH</b>.</li>
+      <li>Under <b>Headers</b>, tap <b>Add new header</b>. Paste these two into the left and right sides.${cp('hk', 'Copy Left Side')}${cp('hv', 'Copy Right Side (Your Key)')}</li>
+      <li>Under <b>Request Body</b>, keep <b>JSON</b>. Tap <b>Add new field</b>, then <b>Text</b>. Put <b>value</b> on the left, all lowercase. Tap the right side and pick <b>Text</b> above the keyboard.${cp('bk', 'Copy “value”')}</li>
+      <li>Tap <b>▶</b>. Allow calendar access, and allow it to connect to <b>api.github.com</b>.</li>
+      <li>Come back here and check it.</li>
+    </ol>
+    <p id="gh-msg" class="gh-msg" role="alert"></p>
+    <button class="pill lfm-save" id="gh-go" data-act="gh-check">Check That It Worked</button>
+    <p class="hm-p">If you leave, open this again from your picture on Home → Automatic Schedule.</p>
+  </div><button class="sh-i" data-act="gh-off">${ic('close')}<span>Turn Off and Start Over</span></button><button class="sh-i cancel" data-act="close-sheet">Close</button>`);
+}
+function calAutoRun() {
+  openSheet(`<div class="sh-h">It Works</div><div class="lfm-b">
+    <p>Step 3 of 3. White Horse has your schedule. Now have the shortcut run by itself.</p>
+    <ol class="steps">
+      <li>In Shortcuts, open the <b>Automation</b> tab and tap <b>+</b>.</li>
+      <li>Choose <b>App</b>. Pick <b>Calendar</b> and <b>Exerp Staff</b>. Check <b>Is Closed</b> and uncheck <b>Is Opened</b>.</li>
+      <li>Choose <b>Run Immediately</b>, tap <b>Next</b>, then pick <b>${SC_CAL}</b>.</li>
+      <li>Tap <b>+</b> again for a daily one: <b>Time of Day</b>, a time before you get up, <b>Daily</b>, <b>Run Immediately</b>, and the same shortcut.</li>
+    </ol>
+    <p class="hm-p">Add more times of day if bookings change while you’re not in either app.</p>
+  </div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+function calAutoOn() {
+  openSheet(`<div class="sh-h">Automatic Schedule</div><div class="lfm-b"><p>On. Last update: ${esc(ghWhen())}. White Horse checks each time you open it.</p>
+    <p>Your schedule is saved in <b>${GH_REPO}</b>, your private GitHub repo. Your health numbers aren’t sent there.</p></div>
+    <button class="sh-i" data-act="gh-run">${ic('clock')}<span>Set When It Runs</span></button>
+    <button class="sh-i" data-act="gh-steps">${ic('paste')}<span>Shortcut Steps</span></button>
+    <a class="sh-i" href="https://github.com/${esc(encodeURIComponent(ghC.o))}/${GH_REPO}/settings/variables/actions" target="_blank" rel="noopener">${ic('out')}<span>See It on GitHub</span></a>
+    <button class="sh-i" data-act="gh-off">${ic('close')}<span>Turn Off</span></button><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
 const calSpan = () => { const day = dayKey(), ev = calD ? calD.ev : [], lo = dAdd(day, -7), hi = dAdd(day, 7), f = ev.length ? ev[0].d : lo, l = ev.length ? ev[ev.length - 1].d : hi; return [f < lo ? f : lo, l > hi ? l : hi]; };
 function calGo(n) {
   if (!calD) return; const day = dayKey(), to = n ? dAdd(calDay || day, n) : day, [lo, hi] = calSpan(); if (to < lo || to > hi) return;
@@ -4159,14 +4286,17 @@ function schedHtml(dir) {
   const label = (day === dAdd(now, 1) ? 'Tomorrow' : day === dAdd(now, -1) ? 'Yesterday' : wd(day)) + ', ' + date;
   const wide = day > now ? calD && calD.fw : calD && calD.bk;
   const list = ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>` : `<p class="hm-p">Nothing on your calendar${off ? '' : ' today'}.</p>`;
+  const auto = off ? '' : !ghC ? '<button class="lnk hm-au" data-act="cal-auto">Update this automatically</button>' : ghC.err ? `<p class="hm-p">${ghFix()} <button class="lnk" data-act="cal-auto">Fix It</button></p>` : '';
+  const run = ghC && ghC.ok && !ghC.err;
   const stale = known && calD.d !== now && day >= now ? `<p class="hm-p hm-old">Last updated ${calD.d === dAdd(now, -1) ? 'yesterday' : esc(at(calD.d).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }))}.</p>` : '';
-  const body = !calD ? `<p class="hm-p">See your events here, from your iPhone’s calendar.</p><div class="hm-b"><button class="pill pri" data-act="cal-setup">Set Up</button><button class="pill" data-act="home-paste">${ic('paste')}Paste</button></div>`
-    : known ? list + stale
+  const body = !calD ? `<p class="hm-p">See your events here, from your iPhone’s calendar.</p><div class="hm-b"><button class="pill pri" data-act="cal-setup">Set Up</button><button class="pill" data-act="home-paste">${ic('paste')}Paste</button></div>${auto}`
+    : known ? list + stale + auto
+    : !off && run ? `<p class="hm-p">Not updated yet today.</p><div class="hm-b"><a class="pill pri" href="shortcuts://run-shortcut?name=${encodeURIComponent(SC_CAL)}">Run Shortcut</a><button class="pill" data-act="cal-pull">Check Again</button></div>`
     : !off ? `<p class="hm-p">Not updated yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><a class="pill" href="${scRun()}">Run Shortcut</a></div>`
-    : wide ? `<p class="hm-p">${day > now ? 'This day hasn’t come over yet. Run the shortcut and paste to update.' : 'No events saved for this day.'}</p>`
+    : wide ? `<p class="hm-p">${day > now ? (run ? 'This day hasn’t come over yet.' : 'This day hasn’t come over yet. Run the shortcut and paste to update.') : 'No events saved for this day.'}</p>`
     : `<p class="hm-p">Your shortcut only sends today so far. A small change brings in the days around it.</p><div class="hm-b"><button class="pill pri" data-act="cal-week">Show Me How</button></div>`;
   const [lo, hi] = calSpan(), arrow = (n, i, l, dis) => `<button class="hm-x" data-act="cal-day" data-n="${n}" aria-label="${l}"${dis ? ' disabled' : ''}>${ic(i)}</button>`;
-  const nav = calD ? `<span class="hm-nav">${off ? '<button class="hm-td" data-act="cal-day" data-n="0">Today</button>' : known ? `<button class="hm-x" data-act="home-paste" aria-label="Paste an update from your shortcut">${ic('paste')}</button>` : ''}${arrow(-1, 'chevL', 'Previous day', day <= lo)}${arrow(1, 'chevR', 'Next day', day >= hi)}</span>` : '';
+  const nav = calD ? `<span class="hm-nav">${off ? '<button class="hm-td" data-act="cal-day" data-n="0">Today</button>' : run ? `<button class="hm-x" data-act="cal-pull" aria-label="Check for schedule changes">${ic('sync')}</button>` : known ? `<button class="hm-x" data-act="home-paste" aria-label="Paste an update from your shortcut">${ic('paste')}</button>` : ''}${arrow(-1, 'chevL', 'Previous day', day <= lo)}${arrow(1, 'chevR', 'Next day', day >= hi)}</span>` : '';
   return `<section class="hm" id="hm-cal" aria-label="Schedule for ${esc(wd(day))}, ${esc(date)}"><div class="hm-h"><h2 class="tc-e">${ic('cal')}<span>${esc(label)}</span></h2>${nav}</div><div class="hm-day${dir ? ' in-' + dir : ''}">${body}</div></section>`;
 }
 function readyHtml() {
@@ -4189,6 +4319,7 @@ async function homePaste() {
   const he = LiftLog.sleepEnd(t);   // sleep that ended before today means these aren't last night's numbers
   if (he && dayKey(new Date(he)) < dayKey()) { toast(c === 'ok' ? 'Schedule updated. Last night’s sleep isn’t in there, so readiness didn’t change.' : 'Those numbers aren’t from last night. Run the shortcut, then paste again.'); return; }
   const n = LiftLog.saveHealth(LiftLog.parseHealth(t)); homeTiles();
+  if (c === 'auto') { toast(n ? 'Readiness updated' : 'No health numbers to paste. Run your shortcut first, then come back.'); return; }
   toast(c === 'bad' ? (n ? 'Readiness updated, but the event names and times don’t line up' : 'The event names and times don’t line up. Check the shortcut’s last Text step.')
     : c === 'ok' && n ? 'Schedule and readiness updated' : c === 'ok' ? 'Schedule updated' : n ? 'Readiness updated. No calendar in that paste yet.' : 'Nothing from your shortcut to paste. Run it first, then come back.');
 }
@@ -4234,7 +4365,7 @@ function todayHtml() {
 }
 async function viewHome() {
   let h = head('Home', `<span class="hbtns"><button data-act="account" aria-label="Account">${avatar()}</button></span>`);
-  calDay = null; h += schedHtml() + readyHtml();
+  calDay = null; h += logsNote() + schedHtml() + readyHtml();
   if (VOTD_ON) h += votdHtml();
   h += section('Today', todayHtml());
   h += relHtml();
@@ -6523,7 +6654,7 @@ const nd = {
   set(p, v) { try { v == null ? localStorage.removeItem(NDOC + p) : localStorage.setItem(NDOC + p, JSON.stringify(v)); } catch {} },
   list(c) {
     const out = [];
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k.startsWith(NDOC + c + '/')) out.push([k.slice(NDOC.length + c.length + 1), JSON.parse(localStorage.getItem(k))]); } } catch {}
+    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(NDOC + c + '/')) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch { continue; } if (v != null) out.push([k.slice(NDOC.length + c.length + 1), v]); } } } catch {}
     return out;
   },
 };
@@ -7564,6 +7695,26 @@ const acts = {
   'dj-settings'() { djSettings(); },
   'home-paste'() { homePaste(); },
   'home-check'() { LiftLog.openCheckin(); },
+  'logs-hide'() { store.set('lognote', '1'); const b = $('#hm-logs'); if (b) b.remove(); },
+  async update() { closeSheet(); toast('Checking…'); const r = await checkUpdate(true); if (r !== 'new') toast(r === 'same' ? 'You have the newest version' : r === 'wait' ? 'A new version is on its way. Try again in a few minutes.' : 'Couldn’t check right now. Try again in a minute.'); },
+  'cal-auto'() { calAuto(); },
+  'gh-connect'() { ghConnect(); },
+  'gh-steps'() { calAutoSc(); },
+  'gh-run'() { calAutoRun(); },
+  async 'gh-copy'(b) {
+    if (!ghC) return; const v = { name: SC_CAL, url: 'https://api.github.com' + ghVarPath(ghC.o) + '/' + GH_VAR, hk: 'Authorization', hv: 'Bearer ' + ghC.k, bk: 'value' }[b.dataset.k];
+    try { await navigator.clipboard.writeText(v); const s = b.querySelector('span'), t = s.textContent; if (t !== 'Copied') { s.textContent = 'Copied'; setTimeout(() => { s.textContent = t; }, 1600); } } catch { toast('iPhone didn’t allow the copy. Try again.'); }
+  },
+  async 'gh-check'() {
+    const b = $('#gh-go'), m = $('#gh-msg'); if (!b) return; b.disabled = true; b.textContent = 'Checking…'; const r = await ghPull(true); if (!$('#gh-msg')) return;
+    if (r === 'ok' || r === 'same') { calAutoRun(); return; }
+    b.disabled = false; b.textContent = 'Check That It Worked';
+    m.innerHTML = r === 'bad' ? 'Something arrived, but the event names and times don’t line up. Check the Text block: <b>cal=</b> Calendar Events, then <b>at=</b> Start Date.'
+      : r === 'key' || r === 'gone' ? esc(ghFix()) : r === 'net' || r === 'busy' ? 'Couldn’t reach GitHub. Try again in a few seconds.'
+      : 'Nothing has arrived yet. Run the shortcut, then check again. If it still doesn’t arrive, look at three things: Method is <b>PATCH</b>, <b>value</b> is all lowercase, and the box next to it holds the blue <b>Text</b> bubble.';
+  },
+  async 'cal-pull'() { toast('Checking…'); const r = await ghPull(true); toast(r === 'ok' ? 'Schedule updated' : r === 'same' ? 'Up to date as of ' + ghWhen() : r === 'key' || r === 'gone' ? ghFix() : r === 'bad' ? 'The last update couldn’t be read' : 'Couldn’t reach GitHub. Try again.'); },
+  'gh-off'() { ghC = null; ghSave(); closeSheet(); homeTiles(); toast('Automatic schedule is off. You can delete the key and repo on GitHub.'); },
   'cal-setup'() { calSetup(); },
   'cal-week'() { calWeek(); },
   'cal-day'(b) { calGo(+b.dataset.n); },
@@ -7745,12 +7896,14 @@ const acts = {
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
       <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
+      <button class="sh-i" data-act="cal-auto">${ic('cal')}<span class="dev-n">Automatic Schedule<small>${!ghC ? 'Off · updates without pasting' : ghC.err ? 'Needs a new key' : ghC.ok ? 'On · updated ' + esc(ghWhen()) : 'Finish setting up'}</small></span></button>
       <button class="sh-i" data-act="claude-setup">${ic('spark')}<span class="dev-n">Claude<small>${clKey() ? 'Connected' : 'Answers, notes and programs in the app'}</small></span></button>
       <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · most-played top songs' : 'Optional · most-played top songs'}</small></span></button>
       <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
       <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
       <button class="sh-i" data-act="forget">${ic('close')}<span>Sign Out and Forget Client ID</span></button>
-      <p class="sh-note" style="padding-top:12px">Music, artwork and playback come from Spotify. White Horse version ${esc(PH_VERSION)}.</p>
+      <button class="sh-i" data-act="update">${ic('sync')}<span class="dev-n">Check for Update<small>You have ${esc(PH_VERSION)}</small></span></button>
+      <p class="sh-note" style="padding-top:12px">Your logs are stored in this Home Screen icon. Deleting the icon deletes them, so save a backup first. Music, artwork and playback come from Spotify.</p>
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   appearance() { openSheet(themeSheet()); },
