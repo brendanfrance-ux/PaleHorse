@@ -20,12 +20,13 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-3">
+<meta name="ph-version" content="2026.12.23-4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
 <link rel="apple-touch-icon" href="whitehorse-icon.png?v=2">
 <link rel="icon" type="image/png" href="whitehorse-icon.png?v=2">
+<script>try{var ik={mine:"-mypalette",synth:"-synthwave",science:"-mostliked"}[new URLSearchParams(location.search).get("icon")];if(ik)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -105,7 +106,7 @@ html[data-pal="science"].dk{
   --mP:#86aaff;--mC:#5fc8d4;--mF:#b59cff;--okc:#6fd3a5;--surf2:#243047;--prc:#3c6be0;
 }
 html[data-pal="synth"]{
-  --lg1:#6a1fb0;--lg2:#12052e;--lg3:#ff4fb8;--lg4:#27d8ff;--lgh:#fff3ff;--lgd:.85;--lgb:#ff2fa6;--lgs:1;
+  --lg1:#6a1fb0;--lg2:#12052e;--lg3:#ff4fb8;--lg4:#27d8ff;--lgh:#fff3ff;--lgd:.85;--lgb:#ff2fa6;--lgs:1;--lgc:#c9259a;--lge:#220a52;
   --accent:#b0127b;--accent-bg:#c4188a;--accent2:#0a6c88;--on-accent:#ffffff;
   --bg:#f6effc;--bg2:#e9def6;--bg3:#fdf9ff;--raise:#fdf9ff;--side-bg:#efe5f9;
   --ink:#231042;--ink2:#5d4880;--ink3:#c3b2dc;--sep:rgba(35,16,66,.12);--mat:rgba(246,239,252,.86);--hover:rgba(35,16,66,.05);
@@ -863,7 +864,7 @@ html.np-full{background:var(--np-top)}
 .hk-sk i:nth-child(2){width:80%}.hk-sk i:nth-child(3){width:60%}
 /* ---------- launch ---------- */
 #splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:spl-out .42s cubic-bezier(.4,0,.2,1) 1.4s forwards}
-.wl{position:relative;display:block;aspect-ratio:1;border-radius:23%;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--lg1) 12%,var(--lg2) 80%)}
+.wl{position:relative;display:block;aspect-ratio:1;border-radius:23%;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--lgc,var(--lg1)) 12%,var(--lge,var(--lg2)) 80%)}
 .wl img.h{inset:auto;left:13%;top:7.1%;width:72.3%;height:89.5%}
 .wl img,.wl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wl canvas{opacity:0;transition:opacity .12s}
@@ -1431,6 +1432,26 @@ button.tpill{border:0}
 .nu-card>.pill,.nu-card .nu-pbody>.pill{flex:none;width:max-content;padding:0 22px;margin-top:12px}
 .nu-setup .pill{max-width:none}
 
+/* ---------- subgenre pages ---------- */
+.ahead.gen .hero{height:min(92vw,470px);background:linear-gradient(160deg,var(--c1),var(--c2))}
+.ahead.gen .hero-g{text-transform:none;max-width:24em;font-size:16px;line-height:1.36;color:rgba(255,255,255,.88);text-wrap:pretty}
+.ahead.gen .hero-img,.ahead.gen .hero-blur{animation:gen-in .5s ease both}
+@keyframes gen-in{from{opacity:0}}
+.gen-b{position:relative;display:flex;gap:12px;margin:0 0 26px}
+.gen-b .pill{flex:1;height:50px;font-size:17px}
+.gen-st{margin:-8px 0 22px;color:var(--ink2);font-size:14px}
+.gen-r .tile{scroll-snap-align:start}
+.sty{position:absolute;left:8px;bottom:8px;max-width:calc(100% - 16px);height:22px;padding:0 8px;border-radius:999px;display:flex;align-items:center;font-size:11.5px;font-weight:600;color:#fff;background:rgba(10,10,14,.62);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.rel-w{margin:-14px 0 26px;color:var(--ink2);font-size:13px;line-height:1.4}
+/* ---------- app icon picker ---------- */
+.icn{display:grid;grid-template-columns:1fr 1fr;gap:18px 12px;margin:6px 0 16px}
+.icn button{display:flex;flex-direction:column;align-items:center;gap:9px;font-size:15px;font-weight:500;color:var(--ink);transition:transform .3s var(--spring)}
+.icn button:active{transform:scale(.95)}
+.icn img{width:92px;height:92px;border-radius:21px;box-shadow:0 8px 20px rgba(0,0,0,.28)}
+.icn .on img{outline:3px solid var(--accent);outline-offset:3px}
+.icn small{display:block;margin-top:-6px;font-size:13px;font-weight:400;color:var(--ink2)}
+.lg-mv .icn{margin:12px 0 2px}.lg-mv .icn img{width:72px;height:72px;border-radius:17px}
+
 /* ---------- moving to the new icon ---------- */
 .mvi{display:block;width:96px;height:96px;margin:2px auto 14px;border-radius:22px;box-shadow:0 10px 26px rgba(0,0,0,.3)}
 .mvi-ok{margin:10px 0 0!important;color:var(--okc)!important;font-weight:600}
@@ -1591,7 +1612,7 @@ window.whLogo=function(cv,level,hero){
   'if(y>hz){float e=y-hz,w=.16/(e+.012);vec2 gr=vec2(x*w*3.2,w*1.5+t*.5);vec2 a=abs(fract(gr)-.5);float l=max(smoothstep(.5-.022*w*1.6,.5,a.x),smoothstep(.5-.05*w*.9,.5,a.y));g=mix(c2*.9,c1*.55,exp(-e*9.));g=mix(g,mix(c4,c3,exp(-e*7.)),clamp(l,0.,1.)*smoothstep(0.,.05,e)*.85);}'+
   'g+=mix(c3,vec3(1.),.35)*exp(-abs(y-hz)*90.)*.7;return g;}'+
   'void main(){vec2 v=(z*vec2(ar,1.)-of)/sc,q=v;'+
-  'float r=length((v-vec2(.5,.45))*vec2(1.,.95));vec3 bg=syn>.5?sunset():wide>.5?flow():mix(c1,c2,smoothstep(.12,.78,r));'+
+  'float r=length((v-vec2(.5,.45))*vec2(1.,.95));vec3 bg=syn>.5&&wide>.5?sunset():wide>.5?flow():mix(c1,c2,smoothstep(.12,.78,r));'+
   'if(wide<.5)bg=mix(bg,c3,gg*exp(-(pow((v.x-.72)/.42,2.)+pow((v.y-.16)/.34,2.))));'+
   'float n=smoothstep(.44,.74,q.x)*smoothstep(.64,.36,q.y),an=nod*n;vec2 k=q-vec2(.52,.6);q=vec2(k.x*cos(an)-k.y*sin(an),k.x*sin(an)+k.y*cos(an))+vec2(.52,.6);'+
   'float s=crest(q.y)-q.x,w=smoothstep(.01,.36,s);w*=w*.5+.5;'+
@@ -1615,9 +1636,9 @@ window.whLogo=function(cv,level,hero){
     var base=[.0376,.0679,.0586,.0879],mx=[.066,.086,.084,.097],t0=0,lv=0,ph=0,last=0,fr=0,off=false;
     function skin(){                                                                    // the colors of the theme that's on right now
       var c=getComputedStyle(cv);[['c1','--lg1'],['c2','--lg2'],['c3','--lg3'],['c4','--lg4'],['ht','--lgh']].forEach(function(x){
-        var m=/^#([0-9a-f]{6})$/i.exec(c.getPropertyValue(x[1]).trim()),n=m?parseInt(m[1],16):8421504;gl.uniform3f(U[x[0]],(n>>16)/255,(n>>8&255)/255,(n&255)/255)});
+        var own=!hero&&(x[0]==='c1'?c.getPropertyValue('--lgc'):x[0]==='c2'?c.getPropertyValue('--lge'):''),m=/^#([0-9a-f]{6})$/i.exec((own||c.getPropertyValue(x[1])).trim()),n=m?parseInt(m[1],16):8421504;gl.uniform3f(U[x[0]],(n>>16)/255,(n>>8&255)/255,(n&255)/255)});
       [['gd','--lgd'],['gg','--lgg'],['syn','--lgs']].forEach(function(x){gl.uniform1f(U[x[0]],parseFloat(c.getPropertyValue(x[1]))||0)});
-      var bm=/^#([0-9a-f]{6})$/i.exec(c.getPropertyValue('--lgb').trim()),bn=bm?parseInt(bm[1],16):0;gl.uniform4f(U.cb,(bn>>16)/255,(bn>>8&255)/255,(bn&255)/255,bm?1:0);
+      var bm=/^#([0-9a-f]{6})$/i.exec(c.getPropertyValue('--lgb').trim()),bn=bm?parseInt(bm[1],16):0;gl.uniform4f(U.cb,(bn>>16)/255,(bn>>8&255)/255,(bn&255)/255,bm&&hero?1:0);
     }
     function frame(now){
       if(!cv.isConnected){var x=gl.getExtension('WEBGL_lose_context');if(x) x.loseContext();return}
@@ -1655,8 +1676,8 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
     <p class="lg-p">White Horse plays your Spotify library in a player built for heavy music. It needs Spotify Premium and a free Spotify developer app that only you use.</p>
     <p id="file-warn" class="warn" hidden>This is a preview, not a web address, so Spotify can’t sign in here. Open White Horse from an https site (such as GitHub Pages) or from http://127.0.0.1 on your computer. The Redirect URI to use appears here once you do.</p>
     <p id="login-err" class="warn" hidden></p>
-    <div id="mv-in" class="lg-mv" hidden><b>Coming from your old White Horse icon?</b><p>Bring your workouts, food logs, settings and sign-ins with you. In the old icon, tap your picture, then <b style="font-size:inherit">Switch to the New Icon</b>, and copy everything first.</p><button class="btn-accent" data-act="move-in">Bring Everything Over</button><p id="mv-in-msg" class="gh-msg" role="alert"></p></div>
-    <div id="mv-saf" class="lg-mv" hidden><b>Adding the new icon?</b><p style="margin-bottom:0">Tap Share, then Add to Home Screen, then Add. Open White Horse from the new icon, not here.</p></div>
+    <div id="mv-in" class="lg-mv" hidden><b>Coming from your old White Horse icon?</b><p>Bring your workouts, food logs, settings and sign-ins with you. In the old icon, tap your picture, then <b style="font-size:inherit">App Icon</b>, pick this icon, and copy everything first.</p><button class="btn-accent" data-act="move-in">Bring Everything Over</button><p id="mv-in-msg" class="gh-msg" role="alert"></p></div>
+    <div id="mv-saf" class="lg-mv" hidden></div>
     <div id="step-setup">
       <ol class="steps">
         <li>Open <a href="https://developer.spotify.com/dashboard" target="_blank" rel="noopener">developer.spotify.com/dashboard</a>, sign in with your Spotify account, and create an app. Any name and description work.</li>
@@ -3629,11 +3650,24 @@ function fontSheet() {
     <p class="sh-note">Titles are the big page names, like Home and Workout. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
+/* ---------- app icons ----------
+   The same icon in each color scheme. iPhone lets App Store apps swap icons in place, but a web app only gets the one it was
+   added with, so picking another means adding White Horse again and moving everything over. */
+const ICONS = { mammoth: ['Utah Mammoth', 'whitehorse-icon.png?v=2'], mine: ['My Palette', 'whitehorse-icon-mypalette.png'], synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], science: ['Most-Liked Colors', 'whitehorse-icon-mostliked.png'] };
+const iconAsk = () => { const k = new URLSearchParams(location.search).get('icon'); return ICONS[k] ? k : ''; };
+const iconNow = () => ICONS[store.get('icon')] ? store.get('icon') : store.get('iconv') === '2' ? 'mammoth' : '';
+const iconGrid = act => `<div class="icn">${Object.entries(ICONS).map(([k, x]) => `<button data-act="${act}" data-k="${k}" class="${(inBrowser() ? iconAsk() : iconNow()) === k ? 'on' : ''}"><img src="${x[1]}" alt="">${x[0]}${iconNow() === k && !inBrowser() ? '<small>On your Home Screen</small>' : ''}</button>`).join('')}</div>`;
+function iconSheet() {
+  openSheet(`<div class="sh-h">App Icon</div><div class="lfm-b">${iconGrid(inBrowser() ? 'icon-here' : 'icon-pick')}<p>${isStandalone() ? 'iPhone only lets App Store apps swap icons instantly. For White Horse, a new icon means adding it to your Home Screen again. Pick one and White Horse walks you through it, and your logs come with you.' : 'Pick one, then add White Horse to your Home Screen from Safari’s Share menu.'}</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+const iconAdd = k => `<img class="mvi" alt="${esc(ICONS[k][0])} icon" src="${ICONS[k][1]}"><p style="text-align:center">Tap <b style="font-size:inherit">Share</b>, then <b style="font-size:inherit">Add to Home Screen</b>, then <b style="font-size:inherit">Add</b>. Then open White Horse from the new icon, not here.</p>`;
+const iconHere = () => { if (inBrowser() && iconAsk()) openSheet(`<div class="sh-h">Add This Icon</div><div class="lfm-b">${iconAdd(iconAsk())}</div><button class="sh-i" data-act="icons">${ic('horse')}<span>Pick a Different One</span></button><button class="sh-i cancel" data-act="close-sheet">Done</button>`); };
+
 /* ---------- moving to a new Home Screen icon ----------
    iPhone reads an icon only when it's added, and every icon has storage of its own. So the old one copies everything it
    has to the clipboard (logs, settings, keys, the Spotify sign-in; not things that can be loaded again) and the new one
    takes it from there. A checksum catches a copy that was cut short, and nothing is ever removed from the old icon. */
-const MOVE = 'WHITEHORSE-MOVE:', MOVE_SKIP = /^palehorse\.(ar:|access$|expires$|wake$|arblock$|sleep$|iconv$|rel2?$|trend|news2?$|hockey$|games|nhls|gart|mv$|radar$)/;
+const MOVE = 'WHITEHORSE-MOVE:', MOVE_SKIP = /^palehorse\.(ar:|rw$|icon$|access$|expires$|wake$|arblock$|sleep$|iconv$|rel2?$|trend|news2?$|hockey$|games|nhls|gart|mv$|radar$)/;
 const moveSum = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = ((h * 33) ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
 function movePack() {
   const d = {}; for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (/^(palehorse\.|liftlog:)/.test(k) && !MOVE_SKIP.test(k)) d[k] = localStorage.getItem(k); }
@@ -3643,10 +3677,10 @@ function moveCount(d) {
   const n = re => Object.keys(d).filter(k => re.test(k)).length, w = n(/^liftlog:doc:workouts\//), f = n(/^liftlog:doc:nday\//), s = (x, a) => `${x} ${a}${x === 1 ? '' : 's'}`;
   return [s(w, 'workout'), f ? s(f, 'day') + ' of food' : '', 'your settings and sign-ins'].filter(Boolean).join(', ').replace(/, (?=[^,]*$)/, ' and ');
 }
-function moveOut() {
-  const at = location.host + location.pathname;
-  openSheet(`<div class="sh-h">Switch to the New Icon</div><div class="lfm-b"><img class="mvi" alt="The new White Horse icon" src="whitehorse-icon.png?v=2">
-    <p>iPhone only shows a new icon when you add White Horse again, and each icon keeps its own logs. This brings yours along. Keep this icon until you’ve seen your logs in the new one.</p>
+function moveOut(k) {
+  const at = location.host + location.pathname + '?icon=' + k;
+  openSheet(`<div class="sh-h">Switch to ${esc(ICONS[k][0])}</div><div class="lfm-b"><img class="mvi" alt="${esc(ICONS[k][0])} icon" src="${ICONS[k][1]}">
+    <p>Each icon keeps its own logs, so this brings yours along. Keep the icon you have until you’ve seen your logs in the new one.</p>
     <button class="pill lfm-save" id="mv-copy" data-act="move-copy">Copy Everything</button><p id="mv-out" class="mvi-ok" role="status" hidden></p>
     <ol class="steps" style="margin-top:14px"><li>Tap <b>Copy Everything</b>. Don’t copy anything else until you’re done.</li>
     <li><a href="x-safari-${esc(location.protocol)}//${esc(at)}">Open White Horse in Safari</a>. If that does nothing, open Safari and go to <b>${esc(at)}</b></li>
@@ -3658,7 +3692,7 @@ function moveOut() {
 async function moveIn() {
   const msg = $('#mv-in-msg'), say = t => { msg.textContent = t; }; let t = ''; say('');
   try { t = await navigator.clipboard.readText(); } catch { return say('iPhone didn’t allow the paste. Tap the button again, then tap the Paste bubble.'); }
-  t = (t || '').trim(); if (!t.startsWith(MOVE)) return say('There’s nothing from White Horse to paste. In the old icon, tap your picture, Switch to the New Icon, then Copy Everything.');
+  t = (t || '').trim(); if (!t.startsWith(MOVE)) return say('There’s nothing from White Horse to paste. In the old icon, tap your picture, then App Icon, pick one, and tap Copy Everything.');
   const i = t.indexOf(':', MOVE.length), j = t.slice(i + 1); let d = null; if (moveSum(j) === t.slice(MOVE.length, i)) { try { d = JSON.parse(j); } catch {} }
   if (!d) return say('That copy came through incomplete. Go back to the old icon and tap Copy Everything again.');
   const has = Object.keys(localStorage).some(k => k.startsWith('liftlog:doc:workouts/'));
@@ -3667,7 +3701,7 @@ async function moveIn() {
   store.set('iconv', '2'); store.set('moved', moveCount(d)); try { await navigator.clipboard.writeText(' '); } catch {}
   location.reload();
 }
-function moveDone() { const m = store.get('moved'); if (!m) return; store.set('moved', null); openSheet(`<div class="sh-h">Everything Came Over</div><div class="lfm-b"><img class="mvi" alt="" src="whitehorse-icon.png?v=2"><p>You have ${esc(m)} here. Look through your Workout and Nutrition tabs. When it’s all there, delete the old icon.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`); }
+function moveDone() { const m = store.get('moved'); if (!m) return; store.set('moved', null); openSheet(`<div class="sh-h">Everything Came Over</div><div class="lfm-b"><img class="mvi" alt="" src="${ICONS[iconNow() || 'mammoth'][1]}"><p>You have ${esc(m)} here. Look through your Workout and Nutrition tabs. When it’s all there, delete the old icon.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`); }
 function themeSheet() {
   const { p, m } = themeNow();
   const pv = c => `<span style="--b:${c[0]};--t:${c[1]};--a:${c[2]}"><i></i><i style="width:55%"></i><b></b></span>`;
@@ -4004,30 +4038,15 @@ function setPager(next, render, extract) {
 /* ---------- Release Radar: newest albums and singles from the bands you play most ---------- */
 let homeArtists = [];
 const relTime = a => { const d = String(a.release_date || ''); const iso = d.length === 4 ? d + '-01-01' : d.length === 7 ? d + '-01' : d; const t = Date.parse(iso + 'T12:00:00'); return isNaN(t) ? 0 : t; };
-function radarCard(a) {
+function radarCard(a, style) {
   const days = Math.max(0, Math.floor((Date.now() - relTime(a)) / 864e5));
   const when = days < 1 ? 'Out today' : days < 7 ? days + (days === 1 ? ' day ago' : ' days ago') : days < 56 ? Math.floor(days / 7) + (days < 14 ? ' week ago' : ' weeks ago') : fmtDate(a.release_date, a.release_date_precision);
   const kind = a.album_type === 'single' ? 'Single' : 'Album';
-  return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}${days < 14 ? '<span class="newb">New</span>' : ''}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(names(a.artists))}</div><div class="cs">${esc(kind + ' · ' + when)}</div></a>`;
+  return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}${days < 14 ? '<span class="newb">New</span>' : ''}${style ? `<span class="sty">${esc(style)}</span>` : ''}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(names(a.artists))}</div><div class="cs">${esc(kind + ' · ' + when)}</div></a>`;
 }
-/* New releases: from artists you follow, and from bands in your genres that you play but don't follow.
-   (Spotify no longer shares popularity, so "in your genres" means bands from your own listening.) */
-let rel = (() => { try { store.set('radar', null); store.set('rel', null); const c = JSON.parse(store.get('rel2') || 'null'); return c && Date.now() - c.t < 72 * 3600e3 ? c : null; } catch { return null; } })();
-let relLoading = false, relMax = 3 * 3600e3;
 const slimAlbum = a => ({ id: a.id, name: a.name, uri: a.uri, album_type: a.album_type, release_date: a.release_date, release_date_precision: a.release_date_precision,
   artists: (a.artists || []).map(x => ({ id: x.id, name: x.name })), images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) });
 const relSkel = title => section(title, `<div class="shelf">${'<div class="card"><div class="cover"></div><div class="ct">&nbsp;</div><div class="cs">&nbsp;</div></div>'.repeat(3)}</div>`);
-function relHtml() {
-  if (!rel) return `<div id="rel">${relSkel('New Releases')}</div>`;
-  let h = '';
-  if (rel.f.length) h += section('New From Artists You Follow', shelf(rel.f.map(radarCard)));
-  if (rel.g.length) h += section('New In Your Genres', shelf(rel.g.map(radarCard)));
-  if (!h) h = section('New Releases', `<div class="rel-empty"><p>${rel.limited ? (rel.longWait ? 'Spotify is making White Horse wait before it can check for new releases again.' : 'Spotify asked White Horse to slow down for a moment. It’ll try again in about a minute.') : rel.err ? 'Couldn’t load new releases from Spotify just now.' : 'No new releases from your artists in the last 6 months.'}</p>${rel.why ? `<p class="why">${esc(rel.why)}</p>` : ''}<button class="pill" data-act="rel-retry">Try Again</button></div>`);
-  return `<div id="rel">${h}</div>`;
-}
-// each artist's releases are kept on the phone for 12 hours, so Home doesn't re-ask Spotify every visit
-// When Spotify refuses the artist-albums endpoint, PaleHorse stops asking it for a while (asking again
-// only extends a block) and finds releases through Spotify search instead.
 let lastAlbumsErr = null;
 const albumsBlocked = () => +(store.get('arblock') || 0) > Date.now();
 function noteAlbumsFail(e) {
@@ -4049,103 +4068,190 @@ async function albumsBySearch(id, name, recent, pages) {
   }
   return out;
 }
-async function artistReleases(id, name) {
-  const key = 'ar:' + id;
-  let old = null;
-  try { old = JSON.parse(store.get(key) || 'null'); if (old && Date.now() - old.t < relMax) return old.v; } catch {}
+/* Every subgenre White Horse knows: what it is, its essential bands with an essential album each (the first band is on the
+   tile), and what to try next. */
+const GENRES = {
+  "deathcore": ["Death metal’s speed and growls with metalcore’s breakdowns.", "Lorna Shore=Pain Remains|Suicide Silence=The Cleansing|Whitechapel=This Is Exile|Chelsea Grin=Desolation of Eden|Thy Art Is Murder=Hate|Carnifex=Slow Death|Despised Icon=The Ills of Modern Man|Fit For An Autopsy=The Great Collapse|Slaughter To Prevail=Kostolom|Crown Magnetar=Everything Bleeds|All Shall Perish=Awaken the Dreamers|Distant=Heritage", "blackened deathcore|slamming deathcore|downtempo deathcore|death metal|metalcore"],
+  "metalcore": ["Hardcore punk fused with metal: breakdowns, melody and big choruses.", "Killswitch Engage=Alive or Just Breathing|As I Lay Dying=An Ocean Between Us|Parkway Drive=Horizons|August Burns Red=Constellations|Architects=Holy Hell|All That Remains=The Fall of Ideals|Bring Me The Horizon=Sempiternal|Unearth=The Oncoming Storm|Trivium=Ascendancy|Motionless In White=Scoring the End of the World|Shadows Fall=The War Within|Bullet For My Valentine=The Poison", "progressive metalcore|melodic metalcore|deathcore|post-hardcore|mathcore"],
+  "death metal": ["Low growls, blast beats and downtuned riffs, born in the mid-1980s.", "Cannibal Corpse=Tomb of the Mutilated|Death=Leprosy|Morbid Angel=Altars of Madness|Obituary=Cause of Death|Deicide=Deicide|Suffocation=Effigy of the Forgotten|Bolt Thrower=The IVth Crusade|Entombed=Left Hand Path|Autopsy=Mental Funeral|Immolation=Dawn of Possession|Gatecreeper=Deserted|Blood Incantation=Absolute Elsewhere", "technical death metal|melodic death metal|brutal death metal|deathcore|grindcore"],
+  "black metal": ["Shrieked vocals, tremolo riffs and a cold, raw sound.", "Mayhem=De Mysteriis Dom Sathanas|Emperor=In the Nightside Eclipse|Darkthrone=Transilvanian Hunger|Immortal=At the Heart of Winter|Satyricon=Nemesis Divina|Bathory=Under the Sign of the Black Mark|Gorgoroth=Under the Sign of Hell|Marduk=Panzer Division Marduk|Watain=Lawless Darkness|Behemoth=The Satanist|Mgła=Exercises in Futility|Enslaved=Frost", "symphonic black metal|atmospheric black metal|melodic black metal|blackgaze|viking metal"],
+  "djent": ["Palm-muted, off-kilter grooves on extended-range guitars.", "Periphery=Periphery II: This Time It’s Personal|TesseracT=Altered State|Monuments=Gnosis|Animals As Leaders=The Joy of Motion|Meshuggah=Koloss|Vildhjarta=måsstaden under vatten|After The Burial=Rareform|Veil Of Maya=The Common Man’s Collapse|Born Of Osiris=The Discovery|Intervals=A Voice Within|Volumes=VIA", "progressive metalcore|progressive metal|progressive deathcore|mathcore"],
+  "nu metal": ["Downtuned riffs with hip-hop, funk and grunge, huge at the turn of the 2000s.", "Korn=Follow the Leader|Slipknot=Iowa|Mudvayne=L.D. 50|Static-X=Wisconsin Death Trip|Limp Bizkit=Significant Other|Deftones=Around the Fur|Linkin Park=Hybrid Theory|Coal Chamber=Coal Chamber|Disturbed=The Sickness|Papa Roach=Infest|Drowning Pool=Sinner|P.O.D.=Satellite", "alternative metal|nu metalcore|rap metal|industrial metal|groove metal"],
+  "thrash metal": ["Fast, sharp riffing with punk’s aggression.", "Slayer=Reign in Blood|Megadeth=Rust in Peace|Anthrax=Among the Living|Kreator=Pleasure to Kill|Metallica=Master of Puppets|Testament=The Legacy|Exodus=Bonded by Blood|Overkill=The Years of Decay|Sepultura=Beneath the Remains|Sodom=Agent Orange|Destruction=Eternal Devastation|Dark Angel=Darkness Descends", "crossover thrash|speed metal|groove metal|death metal|heavy metal"],
+  "doom metal": ["Slow, heavy and mournful, straight from Black Sabbath’s first records.", "Candlemass=Epicus Doomicus Metallicus|Electric Wizard=Dopethrone|Saint Vitus=Born Too Late|My Dying Bride=Turn Loose the Swans|Pallbearer=Foundations of Burden|Trouble=Psalm 9|Cathedral=Forest of Equilibrium|Paradise Lost=Gothic|Windhand=Soma|Black Sabbath=Master of Reality|Khemmis=Hunted", "stoner metal|funeral doom|death doom|sludge metal|gothic metal"],
+  "progressive metal": ["Long songs, odd time signatures and serious playing.", "Dream Theater=Images and Words|Opeth=Blackwater Park|TOOL=Lateralus|Queensrÿche=Operation: Mindcrime|Mastodon=Crack the Skye|Between The Buried And Me=Colors|Gojira=From Mars to Sirius|Symphony X=The Divine Wings of Tragedy|Fates Warning=A Pleasant Shade of Gray|Haken=The Mountain|Leprous=The Congregation|Devin Townsend=Terria", "djent|technical death metal|post-metal|power metal|avant-garde metal"],
+  "melodic death metal": ["Death metal vocals over harmonized, melodic guitars. Gothenburg’s gift.", "In Flames=The Jester Race|At The Gates=Slaughter of the Soul|Arch Enemy=Wages of Sin|Dark Tranquillity=The Gallery|Children Of Bodom=Follow the Reaper|Amon Amarth=Twilight of the Thunder God|Carcass=Heartwork|Soilwork=Natural Born Chaos|The Black Dahlia Murder=Nocturnal|Insomnium=Winter’s Gate|Hypocrisy=Virus", "death metal|metalcore|viking metal|melodic black metal|folk metal"],
+  "post-metal": ["Slow builds and huge walls of sound, more mood than riff.", "Cult Of Luna=Somewhere Along the Highway|Neurosis=Through Silver in Blood|ISIS=Panopticon|Russian Circles=Station|Pelican=The Fire in Our Throats Will Beckon the Thaw|Rosetta=The Galilean Satellites|The Ocean=Pelagial|Amenra=Mass VI|Year Of No Light=Ausserwelt|Jesu=Jesu", "sludge metal|blackgaze|progressive metal|doom metal|atmospheric black metal"],
+  "sludge metal": ["Doom’s weight with hardcore’s ugliness, out of New Orleans and the South.", "Mastodon=Leviathan|Crowbar=Odd Fellows Rest|EYEHATEGOD=Take as Needed for Pain|High On Fire=Blessed Black Wings|Melvins=Houdini|Acid Bath=When the Kite String Pops|Baroness=Red Album|Kylesa=Static Tensions|Down=NOLA|Thou=Heathen|Black Tusk=Taste the Sin", "stoner metal|doom metal|post-metal|groove metal|hardcore"],
+  "groove metal": ["Mid-tempo, neck-snapping riffs with thrash in their blood.", "Pantera=Vulgar Display of Power|Lamb of God=Ashes of the Wake|Machine Head=Burn My Eyes|DevilDriver=The Fury of Our Maker’s Hand|Sepultura=Chaos A.D.|Exhorder=The Law|White Zombie=La Sexorcisto: Devil Music Vol. 1|Soulfly=Soulfly|Prong=Cleansing|Throwdown=Vendetta|Five Finger Death Punch=War Is the Answer", "thrash metal|nu metal|sludge metal|metalcore|alternative metal"],
+  "symphonic metal": ["Metal with orchestras, choirs and soaring lead vocals.", "Nightwish=Once|Epica=The Quantum Enigma|Within Temptation=Mother Earth|Delain=April Rain|Kamelot=The Black Halo|Therion=Theli|Xandria=Neverworld’s End|After Forever=Decipher|Leaves’ Eyes=Vinland Saga|Sirenia=At Sixes and Sevens|Tristania=World of Glass", "power metal|gothic metal|symphonic black metal|symphonic deathcore|folk metal"],
+  "grindcore": ["Blast beats at full speed and songs that end before you’re ready.", "Napalm Death=Scum|Pig Destroyer=Terrifyer|Nasum=Helvete|Terrorizer=World Downfall|Brutal Truth=Need to Control|Repulsion=Horrified|Rotten Sound=Exit|Discordance Axis=The Inalienable Dreamless|Insect Warfare=World Extermination|Wormrot=Hiss|Full Of Hell=Weeping Choir|Agoraphobic Nosebleed=Agorapocalypse", "deathgrind|goregrind|powerviolence|death metal|crust punk"],
+  "post-hardcore": ["Hardcore’s energy with melody, dynamics and screams that turn into hooks.", "Pierce The Veil=Collide With The Sky|Dance Gavin Dance=Mothership|Silverstein=Discovering The Waterfront|Thrice=The Artist In The Ambulance|At The Drive-In=Relationship of Command|Glassjaw=Worship and Tribute|Underoath=They’re Only Chasing Safety|Alexisonfire=Crisis|Saosin=Saosin|Thursday=Full Collapse|Sleeping With Sirens=Let’s Cheers To This|Fugazi=Repeater", "screamo|metalcore|electronicore|melodic metalcore|hardcore"],
+  "metal": ["The whole family, starting with the bands that built it.", "Black Sabbath=Paranoid|Metallica=Master of Puppets|Motörhead=Ace of Spades|Judas Priest=Painkiller|Iron Maiden=The Number of the Beast|Slayer=Reign in Blood|Pantera=Vulgar Display of Power|Slipknot=Slipknot|Gojira=From Mars to Sirius|Mastodon=Leviathan|Lamb of God=Ashes of the Wake|Megadeth=Rust in Peace", "heavy metal|thrash metal|death metal|metalcore|doom metal"],
+  "heavy metal": ["Big riffs, twin guitars and voices that reach the back row.", "Iron Maiden=The Number of the Beast|Judas Priest=British Steel|Dio=Holy Diver|Saxon=Wheels of Steel|Black Sabbath=Heaven and Hell|Ozzy Osbourne=Blizzard of Ozz|Accept=Balls to the Wall|Mercyful Fate=Don’t Break the Oath|Motörhead=Ace of Spades|Manowar=Kings of Metal|Scorpions=Blackout", "speed metal|power metal|thrash metal|glam metal|doom metal"],
+  "alternative metal": ["Metal that borrows from alternative rock, funk and grunge.", "Deftones=White Pony|System Of A Down=Toxicity|Chevelle=Wonder What’s Next|Breaking Benjamin=Phobia|Faith No More=Angel Dust|Helmet=Meantime|TOOL=Ænima|Alice In Chains=Dirt|Godsmack=Godsmack|Sevendust=Home|Shinedown=The Sound of Madness", "nu metal|rap metal|industrial metal|groove metal|progressive metal"],
+  "industrial metal": ["Metal riffs locked to machines, samples and march-like beats.", "Rammstein=Mutter|Ministry=Psalm 69|Fear Factory=Demanufacture|Rob Zombie=Hellbilly Deluxe|Nine Inch Nails=The Downward Spiral|Marilyn Manson=Antichrist Superstar|Godflesh=Streetcleaner|KMFDM=Nihil|Static-X=Wisconsin Death Trip|Strapping Young Lad=City", "nu metal|alternative metal|groove metal|electronicore|gothic metal"],
+  "blackened deathcore": ["Deathcore with black metal’s cold atmosphere and shrieks.", "Mental Cruelty=A Hill to Die Upon|Shadow Of Intent=Elegy|Carnifex=Slow Death|Worm Shepherd=Ritual Hymns|Lorna Shore=Immortal|A Wake In Providence=Eternity|Ov Sulfur=The Burden Ov Faith|Enterprise Earth=Death: An Anthology|Drown In Sulphur=Dark Secrets of the Soul|Make Them Suffer=Neverbloom", "symphonic deathcore|deathcore|technical deathcore|symphonic black metal|slamming deathcore"],
+  "symphonic deathcore": ["Breakdowns with a full orchestra behind them.", "Shadow Of Intent=Melancholy|Lorna Shore=Pain Remains|Mental Cruelty=A Hill to Die Upon|Ov Sulfur=The Burden Ov Faith|A Wake In Providence=Eternity|Winds Of Plague=Decimate the Weak|Make Them Suffer=Neverbloom|Betraying The Martyrs=Phantom|Carnifex=Slow Death|Worm Shepherd=Ritual Hymns", "blackened deathcore|deathcore|symphonic metal|symphonic black metal|progressive deathcore"],
+  "slamming deathcore": ["Slam’s guttural chug with deathcore’s breakdowns.", "Ingested=The Level Above Human|Vulvodynia=Praenuntius Infiniti|Signs Of The Swarm=Vital Deprivation|Disentomb=The Decaying Light|Acrania=Totalitarian Dystopia|To The Grave=Director’s Cuts|Within Destruction=Deathwish|Organectomy=Nail Below Nail|Bodysnatcher=Bleed-Abide|PeelingFlesh=The G Code", "slam death metal|downtempo deathcore|brutal death metal|deathcore|beatdown hardcore"],
+  "downtempo deathcore": ["Deathcore slowed to a crawl and tuned as low as it goes.", "Black Tongue=The Unconquerable Dark|Traitors=Mental State|Bodysnatcher=This Heavy Void|Distant=Tyrannotophia|Spite=Dedication to Flesh|The Acacia Strain=Slow Decay|Genocide District|Falsifier|VCTMS|Immoralist", "slamming deathcore|deathcore|beatdown hardcore|blackened deathcore|metallic hardcore"],
+  "technical deathcore": ["Deathcore played at a speed that looks sped up.", "Infant Annihilator=The Elysian Grandeval Galèriarch|Rings of Saturn=Lugal Ki En|Brand of Sacrifice=Lifeblood|Archspire=Relentless Mutation|Within The Ruins=Phenomena|Crown Magnetar=Everything Bleeds|The Last Ten Seconds Of Life|Enterprise Earth=Death: An Anthology|Aversions Crown=Tyrant|Viraemia", "technical death metal|progressive deathcore|deathcore|slamming deathcore|mathcore"],
+  "technical death metal": ["Death metal for people who count the notes.", "Archspire=Relentless Mutation|Necrophagist=Epitaph|Nile=Annihilation of the Wicked|Obscura=Cosmogenesis|Beyond Creation=Earthborn Evolution|Origin=Antithesis|Gorguts=Obscura|Cryptopsy=None So Vile|Decapitated=Nihility|Spawn Of Possession=Incurso|Revocation=Deathless|Atheist=Unquestionable Presence", "progressive metal|death metal|technical deathcore|brutal death metal|deathgrind"],
+  "brutal death metal": ["Death metal with the melody taken out and the gutturals turned up.", "Suffocation=Effigy of the Forgotten|Dying Fetus=Destroy the Opposition|Disgorge|Devourment=Molesting the Decapitated|Nile=Black Seeds of Vengeance|Cryptopsy=None So Vile|Defeated Sanity=Passages into Deformity|Hate Eternal=I, Monarch|Krisiun=Conquerors of Armageddon|Disentomb=Misery|Wormed=Krighsu", "slam death metal|technical death metal|death metal|deathgrind|slamming deathcore"],
+  "slam death metal": ["Groove-first death metal built on slow, crushing slams.", "Devourment=Butcher the Weak|Abominable Putridity=The Anomalies of Artificial Origin|Kraanium|Analepsy=Atrocities from Beyond|Ingested=Surpassing the Boundaries of Human Suffering|Extermination Dismemberment=Serial Urbicide|Cephalotripsy|Epicardiectomy|Vulvectomy|PeelingFlesh=The G Code", "slamming deathcore|brutal death metal|deathcore|goregrind|beatdown hardcore"],
+  "progressive deathcore": ["Deathcore with shifting rhythms, synths and room to breathe.", "Born Of Osiris=The Discovery|Veil Of Maya=[id]|After The Burial=Rareform|Within The Ruins=Phenomena|The Contortionist=Exoplanet|Fallujah=The Flesh Prevails|Between The Buried And Me=Alaska|Fit For An Autopsy=The Sea of Tragic Beasts|Rivers Of Nihil=Where Owls Know My Name|Make Them Suffer=Worlds Apart", "djent|progressive metalcore|technical deathcore|deathcore|technical death metal"],
+  "progressive metalcore": ["Metalcore with technical guitars, atmosphere and odd meters.", "ERRA=Neon|Northlane=Singularity|Invent Animate=Heavener|Veil Of Maya=[m]other|Architects=Lost Forever // Lost Together|Misery Signals=Controller|August Burns Red=Leveler|Currents=The Death We Seek|Polaris=The Mortal Coil|Volumes=No Sleep|The Contortionist=Language|Spiritbox=Eternal Blue", "djent|melodic metalcore|metalcore|progressive deathcore|mathcore"],
+  "melodic metalcore": ["Metalcore that leans on leads and clean choruses.", "Miss May I=Monument|Wage War=Deadweight|We Came As Romans=To Plant a Seed|Currents=The Way It Ends|Killswitch Engage=The End of Heartache|Atreyu=The Curse|Of Mice & Men=The Flood|Bury Tomorrow=Black Flame|I Prevail=TRAUMA|Ice Nine Kills=The Silver Scream|Bad Omens=THE DEATH OF PEACE OF MIND", "metalcore|progressive metalcore|post-hardcore|electronicore|christian metalcore"],
+  "nu metalcore": ["Metalcore with nu metal’s bounce, turntables and swagger.", "Ocean Grove=The Rhapsody Tapes|Alpha Wolf=A Quiet Place to Die|Tallah=Matriphagy|Emmure=Speaker of the Dead|Of Mice & Men=Restoring Force|Issues=Issues|Sworn In=The Death Card|Attila=About That Life|Cane Hill=Smile|Dropout Kings=GlitchGang|Darke Complex", "nu metal|metalcore|rap metal|electronicore|beatdown hardcore"],
+  "mathcore": ["Chaotic, jagged and counted in numbers you don’t expect.", "The Dillinger Escape Plan=Calculating Infinity|Converge=Jane Doe|Car Bomb=Meta|Botch=We Are the Romans|Every Time I Die=Low Teens|Norma Jean=Bless the Martyr and Kiss the Child|The Chariot=One Wing|Frontierer=Orange Mathematics|SeeYouSpaceCowboy=The Romance of Affliction|The Number Twelve Looks Like You=Mongrel", "metallic hardcore|progressive metalcore|screamo|metalcore|grindcore"],
+  "hardcore": ["Punk made faster, harder and heavier.", "Hatebreed=Perseverance|Madball=Set It Off|Terror=One with the Underdogs|Knocked Loose=Laugh Tracks|Bad Brains=Bad Brains|Minor Threat=Complete Discography|Agnostic Front=Victim in Pain|Turnstile=GLOW ON|Sick Of It All=Scratch the Surface|Comeback Kid=Wake the Dead|Black Flag=Damaged|Gorilla Biscuits=Start Today", "metallic hardcore|beatdown hardcore|crossover thrash|powerviolence|post-hardcore"],
+  "metallic hardcore": ["Hardcore with metal’s weight and tone.", "Knocked Loose=A Different Shade of Blue|Jesus Piece=...So Unknown|Kublai Khan TX=Absolute|Year Of The Knife=Internal Incarceration|Converge=Axe to Fall|Integrity=Systems Overload|Earth Crisis=Destroy the Machines|Code Orange=Forever|Harm’s Way=Posthuman|Hatebreed=Satisfaction Is the Death of Desire|Twitching Tongues=Disharmony", "hardcore|beatdown hardcore|metalcore|mathcore|sludge metal"],
+  "beatdown hardcore": ["Slow, groove-heavy hardcore made for the pit.", "Nasty=Realigion|Sunami=Sunami|Paleface Swiss=Fear & Dagger|Malevolence=Malicious Intent|Kublai Khan TX=Nomad|Bulldoze=The Final Beatdown|Desolated=The End|Terror=Keepers of the Faith|Pain Of Truth=Not Through Blood|Gulch", "metallic hardcore|hardcore|downtempo deathcore|slamming deathcore|crossover thrash"],
+  "screamo": ["Raw, emotional hardcore that swings between whispers and screams.", "Underoath=Define the Great Line|Senses Fail=Let It Enfold You|Saosin=Translating the Name|Orchid=Chaos Is Me|The Used=The Used|Thursday=Full Collapse|Pg. 99|Saetia|Touché Amoré=Is Survived By|La Dispute=Wildlife|Silverstein=Discovering The Waterfront", "post-hardcore|mathcore|metalcore|hardcore|melodic metalcore"],
+  "power metal": ["Fast, triumphant and full of dragons.", "Blind Guardian=Imaginations from the Other Side|Helloween=Keeper of the Seven Keys: Part II|DragonForce=Inhuman Rampage|Powerwolf=Blood of the Saints|Stratovarius=Visions|Gamma Ray=Land of the Free|Sabaton=The Art of War|Sonata Arctica=Ecliptica|Hammerfall=Glory to the Brave|Rhapsody Of Fire|Kamelot=Karma|Iced Earth=Something Wicked This Way Comes", "symphonic metal|speed metal|heavy metal|folk metal|neoclassical metal"],
+  "folk metal": ["Metal with fiddles, flutes and drinking songs.", "Eluveitie=Slania|Ensiferum=Iron|Finntroll=Nattfödd|Korpiklaani=Tales Along This Road|Turisas=The Varangian Way|Moonsorrow=Kivenkantaja|Skyclad=Prince of the Poverty Line|Wind Rose=Wintersaga|Tyr=Eric the Red|Arkona=Goi, Rode, Goi!", "viking metal|power metal|symphonic metal|melodic death metal|black metal"],
+  "viking metal": ["Norse myth and longship-sized choruses.", "Amon Amarth=With Oden on Our Side|Týr=Eric the Red|Enslaved=Eld|Bathory=Hammerheart|Moonsorrow=Voimasta ja kunniasta|Ensiferum=Ensiferum|Einherjer=Dragons of the North|Falkenbach=...Magni blandinn ok megintiri...|Windir=1184", "folk metal|melodic death metal|black metal|power metal|melodic black metal"],
+  "gothic metal": ["Dark romance, deep voices and slow, heavy melody.", "Type O Negative=October Rust|Lacuna Coil=Comalies|Paradise Lost=Draconian Times|Moonspell=Wolfheart|Theatre Of Tragedy=Velvet Darkness They Fear|Tiamat=Wildhoney|My Dying Bride=The Angel and the Dark River|HIM=Razorblade Romance|Draconian=Sovran|Katatonia=The Great Cold Distance", "doom metal|symphonic metal|death doom|industrial metal|alternative metal"],
+  "stoner metal": ["Fuzzy, slow and heavy enough to feel in your chest.", "Sleep=Dopesmoker|Kyuss=Welcome to Sky Valley|Monolord=Rust|Weedeater=God Luck and Good Speed|Electric Wizard=Dopethrone|High On Fire=Surrounded by Thieves|Red Fang=Murder the Mountains|Acid King=Busse Woods|Conan=Horseback Battle Hammer|Orange Goblin=The Big Black", "stoner rock|doom metal|sludge metal|heavy metal"],
+  "stoner rock": ["Desert fuzz and riffs that take their time.", "Kyuss=Blues for the Red Sun|Fu Manchu=The Action Is Go|Clutch=Blast Tyrant|Queens Of The Stone Age=Songs for the Deaf|Monster Magnet=Powertrip|Truckfighters=Gravity X|Sleep=Sleep’s Holy Mountain|All Them Witches=Dying Surfer Meets His Maker|Red Fang=Murder the Mountains|Nebula", "stoner metal|doom metal|sludge metal|heavy metal"],
+  "speed metal": ["Heavy metal with the brakes cut, just before thrash.", "Motörhead=Overkill|Exciter=Heavy Metal Maniac|Agent Steel=Skeptics Apocalypse|Razor=Evil Invaders|Venom=Black Metal|Running Wild=Gates to Purgatory|Helloween=Walls of Jericho|Annihilator=Alice in Hell|Judas Priest=Painkiller|Enforcer=Death by Fire", "thrash metal|heavy metal|power metal|crossover thrash"],
+  "glam metal": ["Hooks, hairspray and arena-sized choruses.", "Mötley Crüe=Shout at the Devil|Ratt=Out of the Cellar|Skid Row=Skid Row|Cinderella=Night Songs|Def Leppard=Hysteria|W.A.S.P.=W.A.S.P.|Poison=Look What the Cat Dragged In|Twisted Sister=Stay Hungry|Dokken=Tooth and Nail|Quiet Riot=Metal Health|Steel Panther=Feel the Steel", "heavy metal|speed metal|power metal|alternative metal"],
+  "rap metal": ["Rapped verses over heavy, groove-driven riffs.", "Rage Against The Machine=Rage Against The Machine|Body Count=Body Count|Limp Bizkit=Three Dollar Bill, Y’all $|Fire From The Gods=American Sun|Stuck Mojo=Rising|P.O.D.=The Fundamental Elements of Southtown|Hed PE=Broke|Biohazard=Urban Discipline|Cypress Hill=Skull & Bones|Nova Twins=Supernova", "rapcore|nu metal|alternative metal|nu metalcore|crossover thrash"],
+  "rapcore": ["Hip-hop and hardcore punk in the same song.", "Limp Bizkit=Significant Other|Papa Roach=Infest|Hollywood Undead=Swan Songs|Zebrahead=Playmate of the Year|Downset|Dog Eat Dog=All Boro Kings|Crazy Town=The Gift of Game|Kid Rock=Devil Without a Cause|(hed) p.e.=Broke|Saliva=Every Six Seconds", "rap metal|nu metal|nu metalcore|alternative metal"],
+  "christian metal": ["Every kind of heavy, with faith in the lyrics.", "Demon Hunter=The Triptych|Skillet=Awake|Impending Doom=There Will Be Violence|Stryper=To Hell with the Devil|Living Sacrifice=Reborn|Extol=Undeceived|Underoath=Define the Great Line|Red=End of Silence|Mortification=Scrolls of the Megilloth|For Today=Breaker", "christian metalcore|metalcore|alternative metal|deathcore"],
+  "christian metalcore": ["Breakdowns and choruses from bands who write about faith.", "August Burns Red=Messengers|The Devil Wears Prada=With Roots Above and Branches Below|Underoath=Define the Great Line|For Today=Portraits|Norma Jean=Bless the Martyr and Kiss the Child|Haste The Day=Pressure the Hinges|Wolves At The Gate=Captors|Fit For A King=Dark Skies|Oh, Sleeper=Son of the Morning|Memphis May Fire=Challenger", "christian metal|melodic metalcore|metalcore|post-hardcore"],
+  "atmospheric black metal": ["Long, immersive black metal drawn from forests and mountains.", "Wolves In The Throne Room=Two Hunters|Agalloch=The Mantle|Mgła=Exercises in Futility|Panopticon=Autumn Eternal|Saor=Aura|Summoning=Oath Bound|Blut Aus Nord=The Work Which Transforms God|Drudkh=Blood in Our Wells|Paysage d’Hiver=Im Wald|Altar Of Plagues=White Tomb", "blackgaze|post-black metal|black metal|post-metal|folk metal"],
+  "symphonic black metal": ["Black metal with keyboards, choirs and theater.", "Dimmu Borgir=Enthrone Darkness Triumphant|Cradle Of Filth=Dusk... and Her Embrace|Carach Angren=Lammendam|Emperor=Anthems to the Welkin at Dusk|Limbonic Art=Moon in the Scorpio|Arcturus=La Masquerade Infernale|Septicflesh=Communion|Bal-Sagoth=Battle Magic|Anorexia Nervosa=New Obscurantis Order", "black metal|blackened deathcore|symphonic metal|melodic black metal|avant-garde metal"],
+  "blackgaze": ["Black metal’s blur with shoegaze’s glow.", "Deafheaven=Sunbather|Alcest=Écailles de Lune|Møl=Jord|Lantlôs=.neon|Harakiri For The Sky=Arson|Ghost Bath=Moonlover|An Autumn For Crippled Children=Try Not to Destroy Everything You Love|Oathbreaker=Rheia|Sylvaine=Atoms Aligned, Coming Undone|Amesoeurs=Amesoeurs", "post-black metal|atmospheric black metal|post-metal|black metal"],
+  "depressive black metal": ["Slow, sorrowful black metal about isolation and grief.", "Shining|Lifelover|Silencer|Forgotten Tomb|Woods Of Desolation|Austere|Thy Light|Coldworld", "atmospheric black metal|post-black metal|blackgaze|funeral doom"],
+  "post-black metal": ["Black metal that opens up into post-rock and melody.", "Deafheaven=New Bermuda|Harakiri For The Sky=Arson|Møl=Diorama|Altar Of Plagues=Teethed Glory and Injury|Der Weg Einer Freiheit=Finisterre|Regarde Les Hommes Tomber=Ascension|White Ward=Love Exchange Failure|Numenorean=Home|Bosse-de-Nage=All Fours", "blackgaze|atmospheric black metal|post-metal|black metal"],
+  "melodic black metal": ["Icy riffs with melodies you’ll remember.", "Dissection=Storm of the Light’s Bane|Naglfar=Vittra|Dark Funeral=The Secrets of the Black Arts|Sacramentum=Far Away from the Sun|Necrophobic=Mark of the Necrogram|Uada=Devoid of Light|Windir=1184|Rotting Christ=Theogonia|Dawn=Slaughtersun (Crown of the Triarchy)", "black metal|melodic death metal|symphonic black metal|viking metal"],
+  "funeral doom": ["Doom at its slowest, like a procession.", "Ahab=The Call of the Wretched Sea|Bell Witch=Mirror Reaper|Skepticism=Stormcrowfleet|Thergothon=Stream from the Heavens|Esoteric=The Maniacal Vale|Evoken=Atra Mors|Mournful Congregation=The Book of Kings|Shape Of Despair=Monotony Fields|Slow", "death doom|doom metal|depressive black metal|post-metal"],
+  "death doom": ["Death metal’s voice at doom’s pace.", "Paradise Lost=Gothic|Asphyx=The Rack|Hooded Menace=Fulfill the Curse|My Dying Bride=Turn Loose the Swans|Winter=Into Darkness|Anathema=Serenades|Swallow The Sun=New Moon|Daylight Dies=Dismantling Devotion|Disembowelment=Transcendence into the Peripheral|Novembers Doom=The Pale Haunt Departure", "doom metal|funeral doom|death metal|gothic metal"],
+  "goregrind": ["Grindcore with horror-movie subject matter.", "Carcass=Symphonies of Sickness|Exhumed=Slaughtercult|Haemorrhage=Grume|Impetigo=Ultimo Mondo Cannibale|Regurgitate=Carnivorous Erection|Dead Infection=A Chapter of Accidents|General Surgery=Necrology|Last Days Of Humanity|The County Medical Examiners", "grindcore|deathgrind|slam death metal|brutal death metal"],
+  "deathgrind": ["Death metal’s riffs at grindcore’s speed.", "Cattle Decapitation=Monolith of Inhumanity|Dying Fetus=Destroy the Opposition|Misery Index=Traitors|Aborted=Goremageddon: The Saw and the Carnage Done|Brujeria=Matando Güeros|Terrorizer=World Downfall|Assück=Misery Index|Cephalic Carnage=Anomalies|Benighted=Obscene Repressed|Lock Up=Hate Breeds Suffering", "grindcore|brutal death metal|technical death metal|goregrind|death metal"],
+  "powerviolence": ["Hardcore in short, violent bursts.", "Nails=Unsilent Death|Weekend Nachos=Worthless|Full Of Hell=Trumpeting Ecstasy|Infest=Slave|Spazz=Crush Kill Destroy|Magrudergrind=Magrudergrind|Man Is The Bastard|Trash Talk=Eyes & Nines|Charles Bronson|Iron Lung=Sexless//No Sex", "grindcore|hardcore|crust punk|crossover thrash|metallic hardcore"],
+  "avant-garde metal": ["Metal that ignores the rules on purpose.", "Mr. Bungle=Disco Volante|Imperial Triumphant=Alphaville|Arcturus=La Masquerade Infernale|Ulver=Perdition City|maudlin of the Well=Bath|Kayo Dot=Choirs of the Eye|Sleepytime Gorilla Museum=Of Natural History|Oranssi Pazuzu=Mestarin kynsi|Igorrr=Savage Sinusoid|Unexpect=In a Flesh Aquarium", "progressive metal|mathcore|symphonic black metal|technical death metal"],
+  "neoclassical metal": ["Classical composition at shred speed.", "Yngwie Malmsteen=Rising Force|Symphony X=The Divine Wings of Tragedy|Cacophony=Speed Metal Symphony|Jason Becker=Perpetual Burn|Stratovarius=Visions|Tony MacAlpine=Maximum Security|Racer X=Second Heat|At Vance=Heart of Steel|Adagio=Underworld", "power metal|progressive metal|speed metal|heavy metal"],
+  "crossover thrash": ["Thrash riffs with hardcore’s short temper.", "Power Trip=Nightmare Logic|Municipal Waste=The Art of Partying|Suicidal Tendencies=How Will I Laugh Tomorrow When I Can’t Even Smile Today|D.R.I.=Crossover|Corrosion Of Conformity=Animosity|Cro-Mags=The Age of Quarrel|S.O.D.=Speak English or Die|Iron Reagan=The Tyranny of Will|Drain=California Cursed|High Command=Beyond the Wall of Desolation", "thrash metal|hardcore|speed metal|metallic hardcore|powerviolence"],
+  "electronicore": ["Metalcore with synths, drops and dance-floor choruses.", "Attack Attack!=Someday Came Suddenly|I See Stars=Digital Renegade|Enter Shikari=Take to the Skies|Asking Alexandria=Stand Up and Scream|Electric Callboy=TEKKNO|Crossfaith=Apocalyze|Fear, And Loathing In Las Vegas|The Browning=Burn This World|Bring Me The Horizon=POST HUMAN: SURVIVAL HORROR|We Butter The Bread With Butter=Goldkinder", "trancecore|melodic metalcore|post-hardcore|nu metalcore|industrial metal"],
+  "crust punk": ["Filthy, political and loud, where punk meets metal.", "Discharge=Hear Nothing See Nothing Say Nothing|Amebix=Arise!|Tragedy=Vengeance|His Hero Is Gone=Monuments to Thieves|Doom=War Crimes|Nausea=Extinction|Wolfbrigade=Prey to the World|Disfear=Live the Storm|Skitsystem=Stigmata|Martyrdöd=Elddop", "powerviolence|grindcore|hardcore|black metal|death metal"],
+  "trancecore": ["Breakdowns with trance synths and hands in the air.", "Electric Callboy=TEKKNO|I See Stars=Digital Renegade|Enter Shikari=Take to the Skies|Crossfaith=Apocalyze|The Browning=Burn This World|Abandon All Ships=Geeving|Asking Alexandria=Stand Up and Scream|Annisokay=Aurora|Attack Attack!=Attack Attack!", "electronicore|melodic metalcore|post-hardcore|nu metalcore"]
+};
+const gBands = g => (GENRES[g] ? GENRES[g][1].split('|') : []).map(x => { const i = x.indexOf('='); return i < 0 ? { n: x, al: '' } : { n: x.slice(0, i), al: x.slice(i + 1) }; });
+const gNorm = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
+/* ---------- release watch ----------
+   A watch list of three kinds of artists: everyone you follow (f); everyone else in your liked songs, saved albums, own
+   playlists, top artists and recent plays (l); and bands from your four styles you don't have yet (d), leaning toward
+   deathcore, then metalcore, nu metal and metal. Home checks the most overdue ones right away, and the rest are checked a
+   few at a time while White Horse is on screen, so Spotify doesn't cut it off. Only releases from the last six months are kept. */
+const RW_STYLES = [
+  ['Deathcore', 0, 40, ['deathcore', 'blackened deathcore', 'downtempo deathcore', 'slamming deathcore', 'symphonic deathcore', 'technical deathcore']],
+  ['Metalcore', 5, 60, ['metalcore', 'progressive metalcore', 'progressive deathcore', 'melodic metalcore', 'nu metalcore', 'electronicore', 'metallic hardcore']],
+  ['Nu Metal', 10, 72, ['nu metal', 'alternative metal', 'rap metal']],
+  ['Metal', 18, 96, ['metal', 'death metal', 'groove metal', 'thrash metal', 'melodic death metal', 'heavy metal', 'slam death metal', 'industrial metal']],
+];
+const RW_FIX = { archspire: 'Metal', disentomb: 'Metal', fallujah: 'Metal', riversofnihil: 'Metal' };   // tech and brutal death bands, not deathcore
+const rwStyle = {}; const rwPool = (() => { const seen = new Set(), out = []; RW_STYLES.forEach(([st, , , gs], i) => { for (const g of gs) for (const b of gBands(g).slice(0, i === 3 ? 7 : 12)) { const k = gNorm(b.n); if (!seen.has(k)) { const s = RW_FIX[k.replace(/ /g, '')] || st; seen.add(k); rwStyle[k] = s; out.push({ n: b.n, s }); } } }); return out; })();
+const RW_H = 3600e3, rwNew = () => ({ a: {}, al: {}, q: 0, deep: 0 });
+let rw = (() => { try { const c = JSON.parse(store.get('rw') || 'null'); if (c && c.a) return c; } catch {} return rwNew(); })(), rwBusy = false, rwErr = null, rwSaid = 0;
+try { ['radar', 'rel', 'rel2'].forEach(k => store.set(k, null)); Object.keys(localStorage).filter(k => k.startsWith('palehorse.ar:')).forEach(k => localStorage.removeItem(k)); } catch {}
+const rwSave = () => { const cut = Date.now() - 190 * 864e5; for (const k in rw.al) if (relTime(rw.al[k]) < cut) delete rw.al[k]; try { store.set('rw', JSON.stringify(rw)); } catch {} };
+const rwEvery = e => (e.k === 'f' ? 6 : e.k === 'l' ? (e.w > 1.5 ? 10 : 36) : (RW_STYLES.find(x => x[0] === e.s) || [0, 0, 96])[2]) * RW_H;
+/* who's on the list: a quick look first, then every page of your library once a day */
+async function rwScan(deep) {
+  const got = new Map(), add = (a, k, w, gs) => { if (!a || !a.id || !a.name || /^various artists$/i.test(a.name)) return; const e = got.get(a.id) || { n: a.name, k, w: 0 }; if (k === 'f') e.k = 'f'; e.w += w; const st = rwStyle[gNorm(a.name)] || RW_STYLES.map(x => (gs || []).some(g => x[3].includes(g)) && x[0]).find(Boolean); if (st) e.s = st; got.set(a.id, e); };
+  const pages = async (path, n, fn, pick = r => r) => { for (let off = 0, i = 0; i < n; i++) { const r = pick(await api(path + (path.includes('?') ? '&' : '?') + `limit=${rwLim}&offset=${off}`, { waits: 1 }).catch(e => { if (e && e.status === 400 && rwLim > 10) { rwLim = 10; return api(path + (path.includes('?') ? '&' : '?') + `limit=10&offset=${off}`, { waits: 1 }); } throw e; })) || {}, it = r.items || []; it.forEach((x, j) => x && fn(x, off + j)); off += it.length; if (!it.length || (r.total != null ? off >= r.total : !r.next)) break; await sleep(window.__rwEvery ? 10 : 300); } };
+  const safe = p => p.catch(e => { if (e && e.status === 429) throw e; });
+  let after = '', fol = 0;
+  for (let i = 0; i < (deep ? 20 : 3); i++) { const r = ((await safe(api(`/me/following?type=artist&limit=50${after ? '&after=' + after : ''}`, { waits: 1 }))) || {}).artists || {}; const it = r.items || []; it.forEach(a => add(a, 'f', .5, a && a.genres)); fol += it.length; after = (r.cursors && r.cursors.after) || (it.length === 50 && it[49].id) || ''; if (!it.length || !r.next || !after) break; await sleep(window.__rwEvery ? 10 : 300); }
+  for (const [t, d] of [['short', 10], ['medium', 14], ['long', 20]]) await safe(pages(`/me/top/artists?time_range=${t}_term`, 1, (a, i) => add(a, 'l', (50 - i) / d, a.genres)));
+  await safe(pages('/me/player/recently-played', 1, x => { const a = ((x.track || {}).artists || [])[0]; add(a, 'l', 1); }));
+  await safe(pages('/me/tracks', deep ? 16 : 1, x => ((x.track || {}).artists || []).slice(0, 2).forEach((a, i) => add(a, 'l', i ? .2 : .6))));
+  await safe(pages('/me/albums', deep ? 6 : 1, x => ((x.album || {}).artists || []).slice(0, 1).forEach(a => add(a, 'l', .8))));
+  if (deep) {
+    const own = []; await safe(pages('/me/playlists', 1, p => { if (p.id && me && p.owner && p.owner.id === me.id) own.push(p.id); }));
+    for (const id of own.slice(0, 12)) { await safe(pages(`/playlists/${id}/items`, 2, x => { const t = x.item || x.track; ((t && t.artists) || []).slice(0, 1).forEach(a => add(a, 'l', .3)); }).catch(e => { if (e && e.status === 429) throw e; })); await sleep(window.__rwEvery ? 10 : 300); }
+  }
+  const old = rw.a, a = {};
+  if (!deep) for (const k in old) if (old[k].k !== 'd') a[k] = old[k];
+  for (const [id, e] of got) a[id] = { ...e, w: Math.round(e.w * 10) / 10, c: (old[id] || {}).c || 0 };
+  const have = new Set(Object.values(a).map(e => gNorm(e.n)));
+  for (const b of rwPool) { const k = 'd:' + gNorm(b.n); if (!have.has(gNorm(b.n))) a[k] = { n: b.n, k: 'd', w: 0, s: b.s, c: (old[k] || {}).c || 0 }; }
+  rw.a = a; rw.q = Date.now(); if (deep) rw.deep = Date.now(); rwSave();
+}
+let rwLim = 50;
+async function rwCheck(key) {   // one artist: their newest albums and singles
+  const e = rw.a[key]; if (!e) return; let id = key, items = [];
+  if (e.k === 'd') {
+    const gc = gartCache(), k = 'b:' + gNorm(e.n); let c = gc[k];
+    if (!c || Date.now() - c.t > GART_TTL) { const r = await api('/search?type=artist&limit=10&q=' + encodeURIComponent(e.n), { waits: 1 }), x = ((((r || {}).artists) || {}).items || []).find(y => y && y.id && gNorm(y.name) === gNorm(e.n)); c = { t: Date.now(), x: x ? { id: x.id, n: x.name, img: pic(x.images, 320), big: pic(x.images, 1000) } : null }; const g2 = gartCache(); g2[k] = c; store.set('gart2', JSON.stringify(g2)); }
+    if (!c.x) { e.c = Date.now(); return; } id = c.x.id; items = await albumsBySearch(id, e.n, true, 1);
+  } else {
+    let ok = false;
+    if (!albumsBlocked()) { try { for (const q of ['single&limit=10', 'album&limit=5']) items.push(...((((await api(`/artists/${id}/albums?include_groups=${q}`, { waits: 1 })) || {}).items) || [])); ok = true; } catch (x) { noteAlbumsFail(x); if (x && x.status === 429) throw x; } }
+    if (!ok) items = await albumsBySearch(id, e.n, true, 1);
+  }
+  const cut = Date.now() - 185 * 864e5; for (const k in rw.al) if (rw.al[k].by === key) delete rw.al[k];
+  for (const x of items) if (x && x.id && x.album_type !== 'compilation' && relTime(x) > cut && relTime(x) < Date.now() + 864e5) rw.al[x.id] = { ...slimAlbum(x), images: slimAlbum(x).images.filter(i => !i.width || i.width >= 250).slice(-1), by: key };
+  e.c = Date.now();
+}
+function rwDue(n) {   // the most overdue; on a first run your own artists lead, with a band from your styles mixed in every third time
+  const now = Date.now(), l = Object.entries(rw.a).map(([k, e]) => ({ k, e, d: (now - (e.c || 0)) / rwEvery(e) })).filter(x => x.d > 1), rank = { f: 2, l: 1, d: 0 };
+  const own = l.filter(x => x.e.k !== 'd').sort((a, b) => (!a.e.c !== !b.e.c ? (a.e.c ? 1 : -1) : a.e.c ? b.d - a.d : rank[b.e.k] - rank[a.e.k] || b.e.w - a.e.w)), dis = l.filter(x => x.e.k === 'd').sort((a, b) => (!a.e.c !== !b.e.c ? (a.e.c ? 1 : -1) : a.e.c ? b.d - a.d : 0)), out = [];
+  while (out.length < n && (own.length || dis.length)) { for (let i = 0; i < 2 && own.length; i++) out.push(own.shift()); if (dis.length) out.push(dis.shift()); }
+  return out.slice(0, n).map(x => x.k);
+}
+async function rwRun(max) {
+  if (rwBusy || document.hidden || Date.now() < rlUntil) return;
+  rwBusy = true; rwErr = null;
   try {
-    let items = null;
-    if (!albumsBlocked()) {
-      try { const r = await api('/artists/' + id + '/albums?include_groups=album,single&limit=10', { waits: 2 }); items = ((r || {}).items) || []; }
-      catch (e) { noteAlbumsFail(e); if (!name) throw e; }
+    if (Date.now() - rw.q > 6 * RW_H) await rwScan(false);
+    const l = rwDue(max); let last = 0;
+    for (let i = 0; i < l.length; i += 3) {
+      if (document.hidden || Date.now() < rlUntil) break;
+      const r = await Promise.allSettled(l.slice(i, i + 3).map(rwCheck)), bad = r.find(x => x.status === 'rejected'); if (bad) { rwErr = bad.reason; if (bad.reason && bad.reason.status === 429) break; }
+      if (Date.now() - last > 1200) { last = Date.now(); rwDraw(); } if (i + 3 < l.length) await sleep(window.__rwEvery ? 50 : 350);
     }
-    if (!items) { if (!name) throw lastAlbumsErr || new ApiError(0, 'Albums unavailable'); items = await albumsBySearch(id, name, true, 1); }
-    const v = items.filter(a => a && a.id).map(a => ({ ...slimAlbum(a), total_tracks: a.total_tracks }));
-    store.set(key, JSON.stringify({ t: Date.now(), v }));
-    return v;
-  } catch (e) { if (old && old.v) { e.stale = old.v; } throw e; }
+    if (l.length) rwSave();
+  } catch (e) { rwErr = e; }
+  rwBusy = false; rwDraw();
 }
 async function loadReleases(force) {
-  const keep = rel && !rel.err && (rel.f.length || rel.g.length) ? rel : null;
-  if (relLoading || (rel && !force && (!keep || Date.now() - rel.t < 2 * 3600e3)) || (keep && Date.now() < rlUntil)) return;
-  relLoading = true; relMax = force ? 30 * 60000 : 3 * 3600e3;
-  try {
-    const pages = await Promise.allSettled([
-      getPage('/me/following?type=artist', 50),
-      getPage('/me/top/artists?time_range=short_term', 50),
-      getPage('/me/top/artists?time_range=medium_term', 50),
-      getPage('/me/top/artists?time_range=long_term', 50),
-      get('/me/player/recently-played?limit=50', 30000),
-      getPage('/me/tracks', 50),
-    ]);
-    const val = i => pages[i].status === 'fulfilled' ? (pages[i].value || {}) : {};
-    let followed = ((val(0).artists || {}).items || []).filter(a => a && a.id);
-    const nxt = (val(0).artists || {}).next;
-    if (nxt) { try { const r2 = await api(nxt); followed = followed.concat(((r2.artists || {}).items || []).filter(a => a && a.id)); } catch {} }
-    const fIds = new Set(followed.map(a => a.id));
-    const nameOf = new Map(followed.map(a => [a.id, a.name]));
-    // how much you play each band: top-artist ranks plus appearances in recent and liked songs
-    const weight = new Map(), names2 = new Map();
-    const bump = (a, w) => { if (!a || !a.id) return; weight.set(a.id, (weight.get(a.id) || 0) + w); names2.set(a.id, a.name); };
-    [1, 2, 3].forEach(k => ((val(k).items) || []).forEach((a, i) => bump(a, (50 - i) / (k === 1 ? 10 : k === 2 ? 14 : 20))));
-    ((val(4).items) || []).forEach(x => (((x && x.track) || {}).artists || []).slice(0, 1).forEach(a => bump(a, 1)));
-    ((val(5).items) || []).forEach(x => (((x && x.track) || {}).artists || []).slice(0, 1).forEach(a => bump(a, .8)));
-    const byWeight = ids => ids.sort((a, b) => (weight.get(b) || 0) - (weight.get(a) || 0));
-    const fPick = byWeight(followed.map(a => a.id)).slice(0, 14);
-    const gPick = byWeight([...weight.keys()].filter(id => !fIds.has(id))).slice(0, 10);
-    const fresh = (list, ownIds) => {
-      const seen = new Set();
-      const all = list.filter(a => {
-        if (!a || !a.id || !a.release_date || !(a.artists || []).some(x => ownIds.has(x.id))) return false;
-        const k = (a.name + '|' + names(a.artists)).toLowerCase();
-        if (seen.has(a.id) || seen.has(k)) return false;
-        seen.add(a.id); seen.add(k); return true;
-      }).sort((a, b) => relTime(b) - relTime(a));
-      let out = all.filter(a => Date.now() - relTime(a) < 90 * 864e5);
-      if (out.length < 4) out = all.filter(a => Date.now() - relTime(a) < 180 * 864e5);
-      return out.slice(0, 20).map(slimAlbum);
-    };
-    const fSet = new Set(fPick), gSet = new Set(gPick), queue = [...fPick, ...gPick], got = new Map();
-    let done = 0, fails = 0, limited = false, lastErr = null, longWait = false;
-    const paint = (final) => {   // show what's found so far, artist by artist
-      const box = $('#rel'); if (!box && !keep) return;
-      const fa = [], ga = []; for (const [id, v] of got) (fSet.has(id) ? fa : ga).push(...v);
-      const f = fresh(fa, fSet), g = fresh(ga, gSet);
-      if (keep) return { f, g };
-      let h = '';
-      if (f.length) h += section('New From Artists You Follow', shelf(f.map(radarCard)));
-      if (g.length) h += section('New In Your Genres', shelf(g.map(radarCard)));
-      if (!final) h += (h ? '' : relSkel('New Releases')) + `<p class="t2 rel-status">${limited ? 'Spotify asked White Horse to slow down. Trying again shortly…' : `Checking your artists for new music… ${done} of ${queue.length}`}</p>`;
-      if (h) { box.innerHTML = h; afterRenderLite(); }
-      return { f, g };
-    };
-    for (let i = 0; i < queue.length && !limited; i += 3) {
-      const batch = queue.slice(i, i + 3);
-      for (let attempt = 0; attempt < 2; attempt++) {
-        const todo = batch.filter(id => !got.has(id));
-        if (!todo.length) break;
-        const rs = await Promise.allSettled(todo.map(id => artistReleases(id, nameOf.get(id) || names2.get(id)).then(v => got.set(id, v))));
-        const hit429 = rs.filter(r => r.status === 'rejected' && r.reason && r.reason.status === 429);
-        rs.forEach((r, k) => { if (r.status === 'rejected') { lastErr = r.reason; if (r.reason && r.reason.stale) got.set(todo[k], r.reason.stale); else if (!(r.reason && r.reason.status === 429)) fails++; } });
-        if (!hit429.length) break;
-        const ra = hit429[0].reason.retryAfter || 4;
-        if (attempt === 0 && ra <= 10) { limited = true; paint(false); await sleep(ra * 1000); limited = false; }
-        else { limited = true; longWait = ra > 10; break; }
-      }
-      done = Math.min(queue.length, i + 3);
-      paint(false);
-      if (!limited && i + 3 < queue.length) await sleep(120);
-    }
-    const { f, g } = paint(true) || { f: [], g: [] };
-    rel = { t: Date.now(), f, g };
-    if (!f.length && !g.length && (limited || fails >= queue.length / 2)) { rel.err = true; rel.limited = limited; rel.longWait = longWait; rel.why = whyText(lastErr); }
-    if (keep && (limited || rel.err || (!f.length && !g.length))) rel = { ...keep, t: Date.now() - 100 * 60000 };   // Spotify was busy: keep what's there and look again in 20 minutes
-    else if (f.length || g.length) store.set('rel2', JSON.stringify(rel));
-    if (!keep && limited && !longWait) setTimeout(() => { if (curHash() === 'home' && rel && (rel.err || done < queue.length)) { rel = null; const box = $('#rel'); if (box) loadReleases(); } }, 45000);
-  } catch { rel = keep || { t: Date.now(), f: [], g: [], err: true }; }
-  relLoading = false;
-  const box = $('#rel'); if (box && (!keep || drawn.get('#rel') !== relHtml())) { swapIn('#rel', relHtml()); afterRenderLite(); }
+  if (force && !rwBusy) { const cut = Date.now() - 30 * 60000; for (const e of Object.values(rw.a)) if (e.c && e.c < cut && (e.k === 'f' || e.w > 1.5)) e.c = Math.min(e.c, Date.now() - rwEvery(e) * 1.01); }
+  if (!force && Date.now() - (rw.b || 0) < 20 * 60000) return;                               // the timer below does the rest
+  rw.b = Date.now(); return rwRun(force ? 40 : 20);
 }
+setInterval(() => {   // the slow, steady part: a few artists at a time, and the full library look once a day
+  if (document.hidden || !store.get('refresh') || $('#app').hidden || rwBusy || !rw.q || Date.now() < rlUntil) return;
+  if (Date.now() - rw.deep > 24 * RW_H) { rwBusy = true; rwScan(true).catch(e => { rwErr = e; rw.deep = Date.now() - 23 * RW_H; }).then(() => { rwBusy = false; rwDraw(); }); return; }
+  if (rwDue(1).length) rwRun(4);
+}, window.__rwEvery || 15000);
+function rwLists() {
+  const f = [], l = [], d = [], seen = new Set(), own = new Set(Object.entries(rw.a).filter(([, e]) => e.k !== 'd').map(([k]) => k)), per = {}, now = Date.now();
+  const age = a => Math.max(0, (now - relTime(a)) / 864e5), all = Object.values(rw.al).filter(a => rw.a[a.by]).sort((a, b) => relTime(b) - relTime(a));
+  for (const a of all) {
+    const e = rw.a[a.by], who = (a.artists || []).map(x => rw.a[x.id]).filter(Boolean), k = (a.name.replace(/\s*[([](explicit|clean|deluxe|single)[^)\]]*[)\]]/ig, '') + '|' + ((a.artists || [])[0] || {}).name).toLowerCase();
+    if (seen.has(k) || (per[a.by] = (per[a.by] || 0) + 1) > 3) continue; seen.add(k);
+    if (e.k === 'f' || who.some(x => x.k === 'f')) f.push(a); else if (e.k === 'l' || (a.artists || []).some(x => own.has(x.id))) l.push(a); else d.push({ ...a, s: e.s, z: age(a) + (RW_STYLES.find(x => x[0] === e.s) || [0, 20])[1] });
+  }
+  const win = x => { const y = x.filter(a => age(a) < 90); return (y.length >= 4 ? y : x).slice(0, 24); };
+  return { f: win(f), l: win(l), d: win(d.sort((a, b) => a.z - b.z)) };
+}
+function relHtml() {
+  const v = Object.values(rw.a), n = k => v.filter(e => e.k === k).length, left = v.filter(e => !e.c).length, r = rwLists(), some = r.f.length || r.l.length || r.d.length;
+  let h = '';
+  if (r.f.length) h += section('New From Artists You Follow', shelf(r.f.map(a => radarCard(a))));
+  if (r.l.length) h += section('New From Your Library', shelf(r.l.map(a => radarCard(a))));
+  if (r.d.length) h += section('New in Your Genres', shelf(r.d.map(a => radarCard(a, a.s))));
+  const lim = rwErr && rwErr.status === 429;
+  if (!some) h = rwErr && !rwBusy ? section('New Releases', `<div class="rel-empty"><p>${lim ? 'Spotify asked White Horse to slow down for a moment. It’ll try again in about a minute.' : 'Couldn’t load new releases from Spotify just now.'}</p>${whyText(rwErr) ? `<p class="why">${esc(whyText(rwErr))}</p>` : ''}<button class="pill" data-act="rel-retry">Try Again</button></div>`)
+    : rwBusy || left || !v.length ? relSkel('New Releases') : section('New Releases', '<div class="rel-empty"><p>No new releases from your artists in the last 6 months.</p></div>');
+  const of = [[n('f'), 'you follow'], [n('l'), 'from your library'], [n('d'), 'in your styles']].filter(x => x[0]).map(x => x[0] + ' ' + x[1]).join(', ');
+  if (v.length && (some || left)) h += `<p class="rel-w">${left ? `Checking ${v.length} artists for new music: ${v.length - left} done. The rest are checked while White Horse is open.` : `Watching ${v.length} artists: ${of}.`}</p>`;
+  return `<div id="rel">${h}</div>`;
+}
+const rwDraw = () => { const b = $('#rel'); if (!b) return; swapIn('#rel', relHtml()); afterRenderLite(); };
 
 /* ===== Home extras: Verse of the Day and hockey ===== */
 const VOTD_ON = false;   // turned off Dec 22, 2026; set to true to bring it back
@@ -5889,24 +5995,6 @@ function heavyGenres(artists) {
 /* Each genre tile features one band, and no band appears twice. The bands come from the list below, best known first; a
    subgenre that isn't on it uses Spotify's own genre search, then bands from your listening. Photos are kept for a month. */
 const GART_TTL = 30 * 864e5;
-const GART_BANDS = {
-  'deathcore': 'Lorna Shore|Suicide Silence|Whitechapel|Chelsea Grin', 'metalcore': 'Killswitch Engage|As I Lay Dying|Parkway Drive|August Burns Red', 'death metal': 'Cannibal Corpse|Death|Morbid Angel|Obituary',
-  'black metal': 'Mayhem|Emperor|Darkthrone|Immortal', 'djent': 'Periphery|TesseracT|Monuments|Animals As Leaders', 'nu metal': 'Korn|Slipknot|Mudvayne|Static-X', 'thrash metal': 'Slayer|Megadeth|Anthrax|Kreator',
-  'doom metal': 'Candlemass|Electric Wizard|Saint Vitus|My Dying Bride', 'progressive metal': 'Dream Theater|Opeth|TOOL|Queensrÿche', 'melodic death metal': 'In Flames|At The Gates|Arch Enemy|Dark Tranquillity',
-  'post-metal': 'Cult Of Luna|Neurosis|ISIS|Russian Circles', 'sludge metal': 'Mastodon|Crowbar|Eyehategod|High On Fire', 'groove metal': 'Pantera|Lamb of God|Machine Head|DevilDriver', 'symphonic metal': 'Nightwish|Epica|Within Temptation|Delain',
-  'grindcore': 'Napalm Death|Pig Destroyer|Nasum|Terrorizer', 'post-hardcore': 'Pierce The Veil|Dance Gavin Dance|Silverstein|Thrice',
-  'metal': 'Black Sabbath|Metallica|Motörhead|Judas Priest', 'heavy metal': 'Iron Maiden|Judas Priest|Dio|Saxon', 'alternative metal': 'Deftones|System Of A Down|Chevelle|Breaking Benjamin', 'industrial metal': 'Rammstein|Ministry|Fear Factory|Rob Zombie',
-  'blackened deathcore': 'Mental Cruelty|Shadow Of Intent|Carnifex|Worm Shepherd', 'symphonic deathcore': 'Shadow Of Intent|Mental Cruelty|Ov Sulfur|Lorna Shore', 'slamming deathcore': 'Ingested|Disentomb|Vulvodynia|Signs of the Swarm', 'downtempo deathcore': 'Black Tongue|Traitors|Bodysnatcher|Distant',
-  'technical deathcore': 'Infant Annihilator|Rings of Saturn|Archspire', 'technical death metal': 'Archspire|Necrophagist|Nile|Obscura', 'brutal death metal': 'Suffocation|Dying Fetus|Disgorge|Devourment', 'slam death metal': 'Devourment|Abominable Putridity|Kraanium|Analepsy',
-  'progressive deathcore': 'Born Of Osiris|Veil Of Maya|After The Burial', 'progressive metalcore': 'ERRA|Northlane|Invent Animate|Veil Of Maya', 'melodic metalcore': 'Miss May I|Wage War|We Came As Romans|Currents', 'nu metalcore': 'Ocean Grove|Of Mice & Men|Alpha Wolf|Tallah',
-  'mathcore': 'The Dillinger Escape Plan|Converge|Car Bomb|Botch', 'hardcore': 'Hatebreed|Madball|Terror|Knocked Loose', 'metallic hardcore': 'Knocked Loose|Jesus Piece|Kublai Khan TX|Year of the Knife', 'beatdown hardcore': 'Nasty|Sunami|Paleface Swiss|Malevolence',
-  'screamo': 'Underoath|Senses Fail|Saosin|Orchid', 'power metal': 'Blind Guardian|Helloween|DragonForce|Powerwolf', 'folk metal': 'Eluveitie|Ensiferum|Finntroll|Korpiklaani', 'viking metal': 'Amon Amarth|Týr|Enslaved|Bathory', 'gothic metal': 'Type O Negative|Lacuna Coil|Paradise Lost|Moonspell',
-  'stoner metal': 'Sleep|Kyuss|Monolord|Weedeater', 'stoner rock': 'Kyuss|Fu Manchu|Clutch', 'speed metal': 'Motörhead|Exciter|Agent Steel|Razor', 'glam metal': 'Mötley Crüe|Ratt|Skid Row|Cinderella', 'rap metal': 'Rage Against The Machine|Body Count|Limp Bizkit|Fire From The Gods', 'rapcore': 'Limp Bizkit|Papa Roach|Hollywood Undead',
-  'christian metal': 'Demon Hunter|Skillet|Impending Doom', 'christian metalcore': 'August Burns Red|The Devil Wears Prada|Underoath', 'atmospheric black metal': 'Wolves In The Throne Room|Agalloch|Mgła|Panopticon', 'symphonic black metal': 'Dimmu Borgir|Cradle Of Filth|Carach Angren|Emperor', 'blackgaze': 'Deafheaven|Alcest|Møl', 'depressive black metal': 'Shining|Silencer|Lifelover',
-  'post-black metal': 'Deafheaven|Harakiri For The Sky|Møl', 'melodic black metal': 'Dissection|Naglfar|Dark Funeral', 'funeral doom': 'Ahab|Bell Witch|Skepticism', 'death doom': 'Paradise Lost|Asphyx|Hooded Menace', 'goregrind': 'Carcass|Exhumed|Haemorrhage', 'deathgrind': 'Cattle Decapitation|Dying Fetus|Misery Index', 'powerviolence': 'Nails|Weekend Nachos|Full Of Hell',
-  'avant-garde metal': 'Mr. Bungle|Imperial Triumphant|Arcturus', 'neoclassical metal': 'Yngwie Malmsteen|Symphony X', 'crossover thrash': 'Power Trip|Municipal Waste|Suicidal Tendencies', 'electronicore': 'Attack Attack!|I See Stars|Enter Shikari', 'crust punk': 'Discharge|Amebix|Tragedy', 'trancecore': 'Electric Callboy|I See Stars|Enter Shikari',
-};
-const gNorm = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/ø/g, 'o').replace(/ł/g, 'l').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, '');
 const gartCache = () => { try { store.set('gart', null); return JSON.parse(store.get('gart2') || '{}'); } catch { return {}; } };   // 'b:<band>' and 's:<subgenre>'
 let gartMine = {};   // your own bands by subgenre, for subgenres nothing else knows
 function gartNext(gs, cache) {   // who goes on each tile, and what still has to be looked up
@@ -5915,7 +6003,7 @@ function gartNext(gs, cache) {   // who goes on each tile, and what still has to
   for (const g of gs) {
     const take = x => { if (!x || !x.img || used.has(x.id) || used.has(gNorm(x.n))) return false; used.add(x.id); used.add(gNorm(x.n)); out[g] = x; return true; };
     let done = false;
-    for (const n of (GART_BANDS[g] || '').split('|').filter(Boolean)) {
+    for (const n of gBands(g).slice(0, 6).map(x => x.n)) {
       if (used.has(gNorm(n))) continue;
       const c = cache['b:' + gNorm(n)];
       if (live(c)) { if (take(c.x)) { done = true; break; } continue; }
@@ -5953,7 +6041,7 @@ async function loadGenreArt() {
       const l = gs(); if (!l.length) break;
       const a = gartNext(l, cache).ask[0]; if (!a) break;
       if (Date.now() < rlUntil) { miss = true; break; }
-      const slim = x => ({ id: x.id, n: x.name, img: pic(x.images, 320) });
+      const slim = x => ({ id: x.id, n: x.name, img: pic(x.images, 320), big: pic(x.images, 1000) });
       try {
         const r = await get('/search?type=artist&limit=10&q=' + encodeURIComponent(a.n ? a.n : 'genre:"' + a.g + '"'), 3600000);
         const it = (((r || {}).artists || {}).items || []).filter(x => x && x.id && pic(x.images, 320));
@@ -5972,26 +6060,89 @@ async function viewExplore() {
   const { all, mine } = heavyGenres(artists);
   return head('Explore Metal') + `<div class="tiles">${tilesHtml(all, mine)}</div>`;
 }
-async function viewGenre(g) {
-  g = g.trim().toLowerCase();
-  const q = encodeURIComponent('genre:"' + g + '"');
-  const res = await Promise.allSettled([
-    get('/search?type=artist&limit=10&q=' + q, 600000),
-    get('/search?type=track&limit=10&q=' + q, 600000),
-    get('/search?type=track&limit=10&offset=10&q=' + q, 600000),
-  ]);
-  if (res.every(r => r.status === 'rejected')) throw res[0].reason;
-  const v = i => res[i].status === 'fulfilled' ? (res[i].value || {}) : {};
-  const ar = ((v(0).artists || {}).items || []).filter(x => x && x.id);
-  const seen = new Set();
-  const tr = [...((v(1).tracks || {}).items || []), ...((v(2).tracks || {}).items || [])].filter(t => t && t.uri && !seen.has(t.uri) && seen.add(t.uri));
-  let h = backBtn(true) + `<div class="gh" style="${gColors(g)}"><h1>${esc(gTitle(g))}</h1><p>Artists and songs Spotify files under ${esc(g)}</p></div>`;
-  if (!ar.length && !tr.length) return h + emptyMsg('Nothing found', 'Spotify has no results for this genre right now.');
-  const cid = regCtx({ uris: tr.map(t => t.uri) });
-  if (tr.length) h += `<div class="lib-btns">${playButtons(cid)}</div>`;
-  if (ar.length) h += section('Artists', shelf(ar.map(artistCard)));
-  if (tr.length) h += section('Songs', `<div class="tlist">${tr.map((t, i) => trackRow(t, i, cid)).join('')}</div>`);
+/* ---------- subgenre pages ----------
+   Spotify's genre search mostly returns unknown acts, so a page is built from GENRES: one search per band brings its photo,
+   its best-known songs and its albums. Finished pages are kept on the phone for a week (in the clip store, not next to your
+   logs). A subgenre that isn't in GENRES uses your own bands first, then whatever Spotify has with a photo. */
+let gp = null; const gpMem = new Map();
+const gNotSong = /\b(live|remix|instrumental|acoustic|demo|commentary|karaoke|re-?recorded|sped up|slowed|intro|interlude)\b/i;
+const gBase = n => gNorm(String(n || '').replace(/\s*[-(\[].*$/, '')) || gNorm(n);
+async function gpBand(b) {
+  const k = gNorm(b.n), find = r => { const l = (((r || {}).artists || {}).items || []).filter(x => x && x.id && gNorm(x.name) === k); return l.find(x => pic(x.images, 300)) || l[0]; };
+  const r = await get('/search?type=artist,album,track&limit=10&q=' + encodeURIComponent(`artist:"${b.n}"`), 3600000) || {};
+  let a = find(r); if (!a) a = find(await get('/search?type=artist&limit=10&q=' + encodeURIComponent(b.n), 3600000)); if (!a) return null;
+  const own = x => x && x.id && (x.artists || []).some(y => y && y.id === a.id), seen = new Set(), tr = [];
+  for (const t of ((r.tracks || {}).items || [])) { const q = gBase(t && t.name); if (tr.length > 2 || !own(t) || !t.uri || gNotSong.test(t.name) || seen.has(q)) continue; seen.add(q); tr.push(slimTrack(t)); }
+  const al = ((r.albums || {}).items || []).filter(own).filter(x => x.album_type !== 'compilation' && !/\blive\b/i.test(x.name)), want = gNorm(b.al);
+  let ess = want && (al.find(x => gNorm(x.name) === want) || al.find(x => gNorm(x.name).startsWith(want)));
+  if (want && !ess) { try { ess = (((await get('/search?type=album&limit=10&q=' + encodeURIComponent(`album:"${b.al}" artist:"${b.n}"`), 3600000)) || {}).albums || { items: [] }).items.filter(own).find(x => gNorm(x.name).startsWith(want)); } catch {} }
+  ess = ess || al.find(x => x.album_type === 'album');
+  return { a: { id: a.id, name: a.name, uri: a.uri, images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) }, tr, al: ess ? slimAlbum(ess) : null };
+}
+async function gpLoad(g) {
+  if (gp && gp.g === g && (gp.busy || gp.done)) return gpDraw();
+  gp = gpMem.get(g) || { g, b: [], at: 0, done: false }; gpMem.set(g, gp); const p = gp;
+  if (!p.done && !p.b.length) { try { const c = await idb('readonly', st => st.get('genre1:' + g)); if (c && Date.now() - c.t < 7 * 864e5) Object.assign(p, { b: c.b, done: true }); } catch {} }
+  if (!p.mine) p.mine = await gpMine(g).catch(() => ({ t: [], a: [] }));
+  if (p !== gp) return; gpDraw(); if (p.done || p.busy) return;
+  p.busy = true;
+  let list = gBands(g);
+  if (!list.length) { list = p.mine.a.map(a => ({ n: a.name, al: '' })); try { const r = await get('/search?type=artist&limit=10&q=' + encodeURIComponent('genre:"' + g + '"'), 3600000); for (const x of ((r || {}).artists || {}).items || []) if (x && pic(x.images, 300) && !list.some(y => gNorm(y.n) === gNorm(x.name))) list.push({ n: x.name, al: '' }); } catch {} list = list.slice(0, 12); }
+  p.n = list.length;
+  while (p.at < list.length) {
+    if (gp !== p || !/^genre\//.test(curHash())) { p.busy = false; return; }                  // left the page: pick up here next time
+    if (Date.now() < rlUntil) { p.wait = true; gpDraw(); await sleep(Math.min(5000, rlUntil - Date.now() + 200)); continue; }
+    const l = list.slice(p.at, p.at + 3), r = await Promise.allSettled(l.map(gpBand)); p.wait = false;
+    if (r.some(x => x.status === 'rejected' && x.reason && x.reason.status === 429)) continue;
+    r.forEach(x => { if (x.status === 'fulfilled' && x.value) p.b.push(x.value); }); p.at += 3; if (gp === p) gpDraw();
+    await sleep(140);
+  }
+  p.busy = false; p.done = true; if (gp === p) gpDraw();
+  if (p.b.length) idb('readwrite', st => st.put({ t: Date.now(), b: p.b }, 'genre1:' + g)).catch(() => {});
+}
+/* your own songs and bands in this subgenre: the ones Spotify files under it, plus anything by its essential bands */
+async function gpMine(g) {
+  const R = await Promise.allSettled([...['short', 'medium', 'long'].flatMap(x => [getPage(`/me/top/tracks?time_range=${x}_term`, 50), getPage(`/me/top/artists?time_range=${x}_term`, 50)]), getPage('/me/tracks', 50)]), it = i => ((R[i].status === 'fulfilled' && R[i].value) || {}).items || [];
+  const names2 = new Set(gBands(g).map(b => gNorm(b.n))), ar = new Map(), ids = new Set();
+  for (const a of [...it(1), ...it(3), ...it(5)]) if (a && a.id && ((a.genres || []).includes(g) || names2.has(gNorm(a.name)))) { ids.add(a.id); if (pic(a.images, 300)) ar.set(a.id, a); }
+  const seen = new Set(), t = [];
+  for (const x of [...it(0), ...it(2), ...it(4), ...it(6).map(y => y && y.track)]) { const a = x && (x.artists || [])[0]; if (!a || !x.uri || x.is_local || !(ids.has(a.id) || names2.has(gNorm(a.name)))) continue; const q = a.id + gBase(x.name); if (seen.has(q)) continue; seen.add(q); t.push(slimTrack(x)); }
+  return { t: t.slice(0, 20), a: [...ar.values()] };
+}
+function gpSongs(p) { const out = [], seen = new Set(); for (let i = 0; i < 3; i++) for (const b of p.b) { const t = b.tr[i]; if (t && !seen.has(t.uri)) { seen.add(t.uri); out.push(t); } } return out.slice(0, 25); }
+function gpHtml(p) {
+  const T = gTitle(p.g), songs = gpSongs(p), mine = p.mine ? p.mine.t : [], row = (l, cid) => l.map((t, i) => trackRow(t, i, cid)), wait = !p.done;
+  const list = (k, l) => { const cid = regCtx({ uris: l.map(t => t.uri) }), r = row(l, cid); return foldMore(k, r.length, `<div class="tlist">${r.slice(0, 5).join('')}</div>`, `<div class="tlist">${r.slice(5).join('')}</div>`); };
+  const all = regCtx({ uris: songs.map(t => t.uri) });
+  let h = `<div class="gen-b">${songs.length ? playButtons(all) : `<button class="pill" disabled>${ic('play')}Play</button><button class="pill" disabled>${ic('shuffle')}Shuffle</button>`}</div>`;
+  if (p.wait) h += '<p class="gen-st">Spotify asked White Horse to slow down. The rest will fill in shortly.</p>';
+  if (mine.length > 1) h += section('Your ' + T, list('gmine', mine));
+  h += songs.length ? section('Essential Songs', list('gsongs', songs)) : wait ? section('Essential Songs', '<div class="hk-sk"><i></i><i></i><i></i></div>') : '';
+  const ab = p.b.filter(b => pic(b.a.images, 300)); h += ab.length ? section('Essential Bands', shelf(ab.map(b => artistCard(b.a)))) : wait ? relSkel('Essential Bands') : '';
+  const al = p.b.map(b => b.al).filter(Boolean); if (al.length > 1) h += section('Essential Albums', shelf(al.map(albumCard)));
+  if (!songs.length && !ab.length && !wait) h += emptyMsg('Nothing found', 'Spotify has nothing for this style right now.');
+  const rel2 = GENRES[p.g] ? GENRES[p.g][2].split('|') : Object.keys(GENRES).filter(k => k !== p.g && p.g.split(' ').some(w => w.length > 4 && k.includes(w))).slice(0, 5);
+  if (rel2.length) h += section('If You Like ' + T, `<div class="shelf tshelf gen-r">${tilesHtml(rel2, new Set())}</div>`);
   return h;
+}
+function gpDraw() {
+  const box = $('#gp'), p = gp; if (!box || !p || box.dataset.g !== p.g) return;
+  const x = [...box.querySelectorAll('.shelf')].map(e => [e.previousElementSibling && e.previousElementSibling.textContent, e.scrollLeft]);
+  box.innerHTML = gpHtml(p);
+  for (const e of box.querySelectorAll('.shelf')) { const o = x.find(y => y[0] === (e.previousElementSibling && e.previousElementSibling.textContent)); if (o && o[1]) e.scrollLeft = o[1]; }
+  afterRenderLite(); if (p.done) loadGenreArt();
+  const f = p.b[0], url = f && pic(f.a.images, 1000); if (url) gpHero(url, pic(f.a.images, 160));
+}
+function gpHero(url, small) {   // the photo behind the title, right up to the top of the screen
+  const h = $('.ahead.gen .hero'); if (!h || h.dataset.u === url) return; h.dataset.u = url;
+  h.querySelectorAll('.hero-img,.hero-blur').forEach(e => e.remove());
+  h.insertAdjacentHTML('afterbegin', `<img class="hero-blur" src="${esc(url)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(url)}" alt="" decoding="async">`);
+  if (small) heroTint(small, h.parentElement); heroSetup();
+}
+async function viewGenre(g) {
+  g = g.trim().toLowerCase(); const m = gpMem.get(g), f = m && m.b[0], c = gartNext([g], gartCache()).out[g], url = f ? pic(f.a.images, 1000) : c && (c.big || c.img), small = f ? pic(f.a.images, 160) : c && c.img;
+  setTimeout(() => gpLoad(g), 0);
+  return backBtn(true) + `<div class="ahead gen" style="${gColors(g)}"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero"${url ? ` data-u="${esc(url)}"` : ''}>${url ? `<img class="hero-blur" src="${esc(url)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(url)}" alt="" decoding="async">` : ''}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(gTitle(g))}</h1><p class="hero-g">${esc(GENRES[g] ? GENRES[g][0] : 'Bands and songs from this corner of heavy music.')}</p></div></div></div><div class="hero-tail"></div></div><div id="gp" data-g="${esc(g)}"><div class="gen-b"><button class="pill" disabled>${ic('play')}Play</button><button class="pill" disabled>${ic('shuffle')}Shuffle</button></div>${relSkel('Essential Bands')}</div>`;
 }
 
 /* ---------- router ---------- */
@@ -6019,6 +6170,7 @@ let routeCur = '', routeWas = '', navBack = false, tabJump = false;
 const scrollMem = new Map(), tabStack = {};
 const TAB_ROOTS = ['home', 'music', 'workout', 'nutrition', 'search'];
 const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || !!window.__whStandalone;
+if (isStandalone() && iconAsk() && !store.get('icon')) store.set('icon', iconAsk());   // remembers which icon this one was added with
 let tbMin = false, lastSY = 0;
 function setTbMin(v) {
   if (v === tbMin) return; tbMin = v; document.body.classList.toggle('tb-min', v);
@@ -7254,7 +7406,7 @@ function djSkip(n) {   // Next and Previous while White Horse plays the set
 }
 function micSession() {   // what the lock screen shows while he talks
   if (!('mediaSession' in navigator)) return; msUri = '';
-  try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'White Horse DJ', artist: 'On the mic', artwork: window.whStill ? [{ src: window.whStill, sizes: '352x352', type: 'image/webp' }] : [] }); navigator.mediaSession.playbackState = 'playing'; } catch {}
+  try { navigator.mediaSession.metadata = new MediaMetadata({ title: 'White Horse DJ', artist: 'On the mic', artwork: [{ src: new URL(ICONS[themeNow().p][1], location.href).href, sizes: '512x512', type: 'image/png' }] }); navigator.mediaSession.playbackState = 'playing'; } catch {}
 }
 const djDev = () => /iPhone/.test(navigator.userAgent) ? 'iPhone' : 'This device';
 function djVoiceHtml() {
@@ -7439,7 +7591,7 @@ setInterval(autoFresh, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoFresh, 250); });
 async function refreshPage() {
   const h = curHash();
-  if (h === 'home') { homeTiles(); return Promise.allSettled([nhlLoad(true), loadReleases(true), loadWx(true), loadMovies(true), ghC ? ghPull(true) : null]); }
+  if (h === 'home') { homeTiles(); return Promise.allSettled([nhlLoad(true), Promise.race([loadReleases(true), sleep(3500)]), loadWx(true), loadMovies(true), ghC ? ghPull(true) : null]); }
   if (h.startsWith('nhl/')) return nhlLoad(true);
   if (searchQ.trim()) { dropCache('/search'); return runSearch(searchQ); }
   dropCache('/me/top'); return Promise.allSettled([loadNews(true), loadTrending(true)]);
@@ -8824,7 +8976,7 @@ const acts = {
     if (curHash().startsWith('artist/')) route();
   },
   'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); closeSheet(); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
-  'rel-retry'() { rel = null; store.set('arblock', null); Object.keys(localStorage).filter(k => k.startsWith('palehorse.ar:')).forEach(k => { try { localStorage.removeItem(k); } catch {} }); const box = $('#rel'); if (box) box.outerHTML = relHtml(); loadReleases(); },
+  'rel-retry'() { rwErr = null; store.set('arblock', null); rwDraw(); loadReleases(true); },
   'disc-f'(b) { const box = b.closest('#artist-rel'); if (!box) return; box.dataset.f = b.dataset.k; box.dataset.more = '0'; renderDisc(box); },
   'disc-more'(b) {
     const box = b.closest('#artist-rel'); if (!box) return;
@@ -8885,7 +9037,7 @@ const acts = {
     setTimeout(() => { const c = $('#sheet-body .wl-h canvas'); try { if (c) window.whLogo(c, () => ps && ps.playing ? .55 + .45 * vibeNow : .12); } catch {} }, 0);
     openSheet(`<div class="wl-h"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span></div><div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Color Scheme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
-      ${isStandalone() && store.get('iconv') !== '2' ? `<button class="sh-i" data-act="move-out">${ic('horse')}<span class="dev-n">Switch to the New Icon<small>Utah Mammoth colors, and your logs come with you</small></span></button>` : ''}
+      ${isStandalone() || inBrowser() ? `<button class="sh-i" data-act="icons">${ic('horse')}<span class="dev-n">App Icon<small>${iconNow() && !inBrowser() ? esc(ICONS[iconNow()][0]) : 'Four color schemes to pick from'}</small></span></button>` : ''}
       <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
@@ -8901,7 +9053,9 @@ const acts = {
       <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   },
   appearance() { openSheet(themeSheet()); },
-  'move-out'() { moveOut(); },
+  icons() { iconSheet(); },
+  'icon-pick'(b) { if (b.dataset.k === iconNow()) return toast('That’s the icon you have now'); moveOut(b.dataset.k); },
+  'icon-here'(b) { location.replace(location.pathname + '?icon=' + b.dataset.k + location.hash); },
   async 'move-copy'(b) {
     const p = movePack(), o = $('#mv-out'); o.hidden = false;
     try { await navigator.clipboard.writeText(p.text); o.textContent = 'Copied: ' + moveCount(p.d) + '.'; b.textContent = 'Copy Again'; } catch { o.textContent = 'iPhone didn’t allow the copy. Tap the button again.'; }
@@ -9022,7 +9176,7 @@ function showLogin(keepSetup) {
   $('#boot').hidden = true; $('#app').hidden = true; $('#login').hidden = false;
   const cid = store.get('clientId');
   $('#redir').textContent = REDIRECT;
-  const ownIcon = isStandalone(); $('#mv-in').hidden = !ownIcon || !!cid; $('#mv-saf').hidden = !!cid || !inBrowser(); if (ownIcon && !cid) store.set('iconv', '2');
+  const ownIcon = isStandalone(); $('#mv-in').hidden = !ownIcon || !!cid; $('#mv-saf').hidden = !!cid || !inBrowser(); if (!$('#mv-saf').hidden) $('#mv-saf').innerHTML = iconAsk() ? iconAdd(iconAsk()) + '<button class="lnk" data-act="icons">Pick a different icon</button>' : '<b>Adding White Horse to your Home Screen?</b><p style="margin-bottom:0">Pick your icon first.</p>' + iconGrid('icon-here'); if (ownIcon && !cid) store.set('iconv', '2');
   if (!keepSetup) $('#cid').value = cid || '';
   $('#step-setup').hidden = !!cid && !keepSetup;
   $('#step-ready').hidden = !cid || !!keepSetup;
@@ -9059,7 +9213,7 @@ async function showApp() {
   route();
   startPolling();
   if (mobileUA) { if (djSet.here !== false) setTimeout(initSdk, 2500); } else initSdk();   // ready before you tap Start DJ, because iPhone only wakes it during a tap
-  setTimeout(resumeWake, 300); setTimeout(moveDone, 700);
+  setTimeout(resumeWake, 300); setTimeout(moveDone, 700); setTimeout(iconHere, 900);
 }
 
 /* ---------- events ---------- */
