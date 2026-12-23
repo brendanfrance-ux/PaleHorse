@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-10">
+<meta name="ph-version" content="2026.12.23-11">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -7428,11 +7428,11 @@ float l=o.x+.3963377774*o.y+.2158037573*o.z,c=o.x-.1055613458*o.y-.0638541728*o.
 vec3 x=vec3(4.0767416621*l-3.3077115913*c+.2309699292*u,-1.2684380046*l+2.6097574011*c-.3413193965*u,-.0041960863*l-.7034186147*c+1.707614701*u);
 x=max(x,0.);if(g>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z,N=clamp(P,C-H,C+H),v=(N-C)/(2.*H)*.92+.5;v.y=1.-v.y;
 float D=length(P-N),n2=atan(P.y-C.y,P.x-C.x);vec3 c2=mix(texture2D(A,v).rgb,texture2D(B,v).rgb,m);
-float F=exp(-D*(17.-6.*e-5.*k))*(.8+.34*sin(n2*3.+t*.8)*sin(n2*2.-t*.55))*g;x=x*(1.-.35*min(1.,F))+c2*c2*F*(1.05+1.1*k);}
+float F=exp(-D*(17.-6.*e-5.*k))*(.84+.20*sin(n2*3.+T*.9)*sin(n2*2.-T*.7))*g;x=x*(1.-.35*min(1.,F))+c2*c2*F*(1.05+1.1*k);}
 if(S>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z;float near=exp(-length(P-clamp(P,C-H,C+H))*5.);
 vec2 y=P*vec2(3.9,2.5);y.y-=T;vec2 w=vec2(Z(y*1.15+vec2(T*.21,0.)),Z(y*1.15+vec2(4.7,1.9-T*.24)))-.5;
 float d=Z(y+2.3*w),d2=smoothstep(.38,.74,d+near*.08)*(1.-.45*P.y+.35*near),rim=smoothstep(.02,.16,d-Z(y+2.3*w+vec2(.10,-.16)));
-float lu=dot(x,vec3(.3,.55,.15));vec3 sm=mix(vec3(lu),x,.82)*(1.45+1.*k)+vec3(.026,.024,.028);sm+=sm*rim*1.25;
+float lu=dot(x,vec3(.3,.55,.15));vec3 sm=mix(vec3(lu),x,.82)*(1.45+1.*k)+vec3(.026,.024,.028);sm+=sm*rim*.95;
 x=mix(x,mix(x*.56,sm,clamp(d2,0.,1.)),S);}
 float fz=max(g,S);if(fz>.01){float ed=q.y-q.w,lo=1.-smoothstep(ed-.16,ed+.05,gl_FragCoord.y/r.y),cp=mix(1.,.24,lo*fz),lm=dot(x,vec3(.2126,.7152,.0722));x*=lm>cp*.7?(cp*.7+(1.-exp(-(lm-cp*.7)/(cp*.3)))*cp*.3)/lm:1.;}   
 x=pow(clamp(x,0.,1.),vec3(.4545));gl_FragColor=vec4(x+(h(gl_FragCoord.xy)-.5)/170.,1.);}`;
@@ -7457,10 +7457,10 @@ function meshDraw(now) {
   mesh.last = now; mesh.sp += (mesh.rate - mesh.sp) * Math.min(1, dt * 1.6); mesh.ph += dt * mesh.sp * ($('#np').classList.contains('ly') ? 1.5 : 1.15);
   mesh.mix = Math.min(1, mesh.mix + dt / 1.5);
   const f = mesh.beat ? (now / 1000 / mesh.beat) % 1 : 1, x = mesh.mix;
-  gl.uniform2f(u.r, W, H); gl.uniform1f(u.t, mesh.ph); gl.uniform1f(u.e, Math.min(1, mesh.sp / 2.6)); gl.uniform1f(u.k, mesh.beat ? mesh.amp * Math.exp(-f * 4.5) : 0); gl.uniform1f(u.m, x * x * (3 - 2 * x));
+  gl.uniform2f(u.r, W, H); gl.uniform1f(u.t, mesh.ph); gl.uniform1f(u.e, Math.min(1, mesh.sp / 2.6)); mesh.pk = (mesh.pk || 0) + (($('#np').classList.contains('ly') ? 1 : 0) - (mesh.pk || 0)) * Math.min(1, dt * 2.5); gl.uniform1f(u.k, mesh.beat ? mesh.pk * mesh.amp * Math.exp(-f * 4.5) : 0); gl.uniform1f(u.m, x * x * (3 - 2 * x));
   if (!mesh.qt || !(mesh.n = ((mesh.n || 0) + 1) % 5)) { const a = $('.np-art').getBoundingClientRect(), n = $('#np').getBoundingClientRect(); if (n.width && a.width) mesh.qt = [(a.left + a.width / 2 - n.left) / n.width, 1 - (a.top + a.height / 2 - n.top) / n.height, a.width / 2 / n.width, a.height / 2 / n.height]; }
   const qt = mesh.qt || [.5, .6, .4, .2], z = Math.min(1, dt * 9 || 1); mesh.q = mesh.q ? mesh.q.map((v, i) => v + (qt[i] - v) * z) : qt; mesh.g = (mesh.g || 0) + ((fxOn('edge') && fxShown() && mesh.ec ? ps && ps.playing ? 1 : .5 : 0) - (mesh.g || 0)) * Math.min(1, dt * 4 || 1);
-  mesh.sg = (mesh.sg || 0) + ((fxOn('smoke') && fxShown() ? ps && ps.playing ? 1 : .55 : 0) - (mesh.sg || 0)) * Math.min(1, dt * 2.2 || 1); mesh.st = (mesh.st || Math.random() * 40) + dt * (.05 + .20 * Math.min(1, mesh.sp / 2.6));
+  mesh.sg = (mesh.sg || 0) + ((fxOn('smoke') && fxShown() ? ps && ps.playing ? 1 : .55 : 0) - (mesh.sg || 0)) * Math.min(1, dt * 2.2 || 1); mesh.st = (mesh.st || Math.random() * 40) + dt * (.045 + .075 * Math.min(1, mesh.sp / 2.6));
   gl.uniform4fv(u.q, mesh.q); gl.uniform1f(u.g, mesh.g); gl.uniform1f(u.S, mesh.sg); gl.uniform1f(u.T, mesh.st);
   gl.uniform3fv(u.a, mesh.a); gl.uniform3fv(u.b, mesh.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
@@ -7853,7 +7853,7 @@ function flRun() {
       if (!(fx.lvl >= 3 && (fl.odd = !fl.odd))) {
         const { gl, u } = em, W = np.clientWidth, H = np.clientHeight, D = Math.min(fx.lvl ? 1 : 1.5, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(H * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
         if (!em.R || !(em.n = ((em.n || 0) + 1) % 6)) { const a = art.getBoundingClientRect(), n = np.getBoundingClientRect(); em.R = [a.left - n.left, a.top - n.top, a.right - n.left, a.bottom - n.top]; }
-        gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.S, W, H); gl.uniform4fv(u.R, em.R); gl.uniform1f(u.D, D); gl.uniform1f(u.t, now / 1000 % 600); gl.uniform1f(u.p, em.ph % 4096); gl.uniform1f(u.a, em.a); gl.uniform1f(u.d, em.d); gl.uniform1f(u.k, k); gl.uniform3fv(u.c, em.col); gl.drawArrays(gl.POINTS, 0, EM_N);
+        gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.S, W, H); gl.uniform4fv(u.R, em.R); gl.uniform1f(u.D, D); gl.uniform1f(u.t, now / 1000 % 600); gl.uniform1f(u.p, em.ph % 4096); gl.uniform1f(u.a, em.a); gl.uniform1f(u.d, em.d); gl.uniform1f(u.k, 0); gl.uniform3fv(u.c, em.col); gl.drawArrays(gl.POINTS, 0, EM_N);
       } cv.classList.add('on');
     } else { cv.classList.remove('on'); if (!emWant()) em.a = 0; }
     // the cover
