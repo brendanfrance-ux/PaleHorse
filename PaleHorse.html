@@ -14,19 +14,19 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="2"){p="synth";localStorage.setItem("palehorse.pal",p);localStorage.removeItem("palehorse.font");localStorage.removeItem("palehorse.tfont");localStorage.setItem("palehorse.palv","2")}p=p||"synth";if(p!=="mine")d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var K={synth:["wave","exo"],mammoth:["barlowc","barlow"],mine:["old","work"],science:["noto","noto"],frak:["fette","frak"]}[p]||["wave","exo"],f=localStorage.getItem("palehorse.font")||K[1],t=localStorage.getItem("palehorse.tfont")||K[0],G={exo:"Exo+2",barlow:"Barlow",work:"Work+Sans",noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f!=="sys")d.setAttribute("data-font",f);if(t!=="old")d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={wave:"Audiowide",barlowc:"Barlow+Condensed:ital,wght@1,800",cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton",fette:"UnifrakturCook:wght@700"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="2"){p="synth";localStorage.setItem("palehorse.pal",p);localStorage.removeItem("palehorse.font");localStorage.removeItem("palehorse.tfont");localStorage.setItem("palehorse.palv","2")}p=p||"synth";if(p!=="mine")d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var K={synth:["wave","exo"],mammoth:["barlowc","barlow"],mine:["old","work"],science:["noto","noto"],frak:["goth","textur"]}[p]||["wave","exo"],f=localStorage.getItem("palehorse.font")||K[1],t=localStorage.getItem("palehorse.tfont")||K[0],G={exo:"Exo+2",barlow:"Barlow",work:"Work+Sans",noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch",textur:"Texturina"};if(f!=="sys")d.setAttribute("data-font",f);if(t!=="old")d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={wave:"Audiowide",barlowc:"Barlow+Condensed:ital,wght@1,800",cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton",goth:"Pirata+One"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-8">
+<meta name="ph-version" content="2026.12.23-9">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
 <link rel="apple-touch-icon" href="whitehorse-icon-synthwave.png">
 <link rel="icon" type="image/png" href="whitehorse-icon-synthwave.png">
-<script>try{var ik={mammoth:"",mine:"-mypalette",science:"-mostliked",frak:"-blackletter"}[new URLSearchParams(location.search).get("icon")];if(ik!=null)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"+(ik?"":"?v=3")})}catch(e){}</script>
+<script>try{var ik={mammoth:"",mine:"-mypalette",science:"-mostliked",frak:"-gothic"}[new URLSearchParams(location.search).get("icon")];if(ik!=null)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"+(ik?"":"?v=3")})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -127,27 +127,31 @@ html[data-pal="synth"].dk{
   --hz:radial-gradient(130% 78% at 50% 100%,rgba(255,79,184,.26),rgba(106,31,176,.24) 42%,transparent 76%);
 }
 html[data-pal="frak"]{
-  --lg1:#de0000;--lg2:#120000;--lg3:#d4af37;--lg4:#6b3a2a;--lgh:#ffffff;--lgd:1;--lgb:#d4af37;--lgc:#de0000;--lge:#0a0000;
-  --accent:#c80000;--accent-bg:#de0000;--accent2:#6b3a2a;--on-accent:#ffffff;
-  --bg:#ffffff;--bg2:#f0f0ef;--bg3:#ffffff;--raise:#f7f7f6;--side-bg:#f3f3f2;
-  --ink:#000000;--ink2:#525e3f;--ink3:#c0c0c0;--sep:rgba(0,0,0,.14);--mat:rgba(255,255,255,.88);--hover:rgba(0,0,0,.05);
-  --shadow:0 10px 30px rgba(40,20,12,.2);--glass:rgba(255,255,255,.62);--glass-sheet:rgba(255,255,255,.86);--tab-on:rgba(222,0,0,.09);--solid-bar:#ffffff;--hair:rgba(0,0,0,.14);
-  --mP:#de0000;--mC:#a8871f;--mF:#5a6745;--okc:#4c5a37;--surf2:#ebebea;--prc:#de0000;
-  --rg-bg:rgba(90,103,69,.17);--rg:#434e32;--ry-bg:rgba(212,175,55,.22);--ry:#6d5410;--rr-bg:rgba(222,0,0,.10);--rr:#b00000;
-  --hz:radial-gradient(130% 62% at 50% 100%,rgba(192,192,192,.42),rgba(192,192,192,.14) 48%,transparent 76%);
+  --lg1:#b50e1c;--lg2:#0a0204;--lg3:#c9c6cb;--lg4:#4a0a12;--lgh:#ffffff;--lgd:1;--lgb:#c4101f;--lgc:#a30c1a;--lge:#050103;
+  --accent:#a50d1a;--accent-bg:#b50e1c;--accent2:#4a454b;--on-accent:#ffffff;
+  --bg:#f6f5f3;--bg2:#e8e5e4;--bg3:#ffffff;--raise:#ffffff;--side-bg:#eceae8;
+  --ink:#0b090b;--ink2:#575156;--ink3:#bcb6ba;--sep:rgba(11,9,11,.13);--mat:rgba(246,245,243,.88);--hover:rgba(11,9,11,.05);
+  --shadow:0 10px 30px rgba(30,6,10,.2);--glass:rgba(252,251,250,.62);--glass-sheet:rgba(252,251,250,.86);--tab-on:rgba(181,14,28,.10);--solid-bar:#ffffff;--hair:rgba(11,9,11,.13);
+  --mP:#b50e1c;--mC:#85808a;--mF:#4d2733;--okc:#3f5f50;--surf2:#e8e5e4;--prc:#b50e1c;
+  --rg-bg:rgba(63,95,80,.15);--rg:#2f4f40;--ry-bg:rgba(140,120,70,.18);--ry:#5f4e1e;--rr-bg:rgba(181,14,28,.11);--rr:#96101b;
+  --chrome:linear-gradient(180deg,#0b090b 34%,#5a0710);
+  --hz:radial-gradient(130% 62% at 50% 100%,rgba(150,8,22,.17),rgba(150,8,22,.06) 48%,transparent 76%);
 }
 html[data-pal="frak"].dk{
-  --accent:#d4af37;--accent-bg:#de0000;--accent2:#c0c0c0;--on-accent:#ffffff;
-  --bg:#000000;--bg2:#1b1412;--bg3:#2a1d18;--raise:#130e0c;--side-bg:#000000;
-  --ink:#ffffff;--ink2:#c0c0c0;--ink3:#53362b;--sep:rgba(255,255,255,.13);--mat:rgba(0,0,0,.86);--hover:rgba(255,255,255,.07);
-  --shadow:0 10px 30px rgba(0,0,0,.6);--glass:rgba(27,20,18,.6);--glass-sheet:rgba(22,16,14,.84);--tab-on:rgba(212,175,55,.18);--solid-bar:#1b1412;--hair:rgba(255,255,255,.13);
-  --mP:#f0392f;--mC:#d4af37;--mF:#93a474;--okc:#a4b685;--surf2:#2a1d18;--prc:#de0000;
-  --rg-bg:rgba(147,164,116,.18);--rg:#b7c99a;--ry-bg:rgba(212,175,55,.17);--ry:#e6c75e;--rr-bg:rgba(222,0,0,.24);--rr:#ff8a80;
-  --hz:radial-gradient(130% 70% at 50% 100%,rgba(107,58,42,.52),rgba(107,58,42,.18) 46%,transparent 76%);
+  --accent:#ee3a44;--accent-bg:#b50e1c;--accent2:#c9c6cb;--on-accent:#ffffff;
+  --bg:#000000;--bg2:#141115;--bg3:#1f1b20;--raise:#0e0c0f;--side-bg:#000000;
+  --ink:#efecea;--ink2:#a5a0a4;--ink3:#3f3a40;--sep:rgba(239,236,234,.12);--mat:rgba(4,2,4,.86);--hover:rgba(239,236,234,.06);
+  --shadow:0 10px 34px rgba(0,0,0,.7);--glass:rgba(22,18,22,.58);--glass-sheet:rgba(16,12,15,.84);--tab-on:rgba(238,58,68,.17);--solid-bar:#141115;--hair:rgba(239,236,234,.12);
+  --mP:#ee3a44;--mC:#d2ced4;--mF:#a2647a;--okc:#92b8a4;--surf2:#1f1b20;--prc:#c4101f;
+  --rg-bg:rgba(146,184,164,.16);--rg:#aed0be;--ry-bg:rgba(216,194,138,.15);--ry:#dfcb98;--rr-bg:rgba(238,58,68,.19);--rr:#ff8a8f;
+  --chrome:linear-gradient(180deg,#ffffff 14%,#cfccd0 47%,#7f7a80 58%,#dad7db 92%);
+  --hz:radial-gradient(130% 74% at 50% 100%,rgba(150,8,22,.5),rgba(90,4,14,.22) 45%,transparent 76%);
 }
 html[data-pal="frak"] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:-60px;height:calc(60vh + 60px);background:var(--hz);pointer-events:none}
 html[data-pal="frak"] body.np-on::before{display:none}
-html[data-pal="frak"].dk .ph h1{color:#d4af37}
+/* chrome lettering with a thin line of blood under it */
+html[data-pal="frak"] .ph h1{position:relative;width:max-content;max-width:100%;padding:0 .1em .1em 0;color:transparent;background:var(--chrome);-webkit-background-clip:text;background-clip:text}
+html[data-pal="frak"] .ph{position:relative;padding-bottom:9px}html[data-pal="frak"] .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--accent),var(--sep) 42%,transparent);pointer-events:none}
 /* neon lettering for page titles, and the glow of a horizon low on the page */
 html[data-pal="synth"] .ph h1{width:max-content;max-width:100%;padding:0 .08em .06em 0;color:transparent;background:var(--neon);-webkit-background-clip:text;background-clip:text;filter:var(--neon-sh)}
 html[data-pal="synth"] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:-60px;height:calc(60vh + 60px);background:var(--hz);pointer-events:none}
@@ -972,16 +976,14 @@ html[data-font="work"]{--font:"Work Sans",-apple-system,BlinkMacSystemFont,sans-
 .thm-tx b{font-size:21px;line-height:1.15;letter-spacing:0}.thm-tx b.wave{font-size:18px}.thm-tx b.barlowc{font-size:25px;line-height:1;font-style:italic;text-transform:uppercase}.thm-tx b.old{font-size:23px}.thm-tx b.noto{font-size:18px}
 .thm-tx .thm-f{color:var(--accent);margin-top:1px}.fnt-tx small strong{color:var(--accent);font-weight:600}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.38s}
-/* Fette Fraktur itself is sold by Linotype and isn't in any free web library, so headings use UnifrakturCook, the free bold
-   Fraktur, and text uses UnifrakturMaguntia. Text is set a touch larger, and never in all caps: blackletter needs both. */
-html[data-tfont="fette"]{--mark:"Fette Fraktur","UnifrakturCook","UnifrakturMaguntia",Georgia,serif;--mark-w:700;--mark-ls:.004em}
-html[data-tfont="fette"] .ph h1{font-size:43px;line-height:1.04}html[data-tfont="fette"] .hero h1{font-size:clamp(42px,12.5vw,70px);line-height:1.02}html[data-tfont="fette"] #np-t{font-size:29px;line-height:1.14}html[data-tfont="fette"] .np.ly #np-t{font-size:22px}html[data-tfont="fette"] .dvb-t b{font-size:30px;line-height:1.05}html[data-tfont="fette"] .tile{font-size:25px;line-height:1.04}html[data-tfont="fette"] .stat-hero-tx b{font-size:clamp(40px,12vw,62px)}html[data-tfont="fette"] .cd b{font-size:38px}
-html[data-tfont="fette"] :is(.sec>h2,.sh-h,.sh-h2,.empty-t,.up-c b,.sho-n,.mlo>b,.mv-h b){font-family:var(--mark);font-weight:700;letter-spacing:.004em}html[data-tfont="fette"] .sec>h2{font-size:26px;line-height:30px}html[data-tfont="fette"] .sh-h{font-size:21px}html[data-tfont="fette"] .sh-h2{font-size:19px;text-transform:none}
-html[data-tfont="fette"]{--hf:var(--mark)}html[data-tfont="fette"] #view :is(h2,h3):not(.tc-e){font-family:var(--mark);font-weight:700;letter-spacing:.004em}
-html[data-font="frak"]{--font:"UnifrakturMaguntia",Georgia,serif;--caps:none}
-html[data-font="frak"] body{font-size-adjust:.48;word-spacing:.03em}html[data-font="frak"] :is(.ph h1,.hero h1,#np-t,.tile,.brand,.sec>h2,.sh-h,.sh-h2,.dvb-t b,.stat-hero-tx b,.cd b,.up-c b,.thm-tx,.fnt-tx){font-size-adjust:none}
-html[data-font="frak"] :is(input,textarea){font-size-adjust:none}
-.thm-tx b.fette{font-size:23px}
+/* Gothic: Pirata One is a clean, sharp blackletter with readable capitals. Texturina keeps a blackletter edge but reads like a
+   normal text face. Its numbers are set to full height, so weights and macros line up. */
+html[data-tfont="goth"]{--mark:"Pirata One","Grenze Gotisch","UnifrakturMaguntia",Georgia,serif;--mark-w:400;--mark-ls:.004em;--hf:var(--mark)}
+html[data-tfont="goth"] .ph h1{font-size:50px;line-height:1}html[data-tfont="goth"] .hero h1{font-size:clamp(46px,14vw,78px);line-height:1}html[data-tfont="goth"] #np-t{font-size:30px;line-height:1.12}html[data-tfont="goth"] .np.ly #np-t{font-size:23px}html[data-tfont="goth"] .dvb-t b{font-size:32px;line-height:1.04}html[data-tfont="goth"] .tile{font-size:27px;line-height:1.02}html[data-tfont="goth"] .stat-hero-tx b{font-size:clamp(44px,13vw,68px)}html[data-tfont="goth"] .cd b{font-size:41px}html[data-tfont="goth"] .lm-c h1{font-size:40px;line-height:1.04}
+html[data-tfont="goth"] :is(.sec>h2,.sh-h,.sh-h2,.empty-t,.up-c b,.sho-n,.mlo>b,.mv-h b),html[data-tfont="goth"] #view :is(h2,h3):not(.tc-e){font-family:var(--mark);font-weight:400;letter-spacing:.006em}
+html[data-tfont="goth"] .sec>h2{font-size:28px;line-height:31px}html[data-tfont="goth"] .sh-h{font-size:25px}html[data-tfont="goth"] .sh-h2{font-size:21px;text-transform:none}
+html[data-font="textur"]{--font:"Texturina",Georgia,"Times New Roman",serif;font-feature-settings:"lnum" 1}
+.thm-tx b.goth{font-size:26px;font-weight:400;line-height:1.05}
 html[data-tfont="noto"]{--mark:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
 html[data-tfont="times"]{--mark:"Times New Roman",Times,Georgia,serif;--mark-w:700;--mark-ls:-.005em}
 html[data-tfont="avenir"]{--mark:"Avenir Next","Avenir",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
@@ -1552,7 +1554,7 @@ textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-f
 .lm-sg{display:flex;gap:5px;margin:8px 0 0}.lm-sg button{flex:1;height:26px;display:flex;align-items:center;position:relative}.lm-sg button::before{content:"";position:absolute;left:0;right:0;top:11px;height:5px;border-radius:5px;background:var(--ink3);opacity:.5}.lm-sg button.on::before{opacity:1;box-shadow:0 0 0 1.5px var(--ink2)}.lm-sg i{position:absolute;left:0;top:11px;height:5px;border-radius:5px;background:var(--accent-bg);transition:width .35s var(--spring)}
 .lm-mid{flex:1;min-height:0;display:flex;overflow-y:auto;scrollbar-width:none}.lm-mid::-webkit-scrollbar{display:none}
 .lm-c{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0}.lm-c.in-r{animation:lmr .32s var(--spring)}.lm-c.in-l{animation:lml .32s var(--spring)}@keyframes lmr{from{opacity:0;transform:translateX(46px)}}@keyframes lml{from{opacity:0;transform:translateX(-46px)}}
-.lm-c h1{margin:0;font-family:var(--mark);font-weight:var(--mark-w,400);font-style:var(--mark-st,normal);letter-spacing:var(--mark-ls,.01em);font-size:29px;line-height:1.12;text-wrap:balance}html[data-tfont="barlowc"] .lm-c h1{font-size:40px;line-height:1;text-transform:uppercase}html[data-tfont="wave"] .lm-c h1{font-size:25px}html[data-tfont="fette"] .lm-c h1{font-size:37px;line-height:1.05}
+.lm-c h1{margin:0;font-family:var(--mark);font-weight:var(--mark-w,400);font-style:var(--mark-st,normal);letter-spacing:var(--mark-ls,.01em);font-size:29px;line-height:1.12;text-wrap:balance}html[data-tfont="barlowc"] .lm-c h1{font-size:40px;line-height:1;text-transform:uppercase}html[data-tfont="wave"] .lm-c h1{font-size:25px}
 .lm-s{margin:8px 0 0;font-size:19px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:9px}.lm-top{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-size:14px;font-weight:700}
 .lm-g{margin:10px 0 0;font-size:16px;line-height:1.4;color:var(--ink);text-wrap:balance}.lm-g b{color:var(--accent)}.lm-h{margin:10px 0 0;color:var(--rr);font-size:15px}
 .lm-l{margin:14px 0 0;width:100%}.lm-l small{font-size:14px;color:var(--ink2)}.lm-l div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:7px}.lm-l button{height:36px;padding:0 13px;border-radius:999px;background:var(--hover);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}.lm-l button.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
@@ -1572,6 +1574,36 @@ textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-f
 /* ---------- backups and offline ---------- */
 .bk-r{display:flex;flex-direction:column;gap:2px;width:100%;padding:12px 0;text-align:left;border-top:.5px solid var(--sep)}.bk-r b{font-size:17px;font-weight:600}.bk-r small{font-size:14px;color:var(--ink2)}.bk-w{padding:12px 14px;border-radius:14px;background:var(--bg2);line-height:1.5}.bk-ov{width:100%;margin:2px 0 8px;background:none}
 .offn{display:none;margin:-4px 0 16px;padding:11px 15px;border-radius:14px;background:var(--ry-bg);color:var(--ry);font-size:15px;line-height:1.35}body.off .offn{display:block}
+/* ---------- player effects ---------- */
+#np-hz{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.np-art.hz #np-hz{opacity:1}
+.np-fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
+.np-vin,.np-cf{display:none}
+@media (max-width:899px){
+  .np-artw{position:relative}.np-art{z-index:2}
+  .np.fx-flow:not(.ly) .np-art,.np.fx-vin:not(.ly) .np-art,.np-cf,.np-vin{--cw:min(440px,46vh,80%)}
+  .np.fx-flow:not(.ly) .np-art,.np.fx-vin:not(.ly) .np-art{max-width:var(--cw)}
+  .np.fx-vin:not(.ly) .np-art{left:-8.5%}
+  .np.fx-vin .np-vin{display:block;position:absolute;z-index:1;left:41.5%;top:50%;width:var(--cw);aspect-ratio:1;--out:35%;transform:translate(-50%,-50%) translateX(calc(var(--out) + var(--mx,0px)));transition:transform .5s cubic-bezier(.3,1.1,.4,1),opacity .3s}
+  .np.fx-vin .np-vin.tuck{--out:3%;transition:transform .32s cubic-bezier(.5,0,.4,1),opacity .2s}
+  .np.fx-drag .np-vin,.np.fx-drag .np-vin.tuck{transition:transform .16s linear,opacity .15s}
+  .np.fx-vin:not(.playing) .np-vin{--out:15%}.np.fx-vin:not(.playing) .np-vin .d,.np.fx-vin:not(.playing) .np-vin .s{inset:12.5%}
+  .np-vin i{position:absolute;inset:3.5%;border-radius:50%;display:block;transition:inset .5s cubic-bezier(.3,1.1,.4,1)}
+  .np-vin .d{background:radial-gradient(circle,transparent 0 21%,#0a090c 21.4% 24%,transparent 24.4%),repeating-radial-gradient(circle,#0c0b0e 0 1.6px,#1b191f 2.4px 3.2px);box-shadow:0 10px 26px rgba(0,0,0,.42);animation:vspin 1.8s linear infinite;animation-play-state:paused;will-change:transform}
+  .np.playing.open:not(.ly) .np-vin .d{animation-play-state:running}
+  .np-vin .d img{position:absolute;inset:29.5%;width:41%;height:41%;border-radius:50%;object-fit:cover}
+  .np-vin .d::after{content:"";position:absolute;inset:48.4%;border-radius:50%;background:#0a090c;box-shadow:0 0 0 1.5px rgba(255,255,255,.2)}
+  .np-vin .s{background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.17) 14%,transparent 21% 57%,rgba(255,255,255,.13) 64%,transparent 72%);-webkit-mask:radial-gradient(circle,transparent 21.5%,#000 22%);mask:radial-gradient(circle,transparent 21.5%,#000 22%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
+  .np.fx-flow .np-cf{display:block;position:absolute;top:50%;left:50%;width:var(--cw);aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.1);opacity:.58;transition:opacity .35s;z-index:0;box-shadow:0 10px 26px rgba(0,0,0,.3)}
+  .np.fx-vin.fx-flow .np-cf{left:41.5%}
+  .np-cf img{width:100%;height:100%;object-fit:cover;display:block}
+  .np-cf.l{transform:translate(-50%,-50%) perspective(820px) translateX(-75%) rotateY(46deg) scale(.8)}.np-cf.r{transform:translate(-50%,-50%) perspective(820px) translateX(75%) rotateY(-46deg) scale(.8)}
+  .np.fx-vin .np-cf.l{transform:translate(-50%,-50%) perspective(820px) translateX(-82%) rotateY(46deg) scale(.8)}.np.fx-vin .np-cf.r{transform:translate(-50%,-50%) perspective(820px) translateX(100%) rotateY(-46deg) scale(.8)}
+  .np-cf.no{opacity:0!important}.np-cf.cfgh{transform:translate(-50%,-50%)!important;opacity:1;z-index:3!important}
+  .np.fx-drag .np-art,.np.fx-drag .np-cf{transition:none}
+  .np.ly .np-vin,.np.ly .np-cf,.np.morph .np-vin,.np.morph .np-cf{opacity:0;transition:opacity .12s}
+}
+@keyframes vspin{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){.np-vin .d{animation:none!important}}
 /* ---------- trailers ---------- */
 .trl{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;justify-content:center;background:rgba(4,3,8,.96);color:#fff;opacity:0;transition:opacity .24s}
 .trl.on{opacity:1}
@@ -1990,7 +2022,7 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
     <div class="np-top"><button class="np-close" data-act="np-close" aria-label="Close"><i data-i="chevD"></i></button><button class="np-sleep" id="np-sleep" data-act="sleep" hidden aria-label="Sleep timer"><i data-i="moon"></i><span id="np-sleep-t"></span></button></div>
     <div class="np-body">
       <div class="np-main">
-        <div class="np-artw"><div class="np-art"><img id="np-art" alt="" hidden><span class="np-ph"><i data-i="note"></i></span></div></div>
+        <div class="np-artw"><div class="np-cf l" aria-hidden="true"><img alt=""></div><div class="np-cf r" aria-hidden="true"><img alt=""></div><div class="np-vin" aria-hidden="true"><i class="d"><img id="np-vl" alt=""></i><i class="s"></i></div><div class="np-art"><img id="np-art" alt="" hidden><span class="np-ph"><i data-i="note"></i></span><canvas id="np-hz" aria-hidden="true"></canvas></div></div>
         <div class="np-info">
           <div class="np-tx"><div id="np-t">Not Playing</div><div id="np-a"></div></div>
           <button class="np-ib" data-act="heart" aria-label="Add to Library"><i data-i="heartO"></i></button>
@@ -2016,6 +2048,7 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
       <aside class="np-lyrics"><div id="np-ly" class="lyb"></div></aside>
     </div>
   </div>
+  <canvas class="np-fx" id="np-fx" aria-hidden="true"></canvas>
 </div>
 
 <div id="cx" class="cx" hidden><div class="cx-bg"></div></div>
@@ -3823,7 +3856,7 @@ const THEMES = {
   mammoth: { n: 'Utah Mammoth', f: ['barlowc', 'barlow'], s: 'Rock Black, Mountain Blue and Salt White', l: ['#f3f5f7', '#0b0d10', '#6cace4'], d: ['#0c0d0f', '#f4f6f8', '#6cace4'] },
   mine: { n: 'My Palette', f: ['old', 'work'], s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
   science: { n: 'Most-Liked Colors', f: ['noto', 'noto'], s: 'Blue, cyan and violet: the colors people rate highest in preference studies', l: ['#f1f4fa', '#131a2a', '#2f62d8'], d: ['#111726', '#e7ecf7', '#86aaff'] },
-  frak: { n: 'Blackletter', f: ['fette', 'frak'], s: 'Black, red and white with gold, silver, brown and field-grey', l: ['#ffffff', '#000000', '#de0000'], d: ['#000000', '#ffffff', '#d4af37'] },
+  frak: { n: 'Gothic', f: ['goth', 'textur'], s: 'Black, bone white, silver and blood red', l: ['#f6f5f3', '#0b090b', '#b50e1c'], d: ['#000000', '#efecea', '#b50e1c'] },
 };
 const darkMQ = matchMedia('(prefers-color-scheme: dark)');
 const themeNow = () => ({ p: THEMES[store.get('pal')] ? store.get('pal') : 'synth', m: ['light', 'dark'].includes(store.get('mode')) ? store.get('mode') : 'auto' });
@@ -3864,7 +3897,7 @@ const FONTS = {
   noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study. Comes with Most-Liked Colors', f: '"Noto Sans"', g: 'Noto+Sans' },
   avenir: { n: 'Avenir Next', s: 'Built into iPhone, and near the top for preference in the same study', f: '"Avenir Next","Avenir"' },
   mont: { n: 'Montserrat', s: 'One of the fastest to read in the same study', f: 'Montserrat', g: 'Montserrat' },
-  frak: { n: 'Fraktur', s: 'Traditional German blackletter for everything. Comes with Blackletter', f: '"UnifrakturMaguntia"' },
+  textur: { n: 'Texturina', s: 'A blackletter edge that still reads easily. Comes with Gothic', f: '"Texturina"', g: 'Texturina' },
   old: { n: 'Old English', s: 'Blackletter everywhere, like the titles. The hardest of these to read at small sizes', f: '"Grenze Gotisch","UnifrakturMaguntia"', g: 'Grenze+Gotisch' },
 };
 const fontNow = () => FONTS[store.get('font')] ? store.get('font') : THEMES[themeNow().p].f[1];
@@ -3880,7 +3913,7 @@ function applyFont() { const k = fontNow(), d = document.documentElement; if (k 
 const TFONTS = {
   wave: { n: 'Audiowide', s: 'Wide and rounded, straight off an 80s dashboard. Comes with Synthwave', f: '"Audiowide"', w: 400, g: 'Audiowide' },
   barlowc: { n: 'Barlow Condensed', s: 'Slanted and tight, like hockey sweater lettering. Comes with Utah Mammoth', f: '"Barlow Condensed"', w: 800, i: 1, g: 'Barlow+Condensed:ital,wght@1,800' },
-  fette: { n: 'Bold Fraktur', s: 'Heavy blackletter in the style of Fette Fraktur. Comes with Blackletter', f: '"Fette Fraktur","UnifrakturCook"', w: 700, g: 'UnifrakturCook:wght@700' },
+  goth: { n: 'Pirata One', s: 'Sharp, clean blackletter. Comes with Gothic', f: '"Pirata One"', w: 400, g: 'Pirata+One' },
   old: { n: 'Old English', s: 'The White Horse blackletter. Comes with My Palette', f: '"UnifrakturMaguntia"' },
   cinzel: { n: 'Cinzel', s: 'Carved-stone Roman capitals', f: '"Cinzel"', w: 700, g: 'Cinzel:wght@700' },
   playfair: { n: 'Playfair Display', s: 'Sharp, elegant magazine lettering', f: '"Playfair Display"', w: 800, g: 'Playfair+Display:wght@800' },
@@ -3902,13 +3935,13 @@ function fontSheet() {
   const a = TFONTS[th.f[0]], b = FONTS[th.f[1]];
   return `<div class="sh-h">Fonts</div><div class="sh-h2" style="padding-top:2px">Titles</div><div class="fnt-list">${T('auto', a, !own[1], `<strong>Match My Theme</strong> · ${esc(a.n)} with ${esc(th.n)}`)}${Object.entries(TFONTS).map(([k, x]) => T(k, x, k === own[1], `${esc(x.n)} · ${esc(x.s)}`)).join('')}</div>
     <div class="sh-h2">Text</div><div class="fnt-list">${F('auto', b, !own[0], 'Match My Theme', `${esc(b.n)} with ${esc(th.n)}`)}${Object.entries(FONTS).map(([k, x]) => F(k, x, k === own[0], esc(x.n), esc(x.s))).join('')}</div>
-    <p class="sh-note">Titles are the big page names, like Home and Workout. Match My Theme changes the fonts whenever you change the theme. A font you pick here stays until you pick another theme. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
+    <p class="sh-note">Titles are the big page names, like Home and Workout. Match My Theme changes the fonts whenever you change the theme. A font you pick here stays until you pick another theme. Cinzel, Playfair Display and Anton are picked for looks. Old English under Text puts blackletter on everything else too; Texturina only hints at it. Noto Sans, Avenir Next, Montserrat and Times come from a reading study, where the font people liked best usually wasn’t the one they read fastest, so try each for a day and keep the one that feels easiest (Wallace et al., 2022).</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 /* ---------- app icons ----------
    The same icon in each color scheme. iPhone lets App Store apps swap icons in place, but a web app only gets the one it was
    added with, so picking another means adding White Horse again and moving everything over. */
-const ICONS = { synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], mammoth: ['Utah Mammoth', 'whitehorse-icon.png?v=3'], mine: ['My Palette', 'whitehorse-icon-mypalette.png'], science: ['Most-Liked Colors', 'whitehorse-icon-mostliked.png'], frak: ['Blackletter', 'whitehorse-icon-blackletter.png'] };
+const ICONS = { synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], mammoth: ['Utah Mammoth', 'whitehorse-icon.png?v=3'], mine: ['My Palette', 'whitehorse-icon-mypalette.png'], science: ['Most-Liked Colors', 'whitehorse-icon-mostliked.png'], frak: ['Gothic', 'whitehorse-icon-gothic.png'] };
 const iconAsk = () => { const k = new URLSearchParams(location.search).get('icon'); return ICONS[k] ? k : ''; };
 const iconNow = () => ICONS[store.get('icon')] ? store.get('icon') : store.get('iconv') === '2' ? 'mammoth' : '';
 const iconGrid = act => `<div class="icn">${Object.entries(ICONS).map(([k, x]) => `<button data-act="${act}" data-k="${k}" class="${(inBrowser() ? iconAsk() : iconNow()) === k ? 'on' : ''}"><img src="${x[1]}" alt="">${x[0]}${iconNow() === k && !inBrowser() ? '<small>On your Home Screen</small>' : ''}</button>`).join('')}</div>`;
@@ -5330,7 +5363,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 /* ---------- automatic backups ----------
    Your logs, ratings and settings, saved as one file in the same private GitHub repo your schedule uses. Every save is kept
    as a version you can go back to. Keys and sign-ins are never part of it. */
-const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'showmi', 'eq', 'dvno', 'lmheavy'];
+const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx'];
 let bk = (() => { try { return JSON.parse(store.get('bk') || 'null'); } catch { return null; } })(), bkBusy = false, bkTried = 0; const bkKeep = () => store.set('bk', bk ? JSON.stringify(bk) : null);
 const bkAt = (path, o = {}, raw) => fetchT('https://api.github.com/repos/' + encodeURIComponent(ghC.o) + '/' + GH_REPO + path, { cache: 'no-store', ...o, headers: { Authorization: 'Bearer ' + ghC.k, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }, 45000);
 const b64u = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 32768) r += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(r); };
@@ -6777,7 +6810,7 @@ const SWATCHES = {
   mammoth: [['#2c6ea6', '#0f2438'], ['#1d2731', '#0a0e12'], ['#5f8fb8', '#1d3247'], ['#4b5563', '#1b2027'], ['#7fa9cc', '#2b4258'], ['#30353c', '#101215']],
   synth: [['#c4188a', '#3a0b4e'], ['#4b1f8f', '#170a33'], ['#0b7fa3', '#0b2a4a'], ['#8a3fe0', '#2a1160'], ['#e0567a', '#4a1546'], ['#2e1b55', '#120726']],
   science: [['#2f62d8', '#122456'], ['#1a2a55', '#0b1228'], ['#7a55d0', '#2c1c58'], ['#0f7f8a', '#0a2f3a'], ['#3c8fd0', '#143654'], ['#4a5672', '#1a2234']],
-  frak: [['#de0000', '#4a0000'], ['#6b3a2a', '#1f0f0a'], ['#5a6745', '#1c2114'], ['#a8871f', '#3a2c08'], ['#4c4c4c', '#0d0d0d'], ['#8f1010', '#1a0202']],
+  frak: [['#b50e1c', '#2a0308'], ['#3a363d', '#0b090c'], ['#6d0a16', '#120103'], ['#77727b', '#1d1a1f'], ['#4a2733', '#0f0609'], ['#1f1c22', '#050406']],
 };
 const SWATCH = [['#1f5f6e', '#0e2c34'], ['#24304a', '#0f141f'], ['#a24f38', '#47200f'], ['#6b6e3f', '#363a20'], ['#b08a4c', '#5a4423'], ['#4a4a4d', '#1e1e20']];
 const gTitle = g => g.replace(/(^|[\s-])([a-z])/g, (m, a, b) => a + b.toUpperCase());
@@ -7375,16 +7408,19 @@ function npSky(on, wait = 240) {
    soft color. Colors are mixed in OKLab so two bright ones never meet in a muddy gray. */
 const lyRM = matchMedia('(prefers-reduced-motion: reduce)');
 const mesh = { on: false, raf: 0, gl: null, u: {}, a: null, b: null, mix: 1, last: 0, ph: 4, sp: .8, rate: .8, amp: 0, beat: 0, k: 0 };
-const MESH_FS = `precision highp float;uniform vec2 r;uniform float t,e,k,m;uniform vec3 a[5];uniform vec3 b[5];
+const MESH_FS = `precision highp float;uniform vec2 r;uniform float t,e,k,m,g;uniform vec4 q;uniform sampler2D A,B;uniform vec3 a[5];uniform vec3 b[5];
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){vec2 p=gl_FragCoord.xy/r-.5;p.x*=r.x/r.y;vec2 s=p;
 float L=length(p),n=.6*sin(t*.17)+(.95-L)*(1.2+.9*e)*sin(t*.23+.6);p=mat2(cos(n),-sin(n),sin(n),cos(n))*p;
 p+=.085*vec2(sin(p.y*6.+t*.83),cos(p.x*6.-t*.71))+(.025+.035*e)*vec2(sin(p.y*13.-t*1.21),cos(p.x*12.+t*1.07));
 vec3 o=vec3(0.);float w=0.;
-for(int i=0;i<5;i++){float f=float(i);vec2 q=vec2(.27*sin(t*(.31+.05*f)+f*2.4),.42*cos(t*(.27+.04*f)+f*1.7));vec2 d=p-q;float g=exp(-dot(d,d)*(15.-f*1.4))+.004;o+=mix(a[i],b[i],m)*g;w+=g;}
+for(int i=0;i<5;i++){float f=float(i);vec2 y=vec2(.27*sin(t*(.31+.05*f)+f*2.4),.42*cos(t*(.27+.04*f)+f*1.7));vec2 d=p-y;float j=exp(-dot(d,d)*(15.-f*1.4))+.004;o+=mix(a[i],b[i],m)*j;w+=j;}
 o/=w;o.x*=.88+.10*sin(p.x*5.+t*.6)*cos(p.y*4.-t*.5);o.x+=k*.13*exp(-dot(s,s)*7.);
 float l=o.x+.3963377774*o.y+.2158037573*o.z,c=o.x-.1055613458*o.y-.0638541728*o.z,u=o.x-.0894841775*o.y-1.291485548*o.z;l=l*l*l;c=c*c*c;u=u*u*u;
 vec3 x=vec3(4.0767416621*l-3.3077115913*c+.2309699292*u,-1.2684380046*l+2.6097574011*c-.3413193965*u,-.0041960863*l-.7034186147*c+1.707614701*u);
+x=max(x,0.);if(g>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z,N=clamp(P,C-H,C+H),v=(N-C)/(2.*H)*.92+.5;v.y=1.-v.y;
+float D=length(P-N),n2=atan(P.y-C.y,P.x-C.x);vec3 c2=mix(texture2D(A,v).rgb,texture2D(B,v).rgb,m);
+float F=exp(-D*(17.-6.*e-5.*k))*(.8+.34*sin(n2*3.+t*.8)*sin(n2*2.-t*.55))*g;x=x*(1.-.35*min(1.,F))+c2*c2*F*(1.05+1.1*k);}
 x=pow(clamp(x,0.,1.),vec3(.4545));gl_FragColor=vec4(x+(h(gl_FragCoord.xy)-.5)/170.,1.);}`;
 const meshLab = c => { const v = (c.match(/[\d.]+/g) || [.4, 0, 0]).map(Number), h = v[2] * Math.PI / 180; return [v[0] * .86, v[1] * Math.cos(h), v[1] * Math.sin(h)]; };
 function meshInit() {
@@ -7395,7 +7431,9 @@ function meshInit() {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['r', 't', 'e', 'k', 'm', 'a', 'b']) mesh.u[n] = gl.getUniformLocation(pr, n);
+  for (const n of ['r', 't', 'e', 'k', 'm', 'a', 'b', 'g', 'q', 'A', 'B']) mesh.u[n] = gl.getUniformLocation(pr, n);
+  mesh.tx = [0, 1].map(i => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const c = mesh.ec && mesh.ec[i]; if (c) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); return x; });
+  gl.uniform1i(mesh.u.A, 0); gl.uniform1i(mesh.u.B, 1);
   if (!mesh.on) { mesh.on = true; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); mesh.gl = null; }); cv.addEventListener('webglcontextrestored', () => { meshInit(); meshRun(); }); }
   mesh.gl = gl; return true;
 }
@@ -7406,6 +7444,9 @@ function meshDraw(now) {
   mesh.mix = Math.min(1, mesh.mix + dt / 1.5);
   const f = mesh.beat ? (now / 1000 / mesh.beat) % 1 : 1, x = mesh.mix;
   gl.uniform2f(u.r, W, H); gl.uniform1f(u.t, mesh.ph); gl.uniform1f(u.e, Math.min(1, mesh.sp / 2.6)); gl.uniform1f(u.k, mesh.beat ? mesh.amp * Math.exp(-f * 4.5) : 0); gl.uniform1f(u.m, x * x * (3 - 2 * x));
+  if (!mesh.qt || !(mesh.n = ((mesh.n || 0) + 1) % 5)) { const a = $('.np-art').getBoundingClientRect(), n = $('#np').getBoundingClientRect(); if (n.width && a.width) mesh.qt = [(a.left + a.width / 2 - n.left) / n.width, 1 - (a.top + a.height / 2 - n.top) / n.height, a.width / 2 / n.width, a.height / 2 / n.height]; }
+  const qt = mesh.qt || [.5, .6, .4, .2], z = Math.min(1, dt * 9 || 1); mesh.q = mesh.q ? mesh.q.map((v, i) => v + (qt[i] - v) * z) : qt; mesh.g = (mesh.g || 0) + ((fxOn('edge') && fxShown() && mesh.ec ? ps && ps.playing ? 1 : .5 : 0) - (mesh.g || 0)) * Math.min(1, dt * 4 || 1);
+  gl.uniform4fv(u.q, mesh.q); gl.uniform1f(u.g, mesh.g);
   gl.uniform3fv(u.a, mesh.a); gl.uniform3fv(u.b, mesh.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 const meshLive = () => mesh.gl && mesh.b && !document.hidden && $('#np').classList.contains('open');
@@ -7417,12 +7458,12 @@ function meshRun() {   // about 30 pictures a second is plenty for something thi
 function npMesh(url) {
   if (!url || url === meshUrl) return;
   meshUrl = url;
-  artPalette(url).then(pal => {
+  Promise.all([artPalette(url), fxImg(url).catch(() => null)]).then(([pal, im]) => {
     if (meshUrl !== url) return;
     const box = $('#np-mesh'); if (!box) return;
     npTopSet(pal); box.dataset.pal = pal.join(' ');
     if (!meshInit()) { box.style.background = `linear-gradient(150deg,${pal[0]},${pal[1]} 45%,${pal[2]})`; box.classList.add('ready'); return; }
-    const c = new Float32Array(pal.flatMap(meshLab)); mesh.a = mesh.b || c; mesh.b = c; mesh.mix = mesh.a === c ? 1 : 0;
+    const c = new Float32Array(pal.flatMap(meshLab)); mesh.a = mesh.b || c; mesh.b = c; mesh.mix = mesh.a === c ? 1 : 0; fxEdge(im, pal);
     if (lyRM.matches || !meshLive()) { mesh.mix = 1; try { meshDraw(performance.now()); } catch {} }
     box.classList.add('ready'); setTimeout(() => $('.np-bgw').classList.add('gl'), 1100); meshRun();
   }).catch(() => {});
@@ -7471,7 +7512,7 @@ function vibeTick() {
   mesh.amp = beat && ps.playing ? Math.pow(i, 2) * .8 : 0; mesh.beat = beat;
   n.classList.toggle('beating', !!(beat && ps.playing)); box.dataset.beat = beat ? beat.toFixed(3) : ''; box.dataset.vibe = i.toFixed(2); box.dataset.rate = rate.toFixed(2);
 }
-setInterval(vibeTick, 700);
+setInterval(() => { vibeTick(); fxTick(); }, 700);
 function heroTint(url, el) {
   const im = new Image();
   im.crossOrigin = 'anonymous';
@@ -7688,9 +7729,12 @@ function highlightRows() {
 /* Only what changed is touched, so the regular check with Spotify never interrupts an animation. */
 const rp = {}, dif = (k, v, f) => { if (rp[k] !== v) { rp[k] = v; f(v); } };
 function setArt(url) {   // the big artwork: the new one is ready before the old one fades
-  const el = $('#np-art'); if (!url || !$('#np').classList.contains('open') || !el.getAttribute('src') || lyRM.matches) return setImg('#np-art', url);
+  const el = $('#np-art'), was = el.getAttribute('src'), same = fx.swiped && fx.swiped === url; fx.swiped = ''; if (!url || !$('#np').classList.contains('open') || !was || lyRM.matches || same) { setImg('#np-art', url); fxApply(); if (url) hzArt(url, true); return; }
   const im = new Image(); im.src = url; const go = () => {
-    if (rp.art640 !== url) return; const old = el.cloneNode(); old.removeAttribute('id'); old.className = 'old'; $$('.np-art img.old').forEach(x => x.remove()); el.after(old); setImg('#np-art', url);
+    if (rp.art640 !== url) return;
+    if (fxOn('shatter') && fxShown()) return Promise.all([fxImg(was), fxImg(url)]).then(([o]) => { if (rp.art640 !== url) return; $$('.np-art img.old').forEach(x => x.remove()); hzArt(url, true); setImg('#np-art', url); fxShatter(o); }, () => fade()); fade();
+  }, fade = () => {
+    if (rp.art640 !== url) return; hzArt(url); const old = el.cloneNode(); old.removeAttribute('id'); old.className = 'old'; $$('.np-art img.old').forEach(x => x.remove()); el.after(old); setImg('#np-art', url);
     old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease', fill: 'forwards' }).onfinish = () => old.remove();
   };
   (im.decode ? im.decode() : Promise.reject()).then(go, go);
@@ -7732,6 +7776,133 @@ function renderPlayer() {
   paintProgress(); dif('row', (has && ps.uri) || '', highlightRows); dif('heart', liked + '|' + ((has && ps.uri) || ''), renderHeart); updateMediaSession();
   if ($('#np').classList.contains('ly')) { if (((ps && ps.uri) || '') !== lyKey) loadLyrics(); else syncLyrics(); }
 }
+/* ---------- player effects ----------
+   Edge Light: the cover's own border colors, spilled into the glow behind it. Vinyl: a record that slides out of the cover
+   and turns while the song plays. Heat Haze: the cover ripples harder as the song gets heavier. Cover Flow: swipe the cover
+   to change songs, with the last and next ones waiting at the sides. Shatter: the old cover breaks apart over the new one.
+   The record and side covers are moved by the phone's own compositor, and the rest is drawn by the graphics chip, so none
+   of it holds up the controls. All of it steps aside for lyrics. */
+const FX = { edge: ['Edge Light', 'The cover throws its colors past its edges'], vinyl: ['Vinyl', 'A record slides out and spins while it plays'], haze: ['Heat Haze', 'The cover ripples harder as the song gets heavier'], flow: ['Cover Flow', 'Swipe the cover to change songs'], shatter: ['Shatter', 'The old cover breaks apart when the song changes'] };
+const fxS = (() => { const o = Object.fromEntries(Object.keys(FX).map(k => [k, 1])); try { Object.assign(o, JSON.parse(store.get('fx') || '{}')); } catch {} return o; })(), fxOn = k => !!fxS[k] && !(lyRM.matches && (k === 'haze' || k === 'shatter'));
+const fxShown = () => { const n = $('#np'); return n.classList.contains('open') && !n.classList.contains('ly') && !(n.classList.contains('q') && innerWidth < 900); };
+const fx = { im: new Map(), lvl: 0, sw: null, swiped: '', p: 0, busy: false };
+function fxImg(url) {   // a decoded copy the graphics chip may read; the last few are kept
+  if (!url) return Promise.reject(new Error('none')); const had = fx.im.get(url); if (had) { fx.im.delete(url); fx.im.set(url, had); return had; }
+  const p = new Promise((res, rej) => { const im = new Image(); im.crossOrigin = 'anonymous'; im.onload = () => (im.decode ? im.decode() : Promise.resolve()).then(() => res(im), () => res(im)); im.onerror = () => { fx.im.delete(url); rej(new Error('load')); }; im.src = url; });
+  fx.im.set(url, p); while (fx.im.size > 8) fx.im.delete(fx.im.keys().next().value); return p;
+}
+function fxEdge(im, pal) {   // the cover, shrunk to a few dots and brightened, so dark covers glow too
+  if (!im || !mesh.gl) return; const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d', { willReadFrequently: true });
+  try {
+    x.fillStyle = pal[0]; x.fillRect(0, 0, 1, 1); const b = x.getImageData(0, 0, 1, 1).data; x.drawImage(im, 0, 0, 16, 16); const g = x.getImageData(0, 0, 16, 16), d = g.data;
+    for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]), dim = Math.max(0, 1 - m / 46) * .8, k = Math.min(3.4, 205 / Math.max(m, 1)); for (let j = 0; j < 3; j++) d[i + j] = Math.min(255, d[i + j] * k * (1 - dim) + b[j] * 1.15 * dim); } x.putImageData(g, 0, 0);
+  } catch { return; }
+  const gl = mesh.gl; mesh.ec = [mesh.ec ? mesh.ec[1] : c, c]; mesh.ec.forEach((q, i) => { gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, mesh.tx[i]); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, q); });
+}
+const fxProg = (gl, vs, fs) => { const sh = (t, x) => { const o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); return o; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
+const fxTex = (gl, im) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); return x; };
+/* heat haze */
+const hz = { gl: null, u: {}, a: null, b: null, url: '', mix: 1, amp: 0, ph: 0, raf: 0, last: 0, on: false, bad: 0, n: 0 };
+const HZ_FS = `precision highp float;uniform sampler2D A,B;uniform float t,a,m,k;varying vec2 v;
+void main(){float q=.3+.7*smoothstep(.05,1.,v.y);vec2 u=.5+(v-.5)*(1.-a*2.1-k*.014);
+u.x+=(sin(v.y*21.+t*5.)*.55+sin(v.y*44.+t*7.1+sin(v.x*6.-t)*1.4)*.3+sin(v.y*10.+v.x*8.+t*3.)*.45)*a*q;u.y+=cos(v.y*25.+t*6.+v.x*5.)*a*.5*q;
+vec2 s=vec2(a*.22*q,0.);vec3 o=vec3(texture2D(B,u+s).r,texture2D(B,u).g,texture2D(B,u-s).b);
+if(m<1.)o=mix(vec3(texture2D(A,u+s).r,texture2D(A,u).g,texture2D(A,u-s).b),o,m);gl_FragColor=vec4(o,1.);}`;
+function hzInit() {
+  if (hz.gl) return true; const cv = $('#np-hz'), gl = cv && cv.getContext('webgl', { alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power' }); if (!gl || gl.isContextLost()) return false;
+  const p = fxProg(gl, 'attribute vec2 p;varying vec2 v;void main(){v=vec2(p.x*.5+.5,.5-p.y*.5);gl_Position=vec4(p,0.,1.);}', HZ_FS); if (!p) return false; gl.useProgram(p);
+  gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW); const l = gl.getAttribLocation(p, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
+  for (const n of ['A', 'B', 't', 'a', 'm', 'k']) hz.u[n] = gl.getUniformLocation(p, n); gl.uniform1i(hz.u.A, 0); gl.uniform1i(hz.u.B, 1);
+  if (!hz.on) { hz.on = true; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); hz.gl = null; hz.a = hz.b = null; hz.url = ''; $('.np-art').classList.remove('hz'); }); } hz.gl = gl; return true;
+}
+const hzWant = () => fxOn('haze') && fx.lvl < 3 && fxShown() && !document.hidden && !!hz.b;
+function hzRun() {
+  if (hz.raf || !hzWant() || (!(ps && ps.playing) && hz.amp < .0006)) return; hz.last = 0; hz.bad = hz.n = 0;
+  const go = now => {
+    hz.raf = 0; const art = $('.np-art'), play = ps && ps.playing; if (!hzWant() || !hz.gl) return art.classList.remove('hz');
+    const gap = hz.last ? now - hz.last : 16, dt = Math.min(.06, gap / 1000); hz.last = now;
+    if (fx.lvl === 2 && (hz.odd = !hz.odd)) { hz.raf = requestAnimationFrame(go); return; }
+    if (++hz.n > 20) { if (gap > 48) hz.bad++; if (hz.n > 200) { if (hz.bad > 26) fx.lvl++; hz.n = 20; hz.bad = 0; } }   // a phone that can't keep up gets a lighter version
+    const f = mesh.beat ? (now / 1000 / mesh.beat) % 1 : 1, k = play && mesh.beat ? mesh.amp * Math.exp(-f * 4.5) : 0, to = play ? .0022 + .0175 * Math.pow(vibeNow, 1.9) + .006 * k : 0;
+    hz.amp += (to - hz.amp) * Math.min(1, dt * (play ? 5 : 3)); hz.ph += dt * (.55 + .75 * vibeNow); hz.mix = Math.min(1, hz.mix + dt / .4);
+    const { gl, u } = hz, cv = gl.canvas, w = Math.round(art.offsetWidth * Math.min(2, devicePixelRatio || 1) * (fx.lvl ? .6 : 1)); if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); }
+    gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, hz.a || hz.b); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, hz.b);
+    gl.uniform1f(u.t, hz.ph); gl.uniform1f(u.a, hz.amp); gl.uniform1f(u.m, hz.mix); gl.uniform1f(u.k, k); gl.drawArrays(gl.TRIANGLES, 0, 3); art.classList.add('hz');
+    if (!play && hz.amp < .0004 && hz.mix >= 1) return art.classList.remove('hz');   // paused and settled: the plain picture takes over
+    hz.raf = requestAnimationFrame(go);
+  }; hz.raf = requestAnimationFrame(go);
+}
+async function hzArt(url, now) {
+  if (!fxOn('haze') || !url || hz.url === url) return hzRun(); let im; try { im = await fxImg(url); } catch { $('.np-art').classList.remove('hz'); if (rp.art640 === url) { hz.b = null; hz.url = ''; } return; }
+  if (rp.art640 !== url || !hzInit() || hz.url === url) return; const gl = hz.gl; try { const t = fxTex(gl, im); if (hz.a) gl.deleteTexture(hz.a); hz.a = hz.b; hz.b = t; hz.url = url; hz.mix = now || !hz.a ? 1 : 0; } catch { hz.b = null; hz.url = ''; } hzRun();
+}
+/* shatter */
+const br = { gl: null, u: {}, at: [], raf: 0, t: 0 };
+const BR_VS = `attribute vec2 o,u,c;attribute vec3 v,w;attribute float d;uniform vec2 S;uniform float t;varying vec2 U;varying float L,F;
+void main(){float T=max(0.,t-d),a=w.z*T;vec3 p=vec3(o,0.),k=normalize(vec3(w.xy,.3)),n=vec3(0.,0.,1.);
+p=p*cos(a)+cross(k,p)*sin(a)+k*dot(k,p)*(1.-cos(a));n=n*cos(a)+cross(k,n)*sin(a)+k*k.z*(1.-cos(a));
+vec3 q=vec3(c,0.)+p+v*T*(1.-.22*T);q.y+=560.*T*T;float z=1./max(.25,1.-q.z/950.);vec2 s=(q.xy-S*.5)*z+S*.5;
+gl_Position=vec4(s.x/S.x*2.-1.,1.-s.y/S.y*2.,0.,1.);U=u;L=abs(n.z);F=1.-smoothstep(.5,1.02,T);}`;
+const BR_FS = 'precision mediump float;uniform sampler2D X;varying vec2 U;varying float L,F;void main(){vec3 x=texture2D(X,U).rgb;float s=pow(1.-L,3.);gl_FragColor=vec4((x*(.42+.58*L)+s*.42)*F,F);}';
+function brInit() {
+  if (br.gl) return true; const cv = $('#np-fx'), gl = cv && cv.getContext('webgl', { alpha: true, premultipliedAlpha: true, antialias: true, depth: false, stencil: false }); if (!gl || gl.isContextLost()) return false;
+  const p = fxProg(gl, BR_VS, BR_FS); if (!p) return false; gl.useProgram(p); gl.enable(gl.BLEND); gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA); br.buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, br.buf);
+  let at = 0; for (const [n, k] of [['o', 2], ['u', 2], ['c', 2], ['v', 3], ['w', 3], ['d', 1]]) { const l = gl.getAttribLocation(p, n); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, k, gl.FLOAT, false, 52, at); at += k * 4; }
+  for (const n of ['S', 't', 'X']) br.u[n] = gl.getUniformLocation(p, n); if (!br.on) { br.on = true; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); br.gl = null; }); } br.gl = gl; return true;
+}
+function fxShatter(im) {
+  if (!brInit()) return; const gl = br.gl, cv = gl.canvas, np = $('#np').getBoundingClientRect(), A = $('.np-art').getBoundingClientRect(), W = np.width, H = np.height, D = Math.min(2, devicePixelRatio || 1) * (fx.lvl ? .6 : 1), N = 7, k = A.width / N, X = A.left - np.left, Y = A.top - np.top, R = Math.random;
+  const P = []; for (let j = 0; j <= N; j++) for (let i = 0; i <= N; i++) { const e = (i % N ? 1 : 0), f = (j % N ? 1 : 0); P.push([X + (i + (R() - .5) * .72 * e) * k, Y + (j + (R() - .5) * .72 * f) * k]); }
+  const v = [], cx = X + A.width / 2, cy = Y + A.height / 2, tri = (a, b, c) => { const mx = (a[0] + b[0] + c[0]) / 3, my = (a[1] + b[1] + c[1]) / 3, dx = (mx - cx) / A.width, dy = (my - cy) / A.height, vx = dx * (560 + R() * 620) + (R() - .5) * 120, vy = dy * (460 + R() * 420) - 90 - R() * 200, vz = 60 + R() * 380 * (1 - Math.hypot(dx, dy)), w = [R() - .5, R() - .5, (R() - .5) * 15], d = Math.hypot(dx, dy) * .17 + R() * .03; for (const q of [a, b, c]) v.push(q[0] - mx, q[1] - my, (q[0] - X) / A.width, (q[1] - Y) / A.height, mx, my, vx, vy, vz, ...w, d); };
+  for (let j = 0; j < N; j++) for (let i = 0; i < N; i++) { const a = P[j * (N + 1) + i], b = P[j * (N + 1) + i + 1], c = P[(j + 1) * (N + 1) + i], d = P[(j + 1) * (N + 1) + i + 1]; if (R() < .5) { tri(a, b, c); tri(b, d, c); } else { tri(a, b, d); tri(a, d, c); } }
+  try { if (br.tex) gl.deleteTexture(br.tex); br.tex = fxTex(gl, im); } catch { return; }
+  cv.width = Math.round(W * D); cv.height = Math.round(H * D); gl.viewport(0, 0, cv.width, cv.height); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(v), gl.DYNAMIC_DRAW); gl.uniform2f(br.u.S, W, H); gl.uniform1i(br.u.X, 0); const cnt = v.length / 13;
+  cancelAnimationFrame(br.raf); br.t = 0; cv.style.display = 'block'; let last = 0;
+  const go = now => { br.t += last ? Math.min(.05, (now - last) / 1000) : 0; last = now; gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); if (br.t > 1.28 || !fxShown() || !br.gl) { cv.style.display = 'none'; br.raf = 0; return; } gl.uniform1f(br.u.t, br.t); gl.drawArrays(gl.TRIANGLES, 0, cnt); br.raf = requestAnimationFrame(go); };
+  go(performance.now()); $('#np').dataset.shat = (+$('#np').dataset.shat || 0) + 1;
+}
+/* vinyl: back into the sleeve, new label, out again */
+let vinT = 0;
+function fxVinyl(url) {
+  const v = $('.np-vin'), l = $('#np-vl'); if (!v || !url || v.dataset.u === url) return; const first = !v.dataset.u || !fxShown(); v.dataset.u = url; clearTimeout(vinT); if (first) { l.src = url; v.classList.remove('tuck'); return; }
+  v.classList.add('tuck'); vinT = setTimeout(() => { l.src = url; vinT = setTimeout(() => { if (!fx.sw) v.classList.remove('tuck'); }, 160); }, 340);
+}
+/* cover flow */
+const fxNear = () => { const n = npNext(), p = !dj.on && trail.length ? trail[trail.length - 1] : null; return { r: n && n.album ? n : null, l: p && p.album ? p : null }; };
+function fxSides() {
+  if (fx.busy || fx.sw) return; const n = fxNear(); for (const k of ['l', 'r']) { const e = $('.np-cf.' + k), im = e.firstElementChild, u = n[k] ? pic(n[k].album.images, 300) : ''; if (e.dataset.u !== u) { e.dataset.u = u; e.classList.toggle('no', !u); if (u) { im.src = u; new Image().src = pic(n[k].album.images, 640); } } }
+}
+function fxApply() { const n = $('#np'), art = !$('#np-art').hidden; n.classList.toggle('fx-vin', !!fxS.vinyl && art); n.classList.toggle('fx-flow', !!fxS.flow && art); if (!fxOn('haze')) $('.np-art').classList.remove('hz'); }
+function fxTick() { const n = $('#np'); if (!n || !n.classList.contains('open') || document.hidden) return; fxApply(); if (fxS.vinyl) fxVinyl(pic((ps && ps.album && ps.album.images) || [], 300)); if (fxS.flow) fxSides(); if (fxShown()) hzArt(rp.art640, true); }
+function fxPose(p) {   // -1: next is in the middle, 0: at rest, 1: the last one is
+  fx.p = p; const W = $('.np-art').offsetWidth, a = $('.np-art'), l = $('.np-cf.l'), r = $('.np-cf.r'), vin = $('#np').classList.contains('fx-vin'), pz = ps && ps.playing ? 1 : .82, m = Math.min(1, Math.abs(p) * 2.4), rm = lyRM.matches;
+  const put = (e, x, D) => { const q = Math.max(-1, Math.min(1, x)), s = (1 - .2 * Math.min(1, Math.abs(x))) * (e === a ? pz + (1 - pz) * m : 1); e.style.transform = `${e === a ? '' : 'translate(-50%,-50%) '}perspective(820px) translateX(${(x * D * W).toFixed(1)}px) rotateY(${rm ? 0 : (-q * 46).toFixed(1)}deg) scale(${s.toFixed(3)})`; e.style.opacity = (1 - .42 * Math.min(1, Math.abs(x))).toFixed(3); e.style.zIndex = Math.abs(x) < .5 ? 3 : 1; };
+  put(a, p, .8); put(l, p - 1, .8 + (vin ? .02 : -.05) * (1 - m)); put(r, p + 1, .8 + (vin ? .2 : -.05) * (1 - m)); const v = $('.np-vin'); if (vin) { v.classList.toggle('tuck', m > .08); v.style.setProperty('--mx', (p * .8 * W).toFixed(1) + 'px'); v.style.opacity = m > .55 ? 0 : ''; }
+}
+function fxRest() { const v = $('.np-vin'), es = [$('.np-art'), $('.np-cf.l'), $('.np-cf.r'), v]; v.style.removeProperty('--mx'); for (const e of es) { e.style.transition = 'none'; e.style.transform = e.style.opacity = e.style.zIndex = ''; } void es[0].offsetWidth; for (const e of es) e.style.transition = ''; $('#np').classList.remove('fx-drag'); fx.p = 0; fx.sw = null; if (!v.dataset.w) v.classList.remove('tuck'); }
+const fxGlide = (to, ms) => new Promise(done => { const from = fx.p, t0 = performance.now(), go = now => { const q = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - q, 3); fxPose(from + (to - from) * e); if (q < 1) requestAnimationFrame(go); else done(); }; requestAnimationFrame(go); });
+function fxPrev() { if (dj.on && dj.local) return djSkip(dj.cur - 1); if (!dj.on && trail.length) jumpTo(trail.pop(), { back: true }); cmd(() => sdkActive() ? sdkPlayer.previousTrack() : api('/me/player/previous', { method: 'POST' })); }
+async function fxSkip(dir) {   // dir 1: next, -1: the one before
+  if (fx.busy) return; fx.busy = true; const t = fxNear()[dir > 0 ? 'r' : 'l'], big = t ? pic(t.album.images, 640) : ''; haptic();
+  try {
+    if (!t) { await fxGlide(dir > 0 ? -.4 : .4, 130); await fxGlide(0, 220); if (dir > 0 || dj.on) dir > 0 ? acts.next() : fxPrev(); else toast('That’s as far back as White Horse remembers'); return; }
+    await Promise.all([fxGlide(-dir, 250), Promise.race([fxImg(big).catch(() => {}), sleep(420)])]);
+    const g = $('.np-cf.' + (dir > 0 ? 'r' : 'l')), gh = g.cloneNode(true); gh.classList.add('cfgh'); g.after(gh); fx.swiped = big; dir > 0 ? acts.next() : fxPrev(); fxRest();   // the side cover stays put for a moment while the real one lands under it
+    const v = $('.np-vin'); if (v.dataset.u) { v.classList.add('tuck'); } setTimeout(() => { gh.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 200, fill: 'forwards' }).onfinish = () => gh.remove(); setTimeout(() => gh.remove(), 400); }, 130);
+    fx.busy = false; const nu = pic(t.album.images, 300); clearTimeout(vinT); v.dataset.u = nu; $('#np-vl').src = nu; vinT = setTimeout(() => v.classList.remove('tuck'), 260); fxSides();
+  } finally { fx.busy = false; if (fx.p) fxRest(); setTimeout(fxSides, 60); }
+}
+{ const w = $('.np-artw'); if (w) {
+  w.addEventListener('touchstart', e => { fx.sw = null; if (!fxS.flow || fx.busy || !fxShown() || innerWidth >= 900 || e.touches.length !== 1 || !(ps && ps.uri)) return; const t = e.touches[0]; fx.sw = { x: t.clientX, y: t.clientY, t: Date.now(), on: false }; }, { passive: true });
+  w.addEventListener('touchmove', e => {
+    const q = fx.sw; if (!q) return; const t = e.touches[0], dx = t.clientX - q.x, dy = t.clientY - q.y;
+    if (!q.on) { if (Math.abs(dy) > 9 && Math.abs(dy) >= Math.abs(dx)) { fx.sw = null; return; } if (Math.abs(dx) < 9) return; q.on = true; q.x += dx > 0 ? 9 : -9; $('#np').classList.add('fx-drag'); }
+    const n = fxNear(), W = $('.np-art').offsetWidth * .92, d = t.clientX - q.x, free = d < 0 ? n.r : n.l; q.far = free ? .3 : .11; fxPose(Math.max(-1, Math.min(1, (free ? d : d * .28) / W)));
+  }, { passive: true });
+  const up = async () => { const q = fx.sw; if (!q || !q.on) { fx.sw = null; return; } suppressClick = Date.now() + 350; const W = $('.np-art').offsetWidth, v = fx.p * W / Math.max(60, Date.now() - q.t); if (Math.abs(fx.p) > (q.far || .3) || (Math.abs(v) > .32 && Math.abs(fx.p) > .07)) return fxSkip(fx.p < 0 ? 1 : -1); await fxGlide(0, 240); if (fx.sw === q) fxRest(); };
+  w.addEventListener('touchend', up); w.addEventListener('touchcancel', () => { if (fx.sw && fx.sw.on) fxGlide(0, 200).then(fxRest); else fx.sw = null; });
+} }
+function fxSheet() { return `<div class="sh-h">Player Effects</div>${Object.entries(FX).map(([k, x]) => `<button class="sh-i" data-act="fx-tog" data-k="${k}" role="switch" aria-checked="${!!fxS[k]}"><span class="dev-n">${x[0]}<small>${x[1]}</small></span><span class="sw${fxS[k] ? ' on' : ''}"></span></button>`).join('')}<p class="sh-note" style="padding-top:12px">${lyRM.matches ? 'Reduce Motion is on for this iPhone, so Heat Haze and Shatter stay off.' : 'They step aside for lyrics, and ease off by themselves if the phone gets busy.'}</p><button class="sh-i cancel" data-act="close-sheet">Done</button>`; }
 let msUri = '';
 function updateMediaSession() {
   if (!('mediaSession' in navigator) || !ps || !ps.uri) return;
@@ -8988,6 +9159,7 @@ function openMore(d) {
     ${d.artist ? `<a class="sh-i" href="#artist/${esc(d.artist)}">${ic('person')}<span>Go to Artist</span></a>` : ''}
     ${safeUrl(d.url) ? `<a class="sh-i" href="${esc(d.url)}" target="_blank" rel="noopener">${ic('out')}<span>Open in Spotify</span></a>` : ''}
     ${d.np ? `<button class="sh-i" data-act="sleep">${ic('moon')}<span>${sleepT ? 'Sleep Timer · On' : 'Sleep Timer'}</span></button>` : ''}
+    ${d.np ? `<button class="sh-i" data-act="fx">${ic('spark')}<span>Player Effects</span></button>` : ''}
     ${d.np ? `<button class="sh-i" data-act="sound">${ic('sliders')}<span>Equalizer &amp; Crossfade</span></button>` : ''}
     <button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
   if (isTrack) api('/me/library/contains?uris=' + encodeURIComponent(d.uri)).then(r => {
@@ -10387,6 +10559,8 @@ const acts = {
   'font-pick'(b) { store.set('font', b.dataset.f === 'auto' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
   'theme-pick'(b) { haptic(); blend(() => { store.set('pal', b.dataset.p); store.set('font', null); store.set('tfont', null); applyTheme(); applyFont(); applyTFont(); reTheme(); }); },
   'theme-mode'(b) { blend(() => { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); reTheme(); }); },
+  fx() { openSheet(fxSheet()); },
+  'fx-tog'(b) { const k = b.dataset.k; fxS[k] = fxS[k] ? 0 : 1; store.set('fx', JSON.stringify(fxS)); b.setAttribute('aria-checked', !!fxS[k]); b.lastElementChild.classList.toggle('on', !!fxS[k]); haptic(); fx.lvl = 0; fxApply(); fxTick(); if (k === 'shatter' && fxOn(k) && fxShown() && rp.art640) fxImg(rp.art640).then(fxShatter).catch(() => {}); },
   sound() { openSheet(soundSheet()); loadEqSug(); },
   'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
   'toggle-rt'(b) {
@@ -10444,7 +10618,7 @@ function npFlip(change) {
   setTimeout(npMarq, 540);
 }
 let deepT = 0;
-function npDeep(on) { clearTimeout(deepT); if (!on) return document.body.classList.remove('np-deep'); deepT = setTimeout(() => { if ($('#np').classList.contains('open')) document.body.classList.add('np-deep'); }, 700); }
+function npDeep(on) { if (on) setTimeout(fxTick, 30); clearTimeout(deepT); if (!on) return document.body.classList.remove('np-deep'); deepT = setTimeout(() => { if ($('#np').classList.contains('open')) document.body.classList.add('np-deep'); }, 700); }
 /* the mini player's spot on screen, if Now Playing should grow out of it (phones, motion allowed) */
 function npMorphRect() {
   const m = $('.mini');
@@ -10669,6 +10843,7 @@ function bind() {
   }, { passive: true });
   np.addEventListener('touchmove', e => {
     if (y0 == null) return;
+    if (fx.sw && fx.sw.on) { if (np.classList.contains('drag')) { np.classList.remove('drag'); npSky(true, 160); npDeep(true); } np.style.transform = ''; np.style.transition = ''; y0 = null; return; }   // sideways on the cover: that's Cover Flow
     dy = Math.max(0, e.touches[0].clientY - y0);
     if (innerWidth < 900 && dy > 4 && !np.classList.contains('drag')) { np.classList.add('drag'); npSky(false); npDeep(false); }
     np.style.transform = 'translateY(' + dy + 'px)';
