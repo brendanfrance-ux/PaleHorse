@@ -15,12 +15,12 @@
 <head>
 <meta charset="utf-8">
 <script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(p)d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var f=localStorage.getItem("palehorse.font"),t=localStorage.getItem("palehorse.tfont"),G={noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch"};if(f)d.setAttribute("data-font",f);if(t)d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#ebe5d8" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#333335" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-1">
+<meta name="ph-version" content="2026.12.23-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -915,7 +915,7 @@ html.np-full{background:var(--np-top)}
 .q-ctl button.on{background:rgba(255,255,255,.92);color:#111}
 .q-ctl .i{width:20px;height:20px}
 /* the page slides with your thumb when you swipe back from the left edge */
-html,body{overscroll-behavior-x:none}
+html,body{overscroll-behavior-x:none;touch-action:pan-x pan-y}
 body.eb-drag #view{box-shadow:-8px 0 24px rgba(0,0,0,.18)}
 /* title font from the avatar menu: Old English (default) or the three best-liked fonts in Wallace et al. 2022 */
 html[data-tfont="noto"]{--mark:"Noto Sans",-apple-system,BlinkMacSystemFont,sans-serif;--mark-w:700;--mark-ls:-.015em}
@@ -1195,7 +1195,7 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .hm-h h2{margin:0}
 .hm-x{width:44px;height:44px;margin:-8px -10px -8px 0;display:grid;place-items:center;color:var(--ink2)}
 .hm-x .i{width:20px;height:20px}
-.hm-x,.hm-td{touch-action:manipulation}
+.hm-x,.hm-td{touch-action:pan-x pan-y}
 .hm-x:disabled{opacity:.3}
 .hm-nav{display:flex;align-items:center;flex:none;margin:-8px -12px -8px 0}
 .hm-nav .hm-x{margin:0}
@@ -1405,6 +1405,77 @@ button.tpill{border:0}
 .nu-card .t2,.nu-pad .t2{white-space:normal}
 .nu-card>.pill,.nu-card .nu-pbody>.pill{flex:none;width:max-content;padding:0 22px;margin-top:12px}
 .nu-setup .pill{max-width:none}
+
+/* ---------- hockey rows ---------- */
+.gshelf{grid-auto-columns:max-content;align-items:stretch}
+.gt{position:relative;display:flex;flex-direction:column;width:146px;min-height:176px;padding:13px 14px;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);color:var(--ink);transition:transform .3s var(--spring);scroll-snap-align:start}
+.gt:active,.nht:active,.hn:active,.sg:active{transform:scale(.97)}
+.gt.sc{width:206px}
+.gt-d{display:flex;align-items:center;gap:6px;font-size:13px;line-height:16px;font-weight:600;color:var(--ink2);white-space:nowrap}
+.gt.live .gt-d,.sg-s.live{color:var(--accent)}
+.gt-d i{width:7px;height:7px;border-radius:50%;background:var(--accent);animation:onair 1.6s ease-out infinite}
+.gt>img{width:56px;height:56px;margin:12px 0 10px -3px;object-fit:contain}
+.gt>b{font-size:16px;line-height:20px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt>small{margin-top:2px;font-size:13px;line-height:17px;color:var(--ink2)}
+.gt-r{display:flex;align-items:center;gap:9px;margin-top:12px;color:var(--ink2)}
+.gt-r img{width:32px;height:32px;object-fit:contain;flex:none}
+.gt-r span{flex:1;min-width:0;font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gt-r b{font-size:25px;line-height:1;font-weight:600;font-variant-numeric:tabular-nums}
+.gt-r.w{color:var(--ink)}.gt-r.w span{font-weight:600}
+.gt .gt-f{margin-top:auto;padding-top:11px;font-size:13px;line-height:16px;font-weight:600;color:var(--ink2)}
+.gt .gt-f.won{color:var(--okc)}
+.hnshelf{grid-auto-columns:clamp(212px,62vw,262px)}
+.hn{display:block;color:var(--ink);transition:transform .3s var(--spring);scroll-snap-align:start}
+.hn-p{position:relative;display:grid;place-items:center;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:var(--bg2);color:var(--ink3)}
+.hn-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+.hn-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hn-p .i{width:30px;height:30px}
+.hn b{margin-top:9px;font-size:15.5px;line-height:20px;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hn small{display:block;margin-top:3px;font-size:13px;color:var(--ink2)}
+.hn small em{font-style:normal;font-weight:600;color:var(--accent)}
+.nhlshelf{grid-auto-columns:min(86%,350px);align-items:stretch}
+.nht{display:flex;flex-direction:column;padding:15px 16px 12px;border-radius:20px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);color:var(--ink);transition:transform .3s var(--spring);scroll-snap-align:start}
+.nht-h{display:flex;align-items:center;gap:7px;margin-bottom:7px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+.nht-h .i{width:19px;height:19px;color:var(--accent)}
+.nht-h small{margin-left:auto;font-size:13px;font-weight:400;letter-spacing:0;color:var(--ink2)}
+.nht-h .i:last-child{width:15px;height:15px;color:var(--ink3)}
+.nr{display:flex;align-items:center;gap:8px;height:36px;border-top:.5px solid var(--sep);font-size:15px;font-variant-numeric:tabular-nums}
+.nr img{width:23px;height:23px;object-fit:contain;flex:none}
+.nr .g{display:flex;align-items:center;gap:6px;width:92px;flex:none;color:var(--ink2)}
+.nr .g b{margin-left:auto;padding-right:12px;font-weight:500}.nr .g.w{color:var(--ink)}.nr .g.w,.nr .g.w b{font-weight:700}
+.nr .nst{margin-left:auto;font-size:13px;color:var(--ink2);white-space:nowrap}
+.nr .nst.live{color:var(--accent);font-weight:600}
+.nr .k{width:22px;flex:none;color:var(--ink2);font-size:13px}
+.nr .c{width:64px;flex:none;color:var(--ink2);font-size:13px}
+.nr .t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nr .v{font-weight:700}.nr .v2{width:34px;text-align:right;color:var(--ink2);font-size:14px}
+.nr.me{color:var(--accent);font-weight:600}
+.nht-m{margin-top:auto;padding-top:8px;font-size:13px;color:var(--ink2)}
+.nht .hk-sk{padding:8px 0;background:none}
+.sg-nav{display:flex;align-items:center;justify-content:space-between;margin:14px 0 10px}
+.sg-nav b{font-size:20px;font-weight:600}
+.sg-nav button{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--bg2);color:var(--accent)}
+.sg-nav button:disabled{opacity:.35}
+.sg-nav .i{width:20px;height:20px}
+.sg-l{display:grid;gap:10px}
+@media(min-width:900px){.sg-l{grid-template-columns:1fr 1fr}}
+.sg{display:flex;align-items:center;gap:14px;padding:4px 16px 13px;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 .5px var(--hair);color:var(--ink);transition:transform .3s var(--spring)}
+.sg.me{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.sg-t{flex:1;min-width:0}
+.sg .gt-r{margin-top:9px}
+.sg-s{flex:none;width:86px;text-align:right;font-size:14px;line-height:18px;font-weight:600;color:var(--ink2)}
+.sg-s small{display:block;font-weight:400;font-size:13px}
+.ld{display:flex;align-items:center;gap:12px;height:58px;border-top:.5px solid var(--sep)}
+.ld .rk{flex:none;width:18px;text-align:center}
+.ld-p{flex:none;width:42px;height:42px;border-radius:50%;overflow:hidden;background:var(--bg2);display:grid;place-items:end center;color:var(--ink3)}
+.ld-p img{width:122%;max-width:none;display:block}
+.ld-n{flex:1;min-width:0}
+.ld-n b{display:block;font-size:16px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ld-n small{font-size:13px;color:var(--ink2)}
+.ld-v{font-size:19px;font-weight:700;font-variant-numeric:tabular-nums}
+.ld.me .ld-n b,.ld.me .ld-v{color:var(--accent)}
+.nhl-seg{margin:0 0 6px}
+.nhl-who{margin:14px 0 20px}
 
 /* ---------- horror movies ---------- */
 .mvshelf{grid-auto-columns:clamp(122px,33vw,158px)}
@@ -1704,7 +1775,7 @@ const LL_CSS = `:host{display:block;max-width:720px;color:var(--ink);font-family
 html,body{background:var(--bg);color:var(--ink)}
 body{font-family:var(--body);font-size:15px;line-height:1.4;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
-button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:pan-x pan-y}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 input,select{font:inherit;color:var(--ink)}
 .wrap{max-width:560px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
@@ -3553,6 +3624,8 @@ async function checkUpdate(force) {
 }
 document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - updChecked > 60000) checkUpdate(); });
 setInterval(() => { if (!document.hidden && Date.now() - updChecked > (window.__phWait || 300000)) checkUpdate(); }, window.__phWait || 60000);
+// no pinch or double-tap zoom anywhere: iPhone skips the page's own setting for this, so the gesture is stopped too
+['gesturestart', 'gesturechange', 'gestureend'].forEach(t => document.addEventListener(t, e => e.preventDefault(), { passive: false }));
 // lets iPhone show :active press states
 document.addEventListener('touchstart', () => {}, { passive: true });
 
@@ -3597,6 +3670,8 @@ const I = {
   share: S('<path d="M12 3.5v11M7.8 7.7 12 3.5l4.2 4.2"/><path d="M8 10.5H6.5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h11a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1H16"/>'),
   out: S('<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'),
   close: S('<path d="M6 6l12 12M18 6L6 18"/>'),
+  puck: S('<ellipse cx="12" cy="8.4" rx="8" ry="3.3"/><path d="M4 8.4v6.8c0 1.8 3.6 3.3 8 3.3s8-1.5 8-3.3V8.4"/>'),
+  trophy: S('<path d="M8 4h8v6a4 4 0 0 1-8 0zM8 6H4.6c0 3 1.3 5 3.6 5.2M16 6h3.4c0 3-1.3 5-3.6 5.2M12 14v3.4M8.6 20h6.8"/>'),
   horse: '<g transform="translate(0 -.3) scale(.12)"><path fill-rule="evenodd" d="M66 6 L82 38 L100 30 L118 38 L134 6 L146 44 L156 70 L152 92 L136 124 L132 146 L141 166 L133 188 L100 197 L67 188 L59 166 L68 146 L64 124 L48 92 L44 70 L54 44 Z M48 74 L76 80 L71 89 L55 86 Z M145 86 L129 89 L124 80 L152 74 Z M63 154 L73 150 L83 165 L77 172 L68 166 Z M132 166 L123 172 L117 165 L127 150 L137 154 Z M100 76 L106 86 L107 110 L104 134 L108 150 L104 166 L100 171 L96 166 L92 150 L96 134 L93 110 L94 86 Z"/></g>',
   bolt: S('<path d="M13.5 2.5L5 13.5h6.2l-1.2 8 8.5-11.2h-6.3z"/>'),
   lift: S('<path d="M2.5 9.5v5M5.5 6.5v11M18.5 6.5v11M21.5 9.5v5M5.5 12h13"/>'),
@@ -4073,7 +4148,7 @@ const NHL_DIVS = {
 const DIV_NAME = { C: 'Central', P: 'Pacific', A: 'Atlantic', M: 'Metropolitan' };
 const divOf = nick => Object.keys(NHL_DIVS).find(k => NHL_DIVS[k].includes(nick)) || '';
 const isUtah = t => /mammoth|utah/i.test((t.name || '') + ' ' + (t.full || '')) || t.abbr === 'UTA' || t.abbr === 'UTAH';
-let hockey = (() => { try { const c = JSON.parse(store.get('hockey') || 'null'); return c && Date.now() - c.t < 6 * 3600e3 ? c : null; } catch { return null; } })();
+let hockey = (() => { try { const c = JSON.parse(store.get('hockey') || 'null'); return c && Date.now() - c.t < 48 * 3600e3 ? c : null; } catch { return null; } })();
 let hockeyLoading = false;
 function fromNhl(j) {
   return ((j && j.standings) || []).map(t => ({
@@ -4114,56 +4189,111 @@ function agoShort(iso) {
   const m = Math.round(ms / 60000);
   return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd';
 }
-function utahNews(j) {
-  const arts = ((j && j.articles) || []).filter(a => a && a.headline);
-  const teamsOf = a => (a.categories || []).filter(c => c && (c.type === 'team' || c.teamId)).map(c => +(c.teamId || (c.team && c.team.id)));
-  const scored = arts.map(a => {
-    const ts = teamsOf(a), about = ts.includes(UTA_ESPN), text = (a.headline + ' ' + (a.description || '')).toLowerCase();
-    const named = /mammoth|utah/.test(text);
-    return { a, keep: named || (about && ts.length <= 4) };
-  }).filter(x => x.keep).map(x => x.a);
-  return scored.sort((a, b) => Date.parse(b.published || 0) - Date.parse(a.published || 0)).slice(0, 6).map(a => ({
-    title: plainText(a.headline), desc: plainText(a.description || ''), when: a.published || a.lastModified || '',
-    url: safeUrl(a.links && a.links.web && a.links.web.href) || safeUrl(((a.links && a.links.web && a.links.web.href) || '').replace(/^http:/, 'https:')),
-    img: safeUrl(a.images && a.images[0] && a.images[0].url), type: a.type || '',
-  })).filter(n => n.url);
+/* NHL news, newest first, with Mammoth stories moved up as if they were a day newer. ESPN's automatic game previews are left out. */
+function nhlNews(uta, all) {
+  const teamsOf = a => (a.categories || []).filter(c => c && (c.type === 'team' || c.teamId)).map(c => +(c.teamId || (c.team && c.team.id))), seen = new Set(), out = [];
+  for (const a of [...((uta && uta.articles) || []), ...((all && all.articles) || [])]) {
+    const url = safeUrl(((a && a.links && a.links.web && a.links.web.href) || '').replace(/^http:/, 'https:')); if (!a || !a.headline || !url) continue;
+    const ts = teamsOf(a), me = /mammoth|utah/i.test(a.headline + ' ' + (a.description || '')) || (ts.includes(UTA_ESPN) && ts.length <= 4), k = plainText(a.headline).toLowerCase();
+    if (seen.has(k) || a.type === 'Preview' || (a.type === 'Media' && !me)) continue; seen.add(k);
+    out.push({ title: plainText(a.headline), when: a.published || a.lastModified || '', url, img: safeUrl(a.images && a.images[0] && a.images[0].url), me });
+  }
+  const at = n => (Date.parse(n.when) || 0) + (n.me ? 864e5 : 0);
+  return out.sort((a, b) => at(b) - at(a)).slice(0, 14);
 }
-/* the next two Mammoth games, from ESPN's schedule (the NHL's own if ESPN won't load) */
+/* one ESPN game, from the Mammoth schedule or a day's scoreboard */
 const GAMES_URL = 'https://www.espn.com/nhl/team/schedule/_/name/utah/utah-mammoth';
-let games = (() => { try { return JSON.parse(store.get('games') || 'null'); } catch { return null; } })(), gamesErr = false, gamesBusy = false;
-function gamesEspn(j) {
-  return ((j && j.events) || []).map(e => {
-    const c = (e.competitions || [])[0] || {}, cs = c.competitors || [], me = cs.find(x => +((x.team || {}).id) === UTA_ESPN || /mammoth/i.test((x.team || {}).displayName || '')), op = cs.find(x => x !== me);
-    if (!me || !op) return null;
-    const st = ((c.status || e.status || {}).type) || {}, tm = op.team || {};
-    if (st.completed || /POSTPONED|CANCEL/i.test(st.name || '')) return null;
-    return { at: e.date, tbd: c.timeValid === false || e.timeValid === false, home: me.homeAway === 'home', opp: tm.displayName || tm.abbreviation || '', logo: safeUrl(((tm.logos || [])[0] || {}).href || tm.logo), venue: (c.venue && c.venue.fullName) || '', tv: [...new Set((c.broadcasts || []).map(b => (b.media && b.media.shortName) || (b.names || [])[0]).filter(Boolean))].slice(0, 3).join(', ') };
-  }).filter(Boolean);
+const isUta = t => t.id === UTA_ESPN || /mammoth/i.test(t.n) || /^UTAH?$/.test(t.ab);
+function evGame(e) {
+  const c = (e.competitions || [])[0] || {}, cs = c.competitors || [], st = ((c.status || e.status || {}).type) || {}, pts = x => x == null ? null : typeof x === 'object' ? +(x.displayValue ?? x.value) : +x;
+  const T = x => { const t = x.team || {}; return { id: +t.id, ab: t.abbreviation || '', n: t.shortDisplayName || t.name || t.displayName || t.abbreviation || '', l: safeUrl(((t.logos || [])[0] || {}).href || t.logo), s: pts(x.score) }; };
+  const h = cs.find(x => x.homeAway === 'home'), a = cs.find(x => x.homeAway === 'away'); if (!h || !a || /POSTPONED|CANCEL/i.test(st.name || '')) return null;
+  return { id: String(e.id || ''), at: e.date, tbd: c.timeValid === false || e.timeValid === false, s: st.completed ? 'post' : st.state === 'in' ? 'in' : 'pre', d: st.shortDetail || '', h: T(h), a: T(a), v: (c.venue && c.venue.fullName) || '',
+    tv: [...new Set((c.broadcasts || []).map(b => (b.media && b.media.shortName) || (b.names || [])[0]).filter(Boolean))].slice(0, 2).join(', ') };
 }
-function gamesNhl(j) {
-  const nm = t => [(t.placeName || {}).default, (t.commonName || {}).default].filter(Boolean).join(' ') || t.abbrev || '';
-  return ((j && j.games) || []).filter(g => !/OFF|FINAL/.test(g.gameState || '') && !/PPD|CNCL/.test(g.gameScheduleState || '')).map(g => { const home = (g.homeTeam || {}).abbrev === 'UTA', op = (home ? g.awayTeam : g.homeTeam) || {}; return { at: g.startTimeUTC, tbd: g.gameScheduleState === 'TBD', home, opp: nm(op), logo: safeUrl(op.logo), venue: (g.venue || {}).default || '', tv: (g.tvBroadcasts || []).map(b => b.network).slice(0, 3).join(', ') }; });
+let games = (() => { try { store.set('games', null); return JSON.parse(store.get('games2') || 'null'); } catch { return null; } })(), gamesErr = false, gamesBusy = false;
+function gamesNow() {   // the game that's on or the last one played, then what's next; the scoreboard knows a score before the schedule does
+  const live = new Map(Object.values(sb.days).flatMap(d => d.g).map(g => [g.id, g]));
+  const l = ((games && games.list) || []).map(g => { const x = live.get(g.id); return x && (x.s !== 'pre' || g.s === 'pre') && !(g.s === 'post' && x.s === 'in') ? { ...g, s: x.s, d: x.d, h: { ...g.h, s: x.h.s }, a: { ...g.a, s: x.a.s } } : g; });
+  const t = g => Date.parse(g.at), last = l.filter(g => g.s === 'post').sort((a, b) => t(b) - t(a))[0];
+  return [...l.filter(g => g.s === 'in'), ...(last ? [last] : []), ...l.filter(g => g.s === 'pre' && t(g) + 3 * 3600e3 > Date.now()).sort((a, b) => t(a) - t(b)).slice(0, 10)];
 }
-const gamesNext = () => ((games && games.list) || []).filter(g => Date.parse(g.at) + 3 * 3600e3 > Date.now()).slice(0, 2);
+const utaOn = () => gamesNow().some(g => g.s === 'in' || (g.s === 'pre' && Date.parse(g.at) < Date.now()));
 async function loadGames(force) {
-  if (gamesBusy || (!force && games && Date.now() - games.t < 20 * 60000 && gamesNext().length)) return;
+  if (gamesBusy || (!force && games && Date.now() - games.t < (utaOn() ? 3 : 20) * 60000 && gamesNow().length)) return;
   gamesBusy = true; gamesErr = false;
   try {
-    const list = (await getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/${UTA_ESPN}/schedule`, 15000).then(j => { const l = gamesEspn(j); if (!l.length) throw new Error('empty'); return l; })
-      .catch(() => getJSON('https://api-web.nhle.com/v1/club-schedule-season/UTA/now').then(gamesNhl)))
-      .filter(g => Date.parse(g.at) + 3 * 3600e3 > Date.now()).sort((x, y) => Date.parse(x.at) - Date.parse(y.at)).slice(0, 8);
-    games = { t: Date.now(), list }; store.set('games', JSON.stringify(games));
+    const all = (((await getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/${UTA_ESPN}/schedule`, 20000)) || {}).events || []).map(evGame).filter(Boolean).sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
+    if (!all.length) throw new Error('empty');
+    games = { t: Date.now(), list: [...all.filter(g => g.s === 'post').slice(-1), ...all.filter(g => g.s !== 'post' && Date.parse(g.at) + 12 * 3600e3 > Date.now()).slice(0, 12)] }; store.set('games2', JSON.stringify(games));
   } catch { gamesErr = true; }
-  gamesBusy = false;
-  swapIn('#games', gamesHtml());
+  gamesBusy = false; swapIn('#games', gamesHtml());
+}
+function gameDay(at) {
+  const d = new Date(at), k = dayKey(d), n = dayKey();
+  return k === n ? 'Today' : k === dAdd(n, 1) ? 'Tomorrow' : k === dAdd(n, -1) ? 'Yesterday' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+}
+const gameTime = g => g.tbd ? 'Time TBD' : new Date(g.at).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' });
+const gameUrl = g => g.id ? 'https://www.espn.com/nhl/game/_/gameId/' + encodeURIComponent(g.id) : GAMES_URL;
+const tImg = t => t.l ? `<img src="${esc(t.l)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : '';
+const gRow = (t, o) => `<span class="gt-r${t.s > o.s ? ' w' : ''}">${tImg(t)}<span>${esc(t.n)}</span>${t.s == null || isNaN(t.s) ? '' : `<b>${t.s}</b>`}</span>`;
+function gameTile(g) {
+  const uh = isUta(g.h), me = uh ? g.h : g.a, op = uh ? g.a : g.h;
+  if (g.s === 'pre') return `<a class="gt" href="${esc(gameUrl(g))}" target="_blank" rel="noopener"><span class="gt-d">${esc(gameDay(g.at))}</span>${tImg(op)}<b>${uh ? 'vs.' : 'at'} ${esc(op.n)}</b><small>${Date.parse(g.at) < Date.now() ? 'Starting now' : esc(gameTime(g))}</small>${g.tv ? `<small>${esc(g.tv)}</small>` : ''}</a>`;
+  const on = g.s === 'in', x = (/SO|OT/.exec(g.d) || [])[0], won = me.s > op.s;
+  return `<a class="gt sc${on ? ' live' : ''}" href="${esc(gameUrl(g))}" target="_blank" rel="noopener"><span class="gt-d">${on ? `<i></i>${esc(g.d || 'Live')}` : `Final${x ? '/' + x : ''} · ${esc(gameDay(g.at))}`}</span>${gRow(g.a, g.h)}${gRow(g.h, g.a)}<span class="gt-f${!on && won ? ' won' : ''}">${on ? 'Live now' : won ? 'Mammoth win' : x === 'SO' ? 'Shootout loss' : x ? 'Overtime loss' : 'Mammoth loss'}</span></a>`;
 }
 function gamesHtml() {
-  const l = gamesNext();
-  if (!l.length) return `<div id="games" class="gm">${gamesErr || games ? `<p class="t2">${gamesErr ? 'Couldn’t load the schedule.' : 'No upcoming games listed.'} <a href="${GAMES_URL}" target="_blank" rel="noopener" style="color:var(--accent)">See it on ESPN</a></p>` : '<div class="hk-sk"><i></i><i></i></div>'}</div>`;
-  const now = new Date(), dk = d => d.toDateString(), tmr = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1);
-  return `<div id="games" class="gm">${l.map(g => { const d = new Date(g.at), live = d <= now;
-    const day = dk(d) === dk(now) ? 'Today' : dk(d) === dk(tmr) ? 'Tomorrow' : d.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
-    return `<div class="gm-c">${g.logo ? `<img src="${esc(g.logo)}" alt="" referrerpolicy="no-referrer">` : ''}<span class="gm-tx"><b>${g.home ? 'vs.' : 'at'} ${esc(g.opp)}</b><small>${esc([g.venue, g.tv].filter(Boolean).join(' · '))}</small></span><span class="gm-w"><b>${esc(day)}</b><small${live ? ' class="live"' : ''}>${live ? 'Started' : g.tbd ? 'Time TBD' : esc(d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }))}</small></span></div>`; }).join('')}</div>`;
+  const l = gamesNow(), next = l.some(g => g.s === 'pre');
+  if (!l.length) return `<div id="games">${gamesErr || games ? `<p class="t2">${gamesErr ? 'Couldn’t load the schedule.' : 'No games listed.'} <a href="${GAMES_URL}" target="_blank" rel="noopener" style="color:var(--accent)">See it on ESPN</a></p>` : '<div class="hk-sk"><i></i><i></i></div>'}</div>`;
+  return `<div id="games"><div class="shelf gshelf">${l.map(gameTile).join('')}</div>${next ? '' : '<p class="t2">No upcoming games listed yet.</p>'}</div>`;
+}
+
+/* ---------- NHL scores, by day ----------
+   ESPN's scoreboard, which also lists every day that has games, so the arrows skip days off. A hockey day runs until
+   6 a.m. Eastern, so late West Coast games still count as tonight. Checked every minute while games are on. */
+let sb = (() => { try { const c = JSON.parse(store.get('nhlsb') || 'null'); if (c && c.days) return c; } catch {} return { cal: [], days: {} }; })(), sbErr = false, sbDay = null; const sbBusy = {};
+const hkDay = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(Date.now() - 6 * 3600e3));
+const sbPrev = d => sb.cal.filter(x => x < d).pop() || null, sbNext = d => sb.cal.find(x => x > d) || null;
+const sbLive = d => { const x = sb.days[d]; return !!x && x.g.some(g => g.s === 'in' || (g.s === 'pre' && !g.tbd && Date.parse(g.at) < Date.now() && Date.now() - Date.parse(g.at) < 4 * 3600e3)); };
+async function sbGet(d, force) {
+  const x = sb.days[d], done = x && x.g.length && x.g.every(g => g.s === 'post') && d < hkDay();
+  if (!d || sbBusy[d] || (x && !force && Date.now() - x.t < (sbLive(d) ? 45e3 : done ? 12 * 3600e3 : 10 * 60000))) return;
+  sbBusy[d] = true;
+  try {
+    const j = await getJSON('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?limit=40&dates=' + d.replace(/-/g, ''), 20000);
+    const cal = ((((j || {}).leagues || [])[0] || {}).calendar || []).filter(c => typeof c === 'string').map(c => c.slice(0, 10)); if (cal.length) sb.cal = cal;
+    sb.days[d] = { t: Date.now(), g: ((j || {}).events || []).map(evGame).filter(Boolean) };
+    for (const k of Object.keys(sb.days).sort().slice(0, -6)) if (k !== sbDay && k !== d) delete sb.days[k];
+    store.set('nhlsb', JSON.stringify(sb)); sbErr = false;
+  } catch { sbErr = true; }
+  sbBusy[d] = false;
+}
+/* the day the Scores tile shows: today once a game has started, the last game day before that */
+function sbTile() { const t = hkDay(), x = sb.days[t]; return x && x.g.some(g => g.s !== 'pre') ? t : sbPrev(t) || t; }
+async function loadScores(force) {
+  const t = hkDay(); await sbGet(t, force); if (sbTile() !== t) await sbGet(sbTile(), force);
+  if (sbDay && curHash() === 'nhl/scores' && sbDay !== t) await sbGet(sbDay, force);
+  drawNhl(); swapIn('#games', gamesHtml());
+}
+const sbSort = g => (isUta(g.h) || isUta(g.a) ? 0 : g.s === 'in' ? 1 : 2);
+const sbList = d => ((sb.days[d] || {}).g || []).slice().sort((a, b) => sbSort(a) - sbSort(b) || Date.parse(a.at) - Date.parse(b.at));
+const sbStat = g => g.s === 'pre' ? gameTime(g) : g.s === 'in' ? g.d || 'Live' : 'Final' + ((/SO|OT/.exec(g.d) || [])[0] ? '/' + /SO|OT/.exec(g.d)[0] : '');
+const sbLabel = d => { const n = hkDay(); return d === n ? 'Today' : d === dAdd(n, -1) ? 'Last Night' : new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }); };
+
+/* ---------- NHL stats: the league's leaders and the Mammoth's own ---------- */
+const ST_CATS = [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['plusMinus', 'Plus/Minus'], ['wins', 'Goalie Wins'], ['savePct', 'Save Percentage'], ['avgGoalsAgainst', 'Goals-Against Average'], ['shutouts', 'Shutouts'], ['penaltyMinutes', 'Penalty Minutes']];
+let hst = (() => { try { return JSON.parse(store.get('nhlst') || '{}') || {}; } catch { return {}; } })(), hstWho = 'l'; const hstBusy = {}, hstErr = {};
+async function loadStats(who = 'l', force) {
+  if (hstBusy[who] || (hst[who] && Date.now() - hst[who].t < (force ? 10 * 60000 : 3 * 3600e3))) return;
+  hstBusy[who] = true;
+  try {
+    const j = await getJSON('https://site.api.espn.com/apis/site/v3/sports/hockey/nhl/leaders?limit=5' + (who === 'u' ? '&team=' + UTA_ESPN : ''), 20000), c = {};
+    for (const k of (((j || {}).leaders || {}).categories || [])) c[k.name] = (k.leaders || []).filter(x => x && x.athlete).slice(0, 5).map(x => { const a = x.athlete, t = x.team || {}; return { n: a.displayName || '', s: a.shortName || a.displayName || '', h: safeUrl(a.headshot && a.headshot.href), p: (a.position || {}).abbreviation || '', ab: t.abbreviation || '', l: safeUrl(((t.logos || [])[0] || {}).href || t.logo), v: x.displayValue || String(x.value ?? '') }; });
+    if (!Object.keys(c).length) throw new Error('empty');
+    hst[who] = { t: Date.now(), c }; store.set('nhlst', JSON.stringify(hst)); hstErr[who] = false;
+  } catch { hstErr[who] = true; }
+  hstBusy[who] = false; drawNhl();
 }
 async function loadHockey(force) {
   const gm = loadGames(force);
@@ -4173,20 +4303,20 @@ async function loadHockey(force) {
   const res = await Promise.allSettled([
     getJSON('https://api-web.nhle.com/v1/standings/now').then(fromNhl).then(t => { if (t.length < 16) throw new Error('short'); return t; })
       .catch(() => getJSON('https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings').then(fromEspn)),
-    getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?team=${UTA_ESPN}&limit=25`).then(utahNews),
+    Promise.allSettled([getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?team=${UTA_ESPN}&limit=15`), getJSON('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?limit=40')]).then(r => { const l = nhlNews(r[0].value, r[1].value); if (!l.length) throw new Error('empty'); return l; }),
   ]);
   const st = res[0].status === 'fulfilled' && res[0].value.length ? res[0].value : null;
   const nw = res[1].status === 'fulfilled' ? res[1].value : null;
   hockey = { t: Date.now(), teams: st || (hockey && hockey.teams) || null, news: nw || (hockey && hockey.news) || null, stErr: !st, nwErr: !nw };
   try { if (st || nw) store.set('hockey', JSON.stringify(hockey)); } catch {}
   hockeyLoading = false;
-  swapIn('#hockey', hockeyHtml()); await gm;
+  swapIn('#hk-news', newsHtml()); drawNhl(); await gm;
 }
 function newsHtml() {
   const n = hockey && hockey.news;
-  if (!n) return hockey && hockey.nwErr ? `<div class="hk-err"><p>Couldn’t load Mammoth news.</p><a class="pill" href="https://www.espn.com/nhl/team/_/name/utah/utah-mammoth" target="_blank" rel="noopener">${ic('out')}Open on ESPN</a></div>` : `<div class="hk-sk"><i></i><i></i><i></i></div>`;
-  if (!n.length) return `<p class="t2">No Mammoth news right now.</p>`;
-  return `<div class="hk-news">${n.map(a => `<a class="hk-n" href="${esc(a.url)}" target="_blank" rel="noopener">${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : `<span class="hk-ni">${ic('note')}</span>`}<span class="hk-nt"><b>${esc(a.title)}</b>${a.desc && a.desc !== a.title ? `<small class="hk-nd">${esc(a.desc)}</small>` : ''}<small>ESPN${a.type && a.type !== 'Story' ? ' · ' + esc(a.type) : ''}${a.when ? ' · ' + esc(agoShort(a.when)) : ''}</small></span></a>`).join('')}</div>`;
+  const body = !n ? (hockey && hockey.nwErr ? `<div class="hk-err"><p>Couldn’t load NHL news.</p><a class="pill" href="https://www.espn.com/nhl/" target="_blank" rel="noopener">${ic('out')}Open on ESPN</a></div>` : '<div class="hk-sk"><i></i><i></i><i></i></div>')
+    : `<div class="shelf hnshelf">${n.map(a => `<a class="hn" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="hn-p">${ic('puck')}${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span><b>${esc(a.title)}</b><small>${[a.me ? '<em>Mammoth</em>' : '', 'ESPN', esc(agoShort(a.when))].filter(Boolean).join(' · ')}</small></a>`).join('')}</div>`;
+  return `<div id="hk-news">${body}</div>`;
 }
 function standRow(t, rank, cls) {
   return `<tr class="${isUtah(t) ? 'me ' : ''}${cls || ''}"><td class="hk-tm"><div><span class="hk-rk num">${rank}</span>${t.logo ? `<img src="${esc(t.logo)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<span class="hk-nm">${esc(t.name || t.abbr)}</span></div></td><td class="num">${t.gp}</td><td class="num">${t.w}</td><td class="num">${t.l}</td><td class="num">${t.otl}</td><td class="num hk-pts">${t.pts}</td></tr>`;
@@ -4205,8 +4335,48 @@ function standingsHtml() {
   if (!ts) return hockey && hockey.stErr ? `<div class="hk-err"><p>Couldn’t load the standings.</p><button class="pill" data-act="hk-retry">Try Again</button><a class="pill" href="https://www.nhl.com/standings/wildcard" target="_blank" rel="noopener">${ic('out')}NHL.com</a></div>` : `<div class="hk-sk"><i></i><i></i><i></i></div>`;
   return confHtml(ts, 'W', 'Western Conference') + confHtml(ts, 'E', 'Eastern Conference') + `<p class="hk-foot">Top three in each division make the playoffs, plus two wild cards per conference. ${updTime(hockey.t)}. <a href="https://www.nhl.com/standings/wildcard" target="_blank" rel="noopener">NHL.com</a></p>`;
 }
+const nWait = '<div class="hk-sk"><i></i><i></i><i></i></div>', nBad = w => `<p class="nht-m">Couldn’t load ${w}. Pull down to try again.</p>`;
+function nhlTiles() {   // three tiles that open full pages
+  const H = (icon, t, sub) => `<span class="nht-h">${ic(icon)}${t}<small>${esc(sub)}</small>${ic('chevR')}</span>`;
+  const d = sbTile(), g = sbList(d), side = (t, o) => `<span class="g${t.s > o.s ? ' w' : ''}">${tImg(t)}${esc(t.ab)}<b>${t.s ?? ''}</b></span>`;
+  const scores = g.length ? g.slice(0, 5).map(x => `<span class="nr">${side(x.a, x.h)}${side(x.h, x.a)}<span class="nst${x.s === 'in' ? ' live' : ''}">${esc(sbStat(x))}</span></span>`).join('') + (g.length > 5 ? `<span class="nht-m">${g.length - 5} more game${g.length === 6 ? '' : 's'}</span>` : '') : sb.days[d] ? '<p class="nht-m">No games.</p>' : sbErr ? nBad('scores') : nWait;
+  const ts = (hockey && hockey.teams) || null, u = ts && ts.find(isUtah); let stand = hockey && hockey.stErr && !ts ? nBad('the standings') : nWait;
+  if (u) {
+    const dv = ts.filter(t => t.div === u.div).sort(rankCmp), i = dv.indexOf(u), from = Math.max(0, Math.min(i - 2, dv.length - 5)), w = wildCard(ts, u.conf), k = w.wc.indexOf(u);
+    stand = dv.slice(from, from + 5).map((t, j) => `<span class="nr${t === u ? ' me' : ''}"><span class="k">${from + j + 1}</span>${tImg({ l: t.logo })}<span class="t">${esc(t.name || t.abbr)}</span><span class="v2">${t.gp}</span><span class="v2 v">${t.pts}</span></span>`).join('')
+      + `<span class="nht-m">Mammoth ${u.w}-${u.l}-${u.otl} · ${k < 0 ? 'in a division spot' : k < 2 ? 'in a wild card spot' : 'outside the playoffs'}</span>`;
+  }
+  const c = hst.l && hst.l.c, five = [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['wins', 'Wins'], ['savePct', 'Save %']];
+  const stats = c ? five.map(([k, n]) => { const x = (c[k] || [])[0]; return x ? `<span class="nr"><span class="c">${n}</span>${tImg(x)}<span class="t">${esc(x.s)}</span><span class="v">${esc(x.v)}</span></span>` : ''; }).join('') + '<span class="nht-m">League leaders · Mammoth leaders inside</span>' : hstErr.l ? nBad('stats') : nWait;
+  return `<div id="hk-tiles"><div class="shelf nhlshelf"><a class="nht" href="#nhl/scores">${H('puck', 'Scores', sbLabel(d))}${scores}</a><a class="nht" href="#nhl/standings">${H('trophy', 'Standings', u ? DIV_NAME[u.div] : '')}${stand}</a><a class="nht" href="#nhl/stats">${H('chart', 'Stats', '')}${stats}</a></div></div>`;
+}
 function hockeyHtml() {
-  return `<div id="hockey">${section('Utah Mammoth', gamesHtml() + newsHtml())}${section('NHL Standings', standingsHtml())}</div>`;
+  return `<div id="hockey">${section('Utah Mammoth', gamesHtml())}${section('NHL News', newsHtml())}${section('NHL', nhlTiles(), '#nhl/scores')}</div>`;
+}
+const NHL_TABS = [['scores', 'Scores'], ['standings', 'Standings'], ['stats', 'Stats']];
+function nhlBody(k) {
+  let h = '';
+  if (k === 'scores') {
+    const d = sbDay || sbTile(), g = sbList(d), x = sb.days[d], p = sbPrev(d), n = sbNext(d);
+    h = `<div class="sg-nav"><button data-act="nhl-day" data-d="${p || ''}" aria-label="Earlier games"${p ? '' : ' disabled'}>${ic('chevL')}</button><b>${esc(sbLabel(d))}</b><button data-act="nhl-day" data-d="${n || ''}" aria-label="Later games"${n ? '' : ' disabled'}>${ic('chevR')}</button></div>`
+      + (g.length ? `<div class="sg-l">${g.map(y => `<a class="sg${isUta(y.h) || isUta(y.a) ? ' me' : ''}" href="${esc(gameUrl(y))}" target="_blank" rel="noopener"><span class="sg-t">${y.s === 'pre' ? gRow({ ...y.a, s: null }, {}) + gRow({ ...y.h, s: null }, {}) : gRow(y.a, y.h) + gRow(y.h, y.a)}</span><span class="sg-s${y.s === 'in' ? ' live' : ''}">${esc(sbStat(y))}${y.tv && y.s !== 'post' ? `<small>${esc(y.tv)}</small>` : ''}</span></a>`).join('')}</div>` : x ? '<p class="t2">No games this day.</p>' : sbErr ? `<p class="t2">Couldn’t load the scores.</p><button class="pill" data-act="hk-retry">Try Again</button>` : nWait) + (x ? `<p class="upd">${updTime(x.t)} · ESPN</p>` : '');
+  } else if (k === 'standings') h = `<div style="height:14px"></div>${standingsHtml()}`;
+  else {
+    const s = hst[hstWho], c = s && s.c;
+    h = `<div class="chips nhl-who">${[['l', 'League'], ['u', 'Mammoth']].map(([w, n]) => `<button class="chip${hstWho === w ? ' on' : ''}" data-act="nhl-who" data-w="${w}">${n}</button>`).join('')}</div>`
+      + (c ? ST_CATS.filter(([q]) => (c[q] || []).length).map(([q, n]) => section(n, c[q].map((y, i) => `<div class="ld${hstWho === 'l' && /^UTAH?$/.test(y.ab) ? ' me' : ''}"><span class="rk">${i + 1}</span><span class="ld-p">${y.h ? `<img src="${esc(y.h)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span><span class="ld-n"><b>${esc(y.n)}</b><small>${esc([hstWho === 'l' ? y.ab : '', y.p].filter(Boolean).join(' · '))}</small></span><span class="ld-v">${esc(y.v)}</span></div>`).join(''))).join('') + `<p class="upd">${updTime(s.t)} · ESPN</p>` : hstErr[hstWho] ? '<p class="t2">Couldn’t load the stats.</p><button class="pill" data-act="hk-retry">Try Again</button>' : nWait);
+  }
+  return `<div id="nhl-b">${h}</div>`;
+}
+function viewNhl(k) {
+  if (k === 'scores' && !NHL_TABS.some(t => routeWas === 'nhl/' + t[0])) sbDay = null;
+  setTimeout(nhlLoad, 0);
+  return backBtn() + head('NHL') + `<div class="seg nhl-seg" role="tablist">${NHL_TABS.map(([q, n]) => `<button role="tab" data-act="nhl-tab" data-k="${q}" class="${q === k ? 'on' : ''}" aria-selected="${q === k}">${n}</button>`).join('')}</div>${nhlBody(k)}`;
+}
+function drawNhl() { swapIn('#hk-tiles', nhlTiles()); const m = /^nhl\/(\w+)$/.exec(curHash()); if (m && $('#nhl-b')) swapIn('#nhl-b', nhlBody(m[1])); }
+function nhlLoad(force) {
+  const k = curHash(); if (k === 'home') return Promise.allSettled([loadHockey(force), loadScores(force), loadStats('l', force)]);
+  return k === 'nhl/scores' ? loadScores(force) : k === 'nhl/standings' ? loadHockey(force) : loadStats(hstWho, force);
 }
 /* ===== end Home extras ===== */
 
@@ -4601,9 +4771,9 @@ async function viewHome() {
   calDay = null; h += logsNote() + schedHtml() + readyHtml();
   if (VOTD_ON) h += votdHtml();
   h += section('Today', todayHtml());
+  h += hockeyHtml();
   h += relHtml();
   h += moviesHtml();
-  h += hockeyHtml();
   return h;
 }
 async function viewMusic() {
@@ -5740,6 +5910,7 @@ async function viewGenre(g) {
 /* ---------- router ---------- */
 const routes = [
   [/^home$/, () => viewHome()],
+  [/^nhl\/(scores|standings|stats)$/, m => viewNhl(m[1])],
   [/^search$/, () => viewSearch()],
   [/^explore$/, () => viewExplore()],
   [/^dj$/, () => viewDJ()],
@@ -5757,7 +5928,7 @@ const routes = [
 ];
 let renderSeq = 0, navCount = 0, lastTab = 'home';
 /* ---------- Apple Music feel: navigation ---------- */
-let routeCur = '', navBack = false, tabJump = false;
+let routeCur = '', routeWas = '', navBack = false, tabJump = false;
 const scrollMem = new Map(), tabStack = {};
 const TAB_ROOTS = ['home', 'music', 'workout', 'nutrition', 'search'];
 const isStandalone = () => navigator.standalone === true || matchMedia('(display-mode: standalone)').matches || !!window.__whStandalone;
@@ -5825,7 +5996,7 @@ document.addEventListener('click', e => {
   tabJump = true; location.hash = '#' + dest;
 }, true);
 function updateNav(h) {
-  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' ? 'home' : (h === 'music' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
+  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -5857,7 +6028,7 @@ async function route() {
   if (!match) { location.hash = '#home'; return; }
   // like Apple Music: going back, or back to a tab, returns you to where you were on that page
   if (routeCur) scrollMem.set(routeCur, window.scrollY);
-  routeCur = h; tabStack[lastTab] = h;
+  routeWas = routeCur; routeCur = h; tabStack[lastTab] = h;
   const restoreY = navBack || tabJump ? scrollMem.get(h) : null;
   navBack = false; tabJump = false;
   view.innerHTML = skeleton();
@@ -5889,7 +6060,7 @@ function afterRender() {
   if ($('#wx')) loadWx();
   if ($('#movies')) loadMovies();
   if ($('#votd')) loadVotd();
-  if ($('#hockey')) loadHockey();
+  if ($('#hockey')) nhlLoad();
   if ($('.tile[data-g]')) loadGenreArt();
   if ($('#djcard')) djArt();
   navbarSetup();
@@ -7167,12 +7338,13 @@ function closeCtx() {
    Pull down on either page to check everything right away. While White Horse is on screen it also checks by itself, and
    again each time you come back to it. A piece of the page is only redrawn when something in it really changed. */
 const drawn = new Map();
-function swapIn(sel, html) { const b = $(sel); if (!b) return; if (drawn.get(sel) === html && b.dataset.sw) return; b.outerHTML = html; const n = $(sel); if (n) n.dataset.sw = '1'; drawn.set(sel, html); }
+function swapIn(sel, html) { const b = $(sel); if (!b) return; if (drawn.get(sel) === html && b.dataset.sw) return; const x = [...b.querySelectorAll('.shelf')].map(e => e.scrollLeft); b.outerHTML = html; const n = $(sel); if (n) { n.dataset.sw = '1'; if (x.some(Boolean)) n.querySelectorAll('.shelf').forEach((e, i) => { if (x[i]) e.scrollLeft = x[i]; }); } drawn.set(sel, html); }
 const updTime = t => t ? 'Updated ' + (Date.now() - t < 90000 ? 'just now' : new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : '';
 function autoFresh() {
   if (document.hidden || $('#app').hidden) return;
   const h = curHash();
-  if (h === 'home') { loadHockey(); loadReleases(); loadWx(); loadMovies(); }
+  if (h.startsWith('nhl/')) nhlLoad();
+  if (h === 'home') { nhlLoad(); loadReleases(); loadWx(); loadMovies(); }
   else if (h === 'search' && !searchQ.trim()) { loadNews(); loadTrending(); }
   else if ((h === 'music' || h === 'explore') && $('.tile[data-g]:not([data-ar])')) loadGenreArt();
 }
@@ -7180,7 +7352,8 @@ setInterval(autoFresh, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoFresh, 250); });
 async function refreshPage() {
   const h = curHash();
-  if (h === 'home') { homeTiles(); return Promise.allSettled([loadHockey(true), loadReleases(true), loadWx(true), loadMovies(true), ghC ? ghPull(true) : null]); }
+  if (h === 'home') { homeTiles(); return Promise.allSettled([nhlLoad(true), loadReleases(true), loadWx(true), loadMovies(true), ghC ? ghPull(true) : null]); }
+  if (h.startsWith('nhl/')) return nhlLoad(true);
   if (searchQ.trim()) { dropCache('/search'); return runSearch(searchQ); }
   dropCache('/me/top'); return Promise.allSettled([loadNews(true), loadTrending(true)]);
 }
@@ -7204,7 +7377,7 @@ async function refreshPage() {
   }
   document.addEventListener('touchstart', e => {
     p = null;
-    const h = curHash(); if (busy || e.touches.length !== 1 || (h !== 'home' && h !== 'search') || window.scrollY > 0 || innerWidth >= 900) return;
+    const h = curHash(); if (busy || e.touches.length !== 1 || (h !== 'home' && h !== 'search' && !h.startsWith('nhl/')) || window.scrollY > 0 || innerWidth >= 900) return;
     if (document.body.classList.contains('np-on') || !$('#sheet').hidden || !$('#cx').hidden || !e.target.closest('.main') || e.target.closest('input')) return;
     p = { x: e.touches[0].clientX, y: e.touches[0].clientY, d: 0, on: false };
     e.target.addEventListener('touchend', end, { once: true }); e.target.addEventListener('touchcancel', end, { once: true });   // the refresh can replace what's under your finger, and then only that old piece hears you let go
@@ -8449,7 +8622,10 @@ const acts = {
   },
   'news-cat'(b) { newsCat = b.dataset.c; store.set('newscat', newsCat); newsErr = false; drawNews(); loadNews(); },
   'news-retry'() { newsErr = false; const b = $('#news'); if (b) drawNews(); loadNews(true); },
-  'hk-retry'() { if (hockey) hockey.stErr = false; const box = $('#hockey'); if (box) box.outerHTML = hockeyHtml(); loadHockey(true); },
+  'hk-retry'() { if (hockey) hockey.stErr = false; sbErr = false; hstErr.l = hstErr.u = false; drawNhl(); nhlLoad(true); },
+  'nhl-tab'(b) { location.replace('#nhl/' + b.dataset.k); },
+  'nhl-day'(b) { if (!b.dataset.d) return; sbDay = b.dataset.d; drawNhl(); sbGet(sbDay).then(drawNhl); },
+  'nhl-who'(b) { hstWho = b.dataset.w; drawNhl(); loadStats(hstWho); },
   'dj-preview'() { if (gUse() && !gBad) { vKeep(); gOpeners(gReady()).then(o => { if (o) return gHear(o); vIdle(); speak(G_OPEN[openKey()]); }).catch(e => { vIdle(); gFail(e); speak(G_OPEN[openKey()]); }); } else speak(G_OPEN[openKey()]); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); renderDJ(); if (dj.on) djFill(); },
   toggle() {
