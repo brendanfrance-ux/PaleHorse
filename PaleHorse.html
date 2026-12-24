@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-12">
+<meta name="ph-version" content="2026.12.23-13">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -885,19 +885,20 @@ html.np-full{background:var(--np-top)}
 .hk-sk{display:flex;flex-direction:column;gap:10px;padding:14px 16px;border-radius:18px;background:var(--raise)}
 .hk-sk i:nth-child(2){width:80%}.hk-sk i:nth-child(3){width:60%}
 /* ---------- launch ---------- */
-#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;background:var(--bg);pointer-events:none;animation:spl-out .42s cubic-bezier(.4,0,.2,1) 1.4s forwards}
+#splash{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:linear-gradient(#050116,#1d063c calc(50% + 28vw),#7d1360 calc(50% + 29.7vw),#ff5ab8 calc(50% + 30vw),#5a0f52 calc(50% + 30.4vw),#0a031c calc(50% + 34vw));pointer-events:none;transition:opacity .3s ease-out,transform .32s ease-in}
+#splash .sy{position:absolute;inset:0;width:100%;height:100%;opacity:0}#splash.go .sy{opacity:1}#splash>.wl{display:none}#splash.old>.wl{display:block}#splash.out{opacity:0;transform:scale(1.12)}
 .wl{position:relative;display:block;aspect-ratio:1;border-radius:23%;overflow:hidden;background:radial-gradient(circle at 50% 45%,var(--lgc,var(--lg1)) 12%,var(--lge,var(--lg2)) 80%)}
 .wl img.h{inset:auto;left:13%;top:7.1%;width:72.3%;height:89.5%}
 .wl img,.wl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .wl canvas{opacity:0;transition:opacity .12s}
 .wl canvas.go{opacity:1}
-#splash .wl{width:min(44vw,196px);box-shadow:0 18px 44px rgba(30,20,10,.28),0 0 0 .5px rgba(0,0,0,.08);animation:spl-in .62s cubic-bezier(.2,.9,.25,1) both,spl-up .42s cubic-bezier(.4,0,.2,1) 1.4s forwards}
+#splash .wl{width:min(44vw,196px);box-shadow:0 18px 44px rgba(30,20,10,.28),0 0 0 .5px rgba(0,0,0,.08);animation:spl-in .5s cubic-bezier(.2,.9,.25,1) both}
 .wl-h{display:grid;place-items:center;padding:14px 0 0}
 .wl-h .wl{width:84px;box-shadow:0 8px 22px rgba(0,0,0,.24)}
 @keyframes spl-in{from{transform:scale(.6);opacity:0}55%{opacity:1}to{transform:scale(1);opacity:1}}
 @keyframes spl-up{to{transform:scale(1.16)}}
 @keyframes spl-out{to{opacity:0;visibility:hidden}}
-@media (prefers-reduced-motion:reduce){#splash .wl{animation:none}#splash{animation-delay:.6s}}
+@media (prefers-reduced-motion:reduce){#splash .wl{animation:none}#splash.out{transform:none}}
 /* ---------- Apple Music (iOS 26) feel ---------- */
 :root{--tbb:max(12px,calc(env(safe-area-inset-bottom) - 13px))}
 .tab-search{display:none}
@@ -1617,6 +1618,13 @@ textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-f
 @keyframes np-thin{from{opacity:0;transform:scale(.6)}}
 @keyframes vspin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.np-vin .d{animation:none!important}}
+/* ---------- music videos, food suggestions, the flipping counter ---------- */
+.vshelf{grid-auto-columns:clamp(236px,64vw,300px)}.vd{display:block;min-width:0;text-align:left;transition:transform .3s var(--spring)}.vd:active{transform:scale(.97)}
+.vd-p{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--bg2);box-shadow:0 0 0 .5px var(--sep)}.vd-p img{width:100%;height:100%;object-fit:cover;display:block}
+.vd-p i{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(10,8,14,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.vd-p i .i{width:16px;height:16px;margin-left:1px}
+.vd .ct,.vd .cs{display:block}.trl-b .pill{flex:none;height:46px;background:#fff;color:#14101c;padding:0 22px}.trl-v video{position:absolute;inset:0;width:100%;height:100%;background:#000}.sim-src .lnk{font-size:13px}
+.nu-kc[data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent}.nu-fc{transform-origin:50% 60%;backface-visibility:hidden}
+.nu-sugs{display:flex;flex-direction:column}.nu-sug{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 2px;text-align:left;font-size:17px;color:var(--ink2);border-bottom:1px solid var(--sep)}.nu-sug .i{width:17px;height:17px;flex:none;color:var(--ink2)}.nu-sug span{flex:1;min-width:0}.nu-sug span::first-letter{text-transform:uppercase}.nu-sug b{font-weight:600;color:var(--ink)}.nu-sug:active{background:var(--hover)}
 /* ---------- trailers ---------- */
 .trl{position:fixed;inset:0;z-index:95;display:flex;flex-direction:column;justify-content:center;background:rgba(4,3,8,.96);color:#fff;opacity:0;transition:opacity .24s}
 .trl.on{opacity:1}
@@ -1923,8 +1931,79 @@ window.whLogo=function(cv,level,hero){
   };
   im.src=window.whHorse;
 };
-try{var wi=document.querySelector("#splash img");window.whStill=wi.src;wi.src=whHorse;wi.className="h";whLogo(document.querySelector("#splash canvas"),1)}catch(e){}
-setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1900)</script>
+try{var wi=document.querySelector("#splash img");window.whStill=wi.src;wi.src=whHorse;wi.className="h"}catch(e){}
+/* The opening: a neon sun comes up over the grid, the white horse cuts in front of it, and the whole thing flares into the app.
+   It draws on its own thread where the phone allows it, so starting the app can't make it stutter. */
+function whOpen(cv,W,H,still,src,say){
+  var gl;try{gl=cv.getContext('webgl',{alpha:false,antialias:false})}catch(e){}
+  if(!gl) return say('no');
+  cv.width=W;cv.height=H;gl.viewport(0,0,W,H);
+  var fs='precision highp float;uniform vec2 r;uniform float t;uniform sampler2D h;'+
+  'float n1(vec2 p){return fract(sin(dot(p,vec2(41.3,289.1)))*45758.5453);}'+
+  'float bar(vec2 q,float x,float c,float k){float w=.0181;vec2 d=vec2(abs(q.x-x),max(abs(q.y-c)-max(k-w,0.),0.));return smoothstep(.0025,-.0025,length(d)-w);}'+
+  'vec4 hs(vec2 v){vec2 u=(v-vec2(.12988,.07129))/vec2(.72266,.89453);return u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.?texture2D(h,u):vec4(0.);}'+
+  'void main(){float A=r.y/r.x;vec2 p=vec2(gl_FragCoord.x/r.x-.5,(1.-gl_FragCoord.y/r.y)*A);'+
+  'float hz=A*.5+.30,out1=smoothstep(.70,1.06,t);vec2 c0=vec2(0.,hz-.36);p=c0+(p-c0)/(1.+.55*out1*out1);'+
+  'float e=1.-pow(1.-clamp(t/.5,0.,1.),3.),x=p.x,y=p.y;'+
+  // night sky, with a few stars
+  'vec3 N=vec3(.030,.008,.075),V=vec3(.24,.03,.42),M=vec3(1.,.16,.62),C=vec3(.10,.86,1.);'+
+  'vec3 g=mix(N,V,smoothstep(hz-1.05,hz,y));g=mix(g,M*.55,smoothstep(hz-.42,hz,y)*.6*e);'+
+  'vec2 sg=floor(vec2(x+2.,y)*34.),sf=fract(vec2(x+2.,y)*34.)-.5;float st=n1(sg);g+=step(.968,st)*smoothstep(.17,.0,length(sf))*smoothstep(hz-.15,hz-.7,y)*(.45+.55*sin(t*14.+st*90.));'+
+  // the sun comes up
+  'float R=.385,cy=hz+.30-.64*e,d=length(vec2(x,y-cy)),up=step(y,hz);vec3 sun=mix(vec3(1.,.86,.36),M,smoothstep(cy-R*.95,cy+R*.75,y));float k=(y-cy+.05)/R,bd=fract(y*17.-t*.8),cut=k>0.?smoothstep(k*.60-.05,k*.60+.05,bd):1.;'+
+  'g+=M*.42*e*exp(-max(d-R,0.)*6.)*up;g=mix(g,sun,smoothstep(R+.004,R-.004,d)*cut*up);'+
+  // the grid rushes at you, eases, and rushes again on the way out
+  'float go=1.9*(1.-pow(1.-min(t,.9)/.9,2.2))+2.6*out1*out1;'+
+  'if(y>hz){float q=y-hz,w=.15/(q+.010);vec2 gr=vec2(x*w*7.5+.5,w*3.1+go*2.);vec2 a=abs(fract(gr)-.5);float l=max(smoothstep(.5-.030-.026*w,.5,a.x),smoothstep(.5-.035-.05*w,.5,a.y));vec3 fl=mix(N*1.2,V*.8,exp(-q*7.));float rs=smoothstep(R*.95,0.,abs(x))*exp(-q*5.)*e;fl+=M*.30*rs;g=mix(fl,mix(C,M,exp(-q*5.)),clamp(l,0.,1.)*smoothstep(0.,.05,q)*.9);}'+
+  'g+=mix(M,vec3(1.),.45)*exp(-abs(y-hz)*70.)*(.35+.65*e);'+
+  // the horse: tears in from two colors, then locks
+  'float s=.94*(1.+.22*exp(-max(t-.10,0.)*11.));vec2 v=(p-vec2(-.015,hz-.40))/s+.5;'+
+  'float a=smoothstep(.10,.20,t),gt=exp(-max(t-.12,0.)*8.)+.9*step(.60,t)*exp(-(t-.60)*26.);float row=floor(v.y*24.),f=floor(t*34.);'+
+  'float tear=(n1(vec2(row,f))-.5)*step(.45,n1(vec2(f,row*1.7)))*.34*gt;v.x+=tear;float sp=.085*gt+.006;'+
+  'vec4 o=hs(v);float ca=hs(v+vec2(sp,0.)).a,ma=hs(v-vec2(sp,0.)).a;'+
+  'float gw=0.;for(int i=0;i<8;i++){float z=float(i)*.7854;vec2 o2=vec2(cos(z),sin(z));gw+=hs(v+o2*.022).a+.6*hs(v+o2*.052).a;}gw/=12.8;'+
+  'vec3 rim=mix(C,M,smoothstep(.15,.85,v.x+(.5-v.y)*.3));g=mix(g,g*.35,gw*a*.75);g+=rim*gw*a*1.05*(1.-o.a);'+
+  'g+=(C*ca*(1.-ma*.7)+M*ma*(1.-ca*.7))*a*min(1.,gt*1.4+.10)*(1.-o.a)*.9;'+
+  'vec3 b=o.rgb;float ey=smoothstep(-.02,.1,b.b-b.r),lm=dot(b,vec3(.3,.59,.11));b=vec3(lm)*1.06;b*=mix(vec3(1.),mix(vec3(1.,.50,.86),vec3(.45,.72,1.),smoothstep(.7,.2,v.x)),smoothstep(.98,.55,lm)*.85+.10);'+
+  'b+=vec3(.9,1.,1.)*smoothstep(.10,0.,abs(v.x+v.y*.4-.15-(t-.36)*3.1))*.35;b=mix(b,M*1.3,ey);g=mix(g,b,o.a*a);'+
+  'float pop=smoothstep(.22,.42,t),bs=.5+.5*sin(t*19.),b2=.5+.5*sin(t*23.+2.);float m=max(max(bar(v,.3716,.7388,.0376*pop*(.7+.6*bs)),bar(v,.4282,.7232,.0679*pop*(.7+.4*b2))),max(bar(v,.4849,.7451,.0586*pop*(.7+.5*bs)),bar(v,.5410,.7168,.0879*pop*(.75+.3*b2))));g=mix(g,M*1.02,m*a*pop*step(.5,o.a));'+
+  'g*=.94+.06*sin(gl_FragCoord.y*2.1);'+
+  // flare into the app
+  'float fl2=smoothstep(.62,.95,t);g+=mix(M,vec3(1.),.4)*exp(-abs(y-hz)*mix(60.,2.4,fl2))*fl2*.9;'+
+  'gl_FragColor=vec4(g+(n1(gl_FragCoord.xy)-.5)/170.,1.);}';
+  function sh(ty,s){var o=gl.createShader(ty);gl.shaderSource(o,s);gl.compileShader(o);return o}
+  var pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,'attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}'));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);
+  if(!gl.getProgramParameter(pr,gl.LINK_STATUS)) return say('no');
+  gl.useProgram(pr);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var l=gl.getAttribLocation(pr,'p');gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,2,gl.FLOAT,false,0,0);gl.uniform2f(gl.getUniformLocation(pr,'r'),W,H);var ut=gl.getUniformLocation(pr,'t');
+  var raf=self.requestAnimationFrame?function(f){self.requestAnimationFrame(f)}:function(f){setTimeout(function(){f(performance.now())},16)};
+  fetch(src).then(function(r){return r.blob()}).then(function(b){return createImageBitmap(b)}).then(function(im){
+    gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,im);
+    [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR]].forEach(function(x){gl.texParameteri(gl.TEXTURE_2D,x[0],x[1])});
+    var T=0,last=0,said=0,n=0;
+    function frame(now){
+      T+=last&&n>2?Math.min(.05,(now-last)/1000):0;last=now;var at=self.__whT!=null?self.__whT:still?.55:T;
+      gl.uniform1f(ut,at);gl.drawArrays(gl.TRIANGLES,0,3);if(++n===3) say('go');
+      if(!said&&T>(still?.45:.90)){said=1;say('out')}
+      if(T<1.4||n<3||self.__whT!=null) raf(frame);
+    }
+    raf(frame);
+  }).catch(function(){say('no')});
+}
+(function(){
+  var s=document.getElementById("splash"),done=0,went=0,wk=null,tm;if(!s) return;
+  function out(){if(done)return;done=1;s.classList.add("out");setTimeout(function(){s.remove();if(wk)wk.terminate()},320)}
+  function old(){if(done||s.classList.contains("old"))return;s.classList.add("old");try{whLogo(s.querySelector(".wl canvas"),1)}catch(e){}setTimeout(out,1000)}   // no graphics chip to draw on: the plain logo
+  var still=matchMedia("(prefers-reduced-motion: reduce)").matches,D=Math.min(2,window.devicePixelRatio||1),W=Math.round(innerWidth*D),H=Math.round(innerHeight*D);
+  function add(){var c=s.querySelector(".sy");if(c)c.remove();c=document.createElement("canvas");c.className="sy";s.prepend(c);return c}
+  function here(){if(!done) whOpen(add(),W,H,still,whHorse,hear)}
+  function hear(m){if(m==="go"){went=1;clearTimeout(tm);s.classList.add("go")}else if(m==="out") out();else if(m==="no"&&!went){if(wk){wk.terminate();wk=null;clearTimeout(tm);here()}else old()}}
+  try{
+    var c=add(),o=c.transferControlToOffscreen();wk=new Worker(URL.createObjectURL(new Blob(["("+function(){onmessage=function(e){var d=e.data;whOpen(d.c,d.w,d.h,d.s,d.i,function(m){postMessage(m)})}}+")();"+whOpen],{type:"text/javascript"})));
+    wk.onmessage=function(e){hear(e.data)};wk.onerror=function(){hear("no")};wk.postMessage({c:o,w:W,h:H,s:still,i:whHorse},[o]);tm=setTimeout(function(){hear("no")},700);
+  }catch(e){wk=null;here()}
+  setTimeout(out,3200);
+})();</script>
 
 <div id="boot" class="boot"><span class="eq"><i></i><i></i><i></i><i></i></span></div>
 
@@ -5111,17 +5190,17 @@ async function musicBack() {
   }
   pollSoon();
 }
-function trailerOpen(key, name) {
-  if (trl) trailerClose(); musicHold(true); const el = document.createElement('div'); el.className = 'trl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', name + ' trailer');
+function trailerOpen(key, name, what = 'trailer') {
+  if (trl) trailerClose(); musicHold(true); const el = document.createElement('div'); el.className = 'trl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', name + ' ' + what);
   const link = `https://www.youtube.com/watch?v=${esc(encodeURIComponent(key))}`;
-  el.innerHTML = `<div class="trl-t"><b>${esc(name)}</b><button data-act="trl-x" aria-label="Close trailer">${ic('close')}</button></div><div class="trl-v"><div id="trl-p"></div><span class="trl-w" role="status">Loading trailer…</span></div><div class="trl-b"><p>${held ? 'Your song picks up when this ends or you close it.' : ''}</p><a class="pill-s" data-act="trl-yt" href="${link}" target="_blank" rel="noopener">Open in YouTube</a></div>`;
+  el.innerHTML = `<div class="trl-t"><b>${esc(name)}</b><button data-act="trl-x" aria-label="Close ${what}">${ic('close')}</button></div><div class="trl-v"><div id="trl-p"></div><span class="trl-w" role="status">Loading ${what}…</span></div><div class="trl-b"><p>${held ? 'Your song picks up when this ends or you close it.' : ''}</p><a class="pill-s" data-act="trl-yt" href="${link}" target="_blank" rel="noopener">Open in YouTube</a></div>`;
   document.body.append(el); void el.offsetWidth; el.classList.add('on'); const me = trl = { el, p: null };
   const bad = m => { if (trl !== me) return; const v = el.querySelector('.trl-v'); v.innerHTML = `<div class="trl-e"><p>${m}</p><a class="pill" data-act="trl-yt" href="${link}" target="_blank" rel="noopener">Watch on YouTube</a></div>`; };
   ytApi().then(YT => {
     if (trl !== me) return;
     me.p = new YT.Player('trl-p', { videoId: key, width: '100%', height: '100%', playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, origin: location.origin },
       events: { onReady: e => { const w = el.querySelector('.trl-w'); if (w) w.remove(); try { e.target.playVideo(); } catch {} }, onStateChange: e => { if (e.data === 0 && trl === me) setTimeout(() => { if (trl === me) trailerClose(); }, 700); }, onError: () => bad('This one only plays on YouTube. Your song will pick up when you come back.') } });
-  }).catch(() => bad('The trailer couldn’t load here. You can watch it on YouTube, and your song will pick up when you come back.'));
+  }).catch(() => bad('The ' + what + ' couldn’t load here. You can watch it on YouTube, and your song will pick up when you come back.'));
 }
 function trailerClose(stay) { const x = trl; trl = null; if (x) { try { x.p && x.p.destroy(); } catch {} x.el.classList.remove('on'); setTimeout(() => x.el.remove(), 260); } if (!stay) musicBack(); }
 { // back from YouTube: any of these can be the first sign, depending on how iPhone opened it
@@ -5377,7 +5456,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 /* ---------- automatic backups ----------
    Your logs, ratings and settings, saved as one file in the same private GitHub repo your schedule uses. Every save is kept
    as a version you can go back to. Keys and sign-ins are never part of it. */
-const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx'];
+const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast'];
 let bk = (() => { try { return JSON.parse(store.get('bk') || 'null'); } catch { return null; } })(), bkBusy = false, bkTried = 0; const bkKeep = () => store.set('bk', bk ? JSON.stringify(bk) : null);
 const bkAt = (path, o = {}, raw) => fetchT('https://api.github.com/repos/' + encodeURIComponent(ghC.o) + '/' + GH_REPO + path, { cache: 'no-store', ...o, headers: { Authorization: 'Bearer ' + ghC.k, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }, 45000);
 const b64u = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 32768) r += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(r); };
@@ -5943,7 +6022,7 @@ function trendNewsHtml() {
   return `<div id="news">${section('Trending News', seg + body)}</div>`;
 }
 async function viewSearch() {
-  setTimeout(() => { if (searchQ) runSearch(searchQ); else loadTrending(); kbLand(); }, 0);
+  setTimeout(() => { if (searchQ) runSearch(searchQ); else loadTrending(); }, 0);
   return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Music, lifts, foods" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search music, workouts and foods"></label><div id="sres">${histHtml()}${trendHtml()}${trendNewsHtml()}</div>`;
 }
 async function runSearch(q) {
@@ -6401,6 +6480,7 @@ async function viewArtist(id) {
   if (tracks.length) h += section('Top Songs', `${byPlays ? '<p class="t2 trend-n">Most played, by Last.fm listeners.</p>' : `<p class="t2 trend-n">From Spotify search. <button class="lnk" data-act="lfm-setup">Show most played</button></p>`}<div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, regCtx({ uris: tracks.map(x => x.uri) }))).join('')}</div>`);
   const dc = discCached(id);
   h += `<div id="artist-rel" data-id="${esc(id)}" data-name="${esc(a.name)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
+  h += `<div id="artist-vid" data-id="${esc(id)}" data-name="${esc(a.name)}"></div>`;
   h += `<div id="artist-extra" data-name="${esc(a.name)}"></div>`;
   h += `<div id="artist-sim" data-id="${esc(id)}" data-name="${esc(a.name)}" data-g="${esc((a.genres || [])[0] || '')}" data-t="${esc(JSON.stringify(tracks.slice(0, 3).map(t => t.name.replace(/\s*[-(\[].*$/, '').trim()).filter(Boolean)))}"></div>`;
   const url = safeUrl(a.external_urls && a.external_urls.spotify);
@@ -6532,6 +6612,66 @@ async function wikiBio(name) {
   } catch {}
   bioCache.set(name, out);
   return out;
+}
+/* ---------- music videos ----------
+   Two sources. With a free YouTube key of your own, the full videos play right here, like the movie trailers. Without one,
+   Apple's public catalog has the band's videos with a 30-second preview each, and a button opens the whole thing on YouTube. */
+let ytKey = store.get('ytkey') || '', vidL = [], vidBy = '';
+const vidMem = new Map(), VID_NO = /\b(lyrics?|audio|reacts?|reaction|covers?|guitar|drums?|bass|vocals?|play ?-?through|teaser|trailer|karaoke|tutorial|lesson|interview|full album|album stream|behind the scenes|making of|commentary|review|vlog|podcast|instrumental|tab|remix|8d|slowed|nightcore|unboxing|live)\b/i;
+const vidTx = t => { const e = document.createElement('textarea'); e.innerHTML = String(t || ''); return e.value; };
+function vidName(t, by) {   // "BAND - Song (Official Music Video) | Label" is just Song
+  t = vidTx(t).replace(/[“”"]/g, '').trim(); const i = t.search(/\s[-–—|:]\s|:\s/); if (i > 0 && simKey(t.slice(0, i)).includes(simKey(by))) t = t.slice(i).replace(/^[\s\-–—|:]+/, '');
+  return t.replace(/\s*[([{][^)\]}]*\b(official|video|visuali[sz]er|hd|hq|4k|uhd|explicit|uncensored|remastered)\b[^)\]}]*[)\]}]/ig, '').replace(/\s*[|│].*$/, '').replace(/\s*[-–—]\s*(the )?official.*$/i, '').replace(/\s+(official )?(music )?video$/i, '').trim() || t;
+}
+const vidUniq = l => { const seen = new Set(); return l.filter(v => { const k = simKey(v.n.replace(/\s*[([](feat|ft|with)\b.*$/i, '')); return k && !seen.has(k) && seen.add(k); }); };
+async function vidTube(by) {
+  const u = new URLSearchParams({ part: 'snippet', type: 'video', videoEmbeddable: 'true', videoCategoryId: '10', maxResults: '50', q: by + ' official music video', key: ytKey }), r = await fetchT('https://www.googleapis.com/youtube/v3/search?' + u, {}, 12000);
+  if (!r.ok) { const e = new Error('yt'); e.status = r.status; e.why = ((((await r.json().catch(() => ({}))).error || {}).errors || [])[0] || {}).reason || ''; throw e; }
+  const k = simKey(by), all = ((await r.json()).items || []).filter(x => x && x.id && x.id.videoId && x.snippet).map(x => { const t = vidTx(x.snippet.title), ch = simKey(x.snippet.channelTitle), own = ch.startsWith(k); return { y: x.id.videoId, t, own, ok: own || simKey(t).startsWith(k) || new RegExp('(^|[^\\p{L}])' + by.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*[-–—|:]', 'iu').test(t), n: vidName(t, by), d: String(x.snippet.publishedAt || '').slice(0, 10), img: safeUrl(((x.snippet.thumbnails || {}).medium || {}).url) }; }).filter(v => v.ok);
+  const main = all.filter(v => !VID_NO.test(v.t) && (/official|video|visuali/i.test(v.t) || v.own)); return vidUniq(main.length > 2 ? main : [...main, ...all.filter(v => !main.includes(v) && !/react|cover|karaoke|tutorial|lesson|interview|review/i.test(v.t))]).slice(0, 24);
+}
+async function vidApple(by) {
+  const k = simKey(by), l = (await appleGet('search', { term: by, media: 'musicVideo', entity: 'musicVideo', attribute: 'artistTerm', limit: 60 })).filter(r => r && r.trackName && (r.kind === 'music-video' || r.previewUrl) && (simKey(r.artistName) === k || simKey(r.artistName).startsWith(k + 'feat') || String(r.artistName).split(/\s*(?:,|&| x | feat\.? | with )\s*/i).some(n => simKey(n) === k)));
+  return vidUniq(l.sort((a, b) => String(b.releaseDate).localeCompare(String(a.releaseDate))).map(r => ({ n: r.trackName.replace(/\s*[([](official )?(music )?video[)\]]/i, ''), d: String(r.releaseDate || '').slice(0, 10), img: safeUrl(String(r.artworkUrl100 || '').replace(/\/\d+x\d+(bb|mv)?/, '/640x360bb')), pv: safeUrl(r.previewUrl), url: safeUrl(r.trackViewUrl) }))).slice(0, 24);
+}
+async function vidLoad(id, by) {
+  const m = vidMem.get(id); if (m && m.src === (ytKey ? 'yt' : 'ap')) return m;
+  if (ytKey) {
+    const key = 'vid:' + id; let had = null; try { had = await idb('readonly', st => st.get(key)); } catch {}
+    if (had && had.l && Date.now() - had.t < 14 * 864e5) { const r = { src: 'yt', l: had.l }; vidMem.set(id, r); return r; }
+    try { const l = await vidTube(by), r = { src: 'yt', l }; vidMem.set(id, r); idb('readwrite', st => st.put({ t: Date.now(), l }, key)).catch(() => {}); if (l.length) return r; } catch (e) { if (had && had.l) return { src: 'yt', l: had.l }; if (e && e.status === 403 && /quota|limit/i.test(e.why)) { const l = await vidApple(by).catch(() => []); return { src: 'ap', l, full: true }; } }
+  }
+  const r = { src: 'ap', l: await vidApple(by) }; if (r.l.length && !ytKey) vidMem.set(id, r); return r;
+}
+function vidHtml(r) {
+  if (!r || !r.l.length) return ''; const yt = r.src === 'yt';
+  return section('Music Videos', `<div class="shelf vshelf">${r.l.map((v, i) => `<button class="vd" data-act="vid" data-i="${i}" aria-label="Play ${esc(v.n)}"><span class="vd-p">${v.img ? `<img src="${esc(v.img)}" alt="" loading="lazy">` : ''}<i>${ic('play')}</i></span><span class="ct">${esc(v.n)}</span><span class="cs">${esc((v.d || '').slice(0, 4))}</span></button>`).join('')}</div>` + `<p class="sim-src">${yt ? 'From YouTube' : `Previews provided courtesy of iTunes. ${r.full ? 'Today’s 100 YouTube lookups are used up, so full videos are back tomorrow.' : ytKey ? '' : '<button class="lnk" data-act="yt-setup">Play full videos here</button>'}`}</p>`);
+}
+function vidWatch(box) {
+  if (box.dataset.on) return; box.dataset.on = '1'; const id = box.dataset.id, by = box.dataset.name, go = async () => { let r = null; try { r = await vidLoad(id, by); } catch {} if (!box.isConnected) return; vidL = r ? r.l : []; vidBy = by; box.innerHTML = vidHtml(r); };
+  if (vidMem.has(id) || !('IntersectionObserver' in window)) { go(); return; }
+  const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); go(); } }, { rootMargin: '900px 0px' }); io.observe(box);
+}
+function vidOpen(v) {
+  if (v.y) return trailerOpen(v.y, v.n, 'video'); if (trl) trailerClose();
+  const yt = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(`${vidBy} ${v.n} official music video`), full = `<a class="pill" data-act="trl-yt" href="${esc(yt)}" target="_blank" rel="noopener">Watch the Full Video on YouTube</a>`; if (!v.pv) { musicHold(true); if (held) held.out = Date.now(); window.open(yt, '_blank', 'noopener'); return; }
+  musicHold(true); const el = document.createElement('div'); el.className = 'trl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', v.n + ' preview');
+  el.innerHTML = `<div class="trl-t"><b>${esc(v.n)}</b><button data-act="trl-x" aria-label="Close video">${ic('close')}</button></div><div class="trl-v"><video playsinline autoplay controls src="${esc(v.pv)}"${v.img ? ` poster="${esc(v.img)}"` : ''}></video></div><div class="trl-b">${full}<p>30-second preview, provided courtesy of iTunes.${held ? ' Your song picks up when you close this.' : ''}</p>${v.url ? `<a class="pill-s" href="${esc(v.url)}" target="_blank" rel="noopener">See It in Apple Music</a>` : ''}</div>`;
+  document.body.append(el); const vd = el.querySelector('video'), me = trl = { el, p: { destroy() { try { vd.pause(); vd.removeAttribute('src'); vd.load(); } catch {} } } };
+  vd.onerror = () => { if (trl === me && vd.getAttribute('src')) el.querySelector('.trl-v').innerHTML = '<div class="trl-e"><p>The preview couldn’t load. The full video is one tap away.</p></div>'; }; vd.play().catch(() => {}); void el.offsetWidth; el.classList.add('on');
+}
+function ytSetup() {
+  openSheet(`<div class="sh-h">Full Music Videos</div><div class="lfm-b"><p>${ytKey ? 'Your YouTube key is on, so full videos play inside White Horse.' : 'With a free YouTube key of your own, full videos play right here and your song picks up after. It covers 100 bands a day. The Google key your DJ voice uses only works for the voice, so this one is separate.'}</p>
+    ${ytKey ? '' : `<ol class="steps"><li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>, sign in, and tap <b>Enable</b>. If it asks for a project, pick the one you have or make one.</li>
+    <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> in the same project. Tap <b>Create Credentials</b>, then <b>API key</b>. If it asks what the key is for, choose <b>YouTube Data API v3</b>.</li><li>Copy the key and paste it here.</li></ol>
+    <input id="yt-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="YouTube key" aria-label="YouTube key"><p id="yt-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" id="yt-go" data-act="yt-save">Turn On Full Videos</button><p class="hm-p">The key stays on this phone. Don’t share it or screenshot it.</p>`}</div>${ytKey ? '<button class="sh-i" data-act="yt-off"><span>Remove Key</span></button>' : ''}<button class="sh-i cancel" data-act="close-sheet">${ytKey ? 'Done' : 'Cancel'}</button>`);
+}
+async function ytSave() {
+  const f = $('#yt-key'), msg = $('#yt-msg'), b = $('#yt-go'), k = f.value.trim(); if (!/^AIza[\w-]{30,}$|^AQ\.[\w-]{20,}$/.test(k)) { msg.textContent = 'That doesn’t look like a Google key. Copy the whole key from Credentials.'; return; }
+  b.disabled = true; b.textContent = 'Checking…'; msg.textContent = ''; let r = null, why = ''; try { r = await fetchT('https://www.googleapis.com/youtube/v3/videos?part=id&id=dQw4w9WgXcQ&key=' + encodeURIComponent(k), {}, 12000); if (!r.ok) why = JSON.stringify(await r.json().catch(() => ({}))); } catch {}
+  if (r && r.ok) { ytKey = k; store.set('ytkey', k); vidMem.clear(); closeSheet(); toast('Full videos are on'); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidMem.clear(); vidWatch(x); } return; }
+  b.disabled = false; b.textContent = 'Turn On Full Videos';
+  msg.textContent = !r ? 'Couldn’t reach YouTube. Check your connection and try again.' : /accessNotConfigured|SERVICE_DISABLED/i.test(why) ? 'Google knows this key, but YouTube isn’t on for its project yet. Do step 1 in the same project, wait a minute, and try again.' : /SERVICE_BLOCKED|blocked/i.test(why) ? 'This key isn’t allowed to use YouTube. In Credentials, open the key and add YouTube Data API v3 under API restrictions.' : /quota/i.test(why) ? 'This key has used up today’s lookups. Try again tomorrow.' : 'Google didn’t accept that key. Copy it again.';
 }
 /* ---------- Similar Artists ----------
    Spotify closed its related-artists list to personal apps. Deezer's is open and needs no key, so the names and photos come
@@ -7234,25 +7374,6 @@ addEventListener('scroll', () => {
   if (y < 40 || !$('.tabs a.on') || document.body.classList.contains('np-on')) return setTbMin(false);
   if (dy > 6) setTbMin(true); else if (dy < -10) setTbMin(false);
 }, { passive: true });
-/* Search puts the cursor in the search bar. iPhone only opens the keyboard during the tap itself, and the Search page
-   draws a moment later, so the tap focuses a hidden box right away and the real search bar takes over when it's ready. */
-let kbWant = 0;
-function kbTap() {
-  if (innerWidth >= 900) return;
-  const q = $('#q');
-  if (q && curHash().startsWith('search')) { qFocus(q); return; }
-  let k = $('#kb');
-  if (!k) { k = document.createElement('input'); k.id = 'kb'; k.type = 'search'; k.tabIndex = -1; k.autocomplete = 'off'; k.setAttribute('aria-hidden', 'true'); k.setAttribute('enterkeyhint', 'search'); k.style.cssText = 'position:fixed;top:60px;left:16px;width:1px;height:1px;padding:0;border:0;opacity:0;font-size:16px;pointer-events:none'; document.body.append(k); }
-  k.value = ''; k.focus({ preventScroll: true }); kbWant = Date.now();
-  setTimeout(() => { if (document.activeElement === k) k.blur(); }, 4000);
-}
-function qFocus(q) { q.focus({ preventScroll: true }); try { q.setSelectionRange(q.value.length, q.value.length); } catch {} }
-function kbLand() {
-  if (!kbWant || Date.now() - kbWant > 4000) { kbWant = 0; return; }
-  kbWant = 0; const q = $('#q'), k = $('#kb'); if (!q) return;
-  if (k && k.value) q.value = k.value;   // anything typed before the page was ready
-  qFocus(q); if (k && k.value) { k.value = ''; q.dispatchEvent(new Event('input', { bubbles: true })); }
-}
 /* dragging the page puts the keyboard away, so what's under it is easy to read */
 document.addEventListener('touchmove', e => { const q = $('#q'); if (q && document.activeElement === q && !(e.target.closest && e.target.closest('.sfield'))) q.blur(); }, { passive: true });
 /* tab taps: a tab remembers where you were; tapping the tab you're on goes back to its first page, then to the top */
@@ -7262,7 +7383,6 @@ document.addEventListener('click', e => {
   e.preventDefault();
   if (tbMin && a.closest('.tabs')) { setTbMin(false); return; }
   const tab = a.dataset.tab, h = curHash();
-  if (tab === 'search' && (h.startsWith('search') || lastTab === 'search' || (tabStack.search || 'search').startsWith('search'))) kbTap();
   if (tab === lastTab && TAB_ROOTS.includes(tab)) {
     if (h !== tab && !(tab === 'search' && h.startsWith('search'))) location.hash = '#' + tab;
     else window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -7332,7 +7452,7 @@ function afterRender() {
   if ($('#nu-root')) nAfter();
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax);
-  const sm = $('#artist-sim'); if (sm) simWatch(sm);
+  const sm = $('#artist-sim'); if (sm) simWatch(sm); const vb = $('#artist-vid'); if (vb) vidWatch(vb);
   const ad = $('#artist-rel'); if (ad && !ad.dataset.done) loadDisc(ad);
   if ($('#rel')) loadReleases(); if ($('#soon')) setTimeout(loadUp, 2500); if ($('#shows')) loadShows(); if ($('#mlog-h')) setTimeout(mlPicks, 3500);
   if ($('#wx')) loadWx();
@@ -9598,6 +9718,30 @@ function nCommonSearch(q, n = 6) {
   if (!nWords(q).length) return [];
   return COMMON.map(f => [f, nScore(f, q)]).filter(([, s]) => s >= 30).sort((a, b) => b[1] - a[1]).slice(0, n).map(([f]) => f);
 }
+/* Suggestions while you type. They come from this list, your own foods and past searches, all on the phone, so they're instant
+   and never use up a lookup. One slip of the finger per word is forgiven. */
+const N_SUG = 'greek yogurt|greek yogurt, fat free|greek yogurt, nonfat plain|greek yogurt, vanilla|greek yogurt with honey|greek salad|green beans|green grapes|green tea|green apple|green smoothie|green peas|green salad|ground beef, 93% lean|ground beef, 90% lean|ground beef, 80% lean|ground turkey, 99% lean|ground turkey, 93% lean|ground chicken|granola|granola bar|grapes|grapefruit|gravy|grilled chicken breast|grilled chicken sandwich|grilled chicken salad|grilled chicken wrap|grilled cheese sandwich|grilled shrimp|grits|guacamole|gummy bears|gatorade|garlic bread|garlic|ginger ale|gnocchi|goat cheese|graham crackers;chicken breast|chicken breast, grilled|chicken breast, raw|chicken thigh|chicken thigh, skinless|chicken wings|chicken tenders|chicken nuggets|chicken caesar salad|chicken caesar wrap|chicken salad|chicken noodle soup|chicken burrito|chicken burrito bowl|chicken quesadilla|chicken tacos|chicken fried rice|chicken teriyaki|chicken alfredo|chicken parmesan|chicken sausage|chicken stir fry|chicken curry|chicken pot pie|chicken broth|chicken drumstick|chicken sandwich|cheese|cheddar cheese|cheddar cheese, reduced fat|cheese pizza|cheese stick|cheeseburger|cheesecake|cheerios|cherries|chia seeds|chickpeas|chili|chili with beans|chips|chips and salsa|chocolate|chocolate, dark|chocolate, milk|chocolate milk|chocolate chip cookie|chocolate protein shake|chipotle chicken bowl|chobani nonfat greek yogurt|chick-fil-a grilled nuggets|chick-fil-a chicken sandwich|chick-fil-a grilled chicken sandwich|chinese food|chow mein;apple|apple sauce|apple juice|apple pie|almonds|almond butter|almond milk, unsweetened|asparagus|avocado|avocado toast|american cheese|alfredo sauce|angel hair pasta|acai bowl|applewood bacon|arugula;banana|blueberries|broccoli|beef, ground|bacon|turkey bacon|canadian bacon|bagel|bagel, plain|bagel, everything|bagel with cream cheese|baked beans|baked potato|baked chicken breast|baked salmon|banana bread|barbecue sauce|bbq chicken|bbq chicken pizza|bbq ribs|beans, black|black beans|refried beans|kidney beans|beef jerky|beef tenderloin|beef stew|beef tacos|beef burrito|beef stick|bell pepper|berries, mixed|biscuit|bison, ground|blackberries|blueberry muffin|blue cheese dressing|bologna|bratwurst|bread, whole wheat|bread, white|bread, sourdough|breakfast burrito|breakfast sandwich|breakfast sausage|broccoli, steamed|broccoli cheddar soup|brown rice|brown sugar|brownie|brussels sprouts|buffalo chicken wrap|buffalo wings|burger patty|burger|burrito|burrito bowl|butter|butter chicken|butternut squash|built bar;cottage cheese|cereal|coffee|cucumber|carrots|cabbage|caesar dressing|caesar salad|cake|candy|cantaloupe|caramel|baby carrots|cashews|cauliflower|cauliflower rice|celery|clementine|club sandwich|coconut|coconut milk|coconut water|cod|coffee creamer|cold brew coffee|coleslaw|collagen peptides|cookies|cookies and cream|corn|corn on the cob|corn tortilla|corn dog|cornbread|corned beef|cottage cheese, low fat|cottage cheese, fat free|couscous|crab|crackers|cranberry juice|cream cheese|cream cheese, light|cream of rice|cream of wheat|creatine|croissant|croutons|cupcake|core power protein shake|coke zero|coca-cola|cinnamon toast crunch|cinnamon roll|cinnamon;dates|deli turkey|deli ham|deli roast beef|diet coke|dr pepper zero|donut|donut, glazed|doritos|dried cranberries|dried mango|dumplings|duck breast|dave\'s killer bread;egg|egg whites|eggs, scrambled|egg, hard boiled|egg, fried|egg whites, liquid|egg salad|egg sandwich|egg roll|egg noodles|eggo waffles|eggplant|edamame|enchiladas|english muffin|energy drink|electrolyte drink|espresso;fairlife milk, fat free|fairlife protein shake|fajitas, chicken|fajitas, steak|falafel|fat free cheese|fat free milk|feta cheese|fettuccine alfredo|fig bar|filet mignon|fish sticks|fish tacos|flank steak|flour tortilla|french fries|french toast|french onion soup|fried chicken|fried egg|fried rice|frozen yogurt|frozen berries|fruit salad|fruit snacks|fruit smoothie|fiber one bar;half and half|halibut|ham|ham and cheese sandwich|ham steak|hamburger|hamburger bun|hash browns|honey|honey mustard|honeydew melon|honey nut cheerios|hot chocolate|hot dog|hot dog bun|hot sauce|hummus|heavy cream|halo top ice cream;ice cream|ice cream, vanilla|ice cream sandwich|iced coffee|iced tea|italian dressing|italian sausage|italian sub|instant oatmeal|impossible burger;jalapeno|jam|jasmine rice|jelly|jello, sugar free|jimmy john\'s turkey sandwich|jersey mike\'s turkey sub|jerky, turkey|just bare chicken;kale|ketchup|ketchup, no sugar|kiwi|kodiak pancakes|kodiak oatmeal|kielbasa|kimchi|kind bar|korean bbq beef|kung pao chicken;lamb|lamb chops|lasagna|latte|lean cuisine|leeks|lemon|lemonade|lentils|lentil soup|lettuce|lettuce wrap|light ranch dressing|light mayonnaise|lime|liquid egg whites|lobster|lo mein|london broil;mac and cheese|mahi mahi|mandarin orange|mango|maple syrup|maple syrup, sugar free|margherita pizza|marinara sauce|marshmallows|mashed potatoes|mayonnaise|meatballs|meatballs, turkey|meatloaf|melon|milk, 2%|milk, skim|milk, whole|milkshake|mixed nuts|mixed vegetables|mozzarella cheese|mozzarella sticks|muffin|muscle milk|mushrooms|mussels|mustard|mcdonald\'s egg mcmuffin|mcdonald\'s cheeseburger|mcdonald\'s french fries|mission carb balance tortilla;nachos|naan bread|nectarine|new york strip steak|noodles|noodles, ramen|nutella|nuts, mixed|nature valley bar|nurri protein shake;oatmeal|orange|olive oil|oatmeal, instant|oats, rolled|overnight oats|oat milk|olive oil spray|olives|omelet|omelet, egg white|onion|onion rings|orange chicken|orange juice|oreos|oikos triple zero yogurt|oikos pro yogurt;protein shake|protein bar|protein powder|peanut butter|potato|pasta|pizza|pancakes|pancakes, protein|pancake syrup|panda express|pad thai|papaya|parmesan cheese|pasta, whole wheat|pasta, protein|pasta salad|pasta sauce|pastrami|peach|peanut butter, powdered|pb2 powder|peanut butter and jelly sandwich|peanuts|peanut m&ms|pear|peas|pecans|pepper jack cheese|pepperoni|pepperoni pizza|peppers and onions|philly cheesesteak|pho|pickles|pico de gallo|pie|pineapple|pistachios|pita bread|pizza, thin crust|plantains|plum|poke bowl|pomegranate|popcorn|popsicle|popsicle, sugar free|pop tart|pork chop|pork loin|pork tenderloin|pulled pork|pot roast|potatoes, roasted|potato chips|potato salad|potato soup|powerade zero|pretzels|prime rib|protein powder, whey|protein powder, casein|premier protein shake|provolone cheese|prunes|pudding|pudding, sugar free|pumpkin|pumpkin pie|pure protein bar|pre workout;quest bar|quaker oats|quesadilla|quest chips|quinoa|quiche;rice, white|rice|raspberries|rotisserie chicken|raisins|ramen|ranch dressing|ranch dressing, light|ravioli|red wine vinegar|rib eye steak|rice, brown|rice, jasmine|rice cakes|rice cake, chocolate|rice krispies|rice krispies treat|rice noodles|ricotta cheese|ritz crackers|roast beef|roast beef sandwich|roasted vegetables|romaine lettuce|rx bar;salmon|steak|shrimp|sweet potato|strawberries|spinach|string cheese|sandwich|salad|salad, garden|salad dressing|salami|salmon, grilled|salmon, smoked|salsa|sandwich thins|sardines|sauerkraut|sausage|sausage links|sausage gravy|scallops|scrambled eggs|seaweed snacks|sesame chicken|shredded cheese|shredded wheat|shrimp, grilled|shrimp cocktail|shrimp tacos|shrimp scampi|sirloin steak|skirt steak|smoothie|smoothie, protein|snap peas|snickers|soda|soup, tomato|soup, chicken noodle|sour cream|sour cream, light|sour patch kids|sourdough toast|soy milk|soy sauce|spaghetti|spaghetti and meatballs|spaghetti squash|spam|special k|spring roll|squash|sriracha|starbucks egg bites|starbucks latte|steak, sirloin|steak tacos|steak burrito bowl|stevia|stir fry vegetables|strawberry jam|string cheese, light|stuffing|subway turkey sandwich|sugar|sunflower seeds|sushi|sushi roll, california|sweet and sour chicken|sweet potato, baked|sweet potato fries|swiss cheese|syrup, sugar free|sloppy joe|sparkling water;turkey breast|tuna|tortilla|taco|taco bell crunchy taco|taco bell power bowl|taco salad|taco seasoning|taquitos|tater tots|teriyaki sauce|teriyaki chicken|thai curry|tilapia|toast|toast with butter|tofu|tomato|tomatoes, cherry|tomato sauce|tomato soup|tortellini|tortilla chips|tortilla, low carb|trail mix|tuna, canned in water|tuna steak|tuna salad|tuna sandwich|turkey breast, deli|turkey burger|turkey sandwich|turkey sausage|turkey chili|turkey meatballs|turkey, roasted|tzatziki|texas roadhouse sirloin|texas toast;vanilla protein powder|vanilla yogurt|vegetable soup|vegetables, mixed|veggie burger|veggie straws|vinaigrette;waffles|waffles, protein|walnuts|watermelon|wendy\'s chili|wendy\'s grilled chicken sandwich|wheat bread|wheat thins|whey protein|whey protein isolate|whipped cream|white rice|white bread|wild rice|wonton soup|wrap, whole wheat|wrap, chicken|wings, boneless|worcestershire sauce;yogurt|yogurt, light|yogurt parfait|yogurt drink|yellow squash|yam|yoplait light yogurt|zucchini|zucchini noodles|ziti, baked|zero sugar soda'.split(';').flatMap(l => l.split('|').map((t, i) => [t, Math.max(0, 9 - i * .22)]));   // the ones people look up most come first in each group
+const nPast = () => { try { return JSON.parse(store.get('nupast') || '[]'); } catch { return []; } };
+const nPastAdd = q => { q = q.toLowerCase().trim(); if (q.length > 2 && q.length < 40) store.set('nupast', JSON.stringify([q, ...nPast().filter(x => x !== q)].slice(0, 40))); };
+const nNear = (a, w) => {   // is a the start of w, give or take one letter?
+  if (w.startsWith(a)) return 2; if (a.length < 4) return 0; const n = a.length;
+  for (const x of [w.slice(0, n), w.slice(0, n - 1), w.slice(0, n + 1)]) { let i = 0; while (i < n && i < x.length && a[i] === x[i]) i++; if (!i) return 0; const p = a.slice(i), q = x.slice(i); if (p.slice(1) === q.slice(1) || p === q.slice(1) || p.slice(1) === q || (p[0] === q[1] && p[1] === q[0] && p.slice(2) === q.slice(2))) return 1; }
+  return 0;
+};
+function nSuggest(raw, max = 7) {
+  const q = raw.toLowerCase().replace(/[^a-z0-9%&' -]+/g, ' ').trim().split(/\s+/).filter(Boolean); if (!q.length ) return [];
+  const out = new Map(), last = q.length - 1, test = (t, b) => {
+    const k = t.toLowerCase().trim(); if (!k || k.length > 46) return; const w = k.split(/[^a-z0-9%&']+/).filter(Boolean); let s = b, from = -1, slip = false;
+    for (let i = 0; i <= last; i++) { let hit = 0, at = -1; for (let j = 0; j < w.length; j++) { const r = i < last && w[j] !== q[i] && w[j] !== q[i] + 's' && w[j] + 's' !== q[i] ? (nNear(q[i], w[j]) === 1 ? 1 : 0) : nNear(q[i], w[j]); if (r > hit) { hit = r; at = j; } if (hit === 2) break; } if (!hit) return; if (hit === 1) slip = true; s += hit * 10 - at * 3 + (at > from ? 4 : 0); from = at; }
+    s -= (w.length - q.length) * .9; if (k === q.join(' ')) s += 6; if (!(out.has(k) && out.get(k)[0] >= s)) out.set(k, [s, slip]);
+  };
+  N_SUG.forEach(([t, b]) => test(t, b)); nPast().forEach((t, i) => test(t, 11 - i * .15));
+  const l = [...out].sort((a, b) => b[1][0] - a[1][0]), sure = l.filter(x => !x[1][1]); return (sure.length ? sure : l).slice(0, max).map(x => x[0]);   // guesses at a typo only when nothing matches as typed
+}
+function nSugHtml(raw) {
+  const l = nSuggest(raw); if (!l.length) return ''; const q = raw.toLowerCase().trim();
+  return `<div class="nu-sugs" role="listbox" aria-label="Suggestions">${l.map(t => { const i = t.indexOf(q), at = i === 0 || (i > 0 && /[ ,]/.test(t[i - 1])) ? i : -1, c = x => esc(x); return `<button class="nu-sug" role="option" data-act="nu-sug" data-q="${esc(t)}">${ic('search')}<span>${at < 0 ? `<b>${c(t)}</b>` : `<b>${c(t.slice(0, at))}</b>${c(t.slice(at, at + q.length))}<b>${c(t.slice(at + q.length))}</b>`}</span></button>`; }).join('')}</div>`;
+}
 const nNonLatin = /[\u0370-\u03FF\u0400-\u04FF\u0590-\u08FF\u0E00-\u0E7F\u3040-\u9FFF\uAC00-\uD7AF]/;
 const nCache = new Map();
 async function nJson(url) {
@@ -9655,11 +9799,21 @@ function nSearchLocal(q) {
 
 /* ---------- rendering ---------- */
 const nBar = (lbl, v, t, cls) => { const pct = t > 0 ? Math.min(100, v / t * 100) : 0; return `<div class="nu-bar ${cls}"><div class="nu-bl"><span>${lbl}</span><span class="num">${Math.round(v)}${t ? ' / ' + Math.round(t) : ''} g</span></div><div class="nu-bt"><i style="width:${pct.toFixed(1)}%"></i></div></div>`; };
+const nFlipped = () => store.get('nuflip') === '1';   // 1: shows what you've eaten, otherwise what's left
+const nFace = (eat, of) => { const l = of - eat, left = `${nNum(Math.abs(l))}</b><span>${l < 0 ? 'kcal over' : 'kcal left'}`; return nFlipped() ? `<div class="nu-fc"><b class="num">${nNum(eat)}</b><span>kcal eaten</span></div><small class="num">${left.replace('</b><span>', ' ').replace('kcal ', '')}</small>` : `<div class="nu-fc"><b class="num">${left}</span></div><small class="num">${nNum(eat)} of ${nNum(of)}</small>`; };
+function nFlip() {
+  store.set('nuflip', nFlipped() ? null : '1'); haptic();
+  $$('.nu-kc[data-act="nu-flip"]').forEach(k => {
+    const put = () => { k.innerHTML = nFace(+k.dataset.e, +k.dataset.t); }; if (lyRM.matches || !k.animate) return put();
+    const f = k.querySelector('.nu-fc'), m = k.querySelector('small'); if (m) m.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 130, fill: 'forwards' });
+    f.animate([{ transform: 'perspective(500px) rotateX(0)' }, { transform: 'perspective(500px) rotateX(90deg)' }], { duration: 140, easing: 'ease-in', fill: 'forwards' }).onfinish = () => { put(); k.querySelector('.nu-fc').animate([{ transform: 'perspective(500px) rotateX(-90deg)' }, { transform: 'perspective(500px) rotateX(12deg)', offset: .7 }, { transform: 'perspective(500px) rotateX(0)' }], { duration: 260, easing: 'ease-out' }); k.querySelector('small').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240 }); };
+  });
+}
 function nSummary(t, tg, compact) {
   if (!tg) return '';
   const left = tg.kcal - t.kcal, over = left < 0;
   const pct = Math.min(100, t.kcal / tg.kcal * 100);
-  return `<div class="nu-sum${compact ? ' compact' : ''}"><div class="nu-kc"><div><b class="num">${nNum(Math.abs(left))}</b><span>${over ? 'kcal over' : 'kcal left'}</span></div><small class="num">${nNum(t.kcal)} of ${nNum(tg.kcal)}</small></div><div class="nu-bt big${over ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div><div class="nu-bars">${nBar('Protein', t.p, tg.p, 'p')}${nBar('Carbs', t.c, tg.c, 'c')}${nBar('Fat', t.f, tg.f, 'f')}</div></div>`;
+  return `<div class="nu-sum${compact ? ' compact' : ''}"><div class="nu-kc" data-act="nu-flip" role="button" tabindex="0" data-e="${Math.round(t.kcal)}" data-t="${Math.round(tg.kcal)}" aria-label="Flip between calories left and eaten">${nFace(t.kcal, tg.kcal)}</div><div class="nu-bt big${over ? ' over' : ''}"><i style="width:${pct.toFixed(1)}%"></i></div><div class="nu-bars">${nBar('Protein', t.p, tg.p, 'p')}${nBar('Carbs', t.c, tg.c, 'c')}${nBar('Fat', t.f, tg.f, 'f')}</div></div>`;
 }
 const nRowMac = e => `P ${Math.round(e.p)} · C ${Math.round(e.c)} · F ${Math.round(e.f)}`;
 const nQtyText = e => { if (e.qty == null) return ''; const q = +(+e.qty).toFixed(2); if (/^(g|oz)$/.test(e.unit)) return `${q} ${e.unit}`; if (e.unit === 'quick add') return ''; return /^\d/.test(e.unit) ? (q === 1 ? e.unit : `${q} × ${e.unit}`) : `${q} ${e.unit}`; };
@@ -9890,10 +10044,11 @@ function nAddResults() {
     return `<div class="chips nu-tabs">${tabs.map(([k, l]) => `<button class="chip${k === tab ? ' on' : ''}" data-act="nu-tab" data-k="${k}">${l}</button>`).join('')}</div>` +
       (list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">${tab === 'recent' ? 'Foods you log show up here, so the next time is one tap.' : tab === 'fav' ? 'Tap Favorite on any food to keep it here.' : 'Foods you create and meals you save as recipes show up here.'}</p>`);
   }
-  const my = nSearchLocal(q).slice(0, 6), common = nCommonSearch(q);
+  const my = nSearchLocal(q).slice(0, nut.results || nut.searching ? 6 : 3), common = nCommonSearch(q);
   nut.common = common;
   let h = my.length ? `<h4>Your Foods</h4>${my.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('')}` : '';
   if (nut.results && nut.results.err) h = `<div class="nu-err"><p>${esc(nut.results.err)}</p>${/key/.test(nut.results.err) ? '<button class="lnk" data-act="nu-settings">Add your free key</button>' : ''}</div>` + h;
+  if (!nut.results && !nut.searching) h += nSugHtml(q);
   if (common.length) h += `<h4>Common Foods</h4>${common.map((f, i) => nFoodRow(f, 'nu-pickcommon', `data-k="${i}"`)).join('')}`;
   if (!nut.results && !nut.searching) h += `<button class="pill nu-go" data-act="nu-search">${ic('search')}Search for “${esc(q)}”</button>`;
   if (nut.searching) h += `<p class="t2 nu-pad">Searching…</p>`;
@@ -9907,7 +10062,7 @@ function nAddResults() {
   return h;
 }
 async function nDbSearch(q, quick) {   // quick = while typing (USDA only); a full search also asks Open Food Facts
-  q = String(q || '').trim(); if (!q) return;
+  q = String(q || '').trim(); if (!q) return; if (!quick) nPastAdd(q);
   nut.q = q; nut.searching = true; nut.results = null;
   const box = () => $('#nf-res'); if (box()) box().innerHTML = nAddResults();
   const [a, b] = await Promise.allSettled([fdcSearch(q), quick ? Promise.resolve([]) : offSearch(q)]);
@@ -10258,6 +10413,8 @@ const NUT_ACTS = {
   'nu-tsearch'(b) { const i = +b.dataset.i, it = nut.typed && nut.typed.items[i]; if (!it) return; const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); nut.typed.items.splice(i, 1); nAddSheet(m); nut.q = it.name; const q = $('#nf-q'); if (q) q.value = it.name; nDbSearch(it.name); },
   'nu-pageback'() { const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); nStopScan(); if (nut.sh && nut.sh.typeIdx != null) { nut.sh = { type: 'typeit', meal: m }; nTypePage(); return; } if (nut.sh && (nut.sh.back || ['quick', 'create', 'scan'].includes(nut.sh.type))) nAddSheet(m, true); else nClosePage(); },
   'nu-tab'(b) { nut.tab = b.dataset.k; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); },
+  'nu-flip'() { nFlip(); },
+  'nu-sug'(b) { const q = b.dataset.q, i = $('#nf-q'); clearTimeout(nut.qt); if (i) { i.value = q; i.blur(); } haptic(); nDbSearch(q); },
   'nu-search'() { const i = $('#nf-q'); if (i) i.blur(); nDbSearch((i || {}).value || nut.q); },
   'nu-pickmy'(b) { const f = nd.get(nFoodKey(b.dataset.id)); const inAdd = nut.sh && nut.sh.type === 'add'; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, inAdd); },
   'nu-pickcommon'(b) { const f = (nut.common || [])[+b.dataset.k]; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true); },
@@ -10643,6 +10800,10 @@ const acts = {
   },
   'dv-dj'() { djSet.mode = 'disc'; djSave(); if (dj.on) djStop(); location.hash = '#dj'; djStart(); },
   trailer(b) { trailerOpen(b.dataset.k, b.dataset.n); },
+  vid(b) { const v = vidL[+b.dataset.i]; if (v) vidOpen(v); },
+  'yt-setup'() { ytSetup(); },
+  'yt-save'() { ytSave(); },
+  'yt-off'() { ytKey = ''; store.set('ytkey', null); vidMem.clear(); closeSheet(); toast('YouTube key removed'); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidWatch(x); } },
   'trl-x'() { trailerClose(); },
   'trl-yt'(a) { musicHold(true); if (held) held.out = Date.now(); window.open(a.href, '_blank', 'noopener'); trailerClose(true); },
   'st-bar'(b) { const w = b.closest('.stc'); w.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); w.querySelector('.stc-c').textContent = b.dataset.t; },
