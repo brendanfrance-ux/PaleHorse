@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.23-11">
+<meta name="ph-version" content="2026.12.23-12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1577,24 +1577,31 @@ textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-f
 /* ---------- player effects ---------- */
 #np-hz{position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}.np-art.hz #np-hz{opacity:1}
 .np-fx{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;display:none}
-.np-em{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s}.np-em.on{opacity:1}.np.morph .np-em,.np.ly .np-em{opacity:0}
+.np-em{position:absolute;inset:0;width:100%;height:100%;z-index:3;pointer-events:none;opacity:0;transition:opacity .35s}.np-em.on{opacity:1}.np.morph .np-em{opacity:0}.np-th{display:none}
 @property --rx{syntax:"<angle>";inherits:false;initial-value:0deg}@property --ry{syntax:"<angle>";inherits:false;initial-value:0deg}@property --tz{syntax:"<number>";inherits:false;initial-value:1}
-.np.open:not(.ly):not(.morph):not(.fx-drag) .np-artw .np-art.tl{transform:perspective(860px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--tz));transition:box-shadow .55s;will-change:transform}
+.np.open:is(:not(.ly),.fx-ly):not(.morph):not(.fx-drag) .np-artw .np-art.tl{transform:perspective(860px) rotateX(var(--rx)) rotateY(var(--ry)) scale(var(--tz));transition:box-shadow .55s;will-change:transform}
 .np-shn{position:absolute;inset:-60%;pointer-events:none;opacity:0;transition:opacity .5s;background:linear-gradient(118deg,transparent 41%,rgba(255,255,255,.05) 45%,rgba(255,255,255,.24) 50%,rgba(255,255,255,.05) 55%,transparent 59%)}.np-art.tl .np-shn{opacity:1}
 .np-vin,.np-cf{display:none}
 .sheet-body p.t2,.nu-page p.t2,.nu-pbody p.t2{white-space:normal;overflow:visible;text-overflow:clip;display:block;-webkit-line-clamp:none;line-height:1.45}
 @media (max-width:899px){
   .np-artw{position:relative}.np-art{z-index:2}
-  .np.fx-flow:not(.ly) .np-art,.np.fx-vin:not(.ly) .np-art,.np-cf,.np-vin{--cw:min(440px,46vh,80%)}
-  .np.fx-flow:not(.ly) .np-art,.np.fx-vin:not(.ly) .np-art{max-width:var(--cw)}
-  .np.fx-vin:not(.ly) .np-art{left:-8.5%}
+  /* the stage behind lyrics */
+  .np-artw{transition:opacity .45s}
+  .np.ly .np-em,.np.ly .np-fx{z-index:0}.np.ly .np-em.on{opacity:.8}.np.ly .np-fx{opacity:min(.62,calc(var(--bko,.3) * 1.9))}
+  .np.ly.fx-ly .np-main>.np-artw{display:flex;z-index:0;left:10px;top:calc(env(safe-area-inset-top) + 13vh);width:calc(100% - 20px);max-width:none;height:46vh;opacity:var(--bko,.3);pointer-events:none}
+  .np.ly.fx-ly.imm .np-main>.np-artw{transform:translateY(7vh)}
+  .np.ly.fx-ly .np-art{width:100%;max-width:min(440px,46vh);border-radius:12px;box-shadow:none}.np.ly.fx-ly:not(.playing) .np-art{transform:scale(.82)}
+  .np.ly.fx-ly .np-th:not([hidden]){display:block;position:absolute;left:0;top:0;width:56px;height:56px;border-radius:8px;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:np-thin .5s ease}
+  .np.fx-flow:is(:not(.ly),.fx-ly) .np-art,.np.fx-vin:is(:not(.ly),.fx-ly) .np-art,.np-cf,.np-vin{--cw:min(440px,46vh,80%)}
+  .np.fx-flow:is(:not(.ly),.fx-ly) .np-art,.np.fx-vin:is(:not(.ly),.fx-ly) .np-art{max-width:var(--cw)}
+  .np.fx-vin:is(:not(.ly),.fx-ly) .np-art{left:-8.5%}
   .np.fx-vin .np-vin{display:block;position:absolute;z-index:1;left:41.5%;top:50%;width:var(--cw);aspect-ratio:1;--out:35%;transform:translate(-50%,-50%) translateX(calc(var(--out) + var(--mx,0px)));transition:transform .5s cubic-bezier(.3,1.1,.4,1),opacity .3s}
   .np.fx-vin .np-vin.tuck{--out:3%;transition:transform .32s cubic-bezier(.5,0,.4,1),opacity .2s}
   .np.fx-drag .np-vin,.np.fx-drag .np-vin.tuck{transition:transform .16s linear,opacity .15s}
   .np.fx-vin:not(.playing) .np-vin{--out:15%}.np.fx-vin:not(.playing) .np-vin .d,.np.fx-vin:not(.playing) .np-vin .s{inset:12.5%}
   .np-vin i{position:absolute;inset:3.5%;border-radius:50%;display:block;transition:inset .5s cubic-bezier(.3,1.1,.4,1)}
   .np-vin .d{background:radial-gradient(circle,transparent 0 21%,#0a090c 21.4% 24%,transparent 24.4%),repeating-radial-gradient(circle,#0c0b0e 0 1.6px,#1b191f 2.4px 3.2px);box-shadow:0 10px 26px rgba(0,0,0,.42);animation:vspin 1.8s linear infinite;animation-play-state:paused;will-change:transform}
-  .np.playing.open:not(.ly) .np-vin .d{animation-play-state:running}
+  .np.playing.open:is(:not(.ly),.fx-ly) .np-vin .d{animation-play-state:running}
   .np-vin .d img{position:absolute;inset:29.5%;width:41%;height:41%;border-radius:50%;object-fit:cover}
   .np-vin .d::after{content:"";position:absolute;inset:48.4%;border-radius:50%;background:#0a090c;box-shadow:0 0 0 1.5px rgba(255,255,255,.2)}
   .np-vin .s{background:conic-gradient(from 20deg,transparent 0 8%,rgba(255,255,255,.17) 14%,transparent 21% 57%,rgba(255,255,255,.13) 64%,transparent 72%);-webkit-mask:radial-gradient(circle,transparent 21.5%,#000 22%);mask:radial-gradient(circle,transparent 21.5%,#000 22%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.09)}
@@ -1605,8 +1612,9 @@ textarea.lfm-in{height:auto;padding:12px 14px;line-height:1.5;resize:none;font-f
   .np.fx-vin .np-cf.l{transform:translate(-50%,-50%) perspective(820px) translateX(-82%) rotateY(46deg) scale(.8)}.np.fx-vin .np-cf.r{transform:translate(-50%,-50%) perspective(820px) translateX(100%) rotateY(-46deg) scale(.8)}
   .np-cf.no{opacity:0!important}.np-cf.cfgh{transform:translate(-50%,-50%)!important;opacity:1;z-index:3!important}
   .np.fx-drag .np-art,.np.fx-drag .np-cf{transition:none}
-  .np.ly .np-vin,.np.ly .np-cf,.np.morph .np-vin,.np.morph .np-cf{opacity:0;transition:opacity .12s}
+  .np.ly:not(.fx-ly) .np-vin,.np.ly:not(.fx-ly) .np-cf,.np.morph .np-vin,.np.morph .np-cf{opacity:0;transition:opacity .12s}
 }
+@keyframes np-thin{from{opacity:0;transform:scale(.6)}}
 @keyframes vspin{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.np-vin .d{animation:none!important}}
 /* ---------- trailers ---------- */
@@ -2029,7 +2037,7 @@ setTimeout(function(){var s=document.getElementById("splash");if(s)s.remove()},1
       <div class="np-main">
         <div class="np-artw"><div class="np-cf l" aria-hidden="true"><img alt=""></div><div class="np-cf r" aria-hidden="true"><img alt=""></div><div class="np-vin" aria-hidden="true"><i class="d"><img id="np-vl" alt=""></i><i class="s"></i></div><div class="np-art"><img id="np-art" alt="" hidden><span class="np-ph"><i data-i="note"></i></span><canvas id="np-hz" aria-hidden="true"></canvas><i class="np-shn" id="np-shn" aria-hidden="true"></i></div></div>
         <div class="np-info">
-          <div class="np-tx"><div id="np-t">Not Playing</div><div id="np-a"></div></div>
+          <img class="np-th" id="np-th" alt="" hidden><div class="np-tx"><div id="np-t">Not Playing</div><div id="np-a"></div></div>
           <button class="np-ib" data-act="heart" aria-label="Add to Library"><i data-i="heartO"></i></button>
           <button class="np-ib" data-act="np-more" aria-label="More"><i data-i="more"></i></button>
         </div>
@@ -7414,7 +7422,7 @@ function npSky(on, wait = 240) {
    soft color. Colors are mixed in OKLab so two bright ones never meet in a muddy gray. */
 const lyRM = matchMedia('(prefers-reduced-motion: reduce)');
 const mesh = { on: false, raf: 0, gl: null, u: {}, a: null, b: null, mix: 1, last: 0, ph: 4, sp: .8, rate: .8, amp: 0, beat: 0, k: 0 };
-const MESH_FS = `precision highp float;uniform vec2 r;uniform float t,e,k,m,g,S,T;uniform vec4 q;uniform sampler2D A,B;uniform vec3 a[5];uniform vec3 b[5];
+const MESH_FS = `precision highp float;uniform vec2 r;uniform float t,e,k,m,g,S,T,Y;uniform vec4 q;uniform sampler2D A,B;uniform vec3 a[5];uniform vec3 b[5];
 float h(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 float N(vec2 p){vec2 i=floor(p),f=p-i;f=f*f*(3.-2.*f);return mix(mix(h(i),h(i+vec2(1.,0.)),f.x),mix(h(i+vec2(0.,1.)),h(i+1.),f.x),f.y);}
 float Z(vec2 p){float v=0.,a=.53;for(int i=0;i<4;i++){v+=a*N(p);p=mat2(1.6,1.2,-1.2,1.6)*p+7.3;a*=.5;}return v;}
@@ -7428,13 +7436,13 @@ float l=o.x+.3963377774*o.y+.2158037573*o.z,c=o.x-.1055613458*o.y-.0638541728*o.
 vec3 x=vec3(4.0767416621*l-3.3077115913*c+.2309699292*u,-1.2684380046*l+2.6097574011*c-.3413193965*u,-.0041960863*l-.7034186147*c+1.707614701*u);
 x=max(x,0.);if(g>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z,N=clamp(P,C-H,C+H),v=(N-C)/(2.*H)*.92+.5;v.y=1.-v.y;
 float D=length(P-N),n2=atan(P.y-C.y,P.x-C.x);vec3 c2=mix(texture2D(A,v).rgb,texture2D(B,v).rgb,m);
-float F=exp(-D*(17.-6.*e-5.*k))*(.84+.20*sin(n2*3.+T*.9)*sin(n2*2.-T*.7))*g;x=x*(1.-.35*min(1.,F))+c2*c2*F*(1.05+1.1*k);}
+float F=exp(-D*(17.-6.*e))*(.84+.20*sin(n2*3.+T*.9)*sin(n2*2.-T*.7))*g;x=x*(1.-.35*min(1.,F))+c2*c2*F*1.05;}
 if(S>.01){vec2 z=vec2(r.x/r.y,1.),P=gl_FragCoord.xy/r*z,C=q.xy*z,H=q.zw*z;float near=exp(-length(P-clamp(P,C-H,C+H))*5.);
 vec2 y=P*vec2(3.9,2.5);y.y-=T;vec2 w=vec2(Z(y*1.15+vec2(T*.21,0.)),Z(y*1.15+vec2(4.7,1.9-T*.24)))-.5;
 float d=Z(y+2.3*w),d2=smoothstep(.38,.74,d+near*.08)*(1.-.45*P.y+.35*near),rim=smoothstep(.02,.16,d-Z(y+2.3*w+vec2(.10,-.16)));
-float lu=dot(x,vec3(.3,.55,.15));vec3 sm=mix(vec3(lu),x,.82)*(1.45+1.*k)+vec3(.026,.024,.028);sm+=sm*rim*.95;
+float lu=dot(x,vec3(.3,.55,.15));vec3 sm=mix(vec3(lu),x,.82)*1.45+vec3(.026,.024,.028);sm+=sm*rim*.95;
 x=mix(x,mix(x*.56,sm,clamp(d2,0.,1.)),S);}
-float fz=max(g,S);if(fz>.01){float ed=q.y-q.w,lo=1.-smoothstep(ed-.16,ed+.05,gl_FragCoord.y/r.y),cp=mix(1.,.24,lo*fz),lm=dot(x,vec3(.2126,.7152,.0722));x*=lm>cp*.7?(cp*.7+(1.-exp(-(lm-cp*.7)/(cp*.3)))*cp*.3)/lm:1.;}   
+float fz=max(g,S);if(fz>.01){float ed=q.y-q.w,lo=max(Y,1.-smoothstep(ed-.16,ed+.05,gl_FragCoord.y/r.y)),cp=mix(1.,mix(.24,.085,Y),lo*fz),lm=dot(x,vec3(.2126,.7152,.0722));x*=lm>cp*.7?(cp*.7+(1.-exp(-(lm-cp*.7)/(cp*.3)))*cp*.3)/lm:1.;}   
 x=pow(clamp(x,0.,1.),vec3(.4545));gl_FragColor=vec4(x+(h(gl_FragCoord.xy)-.5)/170.,1.);}`;
 const meshLab = c => { const v = (c.match(/[\d.]+/g) || [.4, 0, 0]).map(Number), h = v[2] * Math.PI / 180; return [v[0] * .86, v[1] * Math.cos(h), v[1] * Math.sin(h)]; };
 function meshInit() {
@@ -7445,7 +7453,7 @@ function meshInit() {
   if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return false;
   gl.useProgram(pr); gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const l = gl.getAttribLocation(pr, 'p'); gl.enableVertexAttribArray(l); gl.vertexAttribPointer(l, 2, gl.FLOAT, false, 0, 0);
-  for (const n of ['r', 't', 'e', 'k', 'm', 'a', 'b', 'g', 'q', 'A', 'B', 'S', 'T']) mesh.u[n] = gl.getUniformLocation(pr, n);
+  for (const n of ['r', 't', 'e', 'k', 'm', 'a', 'b', 'g', 'q', 'A', 'B', 'S', 'T', 'Y']) mesh.u[n] = gl.getUniformLocation(pr, n);
   mesh.tx = [0, 1].map(i => { const x = gl.createTexture(); gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, x); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); const c = mesh.ec && mesh.ec[i]; if (c) gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, c); else gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([0, 0, 0, 255])); return x; });
   gl.uniform1i(mesh.u.A, 0); gl.uniform1i(mesh.u.B, 1);
   if (!mesh.on) { mesh.on = true; cv.addEventListener('webglcontextlost', e => { e.preventDefault(); mesh.gl = null; }); cv.addEventListener('webglcontextrestored', () => { meshInit(); meshRun(); }); }
@@ -7459,9 +7467,10 @@ function meshDraw(now) {
   const f = mesh.beat ? (now / 1000 / mesh.beat) % 1 : 1, x = mesh.mix;
   gl.uniform2f(u.r, W, H); gl.uniform1f(u.t, mesh.ph); gl.uniform1f(u.e, Math.min(1, mesh.sp / 2.6)); mesh.pk = (mesh.pk || 0) + (($('#np').classList.contains('ly') ? 1 : 0) - (mesh.pk || 0)) * Math.min(1, dt * 2.5); gl.uniform1f(u.k, mesh.beat ? mesh.pk * mesh.amp * Math.exp(-f * 4.5) : 0); gl.uniform1f(u.m, x * x * (3 - 2 * x));
   if (!mesh.qt || !(mesh.n = ((mesh.n || 0) + 1) % 5)) { const a = $('.np-art').getBoundingClientRect(), n = $('#np').getBoundingClientRect(); if (n.width && a.width) mesh.qt = [(a.left + a.width / 2 - n.left) / n.width, 1 - (a.top + a.height / 2 - n.top) / n.height, a.width / 2 / n.width, a.height / 2 / n.height]; }
+  if (fxLy() && !$('#np').classList.contains('fx-ly')) mesh.qt = [.5, .60, .40, .40 * innerWidth / innerHeight];   // only background effects are on: light and smoke come from where the big cover would be
   const qt = mesh.qt || [.5, .6, .4, .2], z = Math.min(1, dt * 9 || 1); mesh.q = mesh.q ? mesh.q.map((v, i) => v + (qt[i] - v) * z) : qt; mesh.g = (mesh.g || 0) + ((fxOn('edge') && fxShown() && mesh.ec ? ps && ps.playing ? 1 : .5 : 0) - (mesh.g || 0)) * Math.min(1, dt * 4 || 1);
   mesh.sg = (mesh.sg || 0) + ((fxOn('smoke') && fxShown() ? ps && ps.playing ? 1 : .55 : 0) - (mesh.sg || 0)) * Math.min(1, dt * 2.2 || 1); mesh.st = (mesh.st || Math.random() * 40) + dt * (.045 + .075 * Math.min(1, mesh.sp / 2.6));
-  gl.uniform4fv(u.q, mesh.q); gl.uniform1f(u.g, mesh.g); gl.uniform1f(u.S, mesh.sg); gl.uniform1f(u.T, mesh.st);
+  gl.uniform4fv(u.q, mesh.q); gl.uniform1f(u.g, mesh.g); gl.uniform1f(u.S, mesh.sg); gl.uniform1f(u.T, mesh.st); mesh.ly = (mesh.ly || 0) + ((fxLy() ? 1 : 0) - (mesh.ly || 0)) * Math.min(1, dt * 5 || 1); gl.uniform1f(u.Y, mesh.ly);
   gl.uniform3fv(u.a, mesh.a); gl.uniform3fv(u.b, mesh.b); gl.drawArrays(gl.TRIANGLES, 0, 3);
 }
 const meshLive = () => mesh.gl && mesh.b && !document.hidden && $('#np').classList.contains('open');
@@ -7744,12 +7753,12 @@ function highlightRows() {
 /* Only what changed is touched, so the regular check with Spotify never interrupts an animation. */
 const rp = {}, dif = (k, v, f) => { if (rp[k] !== v) { rp[k] = v; f(v); } };
 function setArt(url) {   // the big artwork: the new one is ready before the old one fades
-  const el = $('#np-art'), was = el.getAttribute('src'), same = fx.swiped && fx.swiped === url; fx.swiped = ''; if (!url || !$('#np').classList.contains('open') || !was || lyRM.matches || same) { setImg('#np-art', url); fxApply(); if (url) hzArt(url, true); return; }
+  const el = $('#np-art'), was = el.getAttribute('src'), same = fx.swiped && fx.swiped === url; fx.swiped = ''; if (!url || !$('#np').classList.contains('open') || !was || lyRM.matches || same) { setImg('#np-th', url), setImg('#np-art', url); fxApply(); if (url) hzArt(url, true); return; }
   const im = new Image(); im.src = url; const go = () => {
     if (rp.art640 !== url) return;
-    if (fxOn('shatter') && fxShown()) return Promise.all([fxImg(was), fxImg(url)]).then(([o]) => { if (rp.art640 !== url) return; $$('.np-art img.old').forEach(x => x.remove()); hzArt(url, true); setImg('#np-art', url); fxShatter(o); }, () => fade()); fade();
+    if (fxOn('shatter') && fxShown()) return Promise.all([fxImg(was), fxImg(url)]).then(([o]) => { if (rp.art640 !== url) return; $$('.np-art img.old').forEach(x => x.remove()); hzArt(url, true); setImg('#np-th', url), setImg('#np-art', url); fxShatter(o); }, () => fade()); fade();
   }, fade = () => {
-    if (rp.art640 !== url) return; hzArt(url); const old = el.cloneNode(); old.removeAttribute('id'); old.className = 'old'; $$('.np-art img.old').forEach(x => x.remove()); el.after(old); setImg('#np-art', url);
+    if (rp.art640 !== url) return; hzArt(url); const old = el.cloneNode(); old.removeAttribute('id'); old.className = 'old'; $$('.np-art img.old').forEach(x => x.remove()); el.after(old); setImg('#np-th', url), setImg('#np-art', url);
     old.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 380, easing: 'ease', fill: 'forwards' }).onfinish = () => old.remove();
   };
   (im.decode ? im.decode() : Promise.reject()).then(go, go);
@@ -7797,10 +7806,12 @@ function renderPlayer() {
    3D Tilt: the cover floats, leans away from a finger, and can follow the phone itself. Heat Haze: the cover ripples harder as the song gets heavier. Cover Flow: swipe the cover
    to change songs, with the last and next ones waiting at the sides. Shatter: the old cover breaks apart over the new one.
    The record and side covers are moved by the phone's own compositor, and the rest is drawn by the graphics chip, so none
-   of it holds up the controls. All of it steps aside for lyrics. */
+   of it holds up the controls. Behind lyrics it all
+   dims, by how bright the cover is, so the words stay easy to read. */
 const FX = { edge: ['Edge Light', 'The cover throws its colors past its edges'], smoke: ['Smoke', 'Smoke rolls out from behind the cover, lit by its colors'], ember: ['Embers', 'Sparks rise past the cover, more of them as the song gets heavier'], vinyl: ['Vinyl', 'A record slides out and spins while it plays'], tilt: ['3D Tilt', 'The cover floats in 3D and leans away from your finger'], haze: ['Heat Haze', 'The cover ripples harder as the song gets heavier'], flow: ['Cover Flow', 'Swipe the cover to change songs'], shatter: ['Shatter', 'The old cover breaks apart when the song changes'] };
-const fxS = (() => { const o = Object.fromEntries(Object.keys(FX).map(k => [k, 1])); try { Object.assign(o, JSON.parse(store.get('fx') || '{}')); } catch {} return o; })(), fxOn = k => !!fxS[k] && !(lyRM.matches && ['haze', 'shatter', 'ember', 'tilt'].includes(k));
-const fxShown = () => { const n = $('#np'); return n.classList.contains('open') && !n.classList.contains('ly') && !(n.classList.contains('q') && innerWidth < 900); };
+const fxS = (() => { const o = Object.fromEntries(Object.keys(FX).map(k => [k, 1])); o.lyr = 1; try { Object.assign(o, JSON.parse(store.get('fx') || '{}')); } catch {} return o; })(), fxOn = k => !!fxS[k] && !(lyRM.matches && ['haze', 'shatter', 'ember', 'tilt'].includes(k));
+const fxShown = () => { const n = $('#np'); return n.classList.contains('open') && (!n.classList.contains('ly') || !!fxS.lyr) && !(n.classList.contains('q') && innerWidth < 900); };
+const fxLy = () => { const n = $('#np'); return !!fxS.lyr && n.classList.contains('ly') && innerWidth < 900; };   // lyrics are up on a phone, with the effects behind them
 const fx = { im: new Map(), lvl: 0, sw: null, swiped: '', p: 0, busy: false };
 function fxImg(url) {   // a decoded copy the graphics chip may read; the last few are kept
   if (!url) return Promise.reject(new Error('none')); const had = fx.im.get(url); if (had) { fx.im.delete(url); fx.im.set(url, had); return had; }
@@ -7810,7 +7821,7 @@ function fxImg(url) {   // a decoded copy the graphics chip may read; the last f
 function fxEdge(im, pal) {   // the cover, shrunk to a few dots and brightened, so dark covers glow too
   if (!im) { em.to = EM_FIRE; return; } const c = document.createElement('canvas'); c.width = c.height = 16; const x = c.getContext('2d', { willReadFrequently: true });
   try {
-    x.fillStyle = pal[0]; x.fillRect(0, 0, 1, 1); const b = x.getImageData(0, 0, 1, 1).data; x.drawImage(im, 0, 0, 16, 16); const g = x.getImageData(0, 0, 16, 16), d = g.data;
+    x.fillStyle = pal[0]; x.fillRect(0, 0, 1, 1); const b = x.getImageData(0, 0, 1, 1).data; x.drawImage(im, 0, 0, 16, 16); const g = x.getImageData(0, 0, 16, 16), d = g.data; let lm = 0, ls = 0; for (let i = 0; i < d.length; i += 4) { const v = (.2126 * d[i] + .7152 * d[i + 1] + .0722 * d[i + 2]) / 255; lm += v / 256; ls += v * v / 256; } $('#np').style.setProperty('--bko', Math.max(.11, Math.min(.36, .40 - .30 * lm - .52 * Math.sqrt(Math.max(0, ls - lm * lm)))).toFixed(3));
     for (let i = 0; i < d.length; i += 4) { const m = Math.max(d[i], d[i + 1], d[i + 2]), dim = Math.max(0, 1 - m / 46) * .8, k = Math.min(3.4, 205 / Math.max(m, 1)); for (let j = 0; j < 3; j++) d[i + j] = Math.min(255, d[i + j] * k * (1 - dim) + b[j] * 1.15 * dim); }
     em.to = [0, 1, 2, 3].flatMap(n => { let best = -1, w = [255, 140, 50]; for (let y = 0; y < 8; y++) for (let q = 0; q < 8; q++) { const i = ((n > 1 ? 8 : 0) + y) * 64 + ((n % 2 ? 8 : 0) + q) * 4, hi = Math.max(d[i], d[i + 1], d[i + 2]), v = (hi - Math.min(d[i], d[i + 1], d[i + 2])) * hi; if (v > best) { best = v; w = [d[i], d[i + 1], d[i + 2]]; } } const f = best > 9000 ? .5 : .8; return w.map((v, j) => (v * (1 - f) + EM_FIRE[j] * 255 * f) / 255); });   // the liveliest color in each corner, warmed up
     x.putImageData(g, 0, 0);
@@ -7820,7 +7831,7 @@ function fxEdge(im, pal) {   // the cover, shrunk to a few dots and brightened, 
 const fxProg = (gl, vs, fs) => { const sh = (t, x) => { const o = gl.createShader(t); gl.shaderSource(o, x); gl.compileShader(o); return o; }, p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(p); return gl.getProgramParameter(p, gl.LINK_STATUS) ? p : null; };
 const fxTex = (gl, im) => { const x = gl.createTexture(); gl.bindTexture(gl.TEXTURE_2D, x); gl.pixelStorei(gl.UNPACK_FLIP_Y_WEBGL, false); for (const [k, v] of [[gl.TEXTURE_MIN_FILTER, gl.LINEAR], [gl.TEXTURE_MAG_FILTER, gl.LINEAR], [gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE], [gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D, k, v); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, im); return x; };
 /* a phone that can't keep up gets a lighter version of whatever is running */
-function fxEase(o, gap) { if (++o.n > 20) { if (gap > 48) o.bad++; if (o.n > 200) { if (o.bad > 26) fx.lvl++; o.n = 20; o.bad = 0; } } }
+function fxEase(o, gap) { if (++o.n > 20) { if (gap > 48) o.bad++; if (gap < 20) o.ok = (o.ok || 0) + 1; else if (gap > 26) o.slip = (o.slip || 0) + 1; if (o.n > 200) { if (o.bad > 26 || (fxLy() && o.ok > 60 && o.slip > 50)) fx.lvl++; o.n = 20; o.bad = o.ok = o.slip = 0; } } }   // words need every frame, so behind them it backs off sooner (a steady 30 is Low Power Mode, not trouble)
 /* embers and 3D tilt share one clock */
 const EM_FIRE = [1, .52, .16, 1, .36, .10, 1, .66, .28, 1, .44, .14], EM_N = 96;
 const em = { gl: null, u: {}, a: 0, d: .3, ph: 0, col: EM_FIRE.slice(), to: EM_FIRE }, tl = { x: 0, y: 0, z: 1, g: 0, wait: 0, tch: null, ori: null, base: null, ok: false, asked: false }, fl = { raf: 0, last: 0, n: 0, bad: 0 };
@@ -7851,7 +7862,7 @@ function flRun() {
     const cv = $('#np-em'); if (E && emInit()) {
       em.a += ((pl ? 1 : 0) - em.a) * Math.min(1, dt * 1.7); em.d += (.30 + .72 * Math.pow(vibeNow, 1.5) - em.d) * Math.min(1, dt * .9); em.ph += dt * (.5 + 1.5 * Math.pow(vibeNow, 1.3)) * (.25 + .75 * em.a); for (let i = 0; i < 12; i++) em.col[i] += (em.to[i] - em.col[i]) * Math.min(1, dt * 1.6);
       if (!(fx.lvl >= 3 && (fl.odd = !fl.odd))) {
-        const { gl, u } = em, W = np.clientWidth, H = np.clientHeight, D = Math.min(fx.lvl ? 1 : 1.5, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(H * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
+        const { gl, u } = em, W = np.clientWidth, H = np.clientHeight, D = Math.min(fx.lvl || fxLy() ? 1 : 1.5, devicePixelRatio || 1), w = Math.round(W * D), h = Math.round(H * D); if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; gl.viewport(0, 0, w, h); }
         if (!em.R || !(em.n = ((em.n || 0) + 1) % 6)) { const a = art.getBoundingClientRect(), n = np.getBoundingClientRect(); em.R = [a.left - n.left, a.top - n.top, a.right - n.left, a.bottom - n.top]; }
         gl.clear(gl.COLOR_BUFFER_BIT); gl.uniform2f(u.S, W, H); gl.uniform4fv(u.R, em.R); gl.uniform1f(u.D, D); gl.uniform1f(u.t, now / 1000 % 600); gl.uniform1f(u.p, em.ph % 4096); gl.uniform1f(u.a, em.a); gl.uniform1f(u.d, em.d); gl.uniform1f(u.k, 0); gl.uniform3fv(u.c, em.col); gl.drawArrays(gl.POINTS, 0, EM_N);
       } cv.classList.add('on');
@@ -7898,11 +7909,11 @@ function hzRun() {
   const go = now => {
     hz.raf = 0; const art = $('.np-art'), play = ps && ps.playing; if (!hzWant() || !hz.gl) return art.classList.remove('hz');
     const gap = hz.last ? now - hz.last : 16, dt = Math.min(.06, gap / 1000); hz.last = now;
-    if (fx.lvl === 2 && (hz.odd = !hz.odd)) { hz.raf = requestAnimationFrame(go); return; }
+    if ((fx.lvl === 2 || fxLy()) && (hz.odd = !hz.odd)) { hz.raf = requestAnimationFrame(go); return; }
     fxEase(hz, gap);
     const f = mesh.beat ? (now / 1000 / mesh.beat) % 1 : 1, k = play && mesh.beat ? mesh.amp * Math.exp(-f * 4.5) : 0, to = play ? .0022 + .0175 * Math.pow(vibeNow, 1.9) + .006 * k : 0;
     hz.amp += (to - hz.amp) * Math.min(1, dt * (play ? 5 : 3)); hz.ph += dt * (.55 + .75 * vibeNow); hz.mix = Math.min(1, hz.mix + dt / .4);
-    const { gl, u } = hz, cv = gl.canvas, w = Math.round(art.offsetWidth * Math.min(2, devicePixelRatio || 1) * (fx.lvl ? .6 : 1)); if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); }
+    const { gl, u } = hz, cv = gl.canvas, w = Math.round(art.offsetWidth * Math.min(2, devicePixelRatio || 1) * (fx.lvl || fxLy() ? .6 : 1)); if (cv.width !== w) { cv.width = cv.height = w; gl.viewport(0, 0, w, w); }
     gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, hz.a || hz.b); gl.activeTexture(gl.TEXTURE1); gl.bindTexture(gl.TEXTURE_2D, hz.b);
     gl.uniform1f(u.t, hz.ph); gl.uniform1f(u.a, hz.amp); gl.uniform1f(u.m, hz.mix); gl.uniform1f(u.k, k); gl.drawArrays(gl.TRIANGLES, 0, 3); art.classList.add('hz');
     if (!play && hz.amp < .0004 && hz.mix >= 1) return art.classList.remove('hz');   // paused and settled: the plain picture takes over
@@ -7949,14 +7960,15 @@ const fxNear = () => { const n = npNext(), p = !dj.on && trail.length ? trail[tr
 function fxSides() {
   if (fx.busy || fx.sw) return; const n = fxNear(); for (const k of ['l', 'r']) { const e = $('.np-cf.' + k), im = e.firstElementChild, u = n[k] ? pic(n[k].album.images, 300) : ''; if (e.dataset.u !== u) { e.dataset.u = u; e.classList.toggle('no', !u); if (u) { im.src = u; new Image().src = pic(n[k].album.images, 640); } } }
 }
-function fxApply() { const n = $('#np'), art = !$('#np-art').hidden; n.classList.toggle('fx-vin', !!fxS.vinyl && art); n.classList.toggle('fx-flow', !!fxS.flow && art); if (!fxOn('haze')) $('.np-art').classList.remove('hz'); }
+function fxApply() { const n = $('#np'), art = !$('#np-art').hidden; n.classList.toggle('fx-vin', !!fxS.vinyl && art); n.classList.toggle('fx-flow', !!fxS.flow && art); n.classList.toggle('fx-ly', !!fxS.lyr && art && ['vinyl', 'flow', 'haze', 'tilt', 'shatter'].some(fxOn)); if (!fxOn('haze')) $('.np-art').classList.remove('hz'); }
 function fxTick() { flRun(); const n = $('#np'); if (!n || !n.classList.contains('open') || document.hidden) return; fxApply(); if (fxS.vinyl) fxVinyl(pic((ps && ps.album && ps.album.images) || [], 300)); if (fxS.flow) fxSides(); if (fxShown()) hzArt(rp.art640, true); }
 function fxPose(p) {   // -1: next is in the middle, 0: at rest, 1: the last one is
   fx.p = p; const W = $('.np-art').offsetWidth, a = $('.np-art'), l = $('.np-cf.l'), r = $('.np-cf.r'), vin = $('#np').classList.contains('fx-vin'), pz = ps && ps.playing ? 1 : .82, m = Math.min(1, Math.abs(p) * 2.4), rm = lyRM.matches;
   const put = (e, x, D) => { const q = Math.max(-1, Math.min(1, x)), s = (1 - .2 * Math.min(1, Math.abs(x))) * (e === a ? pz + (1 - pz) * m : 1); e.style.transform = `${e === a ? '' : 'translate(-50%,-50%) '}perspective(820px) translateX(${(x * D * W).toFixed(1)}px) rotateX(${e === a ? (tl.x * (1 - m)).toFixed(2) : 0}deg) rotateY(${rm ? 0 : (-q * 46 + (e === a ? tl.y * (1 - m) : 0)).toFixed(1)}deg) scale(${s.toFixed(3)})`; e.style.opacity = (1 - .42 * Math.min(1, Math.abs(x))).toFixed(3); e.style.zIndex = Math.abs(x) < .5 ? 3 : 1; };
-  put(a, p, .8); put(l, p - 1, .8 + (vin ? .02 : -.05) * (1 - m)); put(r, p + 1, .8 + (vin ? .2 : -.05) * (1 - m)); const v = $('.np-vin'); if (vin) { v.classList.toggle('tuck', m > .08); v.style.setProperty('--mx', (p * .8 * W).toFixed(1) + 'px'); v.style.opacity = m > .55 ? 0 : ''; }
+  put(a, p, .8); put(l, p - 1, .8 + (vin ? .02 : -.05) * (1 - m)); put(r, p + 1, .8 + (vin ? .2 : -.05) * (1 - m)); const v = $('.np-vin'); if (fxLy()) { const b = +$('#np').style.getPropertyValue('--bko') || .3, q = Math.min(1, Math.abs(p) * 1.6); $('.np-artw').style.transition = 'none'; $('.np-artw').style.opacity = (b + (.92 - b) * q).toFixed(3); const w = $('.np-lyrics'); w.style.opacity = (1 - Math.min(1, Math.abs(p) * 1.5)).toFixed(3); w.style.transform = `translateX(${(p * 90).toFixed(1)}px)`; }   // the covers come forward and the words slide off with the finger
+  if (vin) { v.classList.toggle('tuck', m > .08); v.style.setProperty('--mx', (p * .8 * W).toFixed(1) + 'px'); v.style.opacity = m > .55 ? 0 : ''; }
 }
-function fxRest() { const v = $('.np-vin'), es = [$('.np-art'), $('.np-cf.l'), $('.np-cf.r'), v]; v.style.removeProperty('--mx'); for (const e of es) { e.style.transition = 'none'; e.style.transform = e.style.opacity = e.style.zIndex = ''; } void es[0].offsetWidth; for (const e of es) e.style.transition = ''; $('#np').classList.remove('fx-drag'); if (Math.abs(fx.p) > .5) { tl.x = tl.y = 0; tl.z = 1; for (const k of ['--rx', '--ry']) es[0].style.setProperty(k, '0deg'); es[0].style.setProperty('--tz', '1'); } fx.p = 0; fx.sw = null; if (!v.dataset.w) v.classList.remove('tuck'); }
+function fxRest() { const v = $('.np-vin'), es = [$('.np-art'), $('.np-cf.l'), $('.np-cf.r'), v]; v.style.removeProperty('--mx'); for (const e of es) { e.style.transition = 'none'; e.style.transform = e.style.opacity = e.style.zIndex = ''; } void es[0].offsetWidth; for (const e of es) e.style.transition = ''; $('#np').classList.remove('fx-drag'); { const w = $('.np-lyrics'), a = $('.np-artw'); a.style.transition = a.style.opacity = ''; if (w.style.opacity) { const o = +w.style.opacity; w.style.opacity = w.style.transform = ''; w.animate([{ opacity: o }, { opacity: 1 }], { duration: 320, easing: 'ease' }); } } if (Math.abs(fx.p) > .5) { tl.x = tl.y = 0; tl.z = 1; for (const k of ['--rx', '--ry']) es[0].style.setProperty(k, '0deg'); es[0].style.setProperty('--tz', '1'); } fx.p = 0; fx.sw = null; if (!v.dataset.w) v.classList.remove('tuck'); }
 const fxGlide = (to, ms) => new Promise(done => { const from = fx.p, t0 = performance.now(), go = now => { const q = Math.min(1, (now - t0) / ms), e = 1 - Math.pow(1 - q, 3); fxPose(from + (to - from) * e); if (q < 1) requestAnimationFrame(go); else done(); }; requestAnimationFrame(go); });
 function fxPrev() { if (dj.on && dj.local) return djSkip(dj.cur - 1); if (!dj.on && trail.length) jumpTo(trail.pop(), { back: true }); cmd(() => sdkActive() ? sdkPlayer.previousTrack() : api('/me/player/previous', { method: 'POST' })); }
 async function fxSkip(dir) {   // dir 1: next, -1: the one before
@@ -7969,8 +7981,8 @@ async function fxSkip(dir) {   // dir 1: next, -1: the one before
     fx.busy = false; const nu = pic(t.album.images, 300); clearTimeout(vinT); v.dataset.u = nu; $('#np-vl').src = nu; vinT = setTimeout(() => v.classList.remove('tuck'), 260); fxSides();
   } finally { fx.busy = false; if (fx.p) fxRest(); setTimeout(fxSides, 60); }
 }
-{ const w = $('.np-artw'); if (w) {
-  w.addEventListener('touchstart', e => { fx.sw = null; if (!fxS.flow || fx.busy || !fxShown() || innerWidth >= 900 || e.touches.length !== 1 || !(ps && ps.uri)) return; const t = e.touches[0]; fx.sw = { x: t.clientX, y: t.clientY, t: Date.now(), on: false }; }, { passive: true });
+for (const w of [$('.np-artw'), $('.np-lyrics')]) if (w) {
+  w.addEventListener('touchstart', e => { fx.sw = null; if (!fxS.flow || fx.busy || !fxShown() || innerWidth >= 900 || e.touches.length !== 1 || !(ps && ps.uri) || (w !== $('.np-artw') && !$('#np').classList.contains('fx-ly'))) return; const t = e.touches[0]; fx.sw = { x: t.clientX, y: t.clientY, t: Date.now(), on: false }; }, { passive: true });
   w.addEventListener('touchmove', e => {
     const q = fx.sw; if (!q) return; const t = e.touches[0], dx = t.clientX - q.x, dy = t.clientY - q.y;
     if (!q.on) { if (Math.abs(dy) > 9 && Math.abs(dy) >= Math.abs(dx)) { fx.sw = null; return; } if (Math.abs(dx) < 9) return; q.on = true; q.x += dx > 0 ? 9 : -9; $('#np').classList.add('fx-drag'); }
@@ -7978,7 +7990,7 @@ async function fxSkip(dir) {   // dir 1: next, -1: the one before
   }, { passive: true });
   const up = async () => { const q = fx.sw; if (!q || !q.on) { fx.sw = null; return; } suppressClick = Date.now() + 350; const W = $('.np-art').offsetWidth, v = fx.p * W / Math.max(60, Date.now() - q.t); if (Math.abs(fx.p) > (q.far || .3) || (Math.abs(v) > .32 && Math.abs(fx.p) > .07)) return fxSkip(fx.p < 0 ? 1 : -1); await fxGlide(0, 240); if (fx.sw === q) fxRest(); };
   w.addEventListener('touchend', up); w.addEventListener('touchcancel', () => { if (fx.sw && fx.sw.on) fxGlide(0, 200).then(fxRest); else fx.sw = null; });
-} }
+}
 { const w = $('.np-artw'); if (w) {
   const at = e => { const t = e.touches[0], r = $('.np-art').getBoundingClientRect(); if (r.width) tl.tch = { x: clampN((t.clientX - r.left) / r.width * 2 - 1, 1.15), y: clampN((t.clientY - r.top) / r.height * 2 - 1, 1.15) }; };
   w.addEventListener('touchstart', e => { if (!fxOn('tilt') || !fxShown() || e.touches.length !== 1 || !e.target.closest('.np-art')) return; at(e); flRun(); }, { passive: true }); w.addEventListener('touchmove', e => { if (tl.tch) at(e); }, { passive: true });
@@ -7987,7 +7999,7 @@ async function fxSkip(dir) {   // dir 1: next, -1: the one before
 function fxRow(k, n, d, on, act) { return `<button class="sh-i" data-act="${act || 'fx-tog'}" data-k="${k}" role="switch" aria-checked="${!!on}"${k === 'motion' && !(fxS.tilt && tlSensor()) ? ' hidden' : ''}><span class="dev-n">${n}<small>${d}</small></span><span class="sw${on ? ' on' : ''}"></span></button>`; }
 function fxSheet() {
   const L = ks => ks.map(k => fxRow(k, ...FX[k], fxS[k]) + (k === 'tilt' ? fxRow('motion', 'Follow My iPhone', 'Tilts as you tilt the phone. iPhone asks for motion access, and may ask again each time White Horse opens', fxS.motion && tl.ok, 'fx-motion') : '')).join('');
-  return `<div class="sh-h">Player Effects</div><div class="sh-h2">Behind the Cover</div>${L(['edge', 'smoke', 'ember', 'vinyl'])}<div class="sh-h2">The Cover</div>${L(['tilt', 'haze', 'flow', 'shatter'])}<p class="sh-note" style="padding-top:12px">${lyRM.matches ? 'Reduce Motion is on for this iPhone, so Embers, 3D Tilt, Heat Haze and Shatter stay off.' : 'They step aside for lyrics, and ease off by themselves if the phone gets busy.'}</p><button class="sh-i cancel" data-act="close-sheet">Done</button>`;
+  return `<div class="sh-h">Player Effects</div><div class="sh-h2">Behind the Cover</div>${L(['edge', 'smoke', 'ember', 'vinyl'])}<div class="sh-h2">The Cover</div>${L(['tilt', 'haze', 'flow', 'shatter'])}<div class="sh-h2">Lyrics</div>${fxRow('lyr', 'Show Behind Lyrics', 'The same effects, dimmed so the words are easy to read', fxS.lyr)}<p class="sh-note" style="padding-top:12px">${lyRM.matches ? 'Reduce Motion is on for this iPhone, so Embers, 3D Tilt, Heat Haze and Shatter stay off.' : 'They ease off by themselves if the phone gets busy.'}</p><button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 let msUri = '';
 function updateMediaSession() {
@@ -8280,7 +8292,8 @@ function lyBind(box) {
   let s = null; const on = () => box.classList.contains('sync') && lyM;
   box.addEventListener('touchstart', e => { if (!on() || e.touches.length !== 1) return; lyHold = Date.now() + 3500; const y = e.touches[0].clientY; s = { y0: y, y, on: false, p: [[performance.now(), y]] }; if (lyFree) { lyFree.down = true; lyFree.v = 0; } }, { passive: true });
   box.addEventListener('touchmove', e => {
-    if (!s || !on()) return; const y = e.touches[0].clientY; if (!s.on) { if (Math.abs(y - s.y0) < 7) return; s.on = true; s.y = y; lyGrab(); if (!lyFree) { s = null; return; } lyFree.down = true; }
+    if (!s || !on()) return; if (fx.sw && fx.sw.on) { s = null; if (lyFree) { lyFree.down = false; lyGlide(); } return; }   // sideways: Cover Flow has it
+    const y = e.touches[0].clientY; if (!s.on) { if (Math.abs(y - s.y0) < 7) return; s.on = true; fx.sw = null; s.y = y; lyGrab(); if (!lyFree) { s = null; return; } lyFree.down = true; }
     const [lo, hi] = lyEdge(), d = y - s.y, out = lyFree.y > hi || lyFree.y < lo; s.y = y; lyShift(lyFree.y + d * (out ? .4 : 1)); s.p.push([performance.now(), y]); if (s.p.length > 6) s.p.shift(); lyHold = Date.now() + 3500;
   }, { passive: true });
   const end = () => { const x = s; s = null; if (!x || !lyFree) return; lyFree.down = false; if (!x.on) return; suppressClick = Date.now() + 350; const [t0, y0] = x.p[0], [t1, y1] = x.p[x.p.length - 1]; lyFree.v = performance.now() - t1 > 90 || t1 - t0 < 8 ? 0 : Math.max(-4, Math.min(4, (y1 - y0) / (t1 - t0))); lyGlide(); };
@@ -10495,7 +10508,7 @@ const acts = {
   },
   'close-sheet'() { closeSheet(); },
   'np-open'() {
-    const n = $('#np'); const from = !n.classList.contains('open') && npMorphRect();
+    fxApply(); const n = $('#np'); const from = !n.classList.contains('open') && npMorphRect();
     if (from) npMorph(n, from, true); else n.classList.add('open');
     n.setAttribute('aria-hidden', 'false'); document.body.classList.add('np-on'); setTbMin(false); npSky(true); lyStay(); npDeep(true); meshRun(); setTimeout(npMarq, 700); if (fxS.motion && fxOn('tilt') && !tl.ok && !tl.asked) tlAsk();
     if (n.classList.contains('q')) loadQueue();
@@ -10542,7 +10555,7 @@ const acts = {
   'np-lyrics'() {
     const n = $('#np'); if (!n.classList.contains('open')) n.classList.remove('q');
     if (!n.classList.contains('open')) { n.classList.add('ly'); acts['np-open'](); return; }
-    npFlip(() => { n.classList.remove('q'); n.classList.toggle('ly'); }); lyStay(5500);
+    fxApply(); npFlip(() => { n.classList.remove('q'); n.classList.toggle('ly'); }); lyStay(5500);
     if (n.classList.contains('ly')) { if (((ps && ps.uri) || '') !== lyKey) loadLyrics(); else syncLyrics(true); } else lyStop();
   },
   'ly-off'(b) { lyOff = Math.max(-3000, Math.min(3000, lyOff + +b.dataset.d)); store.set('lyoff', lyOff ? String(lyOff) : null); const v = $('#ly-off-v'); if (v) v.textContent = lyOffText(); },
