@@ -20,13 +20,13 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.24-6">
+<meta name="ph-version" content="2026.12.25-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
 <link rel="apple-touch-icon" href="whitehorse-icon-synthwave.png">
 <link rel="icon" type="image/png" href="whitehorse-icon-synthwave.png">
-<script>try{var ik={mammoth:"",mine:"-mypalette",science:"-mostliked",frak:"-gothic",acid:"-acid",aurora:"-aurora",molten:"-molten"}[new URLSearchParams(location.search).get("icon")];if(ik!=null)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"+(ik?"":"?v=3")})}catch(e){}</script>
+<script>try{var ik={acid:"-acid",aurora:"-aurora",molten:"-molten"}[new URLSearchParams(location.search).get("icon")];if(ik)document.querySelectorAll('link[rel="apple-touch-icon"],link[rel="icon"]').forEach(function(l){l.href="whitehorse-icon"+ik+".png"})}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&display=swap" rel="stylesheet">
@@ -573,9 +573,12 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .sgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:min(84vw,360px);column-gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding-inline:16px;scrollbar-width:none}
 .sgrid::-webkit-scrollbar{display:none}
 .sgrid .scell{position:relative;min-width:0;border-bottom:0}
+.sgrid.chart .scell:not(:nth-child(4n))::after{left:94px}
 .sgrid .scell:not(:nth-child(4n))::after{content:"";position:absolute;left:60px;right:0;bottom:0;height:.5px;background:var(--sep)}
 .sgrid .scell .trow-main,.sgrid .ttxt{min-width:0}
-#bnp .btns{margin-bottom:10px}#bnp .upd{line-height:18px}
+.ch-say{margin:-2px 0 14px;font-size:15px;line-height:20px;color:var(--ink2)}#chp-new .btns,#chp-top .btns{margin-bottom:10px}#chp-new .upd,#chp-top .upd{line-height:18px}
+.ch-n{flex:none;width:26px;text-align:center;font-size:17px;font-weight:600;font-variant-numeric:tabular-nums;color:var(--ink)}.chart .trow-main{gap:10px}
+.t2:has(>.ch-a){display:flex;min-width:0}.ch-a{min-width:0;overflow:hidden;text-overflow:ellipsis}.ch-v{flex:none;font-variant-numeric:tabular-nums}.ch-v::before{content:"·";margin:0 .32em}.ch-u{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 .bn-sk{pointer-events:none}.bn-sk .scell{gap:12px;min-height:62px}.bn-sk .ttxt{gap:8px}
 .bn-sk i{height:12px;width:62%;border-radius:4px;background:var(--bg2)}.bn-sk i+i{width:38%}
 .sgrid .scell{scroll-snap-align:start}
@@ -4233,9 +4236,9 @@ function fontSheet() {
 /* ---------- app icons ----------
    The same icon in each color scheme. iPhone lets App Store apps swap icons in place, but a web app only gets the one it was
    added with, so picking another means adding White Horse again and moving everything over. */
-const ICONS = { synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], mammoth: ['Utah Mammoth', 'whitehorse-icon.png?v=3'], mine: ['My Palette', 'whitehorse-icon-mypalette.png'], science: ['Most-Liked Colors', 'whitehorse-icon-mostliked.png'], frak: ['Gothic', 'whitehorse-icon-gothic.png'], acid: ['Acid Glass', 'whitehorse-icon-acid.png'], aurora: ['Aurora Glass', 'whitehorse-icon-aurora.png'], molten: ['Molten Glass', 'whitehorse-icon-molten.png'] };
+const ICONS = { synth: ['Synthwave', 'whitehorse-icon-synthwave.png'], acid: ['Acid Glass', 'whitehorse-icon-acid.png'], aurora: ['Aurora Glass', 'whitehorse-icon-aurora.png'], molten: ['Molten Glass', 'whitehorse-icon-molten.png'] };
 const iconAsk = () => { const k = new URLSearchParams(location.search).get('icon'); return ICONS[k] ? k : ''; };
-const iconNow = () => ICONS[store.get('icon')] ? store.get('icon') : store.get('iconv') === '2' ? 'mammoth' : '';
+const iconNow = () => ICONS[store.get('icon')] ? store.get('icon') : '';
 const iconGrid = act => `<div class="icn">${Object.entries(ICONS).map(([k, x]) => `<button data-act="${act}" data-k="${k}" class="${(inBrowser() ? iconAsk() : iconNow()) === k ? 'on' : ''}"><img src="${x[1]}" alt="">${x[0]}${iconNow() === k && !inBrowser() ? '<small>On your Home Screen</small>' : ''}</button>`).join('')}</div>`;
 document.addEventListener('error', e => {
   const i = e.target; if (!i || i.tagName !== 'IMG' || !i.closest('.icn')) return; const b = i.closest('button'), f = ICONS[b.dataset.k][1].split('?')[0];
@@ -4599,10 +4602,8 @@ function trackRow(t, i, cid, opt = {}) {
     : `<span class="lead">${art(pic((t.album || album || {}).images, 64))}${EQ}</span>`;
   let sub = names(t.artists);
   if (opt.numbers && album && sub === names(album.artists)) sub = '';
-  return `<div class="trow" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${cid}:${i}">${lead}<span class="ttxt"><span class="t1">${esc(t.name)}${t.explicit ? '<span class="e" title="Explicit">E</span>' : ''}</span>${sub ? `<span class="t2">${esc(sub)}</span>` : ''}</span><span class="tdur">${mmss(t.duration_ms)}</span></button>${moreBtn(t, album)}</div>`;
-}
-function songGrid(tracks, cid) {
-  tracks.forEach(t => noteT(t)); return `<div class="sgrid">${tracks.map((t, i) => `<div class="scell" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${cid}:${i}"><span class="lead">${art(pic(t.album && t.album.images, 160))}${EQ}</span><span class="ttxt"><span class="t1">${esc(t.name)}</span><span class="t2">${esc(names(t.artists))}</span></span></button>${moreBtn(t)}</div>`).join('')}</div>`;
+  const line = opt.sub || (sub ? esc(sub) : '');
+  return `<div class="trow" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${cid}:${i}">${lead}<span class="ttxt"><span class="t1">${esc(t.name)}${t.explicit ? '<span class="e" title="Explicit">E</span>' : ''}</span>${line ? `<span class="t2">${line}</span>` : ''}</span><span class="tdur">${mmss(t.duration_ms)}</span></button>${moreBtn(t, album)}</div>`;
 }
 function songTile(t, i, cid) {
   noteT(t);
@@ -6186,7 +6187,7 @@ async function viewMusic() {
   const links = [['playlists', 'Playlists', 'plist'], ['artists', 'Artists', 'person'], ['albums', 'Albums', 'disc'], ['songs', 'Songs', 'note']];
   h += `<nav class="libnav">${links.map(([k, label, icon]) => `<a href="#library/${k}">${ic(icon)}<span>${label}</span>${ic('chevR')}</a>`).join('')}<a href="#dj">${ic('horse')}<span>DJ Sets &amp; Voice</span>${ic('chevR')}</a><a href="#stats">${ic('chart')}<span>Your Stats</span>${ic('chevR')}</a></nav>`;
   const heavy = heavyGenres((ok(1) || {}).items);
-  await bnOpen(); h += bnHtml();
+  await chOpen(); h += chHtml('new') + chHtml('top');
   h += section('Explore Metal', `<div class="shelf tshelf">${tilesHtml(heavy.all, heavy.mine)}</div>`, '#explore');
   const recent = dedupeAlbums(((ok(0) || {}).items || []).map(x => x && x.track));
   if (recent.length) h += section('Recently Played', shelf(recent.map(albumCard)));
@@ -7025,7 +7026,7 @@ function vidOpen(v) {
   vd.onerror = () => { if (trl === me && vd.getAttribute('src')) el.querySelector('.trl-v').innerHTML = '<div class="trl-e"><p>The preview couldn’t load. The full video is one tap away.</p></div>'; }; vd.play().catch(() => {}); void el.offsetWidth; el.classList.add('on');
 }
 function ytSetup() {
-  openSheet(`<div class="sh-h">Full Music Videos</div><div class="lfm-b"><p>${ytKey ? 'Your YouTube key is on, so full videos play inside White Horse.' : 'With a free YouTube key of your own, full videos play right here and your song picks up after. It covers 100 bands a day. The Google key your DJ voice uses only works for the voice, so this one is separate.'}</p>
+  openSheet(`<div class="sh-h">Full Music Videos</div><div class="lfm-b"><p>${ytKey ? 'Your YouTube key is on, so full videos play inside White Horse, and Best New Songs is ranked by views.' : 'With a free YouTube key of your own, full videos play right here and your song picks up after. It also ranks Best New Songs by views. It covers 100 lookups a day. The Google key your DJ voice uses only works for the voice, so this one is separate.'}</p>
     ${ytKey ? '' : `<ol class="steps"><li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>, sign in, and tap <b>Enable</b>. If it asks for a project, pick the one you have or make one.</li>
     <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> in the same project. Tap <b>Create Credentials</b>, then <b>API key</b>. If it asks what the key is for, choose <b>YouTube Data API v3</b>.</li><li>Copy the key and paste it here.</li></ol>
     <input id="yt-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="YouTube key" aria-label="YouTube key"><p id="yt-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" id="yt-go" data-act="yt-save">Turn On Full Videos</button><p class="hm-p">The key stays on this phone. Don’t share it or screenshot it.</p>`}</div>${ytKey ? '<button class="sh-i" data-act="yt-off"><span>Remove Key</span></button>' : ''}<button class="sh-i cancel" data-act="close-sheet">${ytKey ? 'Done' : 'Cancel'}</button>`);
@@ -7033,7 +7034,7 @@ function ytSetup() {
 async function ytSave() {
   const f = $('#yt-key'), msg = $('#yt-msg'), b = $('#yt-go'), k = f.value.trim(); if (!/^AIza[\w-]{30,}$|^AQ\.[\w-]{20,}$/.test(k)) { msg.textContent = 'That doesn’t look like a Google key. Copy the whole key from Credentials.'; return; }
   b.disabled = true; b.textContent = 'Checking…'; msg.textContent = ''; let r = null, why = ''; try { r = await fetchT('https://www.googleapis.com/youtube/v3/videos?part=id&id=dQw4w9WgXcQ&key=' + encodeURIComponent(k), {}, 12000); if (!r.ok) why = JSON.stringify(await r.json().catch(() => ({}))); } catch {}
-  if (r && r.ok) { ytKey = k; store.set('ytkey', k); vidMem.clear(); closeSheet(); toast('Full videos are on'); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidMem.clear(); vidWatch(x); } return; }
+  if (r && r.ok) { ytKey = k; store.set('ytkey', k); vidMem.clear(); closeSheet(); toast('YouTube is on'); if (/^(music|bestnew|topmetal)$/.test(curHash())) chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidMem.clear(); vidWatch(x); } return; }
   b.disabled = false; b.textContent = 'Turn On Full Videos';
   msg.textContent = !r ? 'Couldn’t reach YouTube. Check your connection and try again.' : /accessNotConfigured|SERVICE_DISABLED/i.test(why) ? 'Google knows this key, but YouTube isn’t on for its project yet. Do step 1 in the same project, wait a minute, and try again.' : /SERVICE_BLOCKED|blocked/i.test(why) ? 'This key isn’t allowed to use YouTube. In Credentials, open the key and add YouTube Data API v3 under API restrictions.' : /quota/i.test(why) ? 'This key has used up today’s lookups. Try again tomorrow.' : 'Google didn’t accept that key. Copy it again.';
 }
@@ -7498,71 +7499,112 @@ async function viewGenre(g) {
   return backBtn(true) + `<div class="ahead gen" style="${gColors(g)}"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero"${url ? ` data-u="${esc(url)}"` : ''}>${url ? `<img class="hero-blur" src="${esc(url)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(url)}" alt="" decoding="async">` : ''}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(gTitle(g))}</h1><p class="hero-g">${esc(GENRES[g] ? GENRES[g][0] : 'Bands and songs from this corner of heavy music.')}</p></div></div></div><div class="hero-tail"></div></div><div id="gp" data-g="${esc(g)}"><div class="gen-b"><button class="pill" disabled>${ic('play')}Play</button><button class="pill" disabled>${ic('shuffle')}Shuffle</button></div>${relSkel('Essential Bands')}</div>`;
 }
 
-/* ---------- Best New Songs ----------
-   Picked by people, not a formula: Deezer's metal editor keeps public lists of new songs and refreshes them every Friday.
-   "Metal Radar" is the main one; the big-names, deathcore, metalcore, nu metal and hardcore lists fill it out. White Horse keeps what
-   was added lately, drops live takes and remixes, allows one song per band, and moves up the bands and styles you play.
-   Each song is then found on Spotify by its ISRC (the code every recording carries), so it's the right one that plays. */
-const BN_SRC = [['1050179021', 28, 0], ['1388965575', 28, 4], ['7223922264', 60, 12], ['1376669717', 35, 5], ['1699193531', 28, 3], ['1376572005', 35, 0]], BN_N = 32, BN_MAX = 60, BN_GAP = window.__bnGap == null ? 220 : window.__bnGap;
-const bnSkip = /\blive\b|re-?record|remaster|sped up|slowed|\bcover\b|\bkaraoke\b/i;
-let bn = null, bnBusy = false, bnErr = '', bnAgain = null;
-async function bnOpen() { if (!bn) { try { const c = await idb('readonly', st => st.get('bn1')); if (c && c.l && !bn) bn = c; } catch {} bn = bn || { t: 0, l: [], m: {}, old: null }; } }
-const bnSave = () => idb('readwrite', st => st.put(bn, 'bn1')).catch(() => {});
-function bnRank(lists) {
-  const mine = {}, now = Date.now(), by = new Map(); for (const e of Object.values(rw.a)) if (e.k !== 'd') mine[gNorm(e.n)] = e.k === 'f' ? 18 : Math.min(18, 8 + (e.w || 0) * 2);
-  const st = { 'Deathcore': 8, 'Metalcore': 4, 'Nu Metal': 3 };
-  lists.forEach((l, k) => (l || []).forEach((t, i) => {
-    const age = (now - t.time_add * 1000) / 864e5, a = t.artist && t.artist.name; if (!a || !t.title || !t.id || age > BN_SRC[k][1] || gNotSong.test(t.title) || bnSkip.test(t.title)) return;
-    const q = gNorm(a) + '|' + gBase(t.title), z = age * .5 + i * .15 - BN_SRC[k][2] - (mine[gNorm(a)] || 0) - (st[rwStyle[gNorm(a)]] || 0), o = by.get(q);
-    if (!o) by.set(q, { i: String(t.id), n: t.title, s: t.title_short || t.title, a, c: t.isrc || '', z, d: t.time_add }); else { o.z = Math.min(o.z, z) - 2; o.d = Math.max(o.d, t.time_add); }
-  }));
-  const one = new Set(); return [...by.values()].sort((p, q) => p.z - q.z).filter(t => !one.has(gNorm(t.a)) && one.add(gNorm(t.a))).slice(0, BN_MAX);
+/* ---------- Best New Songs and Top Metal Songs ----------
+   Two charts of 40, most played first.
+   Best New Songs: metal released in the last 60 days. The songs come from the lists Deezer's metal editor keeps, plus Deezer's
+   metal chart. With a YouTube key of your own they're ranked by views, counting only official uploads (the band's channel, or
+   a label's "BAND - Song (Official Video)"), never reactions, covers or clips. Without a key, Deezer's own popularity score
+   ranks them. Spotify doesn't tell personal apps how often a song is played.
+   Top Metal Songs: real Spotify play counts, collected from kworb.net on the dates below. Each song's daily plays keep the
+   count moving, so the order stays right for months without looking anything up. */
+const CH_SRC = ['1050179021', '1388965575', '7223922264', '1376669717', '1699193531', '1376572005', '2474259102', '15980962003', '1431770865', '1588605745', '1699332611', '8945005062'];
+const CH_DAYS = 60, CH_N = 40, CH_POOL = 56, CH_YT = 60, CH_GAP = window.__bnGap == null ? 220 : window.__bnGap, CH_DZ = window.__dzGap == null ? 380 : window.__dzGap;
+const chSkip = /\blive\b|re-?record|remaster|sped up|slowed|\bcover\b|\bkaraoke\b|\bversion\b/i;
+const chNo = /\breact|\bcovers?\b|\bguitar|\bdrum|\bbass\b|play-?\s?through|\bpiano\b|\d\s?hz\b|#|\bshorts?\b|karaoke|tutorial|lesson|interview|review|teaser|trailer|\blive\b|remix|slowed|sped up|nightcore|\b8d\b|instrumental|behind the scenes|making of|breakdown|first listen|full album|\btabs?\b/i;
+const CH_TOP = 'Linkin Park|In the End|3523659961|1384233|24;Linkin Park|Numb|3043440247|1197018|24;Evanescence|Bring Me To Life|2336727848|1714563|24;Metallica|Enter Sandman|2332289475|1069609|23;System Of A Down|Chop Suey!|2218617310|918142|24;Black Sabbath|Paranoid|1803960846|762400|23;Metallica|Nothing Else Matters|1801174613|816355|23;System Of A Down|Toxicity|1712933876|748745|24;Papa Roach|Last Resort|1708979722|710983|24;Linkin Park|What I\'ve Done|1612167502|983554|24;Linkin Park|Faint|1564446797|952562|24;Three Days Grace|I Hate Everything About You|1423821457|835043|24;Metallica|Master Of Puppets|1361893802|585139|24;Linkin Park|One Step Closer|1358026095|575975|24;Rage Against The Machine|Killing In The Name|1350596968|573210|24;Limp Bizkit|Break Stuff|1321324982|709441|24;Linkin Park|Somewhere I Belong|1311121515|982683|24;Slipknot|Duality|1306422858|663389|24;Skillet|Monster|1242712441|593162|24;Three Days Grace|Animal I Have Become|1234758199|854953|24;System Of A Down|Lonely Day|1164867156|651284|24;System Of A Down|Aerials|1101704484|687297|24;Disturbed|Down With The Sickness|1096868363|389786|24;Linkin Park|Crawling|1083479355|564565|24;Disturbed|The Sound Of Silence|1078346469|299522|24;Ozzy Osbourne|Crazy Train|1076272504|430705|24;Limp Bizkit|Rollin\' (Air Raid Vehicle)|1074012331|620793|24;Linkin Park|Bleed It Out|1057283748|546304|24;Linkin Park|The Emptiness Machine|1029396097|808203|24;Ghost|Mary On A Cross|1024224307|387420|24;Slipknot|Psychosocial|972654805|438586|22;Bring Me The Horizon|Can You Feel My Heart|949972610|330071|24;Metallica|One|932749367|461319|24;Rammstein|Sonne|922278739|424812|24;Linkin Park|Papercut|919835194|394743|24;System Of A Down|B.Y.O.B.|915801331|449276|24;Rammstein|Du hast|906712470|375356|24;Korn|Freak On A Leash|898419252|579539|24;Breaking Benjamin|The Diary Of Jane|894764419|355206|24;Deftones|Change (In The House Of Flies)|877857674|495069|24;Avenged Sevenfold|Hail To The King|875957008|330601|24;Metallica|For Whom The Bell Tolls|839404317|386015|24;Drowning Pool|Bodies|829018146|494791|24;Linkin Park|BURN IT DOWN|827922624|683573|24;Slipknot|Before I Forget|825151534|346758|24;Deftones|My Own Summer (Shove It)|794232453|548838|24;Rob Zombie|Dragula|791653234|430228|24;Black Sabbath|Iron Man|790303696|508744|24;Metallica|The Unforgiven|784008003|332991|23;Linkin Park|Breaking The Habit|769373001|365560|24;Limp Bizkit|Take A Look Around|737159868|412949|20;Limp Bizkit|Behind Blue Eyes|737075777|469240|20;Linkin Park|Given Up|723645938|694739|24;Rammstein|Deutschland|721386933|254325|24'.split(';').map(x => { const [a, n, v, d, on] = x.split('|'); return { i: 'top:' + gNorm(a) + ':' + gNorm(n), a, n, s: n, c: '', v0: +v, d1: +d, on: Date.parse(`2026-12-${on}T12:00:00Z`) }; });
+let ch = null, chBusy = false, chErr = '', chAgain = null, chOpening = null;
+const chDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });   // YouTube's daily count starts over at midnight Pacific
+const chLeft = () => { const [d, n] = (store.get('ytn') || '').split('|'); return d === chDay() ? Math.max(0, CH_YT - (+n || 0)) : CH_YT; }, chUsed = n => store.set('ytn', chDay() + '|' + (CH_YT - chLeft() + n));
+const chNum = n => n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e7 ? Math.round(n / 1e6) + 'M' : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(n);
+const chTitle = n => String(n || '').replace(/\s*[-–(]\s*(\d{4}\s+)?(digital\s+)?remaster(ed)?(\s+\d{4})?\s*\)?$/i, '') || n;   // "Enter Sandman - Remastered 2021" is just Enter Sandman
+const chTop = () => CH_TOP.map(t => ({ ...t, v: Math.round(t.v0 + t.d1 * Math.max(0, Date.now() - t.on) / 864e5) })).sort((p, q) => q.v - p.v);
+const chOpen = () => ch ? Promise.resolve() : chOpening || (chOpening = (async () => { let c = null; try { c = await idb('readonly', st => st.get('charts1')); } catch {} ch = c && c.l && c.m ? c : { t: 0, src: '', l: [], m: {}, rd: {}, y: {}, old: null }; idb('readwrite', st => st.delete('bn1')).catch(() => {}); })());
+const chSave = () => idb('readwrite', st => st.put(ch, 'charts1')).catch(() => {});
+/* what counts as new: on one of the lists in the last 60 days, recorded this year, and released in the last 60 days */
+async function chPool() {
+  const now = Date.now(), y = new Date().getFullYear() % 100, yrs = new Set([y, ...(new Date(now - CH_DAYS * 864e5).getFullYear() % 100 !== y ? [y - 1] : [])]), all = new Map(), ids = [], bad = x => !x || !x.id || !x.title || !(x.artist || {}).name || gNotSong.test(x.title) || chSkip.test(x.title);
+  const [cl, ...ls] = await Promise.allSettled([dz('chart/464/tracks?limit=100'), ...CH_SRC.map(i => dz(`playlist/${i}/tracks?limit=300`))]); if (!ls.some(r => r.status === 'fulfilled' && r.value.length)) throw new Error('deezer');
+  const add = x => { const k = gNorm(x.artist.name) + '|' + gBase(x.title), q = all.get(k); if (!q || x.rank > q.r) all.set(k, { i: String(x.id), n: x.title, s: x.title_short || x.title, a: x.artist.name, c: x.isrc || '', r: x.rank || 0 }); };
+  for (const r of ls) for (const x of (r.status === 'fulfilled' && r.value) || []) { if (bad(x) || now - x.time_add * 1000 > CH_DAYS * 864e5 || x.isrc && !yrs.has(+x.isrc.slice(5, 7))) continue; ids.push(+x.id); add(x); }
+  // Deezer numbers songs as they arrive, so only chart songs numbered like the new ones can be new
+  ids.sort((a, b) => a - b); const lo = ids[Math.floor(ids.length * .05)] || Infinity; for (const x of (cl.status === 'fulfilled' && cl.value) || []) if (!bad(x) && +x.id >= lo) add(x);
+  const l = [...all.values()].sort((p, q) => q.r - p.r), ok = [], fresh = t => { const d = ch.rd[t.i]; return d === '' || now - Date.parse(d) <= CH_DAYS * 864e5; };
+  for (let i = 0; i < l.length && ok.length < CH_POOL; i += 6) {
+    const g = l.slice(i, i + 6), ask = g.filter(t => ch.rd[t.i] == null);
+    if (ask.length) { const r = await Promise.allSettled(ask.map(t => jsonp('https://api.deezer.com/track/' + t.i + '?output=jsonp', 8000))); r.forEach((x, k) => { const v = x.status === 'fulfilled' && x.value; if (v && !v.error) { ch.rd[ask[k].i] = /^\d{4}-\d\d-\d\d$/.test(v.release_date || '') ? v.release_date : ''; if (v.isrc) ask[k].c = v.isrc; } }); await sleep(CH_DZ); }
+    ok.push(...g.filter(t => ch.rd[t.i] != null && fresh(t)));
+  }
+  const keep = {}; for (const t of l) if (ch.rd[t.i] != null) keep[t.i] = ch.rd[t.i]; ch.rd = keep; return ok.slice(0, CH_POOL);
 }
-async function bnFind(t) {   // the same recording on Spotify, or nothing
-  const its = r => (((r || {}).tracks || {}).items || []).filter(x => x && x.uri && x.is_playable !== false), who = simKey(t.a.replace(/\s*\([^)]*\)$/, ''));
-  const by = x => (x.artists || []).some(y => simKey(y.name) === who || simKey(y.name) === simKey(t.a)), nm = x => gBase(x.name) === gBase(t.n);
+/* a song's official uploads on YouTube. The video ids are kept, so each song costs one search, once. */
+const chOwn = (chn, a) => { const c = simKey(chn), k = simKey(a); return !!k && c.startsWith(k) && /^(|topic|vevo|official|music|band|tv|officiel|hq)$/.test(c.slice(k.length)); };
+function chVideo(x, t) {
+  const n = vidTx(x.title), a = t.a.replace(/\s*\([^)]*\)$/, ''), own = chOwn(x.channelTitle, a), base = gBase(t.n), bare = n.split(new RegExp(t.s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i')).join(' ');
+  if (chNo.test(bare)) return false; const nm = vidName(n, a).replace(/\s+(ft|feat)\.?\s.*$/i, ''), k = gBase(nm), hit = k === base || simKey(nm) === simKey(a) + simKey(t.s) || k === gNorm(a) + base;
+  return hit && (own || /official|visuali[sz]er/i.test(n) && simKey(n).startsWith(simKey(a)));
+}
+async function chTube(path) {
+  const r = await fetchT('https://www.googleapis.com/youtube/v3/' + path + '&key=' + encodeURIComponent(ytKey), {}, 12000);
+  if (!r.ok) { const e = new Error('yt'); e.status = r.status; throw e; } return (await r.json()).items || [];
+}
+async function chViews(l) {
+  const now = Date.now(), need = l.filter(t => { const y = ch.y[t.i]; return !y || !y.ids.length && now - y.t > 2 * 864e5; }).slice(0, chLeft());
+  for (let i = 0; i < need.length; i += 4) {
+    const g = need.slice(i, i + 4), r = await Promise.allSettled(g.map(t => chTube('search?part=snippet&type=video&maxResults=15&q=' + encodeURIComponent(t.a.replace(/\s*\([^)]*\)$/, '') + ' ' + t.s)))); chUsed(g.length);
+    r.forEach((x, k) => { if (x.status !== 'fulfilled') return; const v = x.value.filter(q => q.id && q.id.videoId && q.snippet && chVideo(q.snippet, g[k])); ch.y[g[k].i] = { t: now, ids: v.map(q => q.id.videoId).slice(0, 4), d: v.map(q => String(q.snippet.publishedAt || '').slice(0, 10)).filter(Boolean).sort()[0] || '' }; });
+    const bad = r.find(x => x.status === 'rejected'); if (bad) { if (i === 0 && !l.some(t => ch.y[t.i])) throw bad.reason; break; }
+  }
+  const y = {}; for (const t of l) if (ch.y[t.i]) y[t.i] = ch.y[t.i]; ch.y = y;
+  const ids = [...new Set(l.flatMap(t => (ch.y[t.i] || { ids: [] }).ids))], n = {}; for (let i = 0; i < ids.length; i += 50) for (const x of await chTube('videos?part=statistics&id=' + ids.slice(i, i + 50).join(','))) n[x.id] = +((x.statistics || {}).viewCount) || 0;
+  // an official upload older than that means the song isn't new after all
+  return l.filter(t => { const d = (ch.y[t.i] || {}).d; return !d || now - Date.parse(d) <= (CH_DAYS + 14) * 864e5; }).map(t => ({ ...t, v: (ch.y[t.i] || { ids: [] }).ids.reduce((p, q) => p + (n[q] || 0), 0) }));
+}
+async function chFind(t) {   // the same recording on Spotify, or nothing
+  const its = r => (((r || {}).tracks || {}).items || []).filter(x => x && x.uri && x.is_playable !== false), a = t.a.replace(/\s*\([^)]*\)$/, ''), by = x => (x.artists || []).some(y => simKey(y.name) === simKey(a) || simKey(y.name) === simKey(t.a)), nm = x => gBase(x.name) === gBase(t.n);
   let x = t.c && its(await api('/search?type=track&limit=5&q=' + encodeURIComponent('isrc:' + t.c), { waits: 1 })).find(y => by(y) || nm(y));
-  if (!x) x = its(await api('/search?type=track&limit=10&q=' + encodeURIComponent(`track:"${t.s.replace(/["\\]/g, ' ')}" artist:"${t.a.replace(/\s*\([^)]*\)$/, '').replace(/["\\]/g, ' ')}"`), { waits: 1 })).find(y => by(y) && nm(y) && !gNotSong.test(y.name));
+  if (!x) { const l = its(await api('/search?type=track&limit=10&q=' + encodeURIComponent(`track:"${t.s.replace(/["\\]/g, ' ')}" artist:"${a.replace(/["\\]/g, ' ')}"`), { waits: 1 })).filter(y => by(y) && nm(y) && !gNotSong.test(y.name)), f = gNorm(t.n); x = l.find(y => gNorm(y.name) === f) || l.find(y => gNorm(y.name).startsWith(f)) || l[0]; }
   return x ? slimTrack(x) : null;
 }
 /* the songs ready to show: in order, up to the first one still being looked up, so nothing jumps around while it fills in */
-function bnSongs() {
-  const out = []; let n = 0; for (const t of (bn && bn.l) || []) { const m = bn.m[t.i]; if (!m) break; n++; if (m.x) out.push(m.x); }
-  return bn && bn.old && n < Math.min(BN_N, bn.l.length) ? bn.old : out;
-}
-async function bnLoad(force) {
-  if (bnBusy) return; bnBusy = true; clearTimeout(bnAgain); const on = () => !document.hidden && /^(music|bestnew)$/.test(curHash());
+function chReady(l) { const out = []; let done = true; for (const t of l) { const m = ch.m[t.i]; if (!m) { done = false; break; } if (m.x) out.push({ ...m.x, name: chTitle(m.x.name), _v: t.v }); if (out.length >= CH_N) break; } return { l: out, done }; }
+function chList(k) { if (!ch) return { l: [], done: false }; if (k === 'top') return chReady(chTop()); const r = chReady(ch.l); return !r.done && ch.old ? { l: ch.old, done: true, was: true } : r; }
+async function chLoad(force) {
+  if (chBusy) return; chBusy = true; clearTimeout(chAgain); const on = () => !document.hidden && /^(music|bestnew|topmetal)$/.test(curHash()), want = ytKey ? 'yt' : 'dz';
   try {
-    await bnOpen();
-    if (force || Date.now() - bn.t > 6 * 3600e3) {
-      const r = await Promise.allSettled(BN_SRC.map(([id]) => dz(`playlist/${id}/tracks?limit=200`))), l = bnRank(r.map(x => x.status === 'fulfilled' ? x.value : null));
-      if (l.length) { const was = bnSongs(), m = {}; for (const t of l) if (bn.m[t.i] && (bn.m[t.i].x || Date.now() - bn.m[t.i].t < 2 * 864e5)) m[t.i] = bn.m[t.i]; bn = { t: r[0].status === 'fulfilled' ? Date.now() : Date.now() - 5.5 * 3600e3, l, m, old: was.length ? was : null }; bnErr = ''; bnSave(); }
-      else if (!bn.l.length) bnErr = 'net'; else bn.t = Date.now() - 5.5 * 3600e3;
+    await chOpen();
+    if (force === true || Date.now() - ch.t > 12 * 3600e3 || ch.src !== want && !(want === 'yt' && Date.now() - (ch.yf || 0) < 6 * 3600e3)) {
+      try {
+        let l = await chPool(), src = 'dz'; if (ytKey) { try { l = await chViews(l); src = 'yt'; ch.yf = 0; } catch { ch.yf = Date.now(); } }
+        l.sort((p, q) => (q.v || 0) - (p.v || 0) || q.r - p.r); if (src === 'dz') l.forEach(t => { delete t.v; });
+        if (l.length) { const was = chList('new').l; ch.old = was.length > 7 ? was : null; const keep = new Set([...l, ...CH_TOP].map(t => t.i)); for (const i in ch.m) if (!keep.has(i) || !ch.m[i].x && Date.now() - ch.m[i].t > 2 * 864e5) delete ch.m[i]; ch.l = l; ch.src = src; ch.t = Date.now(); chErr = ''; chSave(); }
+      } catch { if (ch.l.length) ch.t = Date.now() - 11.5 * 3600e3; else chErr = 'net'; }
     }
-    const need = () => bn.l.slice(0, curHash() === 'bestnew' ? BN_MAX : BN_N).filter(t => !bn.m[t.i]);
-    while (on() && need().length) {
-      if (Date.now() < rlUntil) { bnErr = 'slow'; break; }
-      const l = need().slice(0, 4), r = await Promise.allSettled(l.map(bnFind)); r.forEach((x, i) => { if (x.status === 'fulfilled') bn.m[l[i].i] = { t: Date.now(), x: x.value }; });
-      const bad = r.find(x => x.status === 'rejected'); if (bad) { bnErr = bad.reason && bad.reason.status === 429 ? 'slow' : 'net'; break; } bnErr = '';
-      if (bn.old && bn.l.slice(0, BN_N).every(t => bn.m[t.i])) bn.old = null;
-      bnDraw(); bnSave(); await sleep(BN_GAP);
+    for (const k of curHash() === 'topmetal' ? ['top', 'new'] : ['new', 'top']) while (on()) {
+      const src = k === 'top' ? chTop() : ch.l; if (chReady(src).done || !src.length) break; if (Date.now() < rlUntil) { chErr = 'slow'; break; }
+      const g = src.filter(t => !ch.m[t.i]).slice(0, 4), r = await Promise.allSettled(g.map(chFind)); r.forEach((x, i) => { if (x.status === 'fulfilled') ch.m[g[i].i] = { t: Date.now(), x: x.value }; });
+      const bad = r.find(x => x.status === 'rejected'); if (bad) { chErr = bad.reason && bad.reason.status === 429 ? 'slow' : 'net'; break; } if (chErr !== 'net' || ch.l.length) chErr = '';
+      if (k === 'new' && chReady(ch.l).done) ch.old = null; chDraw(); chSave(); await sleep(CH_GAP);
     }
-  } catch { if (!bnSongs().length) bnErr = 'net'; }
-  bnBusy = false; bnDraw(); if (bnErr === 'slow' && on()) bnAgain = setTimeout(bnLoad, Math.max(8000, rlUntil - Date.now() + 1500));
+  } catch { chErr = 'net'; }
+  chBusy = false; chDraw(); if (chErr === 'slow' && on()) chAgain = setTimeout(chLoad, Math.max(8000, rlUntil - Date.now() + 1500));
 }
-const bnSk = n => `<div class="sgrid bn-sk" aria-hidden="true">${'<div class="scell"><span class="lead"></span><span class="ttxt"><i></i><i></i></span></div>'.repeat(n)}</div>`;
-function bnHtml() {
-  const l = bnSongs().slice(0, BN_N); ctxs.set('bn', { uris: l.map(t => t.uri) });
-  const b = l.length ? songGrid(l, 'bn') : bnErr === 'net' ? '<div class="rel-empty"><p>Couldn’t load new songs just now.</p><button class="pill" data-act="bn-retry">Try Again</button></div>' : bnErr === 'slow' ? '<div class="rel-empty"><p>Spotify asked White Horse to slow down. New songs will show up here in about a minute.</p></div>' : bn && bn.t && !bn.l.length ? '' : bnSk(8);
-  return `<div id="bn">${b ? section('Best New Songs', b, '#bestnew') : ''}</div>`;
+const chSk = n => `<div class="sgrid bn-sk" aria-hidden="true">${'<div class="scell"><span class="lead"></span><span class="ttxt"><i></i><i></i></span></div>'.repeat(n)}</div>`;
+const chMsg = () => chErr === 'net' ? '<div class="rel-empty"><p>Couldn’t load the chart just now.</p><button class="pill" data-act="ch-retry">Try Again</button></div>' : chErr === 'slow' ? '<div class="rel-empty"><p>Spotify asked White Horse to slow down. The songs will show up here in about a minute.</p></div>' : '';
+const chWhat = k => k === 'top' ? 'streams' : 'views', chSub = (t, k) => `<span class="ch-a">${esc(names(t.artists))}</span>${t._v ? `<span class="ch-v">${chNum(t._v)}<span class="ch-u"> ${chWhat(k)}</span></span>` : ''}`;
+function chHtml(k) {
+  const { l } = chList(k), id = 'ch-' + k; ctxs.set(id, { uris: l.map(t => t.uri) }); l.forEach(t => noteT(t));
+  const b = l.length ? `<div class="sgrid chart">${l.map((t, i) => `<div class="scell" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${id}:${i}"><span class="lead">${art(pic(t.album && t.album.images, 160))}${EQ}</span><span class="ch-n">${i + 1}</span><span class="ttxt"><span class="t1">${esc(t.name)}</span><span class="t2">${chSub(t, k)}</span></span></button>${moreBtn(t)}</div>`).join('')}</div>` : chMsg() || chSk(8);
+  return `<div id="${id}">${section(k === 'top' ? 'Top Metal Songs' : 'Best New Songs', b, k === 'top' ? '#topmetal' : '#bestnew')}</div>`;
 }
-function bnPage() {
-  const l = bnSongs(); ctxs.set('bnp', { uris: l.map(t => t.uri) }); const d = bn && Math.max(0, ...bn.l.map(t => t.d || 0)), left = bn && !bn.old && bn.l.some(t => !bn.m[t.i]);
-  if (!l.length) return `<div id="bnp">${bnErr ? `<div class="rel-empty"><p>${bnErr === 'slow' ? 'Spotify asked White Horse to slow down. The songs will show up in about a minute.' : 'Couldn’t load new songs just now.'}</p>${bnErr === 'net' ? '<button class="pill" data-act="bn-retry">Try Again</button>' : ''}</div>` : '<div class="hk-sk"><i></i><i></i><i></i></div>'}</div>`;
-  return `<div id="bnp">${playButtons('bnp')}<div class="tlist">${l.map((t, i) => trackRow(t, i, 'bnp')).join('')}</div>${left ? `<p class="upd">${bnErr === 'slow' ? 'Spotify asked White Horse to slow down. The rest will fill in shortly.' : 'Finding the rest…'}</p>` : ''}<p class="upd">Picked by Deezer’s metal editor${d ? `, last updated ${esc(new Date(d * 1000).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }))}` : ''}. Bands and styles you play come first.</p></div>`;
+function chPage(k) {
+  const { l, done } = chList(k), id = 'chp-' + k; ctxs.set(id, { uris: l.map(t => t.uri) }); const yt = ch && ch.src === 'yt';
+  const say = k === 'top' ? 'The 40 most-streamed metal songs on Spotify, with total streams' : yt ? 'New metal from the last 60 days, ranked by YouTube views' : 'New metal from the last 60 days, ranked by plays on Deezer';
+  const foot = k === 'top' ? 'Spotify play counts collected from kworb.net on December 24, 2026, and moved forward by each song’s daily plays. Hard rock and glam bands, like AC/DC and Guns N’ Roses, are left out.'
+    : yt ? `Views on official uploads, checked ${esc(updTime(ch.t).replace(/^Updated /, ''))}. The songs come from Deezer’s metal editor and metal chart.` : `Spotify doesn’t share play counts with apps like this one, so Deezer’s set the order.${ytKey ? '' : ' <button class="lnk" data-act="yt-setup">Rank by YouTube views</button>'}`;
+  return `<div id="${id}"><p class="ch-say">${say}</p>${l.length ? `${playButtons(id)}<div class="tlist ranked">${l.map((t, i) => trackRow(t, i, id, { sub: chSub(t, k) })).join('')}</div>${done ? '' : `<p class="upd">${chErr === 'slow' ? 'Spotify asked White Horse to slow down. The rest will fill in shortly.' : 'Finding the rest…'}</p>`}<p class="upd">${foot}</p>` : chMsg() || '<div class="hk-sk"><i></i><i></i><i></i></div>'}</div>`;
 }
-function bnDraw() { if ($('#bn')) swapIn('#bn', bnHtml()); else if ($('#bnp')) swapIn('#bnp', bnPage()); else return; afterRenderLite(); }
-async function viewBest() { await bnOpen(); setTimeout(bnLoad, 0); return backBtn() + head('Best New Songs') + bnPage(); }
+function chDraw() { let n = 0; for (const k of ['new', 'top']) { if ($('#ch-' + k)) { swapIn('#ch-' + k, chHtml(k)); n++; } if ($('#chp-' + k)) { swapIn('#chp-' + k, chPage(k)); n++; } } if (n) afterRenderLite(); }
+async function viewChart(k) { await chOpen(); setTimeout(chLoad, 0); return backBtn() + head(k === 'top' ? 'Top Metal Songs' : 'Best New Songs') + chPage(k); }
 
 /* ---------- Discovery ----------
    Similar-artist lists only show what's next door. This walks outward from everything you play, three steps deep:
@@ -7759,7 +7801,8 @@ const routes = [
   [/^dj$/, () => viewDJ()],
   [/^music$/, () => viewMusic()],
   [/^discovery$/, () => viewDiscovery()],
-  [/^bestnew$/, () => viewBest()],
+  [/^bestnew$/, () => viewChart('new')],
+  [/^topmetal$/, () => viewChart('top')],
   [/^soon$/, () => viewSoon()],
   [/^shows$/, () => viewShows()],
   [/^movielog$/, () => viewMovieLog()],
@@ -7826,7 +7869,7 @@ document.addEventListener('click', e => {
   tabJump = true; location.hash = '#' + dest;
 }, true);
 function updateNav(h) {
-  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'bestnew' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
+  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'bestnew' || h === 'topmetal' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -7891,7 +7934,7 @@ function afterRender() {
   if ($('#movies')) loadMovies();
   if ($('#votd')) loadVotd();
   if ($('#hockey')) nhlLoad();
-  if ($('#bn')) setTimeout(bnLoad, 0);
+  if ($('#ch-new')) setTimeout(chLoad, 0);
   if ($('.tile[data-g]')) loadGenreArt();
   if ($('#djcard')) djArt();
   navbarSetup();
@@ -9685,7 +9728,7 @@ function autoFresh() {
   if (h === 'home') { nhlLoad(); loadReleases(); loadWx(); loadMovies(); }
   else if (h === 'search' && !searchQ.trim()) { loadNews(); loadTrending(); }
   else if ((h === 'music' || h === 'explore') && $('.tile[data-g]:not([data-ar])')) loadGenreArt();
-  if (h === 'music' || h === 'bestnew') bnLoad();
+  if (h === 'music' || h === 'bestnew' || h === 'topmetal') chLoad();
 }
 setInterval(autoFresh, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoFresh, 250); });
@@ -11020,7 +11063,7 @@ const acts = {
   'gb-side'(b) { const h = b.closest('[data-g]'); if (!h) return; gbSide[h.dataset.g] = b.dataset.k; drawGame(h.dataset.g); },
   'gb-pl'(b) { const h = b.closest('[data-g]'); if (h) gbPlayer(h.dataset.g, b.dataset.id); },
   'gb-retry'(b) { const h = b.closest('[data-g]'); if (!h) return; gbErr[h.dataset.g] = false; drawGame(h.dataset.g); gbLoad(h.dataset.g, true); },
-  'bn-retry'() { bnErr = ''; bnDraw(); bnLoad(true); },
+  'ch-retry'() { chErr = ''; chDraw(); chLoad(); },
   'nhl-who'(b) { hstWho = b.dataset.w; drawNhl(); loadStats(hstWho); },
   'dj-preview'() { if (gUse() && !gBad) { vKeep(); gOpeners(gReady()).then(o => { if (o) return gHear(o); vIdle(); speak(G_OPEN[openKey()]); }).catch(e => { vIdle(); gFail(e); speak(G_OPEN[openKey()]); }); } else speak(G_OPEN[openKey()]); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); renderDJ(); if (dj.on) djFill(); },
@@ -11195,7 +11238,7 @@ const acts = {
     setTimeout(() => { const c = $('#sheet-body .wl-h canvas'); try { if (c) window.whLogo(c, () => ps && ps.playing ? .55 + .45 * vibeNow : .12); } catch {} }, 0);
     openSheet(`<div class="wl-h"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span></div><div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
       <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Theme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
-      ${isStandalone() || inBrowser() ? `<button class="sh-i" data-act="icons">${ic('horse')}<span class="dev-n">App Icon<small>${iconNow() && !inBrowser() ? esc(ICONS[iconNow()][0]) : 'Eight color schemes to pick from'}</small></span></button>` : ''}
+      ${isStandalone() || inBrowser() ? `<button class="sh-i" data-act="icons">${ic('horse')}<span class="dev-n">App Icon<small>${iconNow() && !inBrowser() ? esc(ICONS[iconNow()][0]) : 'Four to pick from, one for each theme'}</small></span></button>` : ''}
       <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>${!store.get('font') && !store.get('tfont') ? 'Matching your theme' : `Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}`}</small></span></button>
       <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
       <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
@@ -11241,7 +11284,7 @@ const acts = {
   vid(b) { const v = vidL[+b.dataset.i]; if (v) vidOpen(v); },
   'yt-setup'() { ytSetup(); },
   'yt-save'() { ytSave(); },
-  'yt-off'() { ytKey = ''; store.set('ytkey', null); vidMem.clear(); closeSheet(); toast('YouTube key removed'); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidWatch(x); } },
+  'yt-off'() { ytKey = ''; store.set('ytkey', null); vidMem.clear(); closeSheet(); toast('YouTube key removed'); chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidWatch(x); } },
   'trl-x'() { trailerClose(); },
   'trl-yt'(a) { musicHold(true); if (held) held.out = Date.now(); window.open(a.href, '_blank', 'noopener'); trailerClose(true); },
   'st-bar'(b) { const w = b.closest('.stc'); w.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); w.querySelector('.stc-c').textContent = b.dataset.t; },
