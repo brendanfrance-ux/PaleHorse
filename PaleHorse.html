@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.25-1">
+<meta name="ph-version" content="2026.12.25-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -996,6 +996,24 @@ html[data-pal="molten"] #splash{background:linear-gradient(#080403,#1d0a05 calc(
 .mini.lp-press{transform:scale(.98)}
 .mini{transition:left .5s var(--spring),right .5s var(--spring),bottom .5s var(--spring),transform .3s var(--spring)}
 /* sheets: grabber, and drag down to close */
+.sheet-body.nv{overflow-x:hidden}.sheet-body.nv::before{display:none}
+.sheet-body.set{height:calc(82vh - var(--kb, 0px));padding-bottom:16px}
+.sh-nav{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:minmax(max-content,1fr) minmax(0,auto) minmax(max-content,1fr);align-items:center;gap:5px;padding:18px 12px 8px;touch-action:none}
+.sh-nav::before{content:"";position:absolute;left:50%;top:8px;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--ink3);opacity:.8}
+.sh-nav::after{content:"";position:absolute;inset:0 0 -12px;z-index:-1;background:color-mix(in srgb,var(--solid-bar) 93%,#000);-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent);opacity:0;transition:opacity .18s;pointer-events:none}
+.scr>.sh-nav::after{opacity:1}.reduce-transparency .sh-nav::after{background:var(--bg3)}
+.sh-nav .sh-h{padding:0;font-size:17px;line-height:22px}
+.sh-bk,.sh-x{display:inline-flex;align-items:center;justify-content:center;height:44px;border-radius:22px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--ink);font-size:16px;font-weight:500;cursor:pointer}
+.sh-bk{justify-self:start;gap:2px;padding:0 15px 0 8px}.sh-bk .i{width:22px;height:22px;color:var(--accent)}
+.sh-bk.ico{width:44px;padding:0 3px 0 0}.sh-bk.ico span{display:none}.sh-x{justify-self:end;width:44px}.sh-x .i{width:18px;height:18px}.sh-bk:active,.sh-x:active{background:color-mix(in srgb,var(--ink) 17%,transparent)}
+.set .sh-i.cancel[data-act="close-sheet"]{display:none}
+.set-me{display:grid;justify-items:center;gap:8px;padding:6px 18px 16px}.set-me .wl{width:68px;box-shadow:0 8px 22px rgba(0,0,0,.24)}.set-me b{font-size:17px;font-weight:600}
+.set-s{margin:0 14px 22px}.set-s h3{margin:0;padding:0 14px 8px;font-size:15px;font-weight:600;line-height:20px;color:var(--ink2)}.set-s>p{margin:0;padding:8px 14px 0;font-size:13px;line-height:18px;color:var(--ink2)}
+.set-g{border-radius:20px;overflow:hidden;background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.set-i{position:relative;border-top:0;padding:8px 14px;gap:12px}.set-i+.set-i::before{content:"";position:absolute;left:48px;right:0;top:0;height:1px;background:var(--sep)}
+.set-n{flex:none;max-width:100%}.set-v{flex:1;min-width:0;text-align:right;font-size:15px;color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.set-i>.i:last-child{width:15px;height:15px;margin-left:-5px;color:var(--ink3);flex:none}.set-n+.i,.set-n+.sw{margin-left:auto!important}
+@media(min-width:900px){.sheet-body.set{height:min(82vh,760px)}}
 .sheet-body::before{content:"";display:block;width:36px;height:5px;margin:8px auto -4px;border-radius:3px;background:var(--ink3);opacity:.8}
 /* Now Playing grows out of the mini player */
 .np.morph{transform:none!important;visibility:visible!important;transition:clip-path .56s var(--spring)!important}
@@ -4292,7 +4310,7 @@ async function moveIn() {
 function moveDone() { const m = store.get('moved'); if (!m) return; store.set('moved', null); openSheet(`<div class="sh-h">Everything Came Over</div><div class="lfm-b"><img class="mvi" alt="" src="${ICONS[iconNow() || 'synth'][1]}"><p>You have ${esc(m)} here. Look through your Workout and Nutrition tabs. When it’s all there, delete the old icon.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`); }
 /* the whole app fades from one look to the next, where the browser can do that */
 const blend = fn => { if (document.startViewTransition && !lyRM.matches && !document.hidden) { try { document.startViewTransition(fn).finished.catch(() => {}); return; } catch {} } fn(); };
-const reTheme = () => { const b = $('#sheet-body'), y = b.scrollTop; b.innerHTML = themeSheet(); b.scrollTop = y; npMarq(); };
+const reTheme = () => { reSheet(themeSheet()); npMarq(); };
 function themeSheet() {
   const { p, m } = themeNow();
   const pv = c => `<span style="--b:${c[0]};--t:${c[1]};--a:${c[2]}"><i></i><i style="width:55%"></i><b></b></span>`;
@@ -5572,18 +5590,18 @@ function trailerClose(stay) { const x = trl; trl = null; if (x) { try { x.p && x
   document.addEventListener('visibilitychange', () => { if (document.hidden) away = true; else back(); }); addEventListener('focus', back); addEventListener('pageshow', back); document.addEventListener('touchstart', back, { passive: true });
 }
 function mvSetup() {
-  openSheet(`<div class="sh-h">Horror Movies</div><div class="lfm-b"><p>Movies come from TMDB, a free movie database. It needs a key of your own, which takes about three minutes. TMDB’s sign-up works best on a computer. On your iPhone, turn on Request Desktop Website in Safari if a page looks broken.</p>
-    <ol class="steps"><li><a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">Make a free TMDB account</a> and confirm the email they send you.</li>
+  const on = mvKey && mvErr !== 'key'; openSheet(`<div class="sh-h">Horror Movies</div><div class="lfm-b"><p>${on ? 'Your TMDB key is on, so Home shows horror in theaters and on streaming, and your Movie Log gets posters and picks. To change the key, paste a new one.' : `Movies come from TMDB, a free movie database. It needs a key of your own, which takes about three minutes. TMDB’s sign-up works best on a computer. On your iPhone, turn on Request Desktop Website in Safari if a page looks broken.`}</p>
+    ${on ? '' : `<ol class="steps"><li><a href="https://www.themoviedb.org/signup" target="_blank" rel="noopener">Make a free TMDB account</a> and confirm the email they send you.</li>
     <li>Open <a href="https://www.themoviedb.org/settings/api" target="_blank" rel="noopener">API settings</a> and ask for a key for personal use. If it wants a website, use White Horse’s address: <b>${esc(location.host + location.pathname.replace(/[^/]*$/, ''))}</b></li>
-    <li>Copy the <b>API Key</b> and paste it here.</li></ol>
+    <li>Copy the <b>API Key</b> and paste it here.</li></ol>`}
     <input id="mv-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="TMDB API key" aria-label="TMDB API key"><p id="mv-msg" class="gh-msg" role="alert"></p>
-    <button class="pill lfm-save" id="mv-go" data-act="mv-save">Show My Movies</button>${TM_NOTE}</div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+    <button class="pill lfm-save" id="mv-go" data-act="mv-save">${on ? 'Replace Key' : 'Show My Movies'}</button>${TM_NOTE}</div>${on ? `<button class="sh-i" data-act="mv-off">${ic('close')}<span>Remove Key</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
 }
 async function mvSave() {
   const f = $('#mv-key'), msg = $('#mv-msg'), b = $('#mv-go'), k = (f.value.trim().match(/^(?:[0-9a-f]{32}|eyJ[\w.\-]{60,})$/i) || [])[0];
   if (!k) { msg.textContent = 'That doesn’t look like a TMDB key. The API Key is 32 letters and numbers.'; return; }
   b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
-  try { await tm('/configuration', {}, k); mvKey = k; mvErr = ''; mv = null; store.set('tmdb', k); closeSheet(); swapIn('#movies', moviesHtml()); mlDraw(); mlMatch().then(() => mlPicks()); toast('Finding horror movies…'); await loadMovies(); }
+  try { await tm('/configuration', {}, k); mvKey = k; mvErr = ''; mv = null; store.set('tmdb', k); shDone('Horror Movies'); swapIn('#movies', moviesHtml()); mlDraw(); mlMatch().then(() => mlPicks()); toast('Finding horror movies…'); await loadMovies(); }
   catch (e) { b.disabled = false; b.textContent = 'Show My Movies'; msg.textContent = e && e.status === 401 ? 'TMDB didn’t accept that key. Copy it again.' : 'Couldn’t reach TMDB. Try again in a minute.'; }
 }
 
@@ -5667,7 +5685,7 @@ function tixSetup(msg) {
 }
 async function tixSave() {
   const msg = $('#tix-msg'), b = $('#tix-go'), t = b.textContent; if (!wx || !wx.at) { wxLocate(); msg.textContent = 'Allow your location, then tap the button again. It’s only saved roughly, to your private repo.'; return; } b.disabled = true; b.textContent = 'Saving…'; msg.textContent = '';
-  const r = await shPush(true); if (r === 'ok') { shErr = ''; shT = 0; closeSheet(); toast('Looking for shows. This takes a minute or two.'); swapIn('#shows', showsHtml()); return; }
+  const r = await shPush(true); if (r === 'ok') { shErr = ''; shT = 0; shDone('Shows Near You'); toast('Looking for shows. This takes a minute or two.'); swapIn('#shows', showsHtml()); return; }
   b.disabled = false; b.textContent = t; msg.textContent = r === 'perm' ? 'Your GitHub key can’t save files yet. Fix that under Automatic Backups.' : r === 'key' ? 'GitHub stopped accepting your key.' : 'Couldn’t reach GitHub. Try again in a minute.';
 }
 
@@ -5860,14 +5878,14 @@ function bkSheet(note) {
 }
 async function bkGo(force) {
   const b = $('#bk-go'); if (b) { b.disabled = true; b.textContent = 'Saving…'; } const r = await bkNow(force); if (r === 'ok') toast('Backed up'); else if (r === 'same') toast(bk ? 'Already up to date' : 'There’s nothing to back up yet'); else if (r === 'net') toast('Couldn’t reach GitHub. Try again in a minute.');
-  if ($('#sheet').classList.contains('open') || b) bkSheet(['perm', 'key', 'more', 'gone'].includes(r) ? r : ''); const n = $('#hm-bk'); if (n && r === 'ok') n.remove();
+  const bad = ['perm', 'key', 'more', 'gone'].includes(r) ? r : ''; if (shNav.t === 'Automatic Backups') bkSheet(bad); else { shFresh(); if (bad) toast('Backups need a fix. Tap your picture, then Automatic Backups.'); } const n = $('#hm-bk'); if (n && r === 'ok') n.remove();
 }
 async function bkConnect() {
   const f = $('#gh-key'), msg = $('#gh-msg'), b = $('#gh-go'), say = m => { msg.innerHTML = m; b.disabled = false; b.textContent = 'Connect'; }, k = (f.value.match(/(?:github_pat_|ghp_)\w{20,}/) || [])[0]; if (!k) return say('That doesn’t look like a GitHub key. It starts with <b>github_pat_</b>.'); b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
   try {
     const u = await ghAt(k, '/user'); if (u.status === 401) return say('GitHub didn’t accept that key. Copy it again, or make a new one.'); const o = u.ok ? (await u.json()).login : location.hostname.split('.')[0], r = await ghAt(k, `/repos/${encodeURIComponent(o)}/${GH_REPO}`);
     if (!r.ok) return say(`The key works, but it can’t see <b>${GH_REPO}</b>. Check the repo’s name and the key’s Repository access.`); if (!(await r.json()).private) return say(`<b>${GH_REPO}</b> is public, so anyone could read your logs. Make it private in the repo’s Settings, then tap Connect again.`);
-    ghC = { k, o }; ghSave(); ghPull(true); if (hasLogs()) await bkGo(); else bkList();
+    ghC = { k, o }; ghSave(); ghPull(true); if (hasLogs()) await bkGo(); else if (msg.isConnected) bkList();
   } catch { say('Couldn’t reach GitHub. Check your connection and try again.'); }
 }
 async function bkList() {
@@ -5958,7 +5976,7 @@ async function ghConnect() {
     if (!(await r.json()).private) return say(`<b>${GH_REPO}</b> is public, so anyone could read your schedule. Make it private in the repo’s Settings, then tap Connect again.`);
     const v = await ghAt(k, ghVarPath(o), { method: 'POST', body: JSON.stringify({ name: GH_VAR, value: 'waiting' }) });
     if (!v.ok && v.status !== 409) return say('The key can’t save to that repo. Edit the key on GitHub and set Permissions → <b>Variables</b> to <b>Read and write</b>.');
-    ghC = { k, o }; ghSave(); await ghPull(true); calAutoSc();
+    ghC = { k, o }; ghSave(); await ghPull(true); if (msg.isConnected) calAutoSc(); else shFresh();
   } catch { say('Couldn’t reach GitHub. Check your connection and try again.'); }
 }
 const ghFix = () => ghC.err === 'key' ? 'GitHub stopped accepting the key. It may have expired.' : 'GitHub can’t find your schedule repo with this key.';
@@ -7026,7 +7044,7 @@ function vidOpen(v) {
   vd.onerror = () => { if (trl === me && vd.getAttribute('src')) el.querySelector('.trl-v').innerHTML = '<div class="trl-e"><p>The preview couldn’t load. The full video is one tap away.</p></div>'; }; vd.play().catch(() => {}); void el.offsetWidth; el.classList.add('on');
 }
 function ytSetup() {
-  openSheet(`<div class="sh-h">Full Music Videos</div><div class="lfm-b"><p>${ytKey ? 'Your YouTube key is on, so full videos play inside White Horse, and Best New Songs is ranked by views.' : 'With a free YouTube key of your own, full videos play right here and your song picks up after. It also ranks Best New Songs by views. It covers 100 lookups a day. The Google key your DJ voice uses only works for the voice, so this one is separate.'}</p>
+  openSheet(`<div class="sh-h">YouTube</div><div class="lfm-b"><p>${ytKey ? 'Your YouTube key is on, so full videos play inside White Horse, and Best New Songs is ranked by views.' : 'With a free YouTube key of your own, full videos play right here and your song picks up after. It also ranks Best New Songs by views. It covers 100 lookups a day. The Google key your DJ voice uses only works for the voice, so this one is separate.'}</p>
     ${ytKey ? '' : `<ol class="steps"><li>Open <a href="https://console.cloud.google.com/apis/library/youtube.googleapis.com" target="_blank" rel="noopener">YouTube Data API v3</a>, sign in, and tap <b>Enable</b>. If it asks for a project, pick the one you have or make one.</li>
     <li>Open <a href="https://console.cloud.google.com/apis/credentials" target="_blank" rel="noopener">Credentials</a> in the same project. Tap <b>Create Credentials</b>, then <b>API key</b>. If it asks what the key is for, choose <b>YouTube Data API v3</b>.</li><li>Copy the key and paste it here.</li></ol>
     <input id="yt-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="YouTube key" aria-label="YouTube key"><p id="yt-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" id="yt-go" data-act="yt-save">Turn On Full Videos</button><p class="hm-p">The key stays on this phone. Don’t share it or screenshot it.</p>`}</div>${ytKey ? '<button class="sh-i" data-act="yt-off"><span>Remove Key</span></button>' : ''}<button class="sh-i cancel" data-act="close-sheet">${ytKey ? 'Done' : 'Cancel'}</button>`);
@@ -7034,7 +7052,7 @@ function ytSetup() {
 async function ytSave() {
   const f = $('#yt-key'), msg = $('#yt-msg'), b = $('#yt-go'), k = f.value.trim(); if (!/^AIza[\w-]{30,}$|^AQ\.[\w-]{20,}$/.test(k)) { msg.textContent = 'That doesn’t look like a Google key. Copy the whole key from Credentials.'; return; }
   b.disabled = true; b.textContent = 'Checking…'; msg.textContent = ''; let r = null, why = ''; try { r = await fetchT('https://www.googleapis.com/youtube/v3/videos?part=id&id=dQw4w9WgXcQ&key=' + encodeURIComponent(k), {}, 12000); if (!r.ok) why = JSON.stringify(await r.json().catch(() => ({}))); } catch {}
-  if (r && r.ok) { ytKey = k; store.set('ytkey', k); vidMem.clear(); closeSheet(); toast('YouTube is on'); if (/^(music|bestnew|topmetal)$/.test(curHash())) chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidMem.clear(); vidWatch(x); } return; }
+  if (r && r.ok) { ytKey = k; store.set('ytkey', k); vidMem.clear(); shDone('YouTube'); toast('YouTube is on'); if (/^(music|bestnew|topmetal)$/.test(curHash())) chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidMem.clear(); vidWatch(x); } return; }
   b.disabled = false; b.textContent = 'Turn On Full Videos';
   msg.textContent = !r ? 'Couldn’t reach YouTube. Check your connection and try again.' : /accessNotConfigured|SERVICE_DISABLED/i.test(why) ? 'Google knows this key, but YouTube isn’t on for its project yet. Do step 1 in the same project, wait a minute, and try again.' : /SERVICE_BLOCKED|blocked/i.test(why) ? 'This key isn’t allowed to use YouTube. In Credentials, open the key and add YouTube Data API v3 under API restrictions.' : /quota/i.test(why) ? 'This key has used up today’s lookups. Try again tomorrow.' : 'Google didn’t accept that key. Copy it again.';
 }
@@ -7234,7 +7252,7 @@ document.addEventListener('click', e => {
 });
 function openClaude() {
   const on = !!clKey();
-  openSheet(`<div class="sh-h">Claude in White Horse</div><div class="lfm-b">
+  openSheet(`<div class="sh-h">Claude</div><div class="lfm-b">
     <p>Lets Claude answer and take notes right in Workout and Nutrition, and research a program in Goals. It needs your own Claude API key, which is billed by use, separately from a Claude subscription. Max plans can include monthly API credits you can claim on claude.ai under Billing.</p>
     <ol class="steps"><li>Open <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener">platform.claude.com</a> and sign in.</li><li>Add credit under Billing, and set a monthly spend limit you’re comfortable with.</li><li>Under API Keys, create a key named <b>White Horse</b>, copy it and paste it here.</li></ol>
     <input id="cl-key" class="lfm-in" type="password" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="${on ? 'Key saved. Paste a new one to replace it' : 'Paste your Claude API key'}">
@@ -7305,7 +7323,7 @@ async function loadEqSug() {
     const g = (r && r.genres) || [];
     const k = eqFor(g);
     eqSug = { artist: r.name || a.name || '', genre: k ? g.find(x => EQP.find(p => p.k === k).re.test(x)) : '', k };
-    if (!$('#sheet').hidden && $('#sheet-body .eq-list')) { const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; }
+    if (!$('#sheet').hidden && $('#sheet-body .eq-list')) reSheet(soundSheet());
   } catch {}
 }
 /* Workout whistle with "Pause music for the whistle": stop Spotify for the whistle, then play again. */
@@ -9809,12 +9827,42 @@ async function refreshPage() {
   }, { passive: true });
 }
 /* ---------- sheets ---------- */
-function openSheet(html) {
-  const s = $('#sheet'); const bd = $('#sheet-body'); bd.innerHTML = html; s.hidden = false; bd.scrollTop = 0;
-  requestAnimationFrame(() => requestAnimationFrame(() => s.classList.add('open')));
+/* Settings works like the iPhone's: a menu, and screens that open from it. shNav keeps the way back: the screens under this
+   one and how far each was scrolled. Going back opens the earlier screen again rather than a saved copy, so what it says is
+   up to date. Sheets that aren't settings (song menus, movies, food) never have anything under them and look as they did. */
+const SH_BACK = { Settings: () => acts.account(), Theme: () => acts.appearance(), 'App Icon': () => iconSheet(), 'Add This Icon': () => iconHere(), 'Automatic Schedule': () => calAuto(), 'Automatic Backups': () => bkSheet(), 'Shows Near You': () => tixSetup() };
+const SH_T = /<div class="sh-h">([\s\S]*?)<\/div>/;
+let shNav = { t: '', up: [], on: false, bk: null };
+function shDress(html) {   // Back and Close stay at the top while the screen scrolls
+  const bd = $('#sheet-body'), p = shNav.up[shNav.up.length - 1], root = shNav.t === 'Settings', nv = !!p || root;
+  bd.classList.toggle('nv', nv); bd.classList.toggle('set', nv && (root || shNav.up[0].t === 'Settings')); if (!nv) return html;
+  return html.replace(SH_T, (m, t) => `<div class="sh-nav">${p ? `<button class="sh-bk" data-act="sh-back" aria-label="Back to ${p.t}">${ic('chevL')}<span>${p.t.length < 10 ? p.t : 'Back'}</span></button>` : '<span></span>'}<div class="sh-h" role="heading" aria-level="2">${t}</div><button class="sh-x" data-act="close-sheet" aria-label="Close">${ic('close')}</button></div>`);
 }
+const shFit = () => { const b = $('#sheet-body .sh-bk'), h = $('#sheet-body .sh-nav .sh-h'); if (b && h && h.scrollWidth > h.clientWidth) b.classList.add('ico'); };   // a long title gets the room, and Back is just its arrow
+const shKids = () => [...$('#sheet-body').children].filter(x => !x.classList.contains('sh-nav'));
+function openSheet(html) {
+  const s = $('#sheet'), bd = $('#sheet-body'), t = (SH_T.exec(html) || [])[1] || '', from = shNav.t, p = shNav.bk; let mv = 0, y = 0;
+  if (!shNav.on) shNav = { t, up: [], on: true, bk: null };
+  else if (p) { mv = -1; if (t === p.t) y = p.y; }
+  else if (t && t === from) y = bd.classList.contains('nv') ? bd.scrollTop : 0;
+  else {
+    const i = shNav.up.findIndex(x => x.t === t);
+    if (i >= 0) { y = shNav.up[i].y; shNav.up.length = i; mv = -1; } else { if (SH_BACK[from]) shNav.up.push({ t: from, y: bd.scrollTop }); mv = 1; }
+  }
+  shNav.t = t; bd.innerHTML = shDress(html); s.hidden = false; shFit(); bd.scrollTop = y; bd.classList.toggle('scr', y > 4);
+  if (mv && bd.classList.contains('nv') && !lyRM.matches) shKids().forEach(e => { try { e.animate([{ transform: `translateX(${mv * 34}px)`, opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 260, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch {} });
+  requestAnimationFrame(() => requestAnimationFrame(() => { if (shNav.on) s.classList.add('open'); }));
+}
+const reSheet = html => { const b = $('#sheet-body'), y = b.scrollTop; b.innerHTML = shDress(html); shFit(); b.scrollTop = y; };   // the same screen again, right where it was
+function shBack() {
+  const was = shNav.t; let p;
+  while ((p = shNav.up.pop())) { shNav.bk = p; try { SH_BACK[p.t](); } finally { shNav.bk = null; } if (shNav.t !== was) return; }   // a step that's done now opens the next one, so go past it
+  closeSheet();
+}
+const shFresh = () => { if (shNav.on && shNav.t === 'Settings') acts.account(); };
+function shDone(t) { if (shNav.t !== t) return shFresh(); if (shNav.up.length) shBack(); else closeSheet(); }   // saved or turned off: back to the menu if that's where it was opened
 function closeSheet() {
-  nStopScan(); nut.sh = null; nut.setup = null;
+  nStopScan(); nut.sh = null; nut.setup = null; shNav = { t: '', up: [], on: false, bk: null };
   const s = $('#sheet'); if (s.hidden) return;
   s.classList.remove('open'); setTimeout(() => { if (!s.classList.contains('open')) s.hidden = true; }, 480);
 }
@@ -10999,7 +11047,7 @@ const acts = {
   'dj-here'() { djSet.here = djSet.here === false; djSave(); if (djSet.here) initSdk(); djPaintSet(); if (dj.on) toast('This applies the next time you start the DJ.'); },
   'g-connect'() { gConnect(); },
   'g-voice'(b) { gVoice(b.dataset.v); },
-  'g-off'() { gKey = ''; gBad = ''; store.set('gkey', null); store.set('gbad', null); djSet.engine = 'phone'; djSave(); closeSheet(); djPaintSet(); toast('Google key removed'); },
+  'g-off'() { gKey = ''; gBad = ''; store.set('gkey', null); store.set('gbad', null); djSet.engine = 'phone'; djSave(); shDone('White Horse DJ'); djPaintSet(); toast('Google key removed'); },
   'home-paste'() { homePaste(); },
   mv(b) { mvOpen(b.dataset.id, b.dataset.k); },
   'mv-rate'(b) { mlRate({ id: +b.dataset.id, n: b.dataset.n, y: +b.dataset.y || 0, p: b.dataset.p }); },
@@ -11014,10 +11062,10 @@ const acts = {
   'ml-del'() { const d = mlDoc(), i = mlHit(d.l, mlCur); if (i >= 0) d.l.splice(i, 1); nd.set('movies/log', d); closeSheet(); mlDraw(); toast('Removed'); },
   'tix-setup'() { tixSetup(shErr && SH_BAD[shErr]); }, 'tix-save'() { tixSave(); }, show(b) { showOpen(b.dataset.id); }, 'sho-go'(b) { closeSheet(); location.hash = b.getAttribute('href'); },
   'show-mi'(b) { store.set('showmi', b.dataset.m); $$('[data-act="show-mi"]').forEach(x => { const on = x === b; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); }); $('#showsl').innerHTML = showsList(); toast('Looking farther out takes a minute or two'); loadShows(true); },
-  'sh-again'() { loadShows(true); }, 'sh-off'() { shC = null; shKeep(); shows = null; store.set('shows', null); closeSheet(); swapIn('#shows', showsHtml()); toast('Shows are off. You can delete the job and key on GitHub.'); },
+  'sh-again'() { loadShows(true); }, 'sh-off'() { shC = null; shKeep(); shows = null; store.set('shows', null); shDone('Shows Near You'); swapIn('#shows', showsHtml()); toast('Shows are off. You can delete the job and key on GitHub.'); },
   async 'sh-copy'(b) { try { await navigator.clipboard.writeText(b.dataset.w === 'name' ? 'JAMBASE_KEY' : SH_YML); toast('Copied'); } catch { toast('iPhone didn’t allow the copy. Try again.'); } },
   'mv-setup'() { mvSetup(); },
-  'mv-save'() { mvSave(); },
+  'mv-save'() { mvSave(); }, 'mv-off'() { mvKey = ''; mvErr = ''; mv = null; store.set('tmdb', null); shDone('Horror Movies'); swapIn('#movies', moviesHtml()); mlDraw(); toast('TMDB key removed'); },
   'wx-on'() { wxLocate(); },
   wx() { openSheet(`<div class="sh-h">Weather</div><div class="lfm-b" id="wx-b">${wxBody()}</div><button class="sh-i" data-act="wx-loc">${ic('sync')}<span>Update My Location</span></button><button class="sh-i cancel" data-act="close-sheet">Done</button>`); loadWx(!wxFresh()); },
   'wx-loc'() { closeSheet(); wxLocate(); },
@@ -11026,7 +11074,7 @@ const acts = {
   async update() { closeSheet(); toast('Checking…'); const r = await checkUpdate(true); if (r !== 'new') toast(r === 'same' ? 'You have the newest version' : r === 'wait' ? 'A new version is on its way. Try again in a few minutes.' : 'Couldn’t check right now. Try again in a minute.'); },
   'sim-open'(b) { simOpen(b); },
   'cal-auto'() { calAuto(); },
-  bk() { bkSheet(); }, 'bk-on'() { bkGo(true); }, 'bk-now'() { bkGo(true); }, 'bk-over'() { bkGo('over'); }, 'bk-off'() { if (bk) { bk.on = 0; bkKeep(); } closeSheet(); toast('Backups are off. The ones already saved stay on GitHub.'); }, 'bk-connect'() { bkConnect(); }, 'bk-list'() { bkList(); }, 'bk-pick'(b) { bkPick(b.dataset.s); }, 'bk-do'() { bkDo(); }, 'bk-hide'() { store.set('bknote', '1'); const e = $('#hm-bk'); if (e) e.remove(); },
+  bk() { bkSheet(); }, 'bk-on'() { bkGo(true); }, 'bk-now'() { bkGo(true); }, 'bk-over'() { bkGo('over'); }, 'bk-off'() { if (bk) { bk.on = 0; bkKeep(); } shDone('Automatic Backups'); toast('Backups are off. The ones already saved stay on GitHub.'); }, 'bk-connect'() { bkConnect(); }, 'bk-list'() { bkList(); }, 'bk-pick'(b) { bkPick(b.dataset.s); }, 'bk-do'() { bkDo(); }, 'bk-hide'() { store.set('bknote', '1'); const e = $('#hm-bk'); if (e) e.remove(); },
   'off-set'() { offSheet(); }, async 'off-tog'() { const on = store.get('nosw') === '1'; store.set('nosw', on ? null : '1'); if (on) await offStart(); else await offStop(); offSheet(); },
   'gh-connect'() { ghConnect(); },
   'gh-steps'() { calAutoSc(); },
@@ -11036,7 +11084,7 @@ const acts = {
     try { await navigator.clipboard.writeText(v); const s = b.querySelector('span'), t = s.textContent; if (t !== 'Copied') { s.textContent = 'Copied'; setTimeout(() => { s.textContent = t; }, 1600); } } catch { toast('iPhone didn’t allow the copy. Try again.'); }
   },
   async 'gh-check'() {
-    const b = $('#gh-go'), m = $('#gh-msg'); if (!b) return; b.disabled = true; b.textContent = 'Checking…'; const r = await ghPull(true); if (!$('#gh-msg')) return;
+    const b = $('#gh-go'), m = $('#gh-msg'); if (!b) return; b.disabled = true; b.textContent = 'Checking…'; const r = await ghPull(true); if (!m.isConnected) return;
     if (r === 'ok' || r === 'same') { calAutoRun(); return; }
     b.disabled = false; b.textContent = 'Check That It Worked';
     m.innerHTML = r === 'bad' ? 'Something arrived, but the event names and times don’t line up. Check the Text block: <b>cal=</b> Calendar Events, then <b>at=</b> Start Date.'
@@ -11044,7 +11092,7 @@ const acts = {
       : 'Nothing has arrived yet. Run the shortcut, then check again. If it still doesn’t arrive, look at three things: Method is <b>PATCH</b>, <b>value</b> is all lowercase, and the box next to it holds the blue <b>Text</b> bubble.';
   },
   async 'cal-pull'() { toast('Checking…'); const r = await ghPull(true); toast(r === 'ok' ? 'Schedule updated' : r === 'same' ? 'Up to date as of ' + ghWhen() : r === 'key' || r === 'gone' ? ghFix() : r === 'bad' ? 'The last update couldn’t be read' : 'Couldn’t reach GitHub. Try again.'); },
-  'gh-off'() { ghC = null; ghSave(); closeSheet(); homeTiles(); toast('Automatic schedule is off. You can delete the key and repo on GitHub.'); },
+  'gh-off'() { ghC = null; ghSave(); shDone(shNav.t); homeTiles(); toast('Automatic schedule is off. You can delete the key and repo on GitHub.'); },
   'cal-setup'() { calSetup(); },
   'cal-week'() { calWeek(); },
   'cal-day'(b) { calGo(+b.dataset.n); },
@@ -11144,7 +11192,7 @@ const acts = {
     } catch (e) { handlePlayErr(e, true); }
     pollSoon();
   },
-  'close-sheet'() { closeSheet(); },
+  'close-sheet'() { closeSheet(); }, 'sh-back'() { shBack(); },
   'np-open'() {
     fxApply(); const n = $('#np'); const from = !n.classList.contains('open') && npMorphRect();
     if (from) npMorph(n, from, true); else n.classList.add('open');
@@ -11162,9 +11210,9 @@ const acts = {
       const r = await fetchT('https://api.anthropic.com/v1/models?limit=1', { headers: { 'x-api-key': v, 'anthropic-version': '2023-06-01', 'anthropic-dangerous-direct-browser-access': 'true' } });
       if (r.status === 401 || r.status === 403) throw new Error('bad');
     } catch (e) { store.set('claude', old || null); b.disabled = false; b.textContent = 'Connect Claude'; toast(e.message === 'bad' ? 'That key wasn’t accepted. Copy it again.' : 'Couldn’t reach Claude. Check your connection.'); return; }
-    closeSheet(); toast('Claude is connected'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {}
+    shDone('Claude'); toast('Claude is connected'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {}
   },
-  'claude-remove'() { store.set('claude', null); closeSheet(); toast('Claude key removed'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {} },
+  'claude-remove'() { store.set('claude', null); shDone('Claude'); toast('Claude key removed'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {} },
   'lfm-setup'() { openLfm(); },
   async 'lfm-save'(b) {
     const key = (($('#lfm-key') || {}).value || '').trim();
@@ -11173,10 +11221,10 @@ const acts = {
     try { await lfm('artist.getinfo', { artist: 'Lorna Shore' }, key); }
     catch (e) { b.disabled = false; b.textContent = 'Connect Last.fm'; toast(e.code === 10 || e.code === 26 ? 'Last.fm didn’t accept that key. Copy the API key, not the shared secret.' : (e.message || 'Couldn’t reach Last.fm.')); return; }
     store.set('lfm', key); store.set('trend4', null); trend = null; lfmCache.clear();
-    closeSheet(); toast('Last.fm connected');
+    shDone('Last.fm'); toast('Last.fm connected');
     if (curHash().startsWith('artist/')) route();
   },
-  'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); closeSheet(); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
+  'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); shDone('Last.fm'); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
   'rel-retry'() { rwErr = null; store.set('arblock', null); rwDraw(); loadReleases(true); },
   'disc-f'(b) { const box = b.closest('#artist-rel'); if (!box) return; box.dataset.f = b.dataset.k; box.dataset.more = '0'; renderDisc(box); },
   'disc-more'(b) {
@@ -11235,25 +11283,26 @@ const acts = {
   },
   account() {
     const th = themeNow();
-    setTimeout(() => { const c = $('#sheet-body .wl-h canvas'); try { if (c) window.whLogo(c, () => ps && ps.playing ? .55 + .45 * vibeNow : .12); } catch {} }, 0);
-    openSheet(`<div class="wl-h"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span></div><div class="sh-h">${esc((me && me.display_name) || 'Your Spotify account')}</div>
-      <button class="sh-i" data-act="appearance">${ic('palette')}<span class="dev-n">Theme<small>${esc(THEMES[th.p].n)} · ${th.m === 'auto' ? 'Automatic' : th.m === 'dark' ? 'Dark' : 'Light'} · Liquid Glass</small></span></button>
-      ${isStandalone() || inBrowser() ? `<button class="sh-i" data-act="icons">${ic('horse')}<span class="dev-n">App Icon<small>${iconNow() && !inBrowser() ? esc(ICONS[iconNow()][0]) : 'Four to pick from, one for each theme'}</small></span></button>` : ''}
-      <button class="sh-i" data-act="fonts"><span class="i fnt-ic" aria-hidden="true">Aa</span><span class="dev-n">Fonts<small>${!store.get('font') && !store.get('tfont') ? 'Matching your theme' : `Titles: ${esc(TFONTS[tfontNow()].n)} · Text: ${esc(FONTS[fontNow()].n)}`}</small></span></button>
-      <button class="sh-i" data-act="sound">${ic('sliders')}<span class="dev-n">Equalizer &amp; Crossfade<small>Metal presets for Spotify’s equalizer</small></span></button>
-      <button class="sh-i" data-act="devices">${ic('devices')}<span>Choose Playback Device</span></button>
-      <button class="sh-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="dev-n">Reduce Transparency<small>Solid bars instead of glass</small></span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>
-      <button class="sh-i" data-act="cal-auto">${ic('cal')}<span class="dev-n">Automatic Schedule<small>${!ghC ? 'Off · updates without pasting' : ghC.err ? 'Needs a new key' : ghC.ok ? 'On · updated ' + esc(ghWhen()) : 'Finish setting up'}</small></span></button>
-      <button class="sh-i" data-act="bk">${ic('sync')}<span class="dev-n">Automatic Backups<small>${esc(bkLine())}</small></span></button>
-      <button class="sh-i" data-act="off-set">${ic('devices')}<span class="dev-n">Works Offline<small>${esc(offLine())}</small></span></button>
-      <button class="sh-i" data-act="claude-setup">${ic('spark')}<span class="dev-n">Claude<small>${clKey() ? 'Connected' : 'Answers, notes and programs in the app'}</small></span></button>
-      <button class="sh-i" data-act="lfm-setup">${ic('chart')}<span class="dev-n">Last.fm<small>${lfmKey() ? 'Connected · most-played top songs' : 'Optional · most-played top songs'}</small></span></button>
-      <a class="sh-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span>Open Spotify</span></a>
-      <button class="sh-i" data-act="signout">${ic('person')}<span>Sign Out</span></button>
-      <button class="sh-i" data-act="forget">${ic('close')}<span>Sign Out and Forget Client ID</span></button>
-      <button class="sh-i" data-act="update">${ic('sync')}<span class="dev-n">Check for Update<small>You have ${esc(PH_VERSION)}</small></span></button>
-      <p class="sh-note" style="padding-top:12px">Your logs are stored in this Home Screen icon. Deleting the icon deletes them, ${bk && bk.on && !bk.err ? 'but you can restore your last automatic backup.' : 'so save a backup first.'} Music, artwork and playback come from Spotify.</p>
-      <button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+    setTimeout(() => { const c = $('#sheet-body .set-me canvas'); try { if (c) window.whLogo(c, () => ps && ps.playing ? .55 + .45 * vibeNow : .12); } catch {} }, 0);
+    const on = x => x ? 'On' : 'Off', fxN = Object.keys(FX).filter(k => fxS[k]).length, eq = EQP.find(p => p.k === store.get('eq')), dv = ps && ps.device;
+    const R = (act, icon, label, val) => `<button class="sh-i set-i" data-act="${act}">${icon[0] === '<' ? icon : ic(icon)}<span class="set-n">${label}</span>${val ? `<span class="set-v">${esc(val)}</span>` : ''}${ic('chevR')}</button>`;
+    const G = (name, rows, note) => `<section class="set-s">${name ? `<h3>${name}</h3>` : ''}<div class="set-g">${rows}</div>${note ? `<p>${note}</p>` : ''}</section>`;
+    openSheet(`<div class="sh-h">Settings</div><div class="set-me"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span><b>${esc((me && me.display_name) || 'Your Spotify account')}</b></div>`
+      + G('', `<button class="sh-i set-i" data-act="update">${ic('arrowUp')}<span class="set-n">Check for Update</span><span class="set-v">${esc(PH_VERSION)}</span></button>`)
+      + G('Look', R('appearance', 'palette', 'Theme', THEMES[th.p].n)
+        + (isStandalone() || inBrowser() ? R('icons', 'horse', 'App Icon', iconNow() && !inBrowser() ? ICONS[iconNow()][0] : '') : '')
+        + R('fonts', '<span class="i fnt-ic" aria-hidden="true">Aa</span>', 'Fonts', !store.get('font') && !store.get('tfont') ? 'From Theme' : TFONTS[tfontNow()].n)
+        + R('fx', 'disc', 'Player Effects', fxN ? fxN + ' On' : 'Off') + R('home-edit', 'home', 'Edit Home')
+        + `<button class="sh-i set-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="set-n">Reduce Transparency</span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>`)
+      + G('Music', R('devices', 'devices', 'Play On', dv ? (dv.id === sdkId ? 'White Horse' : dv.name) : '') + R('sound', 'sliders', 'Equalizer &amp; Crossfade', eq && eq.n) + R('dj-settings', 'vol1', 'White Horse DJ'))
+      + G('Logs and Schedule', R('bk', 'sync', 'Automatic Backups', !bk || !bk.on ? 'Off' : bk.err === 'more' ? 'Paused' : bk.err ? 'Needs a Fix' : 'On')
+        + R('cal-auto', 'cal', 'Automatic Schedule', !ghC ? 'Off' : ghC.err ? 'Needs a Key' : ghC.ok ? 'On' : 'Finish Setup')
+        + R('off-set', 'phone', 'Works Offline', { on: 'Ready', miss: 'Needs sw.js', off: 'Off', no: 'Not Here' }[offS] || 'Getting Ready'),
+        `Your logs are stored in this Home Screen icon. Deleting the icon deletes them, ${bk && bk.on && !bk.err ? 'but you can restore your last automatic backup.' : 'so save a backup first.'}`)
+      + G('Connections', R('claude-setup', 'spark', 'Claude', on(clKey())) + R('yt-setup', 'play', 'YouTube', on(ytKey)) + R('lfm-setup', 'chart', 'Last.fm', on(lfmKey())) + R('mv-setup', 'moon', 'Horror Movies', on(mvKey)) + R('tix-setup', 'note', 'Shows Near You', on(shC && shC.on)), 'All optional. Each one uses a key of your own.')
+      + G('Spotify', `<a class="sh-i set-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span class="set-n">Open Spotify</span></a>
+        <button class="sh-i set-i" data-act="signout">${ic('person')}<span class="set-n">Sign Out</span></button>
+        <button class="sh-i set-i" data-act="forget">${ic('close')}<span class="set-n">Sign Out and Forget Client ID</span></button>`, 'Music, artwork and playback come from Spotify.'));
   },
   appearance() { openSheet(themeSheet()); },
   'home-edit'() { homeEdit(); },
@@ -11284,7 +11333,7 @@ const acts = {
   vid(b) { const v = vidL[+b.dataset.i]; if (v) vidOpen(v); },
   'yt-setup'() { ytSetup(); },
   'yt-save'() { ytSave(); },
-  'yt-off'() { ytKey = ''; store.set('ytkey', null); vidMem.clear(); closeSheet(); toast('YouTube key removed'); chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidWatch(x); } },
+  'yt-off'() { ytKey = ''; store.set('ytkey', null); vidMem.clear(); shDone('YouTube'); toast('YouTube key removed'); chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidWatch(x); } },
   'trl-x'() { trailerClose(); },
   'trl-yt'(a) { musicHold(true); if (held) held.out = Date.now(); window.open(a.href, '_blank', 'noopener'); trailerClose(true); },
   'st-bar'(b) { const w = b.closest('.stc'); w.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); w.querySelector('.stc-c').textContent = b.dataset.t; },
@@ -11297,8 +11346,8 @@ const acts = {
   },
   'move-in'() { moveIn(); },
   fonts() { Object.keys(FONTS).forEach(fontLink); Object.keys(TFONTS).forEach(tfontLink); openSheet(fontSheet()); },
-  'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'auto' ? null : b.dataset.f); applyTFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
-  'font-pick'(b) { store.set('font', b.dataset.f === 'auto' ? null : b.dataset.f); applyFont(); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = fontSheet(); $('#sheet-body').scrollTop = y; },
+  'tfont-pick'(b) { store.set('tfont', b.dataset.f === 'auto' ? null : b.dataset.f); applyTFont(); reSheet(fontSheet()); },
+  'font-pick'(b) { store.set('font', b.dataset.f === 'auto' ? null : b.dataset.f); applyFont(); reSheet(fontSheet()); },
   'theme-pick'(b) { haptic(); blend(() => { store.set('pal', b.dataset.p); store.set('font', null); store.set('tfont', null); applyTheme(); applyFont(); applyTFont(); reTheme(); }); },
   'theme-mode'(b) { blend(() => { store.set('mode', b.dataset.m === 'auto' ? null : b.dataset.m); applyTheme(); reTheme(); }); },
   fx() { openSheet(fxSheet()); },
@@ -11308,7 +11357,7 @@ const acts = {
     if (on && !ok) toast('No motion access. Close White Horse fully, open it, and try again');
   },
   sound() { openSheet(soundSheet()); loadEqSug(); },
-  'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); const y = $('#sheet-body').scrollTop; $('#sheet-body').innerHTML = soundSheet(); $('#sheet-body').scrollTop = y; },
+  'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); reSheet(soundSheet()); },
   'toggle-rt'(b) {
     const on = !document.documentElement.classList.contains('reduce-transparency');
     setGlass(on ? 0 : 50);
@@ -11509,17 +11558,27 @@ function bind() {
   $('#sheet').addEventListener('click', e => { if (e.target.id === 'sheet') closeSheet(); });
   {
     const sb = $('#sheet-body'); let s = null;
-    sb.addEventListener('touchstart', e => { s = sb.scrollTop > 0 || e.target.closest('input,textarea,select,.he-g') ? null : { y: e.touches[0].clientY, dy: 0, t: Date.now(), on: false }; }, { passive: true });
+    sb.addEventListener('scroll', () => sb.classList.toggle('scr', sb.scrollTop > 4), { passive: true });
+    sb.addEventListener('touchstart', e => {
+      const t = e.touches[0], bar = e.target.closest('.sh-nav'), edge = isStandalone() && shNav.up.length > 0 && t.clientX - sb.getBoundingClientRect().left < 30, top = sb.scrollTop <= 0 || !!bar;
+      s = e.touches.length > 1 || e.target.closest('input,textarea,select,.he-g') || !(top || edge) ? null : { y: t.clientY, x: t.clientX, dy: 0, dx: 0, t: Date.now(), on: '', edge, top };
+    }, { passive: true });
     sb.addEventListener('touchmove', e => {
-      if (!s) return; const dy = e.touches[0].clientY - s.y;
-      if (!s.on) { if (dy < 6) { if (dy < -4) s = null; return; } s.on = true; sb.style.transition = 'none'; }
+      if (!s) return; const dy = e.touches[0].clientY - s.y, dx = e.touches[0].clientX - s.x;
+      if (!s.on) {
+        if (s.edge && dx > 9 && dx > Math.abs(dy) * 1.3) s.on = 'x';
+        else if (dy < 6) { if (dy < -4) s = null; return; }
+        else if (s.top) { s.on = 'y'; sb.style.transition = 'none'; } else { s = null; return; }
+      }
+      if (s.on === 'x') { s.dx = Math.max(0, dx); shKids().forEach(k => { k.style.transform = `translateX(${s.dx}px)`; }); return; }
       s.dy = Math.max(0, dy); sb.style.transform = `translateY(${s.dy}px)`;
     }, { passive: true });
-    sb.addEventListener('touchend', () => {
-      const st = s; s = null; if (!st || !st.on) return;
-      sb.style.transition = ''; sb.style.transform = '';
-      if (st.dy > 110 || st.dy / Math.max(1, Date.now() - st.t) > .6) closeSheet();
-    }, { passive: true });
+    const lift = go => {
+      const st = s; s = null; if (!st || !st.on) return; const v = Math.max(1, Date.now() - st.t);
+      if (st.on === 'x') { if (go && (st.dx > sb.clientWidth * .3 || st.dx / v > .55)) return shBack(); shKids().forEach(k => { k.style.transform = ''; if (!lyRM.matches) try { k.animate([{ transform: `translateX(${st.dx}px)` }, { transform: 'none' }], { duration: 220, easing: 'ease-out' }); } catch {} }); return; }
+      sb.style.transition = ''; sb.style.transform = ''; if (go && (st.dy > 110 || st.dy / v > .6)) closeSheet();
+    };
+    sb.addEventListener('touchend', () => lift(true), { passive: true }); sb.addEventListener('touchcancel', () => lift(false), { passive: true });
   }
   {
     const mini = $('.mini'); let s = null;
