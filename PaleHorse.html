@@ -14,13 +14,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="2"){p="synth";localStorage.setItem("palehorse.pal",p);localStorage.removeItem("palehorse.font");localStorage.removeItem("palehorse.tfont");localStorage.setItem("palehorse.palv","2")}p=p||"synth";if(p!=="mine")d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var K={synth:["wave","exo"],mammoth:["barlowc","barlow"],mine:["old","work"],science:["noto","noto"],frak:["goth","textur"],acid:["bric","hank"],aurora:["outfit","fig"],molten:["dela","rubik"]}[p]||["wave","exo"],f=localStorage.getItem("palehorse.font")||K[1],t=localStorage.getItem("palehorse.tfont")||K[0],G={exo:"Exo+2",barlow:"Barlow",work:"Work+Sans",noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch",textur:"Texturina",hank:"Hanken+Grotesk",fig:"Figtree",rubik:"Rubik"};if(f!=="sys")d.setAttribute("data-font",f);if(t!=="old")d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={wave:"Audiowide",barlowc:"Barlow+Condensed:ital,wght@1,800",cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton",goth:"Pirata+One",bric:"Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800",outfit:"Outfit:wght@700;800",dela:"Dela+Gothic+One"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
+<script>try{var d=document.documentElement,p=localStorage.getItem("palehorse.pal"),m=localStorage.getItem("palehorse.mode");if(localStorage.getItem("palehorse.palv")!=="2"){p="synth";localStorage.setItem("palehorse.pal",p);localStorage.removeItem("palehorse.font");localStorage.removeItem("palehorse.tfont");localStorage.setItem("palehorse.palv","2")}if(!/^(synth|acid|aurora|molten)$/.test(p||"")){p="synth";localStorage.setItem("palehorse.pal",p)}d.setAttribute("data-pal",p);if(m)d.setAttribute("data-mode",m);if(m==="dark"||(m!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches))d.classList.add("dk");var K={synth:["wave","exo"],acid:["bric","hank"],aurora:["outfit","fig"],molten:["dela","rubik"]}[p]||["wave","exo"],f=localStorage.getItem("palehorse.font")||K[1],t=localStorage.getItem("palehorse.tfont")||K[0],G={exo:"Exo+2",barlow:"Barlow",work:"Work+Sans",noto:"Noto+Sans",mont:"Montserrat",old:"Grenze+Gotisch",textur:"Texturina",hank:"Hanken+Grotesk",fig:"Figtree",rubik:"Rubik"};if(f!=="sys")d.setAttribute("data-font",f);if(t!=="old")d.setAttribute("data-tfont",t);[f,t==="noto"?"noto":""].forEach(function(k){if(!G[k]||document.getElementById("wh-font-"+k))return;L("wh-font-"+k,G[k]+":wght@400;500;600;700;800")});var D={wave:"Audiowide",barlowc:"Barlow+Condensed:ital,wght@1,800",cinzel:"Cinzel:wght@700",playfair:"Playfair+Display:wght@800",anton:"Anton",goth:"Pirata+One",bric:"Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800",outfit:"Outfit:wght@700;800",dela:"Dela+Gothic+One"}[t];if(D)L("wh-tfont-"+t,D);function L(i,s){var l=document.createElement("link");l.rel="stylesheet";l.id=i;l.href="https://fonts.googleapis.com/css2?family="+s+"&display=swap";document.head.appendChild(l)}}catch(e){}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#f3f5f7" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.24-5">
+<meta name="ph-version" content="2026.12.24-6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -74,37 +74,7 @@ html.dk{
   --mP:#e09872;--mC:#d6b06a;--mF:#7fb8bf;--okc:#9bbf7a;--surf2:#46464a;--prc:#b85a40;
   --rg-bg:rgba(155,191,122,.16);--rg:#b5d896;--ry-bg:rgba(224,180,94,.16);--ry:#e8c27a;--rr-bg:rgba(224,152,114,.16);--rr:#f0a882;
 }
-/* color schemes from the avatar menu: Utah Mammoth and Most-Liked Colors, each light and dark */
-html[data-pal="mammoth"]{
-  --lg1:#2f73a6;--lg2:#08121c;--lg3:#6cace4;--lg4:#2f6fa5;--lgh:#f1f7ff;--lgd:.88;
-  --accent:#1a6aa8;--accent-bg:#6cace4;--accent2:#3b4756;--on-accent:#05070a;
-  --bg:#f3f5f7;--bg2:#e6eaee;--bg3:#ffffff;--raise:#ffffff;--side-bg:#eaedf1;
-  --ink:#0b0d10;--ink2:#4b5563;--ink3:#b4bdc8;--sep:rgba(11,13,16,.12);--mat:rgba(243,245,247,.86);--hover:rgba(11,13,16,.05);
-  --shadow:0 10px 30px rgba(12,24,40,.18);--glass:rgba(250,251,252,.62);--glass-sheet:rgba(250,251,252,.84);--tab-on:rgba(11,13,16,.07);--solid-bar:#ffffff;--hair:rgba(11,13,16,.12);
-  --mP:#2f86c9;--mC:#8b97a6;--mF:#1b1f25;--okc:#2f7a4f;--surf2:#e6eaee;--prc:#6cace4;
-}
-html[data-pal="mammoth"].dk{
-  --accent:#6cace4;--accent-bg:#6cace4;--accent2:#a9c4dc;--on-accent:#05070a;
-  --bg:#0c0d0f;--bg2:#17191c;--bg3:#212429;--raise:#131518;--side-bg:#08090a;
-  --ink:#f4f6f8;--ink2:#a9b2bd;--ink3:#3a4049;--sep:rgba(244,246,248,.10);--mat:rgba(12,13,15,.86);--hover:rgba(244,246,248,.06);
-  --shadow:0 10px 30px rgba(0,0,0,.5);--glass:rgba(24,26,30,.58);--glass-sheet:rgba(24,26,30,.8);--tab-on:rgba(255,255,255,.12);--solid-bar:#17191c;--hair:rgba(255,255,255,.10);
-  --mP:#6cace4;--mC:#c9d1da;--mF:#6b7684;--okc:#7fcf9a;--surf2:#212429;--prc:#6cace4;
-}
-html[data-pal="science"]{
-  --lg1:#2f62d8;--lg2:#0f1c52;--lg3:#7a55d0;--lg4:#0fa3b8;--lgh:#eff5ff;--lgd:.8;
-  --accent:#2453c2;--accent-bg:#2f62d8;--accent2:#0e7c8a;--on-accent:#ffffff;
-  --bg:#f1f4fa;--bg2:#e2e8f3;--bg3:#fafbfe;--raise:#fafbfe;--side-bg:#e7ecf5;
-  --ink:#131a2a;--ink2:#4a5672;--ink3:#b5c0d6;--sep:rgba(19,26,42,.12);--mat:rgba(241,244,250,.86);--hover:rgba(19,26,42,.05);
-  --shadow:0 10px 30px rgba(20,40,90,.18);--glass:rgba(248,250,255,.62);--glass-sheet:rgba(248,250,255,.84);--tab-on:rgba(19,26,42,.07);--solid-bar:#fafbfe;--hair:rgba(19,26,42,.12);
-  --mP:#2f62d8;--mC:#0f9aa8;--mF:#7a55d0;--okc:#1f7a5a;--surf2:#e2e8f3;--prc:#2f62d8;
-}
-html[data-pal="science"].dk{
-  --accent:#86aaff;--accent-bg:#3c6be0;--accent2:#5fc8d4;--on-accent:#ffffff;
-  --bg:#111726;--bg2:#1a2234;--bg3:#243047;--raise:#161e2f;--side-bg:#0d1220;
-  --ink:#e7ecf7;--ink2:#a7b3cc;--ink3:#36425e;--sep:rgba(231,236,247,.10);--mat:rgba(17,23,38,.86);--hover:rgba(231,236,247,.06);
-  --shadow:0 10px 30px rgba(0,0,0,.45);--glass:rgba(26,34,52,.58);--glass-sheet:rgba(26,34,52,.8);--tab-on:rgba(255,255,255,.12);--solid-bar:#1a2234;--hair:rgba(255,255,255,.10);
-  --mP:#86aaff;--mC:#5fc8d4;--mF:#b59cff;--okc:#6fd3a5;--surf2:#243047;--prc:#3c6be0;
-}
+/* color schemes from the avatar menu, each light and dark */
 html[data-pal="synth"]{
   --lg1:#6a1fb0;--lg2:#12052e;--lg3:#ff4fb8;--lg4:#27d8ff;--lgh:#fff3ff;--lgd:.85;--lgb:#ff2fa6;--lgs:1;--lgc:#c9259a;--lge:#220a52;
   --accent:#b0127b;--accent-bg:#c4188a;--accent2:#0a6c88;--on-accent:#ffffff;
@@ -126,32 +96,6 @@ html[data-pal="synth"].dk{
   --neon:linear-gradient(100deg,#ff6ec7,#b48cff 55%,#3fe3ff);--neon-sh:drop-shadow(0 0 12px rgba(255,79,184,.42));
   --hz:radial-gradient(130% 78% at 50% 100%,rgba(255,79,184,.26),rgba(106,31,176,.24) 42%,transparent 76%);
 }
-html[data-pal="frak"]{
-  --lg1:#b50e1c;--lg2:#0a0204;--lg3:#c9c6cb;--lg4:#4a0a12;--lgh:#ffffff;--lgd:1;--lgb:#c4101f;--lgc:#a30c1a;--lge:#050103;
-  --accent:#a50d1a;--accent-bg:#b50e1c;--accent2:#4a454b;--on-accent:#ffffff;
-  --bg:#f6f5f3;--bg2:#e8e5e4;--bg3:#ffffff;--raise:#ffffff;--side-bg:#eceae8;
-  --ink:#0b090b;--ink2:#575156;--ink3:#bcb6ba;--sep:rgba(11,9,11,.13);--mat:rgba(246,245,243,.88);--hover:rgba(11,9,11,.05);
-  --shadow:0 10px 30px rgba(30,6,10,.2);--glass:rgba(252,251,250,.62);--glass-sheet:rgba(252,251,250,.86);--tab-on:rgba(181,14,28,.10);--solid-bar:#ffffff;--hair:rgba(11,9,11,.13);
-  --mP:#b50e1c;--mC:#85808a;--mF:#4d2733;--okc:#3f5f50;--surf2:#e8e5e4;--prc:#b50e1c;
-  --rg-bg:rgba(63,95,80,.15);--rg:#2f4f40;--ry-bg:rgba(140,120,70,.18);--ry:#5f4e1e;--rr-bg:rgba(181,14,28,.11);--rr:#96101b;
-  --chrome:linear-gradient(180deg,#0b090b 34%,#5a0710);
-  --hz:radial-gradient(130% 62% at 50% 100%,rgba(150,8,22,.17),rgba(150,8,22,.06) 48%,transparent 76%);
-}
-html[data-pal="frak"].dk{
-  --accent:#ee3a44;--accent-bg:#b50e1c;--accent2:#c9c6cb;--on-accent:#ffffff;
-  --bg:#000000;--bg2:#141115;--bg3:#1f1b20;--raise:#0e0c0f;--side-bg:#000000;
-  --ink:#efecea;--ink2:#a5a0a4;--ink3:#3f3a40;--sep:rgba(239,236,234,.12);--mat:rgba(4,2,4,.86);--hover:rgba(239,236,234,.06);
-  --shadow:0 10px 34px rgba(0,0,0,.7);--glass:rgba(22,18,22,.58);--glass-sheet:rgba(16,12,15,.84);--tab-on:rgba(238,58,68,.17);--solid-bar:#141115;--hair:rgba(239,236,234,.12);
-  --mP:#ee3a44;--mC:#d2ced4;--mF:#a2647a;--okc:#92b8a4;--surf2:#1f1b20;--prc:#c4101f;
-  --rg-bg:rgba(146,184,164,.16);--rg:#aed0be;--ry-bg:rgba(216,194,138,.15);--ry:#dfcb98;--rr-bg:rgba(238,58,68,.19);--rr:#ff8a8f;
-  --chrome:linear-gradient(180deg,#ffffff 14%,#cfccd0 47%,#7f7a80 58%,#dad7db 92%);
-  --hz:radial-gradient(130% 74% at 50% 100%,rgba(150,8,22,.5),rgba(90,4,14,.22) 45%,transparent 76%);
-}
-html[data-pal="frak"] body::before{content:"";position:fixed;z-index:-1;left:0;right:0;bottom:-60px;height:calc(60vh + 60px);background:var(--hz);pointer-events:none}
-html[data-pal="frak"] body.np-on::before{display:none}
-/* chrome lettering with a thin line of blood under it */
-html[data-pal="frak"] .ph h1{position:relative;width:max-content;max-width:100%;padding:0 .1em .1em 0;color:transparent;background:var(--chrome);-webkit-background-clip:text;background-clip:text}
-html[data-pal="frak"] .ph{position:relative;padding-bottom:9px}html[data-pal="frak"] .ph::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:linear-gradient(90deg,var(--accent),var(--sep) 42%,transparent);pointer-events:none}
 /* Acid Glass: near-black (or pale) glass over hot magenta that melts through orange into acid green, with film grain.
    Acid green is only readable on black, so in light mode magenta does the talking and green stays in the glow. */
 html[data-pal="acid"]{
@@ -628,6 +572,12 @@ input[type=range]:disabled{opacity:.4;cursor:default}
 .disc{font-size:13px;font-weight:600;color:var(--ink2);padding:18px 0 6px;border-bottom:1px solid var(--sep)}
 .sgrid{display:grid;grid-auto-flow:column;grid-template-rows:repeat(4,auto);grid-auto-columns:min(84vw,360px);column-gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:0 16px;scroll-padding-inline:16px;scrollbar-width:none}
 .sgrid::-webkit-scrollbar{display:none}
+.sgrid .scell{position:relative;min-width:0;border-bottom:0}
+.sgrid .scell:not(:nth-child(4n))::after{content:"";position:absolute;left:60px;right:0;bottom:0;height:.5px;background:var(--sep)}
+.sgrid .scell .trow-main,.sgrid .ttxt{min-width:0}
+#bnp .btns{margin-bottom:10px}#bnp .upd{line-height:18px}
+.bn-sk{pointer-events:none}.bn-sk .scell{gap:12px;min-height:62px}.bn-sk .ttxt{gap:8px}
+.bn-sk i{height:12px;width:62%;border-radius:4px;background:var(--bg2)}.bn-sk i+i{width:38%}
 .sgrid .scell{scroll-snap-align:start}
 .sgrid .trow-main{min-height:62px}
 @media(min-width:900px){.sgrid{margin:0 -40px;padding:0 40px;scroll-padding-inline:40px}}
@@ -4185,16 +4135,11 @@ const store = {
 };
 // Safari doesn't report the iPhone's Reduce Transparency setting to web pages, so PaleHorse has its own switch.
 if (store.get('rt') === '1') document.documentElement.classList.add('reduce-transparency');
-/* ---------- color schemes: Synthwave (the main one), Utah Mammoth, My Palette, Most-Liked Colors, each in light and dark ----------
-   A small script in <head> applies the saved choice before anything draws, so the wrong colors never flash.
-   Most-Liked Colors follows color-preference research (Palmer & Schloss, PNAS 2010): people rate saturated
-   blues highest and dark yellows and olives lowest, so it is built from blue, cyan and violet. */
+/* ---------- color schemes: Synthwave (the main one) and three kinds of glass, each in light and dark ----------
+   A small script in <head> applies the saved choice before anything draws, so the wrong colors never flash. A theme that's
+   no longer here (Utah Mammoth, My Palette, Most-Liked Colors and Gothic were) turns into Synthwave. */
 const THEMES = {
   synth: { n: 'Synthwave', f: ['wave', 'exo'], s: 'Neon pink, electric cyan and a purple night', l: ['#f6effc', '#231042', '#c4188a'], d: ['#150a2c', '#f6edff', '#ff6ec7'] },
-  mammoth: { n: 'Utah Mammoth', f: ['barlowc', 'barlow'], s: 'Rock Black, Mountain Blue and Salt White', l: ['#f3f5f7', '#0b0d10', '#6cace4'], d: ['#0c0d0f', '#f4f6f8', '#6cace4'] },
-  mine: { n: 'My Palette', f: ['old', 'work'], s: 'Oatmeal, charcoal and rust', l: ['#ebe5d8', '#2b2b2d', '#a24f38'], d: ['#333335', '#ece5d6', '#e09872'] },
-  science: { n: 'Most-Liked Colors', f: ['noto', 'noto'], s: 'Blue, cyan and violet: the colors people rate highest in preference studies', l: ['#f1f4fa', '#131a2a', '#2f62d8'], d: ['#111726', '#e7ecf7', '#86aaff'] },
-  frak: { n: 'Gothic', f: ['goth', 'textur'], s: 'Black, bone white, silver and blood red', l: ['#f6f5f3', '#0b090b', '#b50e1c'], d: ['#000000', '#efecea', '#b50e1c'] },
   acid: { n: 'Acid Glass', f: ['bric', 'hank'], s: 'Near-black glass, hot magenta melting into acid green', l: ['#f3f4ef', '#101208', '#cc006b'], d: ['#070709', '#f5f6f1', '#c8ff3e'] },
   aurora: { n: 'Aurora Glass', f: ['outfit', 'fig'], s: 'Northern lights: mint melting into sky blue and violet', l: ['#f0f4f5', '#0b1517', '#573bd2'], d: ['#05080b', '#f0f7f7', '#6df5cf'] },
   molten: { n: 'Molten Glass', f: ['dela', 'rubik'], s: 'Metal from the furnace: ember red, orange and gold', l: ['#f6f4f2', '#160e0b', '#bd3609'], d: ['#090605', '#fbf4ee', '#ffa94d'] },
@@ -4219,7 +4164,7 @@ document.addEventListener('input', e => { const t = e.target; if (!t || t.id !==
 const glassWord = t => t === 0 ? 'Solid' : t < 35 ? 'Frosted' : t <= 65 ? 'Glass' : t < 90 ? 'Clear' : 'Clearest';
 function applyTheme() {
   const d = document.documentElement, { p, m } = themeNow();
-  if (p === 'mine') d.removeAttribute('data-pal'); else d.setAttribute('data-pal', p);
+  d.setAttribute('data-pal', p);
   if (m === 'auto') d.removeAttribute('data-mode'); else d.setAttribute('data-mode', m);
   d.classList.toggle('dk', m === 'dark' || (m === 'auto' && darkMQ.matches));
   applyGlass();
@@ -4233,12 +4178,12 @@ applyTheme();
 const FONTS = {
   exo: { n: 'Exo 2', s: 'Clean and a little futuristic. Comes with Synthwave', f: '"Exo 2"', g: 'Exo+2' },
   sys: { n: 'iPhone', s: 'San Francisco, the system font', f: '' },
-  barlow: { n: 'Barlow', s: 'Sturdy and squared, with scoreboard numbers. Comes with Utah Mammoth', f: 'Barlow', g: 'Barlow' },
-  work: { n: 'Work Sans', s: 'Warm, like old shop-poster type. Comes with My Palette', f: '"Work Sans"', g: 'Work+Sans' },
-  noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study. Comes with Most-Liked Colors', f: '"Noto Sans"', g: 'Noto+Sans' },
+  barlow: { n: 'Barlow', s: 'Sturdy and squared, with scoreboard numbers', f: 'Barlow', g: 'Barlow' },
+  work: { n: 'Work Sans', s: 'Warm, like old shop-poster type', f: '"Work Sans"', g: 'Work+Sans' },
+  noto: { n: 'Noto Sans', s: 'The best-liked of 16 fonts in a large reading study', f: '"Noto Sans"', g: 'Noto+Sans' },
   avenir: { n: 'Avenir Next', s: 'Built into iPhone, and near the top for preference in the same study', f: '"Avenir Next","Avenir"' },
   mont: { n: 'Montserrat', s: 'One of the fastest to read in the same study', f: 'Montserrat', g: 'Montserrat' },
-  textur: { n: 'Texturina', s: 'A blackletter edge that still reads easily. Comes with Gothic', f: '"Texturina"', g: 'Texturina' },
+  textur: { n: 'Texturina', s: 'A blackletter edge that still reads easily', f: '"Texturina"', g: 'Texturina' },
   hank: { n: 'Hanken Grotesk', s: 'Plain and modern, easy at small sizes. Comes with Acid Glass', f: '"Hanken Grotesk"', g: 'Hanken+Grotesk' },
   fig: { n: 'Figtree', s: 'Light, friendly and even. Comes with Aurora Glass', f: 'Figtree', g: 'Figtree' },
   rubik: { n: 'Rubik', s: 'Sturdy, with softened corners. Comes with Molten Glass', f: 'Rubik', g: 'Rubik' },
@@ -4256,12 +4201,12 @@ function applyFont() { const k = fontNow(), d = document.documentElement; if (k 
    (the paper doesn't rank that group). */
 const TFONTS = {
   wave: { n: 'Audiowide', s: 'Wide and rounded, straight off an 80s dashboard. Comes with Synthwave', f: '"Audiowide"', w: 400, g: 'Audiowide' },
-  barlowc: { n: 'Barlow Condensed', s: 'Slanted and tight, like hockey sweater lettering. Comes with Utah Mammoth', f: '"Barlow Condensed"', w: 800, i: 1, g: 'Barlow+Condensed:ital,wght@1,800' },
-  goth: { n: 'Pirata One', s: 'Sharp, clean blackletter. Comes with Gothic', f: '"Pirata One"', w: 400, g: 'Pirata+One' },
+  barlowc: { n: 'Barlow Condensed', s: 'Slanted and tight, like hockey sweater lettering', f: '"Barlow Condensed"', w: 800, i: 1, g: 'Barlow+Condensed:ital,wght@1,800' },
+  goth: { n: 'Pirata One', s: 'Sharp, clean blackletter', f: '"Pirata One"', w: 400, g: 'Pirata+One' },
   bric: { n: 'Bricolage Grotesque', s: 'Chunky, with odd little notches. Comes with Acid Glass', f: '"Bricolage Grotesque"', w: 800, g: 'Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800' },
   outfit: { n: 'Outfit', s: 'Round, smooth and modern. Comes with Aurora Glass', f: 'Outfit', w: 800, g: 'Outfit:wght@700;800' },
   dela: { n: 'Dela Gothic One', s: 'Wide and heavy, like poured metal. Comes with Molten Glass', f: '"Dela Gothic One"', w: 400, g: 'Dela+Gothic+One' },
-  old: { n: 'Old English', s: 'The White Horse blackletter. Comes with My Palette', f: '"UnifrakturMaguntia"' },
+  old: { n: 'Old English', s: 'The White Horse blackletter', f: '"UnifrakturMaguntia"' },
   cinzel: { n: 'Cinzel', s: 'Carved-stone Roman capitals', f: '"Cinzel"', w: 700, g: 'Cinzel:wght@700' },
   playfair: { n: 'Playfair Display', s: 'Sharp, elegant magazine lettering', f: '"Playfair Display"', w: 800, g: 'Playfair+Display:wght@800' },
   anton: { n: 'Anton', s: 'Tall, heavy poster lettering', f: '"Anton","Impact"', w: 400, g: 'Anton' },
@@ -4358,7 +4303,7 @@ function themeSheet() {
     <div class="gl-pv" aria-hidden="true"><span>Aa</span><b>White Horse</b></div>
     <div class="gl-r"><small>Solid</small><input id="glass-r" type="range" min="0" max="100" step="1" value="${glassNow()}" style="--p:${glassNow()}%" aria-label="Liquid Glass transparency"><small>Clear</small></div>
     ${isStandalone() && iconNow() !== p ? `<button class="sh-i" data-act="icon-pick" data-k="${p}">${ic('horse')}<span class="dev-n">Get the Matching App Icon<small>${esc(THEMES[p].n)} on your Home Screen, and your logs come along</small></span></button>` : ''}
-    <p class="sh-note">A theme changes the colors, both fonts, the logo and the DJ’s artwork together. To mix your own, open Fonts. Automatic follows your iPhone’s Light and Dark setting. Most-Liked Colors is built on color-preference research: people rate saturated blues highest and dark yellows and olives lowest (Palmer &amp; Schloss, 2010), so it uses blue, cyan and violet and leaves out yellow-browns.</p>
+    <p class="sh-note">A theme changes the colors, both fonts, the logo and the DJ’s artwork together. To mix your own, open Fonts. Automatic follows your iPhone’s Light and Dark setting.</p>
     <button class="sh-i cancel" data-act="close-sheet">Done</button>`;
 }
 // ---------- auto-update: when a newer PaleHorse.html is on GitHub, load it (once per version) ----------
@@ -4657,7 +4602,7 @@ function trackRow(t, i, cid, opt = {}) {
   return `<div class="trow" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${cid}:${i}">${lead}<span class="ttxt"><span class="t1">${esc(t.name)}${t.explicit ? '<span class="e" title="Explicit">E</span>' : ''}</span>${sub ? `<span class="t2">${esc(sub)}</span>` : ''}</span><span class="tdur">${mmss(t.duration_ms)}</span></button>${moreBtn(t, album)}</div>`;
 }
 function songGrid(tracks, cid) {
-  tracks.forEach(t => noteT(t)); return `<div class="sgrid">${tracks.map((t, i) => `<div class="scell" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${cid}:${i}"><span class="lead">${art(pic(t.album && t.album.images, 64))}${EQ}</span><span class="ttxt"><span class="t1">${esc(t.name)}</span><span class="t2">${esc(names(t.artists))}</span></span></button>${moreBtn(t)}</div>`).join('')}</div>`;
+  tracks.forEach(t => noteT(t)); return `<div class="sgrid">${tracks.map((t, i) => `<div class="scell" data-uri="${esc(t.uri)}"><button class="trow-main" data-play="${cid}:${i}"><span class="lead">${art(pic(t.album && t.album.images, 160))}${EQ}</span><span class="ttxt"><span class="t1">${esc(t.name)}</span><span class="t2">${esc(names(t.artists))}</span></span></button>${moreBtn(t)}</div>`).join('')}</div>`;
 }
 function songTile(t, i, cid) {
   noteT(t);
@@ -6241,6 +6186,7 @@ async function viewMusic() {
   const links = [['playlists', 'Playlists', 'plist'], ['artists', 'Artists', 'person'], ['albums', 'Albums', 'disc'], ['songs', 'Songs', 'note']];
   h += `<nav class="libnav">${links.map(([k, label, icon]) => `<a href="#library/${k}">${ic(icon)}<span>${label}</span>${ic('chevR')}</a>`).join('')}<a href="#dj">${ic('horse')}<span>DJ Sets &amp; Voice</span>${ic('chevR')}</a><a href="#stats">${ic('chart')}<span>Your Stats</span>${ic('chevR')}</a></nav>`;
   const heavy = heavyGenres((ok(1) || {}).items);
+  await bnOpen(); h += bnHtml();
   h += section('Explore Metal', `<div class="shelf tshelf">${tilesHtml(heavy.all, heavy.mine)}</div>`, '#explore');
   const recent = dedupeAlbums(((ok(0) || {}).items || []).map(x => x && x.track));
   if (recent.length) h += section('Recently Played', shelf(recent.map(albumCard)));
@@ -6645,7 +6591,7 @@ async function statsCard() {
   const TF = TFONTS[tfontNow()], fw = (TF.i ? 'italic ' : '') + (TF.w || 400), big = { wave: .72, old: 1, barlowc: 1.12, bric: .9, outfit: .96, dela: .74 }[tfontNow()] || .82, BL = TF.f + ',Georgia,serif'; try { await document.fonts.load(`${fw} 100px ${TF.f}`); } catch {}
   const SF = '-apple-system,"SF Pro Display","Helvetica Neue",Arial,sans-serif';
   const tk = themeNow().p, tv = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim(), pop = THEMES[tk].d[2];
-  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, tk === 'mine' ? '#1f5f6e' : tv('--lg1')); bg.addColorStop(tk === 'mine' ? 1 : .85, tk === 'mine' ? '#131a23' : tv('--lg2'));
+  const bg = x.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, tv('--lg1')); bg.addColorStop(.85, tv('--lg2'));
   x.fillStyle = bg; x.fillRect(0, 0, W, H);
   const horse = await loadImg(HORSE_SRC);
   if (horse) { x.globalAlpha = .13; const hw = 640; x.drawImage(horse, W - hw + 90, 40, hw, hw * horse.height / horse.width); x.globalAlpha = 1; }
@@ -7379,10 +7325,7 @@ const DEFAULT_GENRES = ['deathcore', 'metalcore', 'death metal', 'black metal', 
   'progressive metal', 'melodic death metal', 'post-metal', 'sludge metal', 'groove metal', 'symphonic metal', 'grindcore', 'post-hardcore'];
 const HEAVY = /metal|core\b|djent|doom|sludge|grind|thrash|screamo|crust|stoner|drone|gothic/i;
 const SWATCHES = {
-  mammoth: [['#2c6ea6', '#0f2438'], ['#1d2731', '#0a0e12'], ['#5f8fb8', '#1d3247'], ['#4b5563', '#1b2027'], ['#7fa9cc', '#2b4258'], ['#30353c', '#101215']],
   synth: [['#c4188a', '#3a0b4e'], ['#4b1f8f', '#170a33'], ['#0b7fa3', '#0b2a4a'], ['#8a3fe0', '#2a1160'], ['#e0567a', '#4a1546'], ['#2e1b55', '#120726']],
-  science: [['#2f62d8', '#122456'], ['#1a2a55', '#0b1228'], ['#7a55d0', '#2c1c58'], ['#0f7f8a', '#0a2f3a'], ['#3c8fd0', '#143654'], ['#4a5672', '#1a2234']],
-  frak: [['#b50e1c', '#2a0308'], ['#3a363d', '#0b090c'], ['#6d0a16', '#120103'], ['#77727b', '#1d1a1f'], ['#4a2733', '#0f0609'], ['#1f1c22', '#050406']],
   acid: [['#d6127e', '#2b0419'], ['#5f7f10', '#121a04'], ['#c94a1e', '#2c0e05'], ['#2b2b30', '#0a0a0c'], ['#8c1a5f', '#1c0513'], ['#a8820f', '#271c03']],
   aurora: [['#0b8a78', '#04211f'], ['#5a3fd6', '#160d3a'], ['#1a6fc4', '#071c36'], ['#243038', '#070c10'], ['#7a3fc0', '#1f0c36'], ['#0e7f9c', '#042029']],
   molten: [['#c8380f', '#2e0a03'], ['#b06a08', '#2a1702'], ['#8f1d14', '#220504'], ['#33261f', '#0c0706'], ['#d9601a', '#331203'], ['#6e3a22', '#1b0c06']],
@@ -7554,6 +7497,72 @@ async function viewGenre(g) {
   setTimeout(() => gpLoad(g), 0);
   return backBtn(true) + `<div class="ahead gen" style="${gColors(g)}"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero"${url ? ` data-u="${esc(url)}"` : ''}>${url ? `<img class="hero-blur" src="${esc(url)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(url)}" alt="" decoding="async">` : ''}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(gTitle(g))}</h1><p class="hero-g">${esc(GENRES[g] ? GENRES[g][0] : 'Bands and songs from this corner of heavy music.')}</p></div></div></div><div class="hero-tail"></div></div><div id="gp" data-g="${esc(g)}"><div class="gen-b"><button class="pill" disabled>${ic('play')}Play</button><button class="pill" disabled>${ic('shuffle')}Shuffle</button></div>${relSkel('Essential Bands')}</div>`;
 }
+
+/* ---------- Best New Songs ----------
+   Picked by people, not a formula: Deezer's metal editor keeps public lists of new songs and refreshes them every Friday.
+   "Metal Radar" is the main one; the big-names, deathcore, metalcore, nu metal and hardcore lists fill it out. White Horse keeps what
+   was added lately, drops live takes and remixes, allows one song per band, and moves up the bands and styles you play.
+   Each song is then found on Spotify by its ISRC (the code every recording carries), so it's the right one that plays. */
+const BN_SRC = [['1050179021', 28, 0], ['1388965575', 28, 4], ['7223922264', 60, 12], ['1376669717', 35, 5], ['1699193531', 28, 3], ['1376572005', 35, 0]], BN_N = 32, BN_MAX = 60, BN_GAP = window.__bnGap == null ? 220 : window.__bnGap;
+const bnSkip = /\blive\b|re-?record|remaster|sped up|slowed|\bcover\b|\bkaraoke\b/i;
+let bn = null, bnBusy = false, bnErr = '', bnAgain = null;
+async function bnOpen() { if (!bn) { try { const c = await idb('readonly', st => st.get('bn1')); if (c && c.l && !bn) bn = c; } catch {} bn = bn || { t: 0, l: [], m: {}, old: null }; } }
+const bnSave = () => idb('readwrite', st => st.put(bn, 'bn1')).catch(() => {});
+function bnRank(lists) {
+  const mine = {}, now = Date.now(), by = new Map(); for (const e of Object.values(rw.a)) if (e.k !== 'd') mine[gNorm(e.n)] = e.k === 'f' ? 18 : Math.min(18, 8 + (e.w || 0) * 2);
+  const st = { 'Deathcore': 8, 'Metalcore': 4, 'Nu Metal': 3 };
+  lists.forEach((l, k) => (l || []).forEach((t, i) => {
+    const age = (now - t.time_add * 1000) / 864e5, a = t.artist && t.artist.name; if (!a || !t.title || !t.id || age > BN_SRC[k][1] || gNotSong.test(t.title) || bnSkip.test(t.title)) return;
+    const q = gNorm(a) + '|' + gBase(t.title), z = age * .5 + i * .15 - BN_SRC[k][2] - (mine[gNorm(a)] || 0) - (st[rwStyle[gNorm(a)]] || 0), o = by.get(q);
+    if (!o) by.set(q, { i: String(t.id), n: t.title, s: t.title_short || t.title, a, c: t.isrc || '', z, d: t.time_add }); else { o.z = Math.min(o.z, z) - 2; o.d = Math.max(o.d, t.time_add); }
+  }));
+  const one = new Set(); return [...by.values()].sort((p, q) => p.z - q.z).filter(t => !one.has(gNorm(t.a)) && one.add(gNorm(t.a))).slice(0, BN_MAX);
+}
+async function bnFind(t) {   // the same recording on Spotify, or nothing
+  const its = r => (((r || {}).tracks || {}).items || []).filter(x => x && x.uri && x.is_playable !== false), who = simKey(t.a.replace(/\s*\([^)]*\)$/, ''));
+  const by = x => (x.artists || []).some(y => simKey(y.name) === who || simKey(y.name) === simKey(t.a)), nm = x => gBase(x.name) === gBase(t.n);
+  let x = t.c && its(await api('/search?type=track&limit=5&q=' + encodeURIComponent('isrc:' + t.c), { waits: 1 })).find(y => by(y) || nm(y));
+  if (!x) x = its(await api('/search?type=track&limit=10&q=' + encodeURIComponent(`track:"${t.s.replace(/["\\]/g, ' ')}" artist:"${t.a.replace(/\s*\([^)]*\)$/, '').replace(/["\\]/g, ' ')}"`), { waits: 1 })).find(y => by(y) && nm(y) && !gNotSong.test(y.name));
+  return x ? slimTrack(x) : null;
+}
+/* the songs ready to show: in order, up to the first one still being looked up, so nothing jumps around while it fills in */
+function bnSongs() {
+  const out = []; let n = 0; for (const t of (bn && bn.l) || []) { const m = bn.m[t.i]; if (!m) break; n++; if (m.x) out.push(m.x); }
+  return bn && bn.old && n < Math.min(BN_N, bn.l.length) ? bn.old : out;
+}
+async function bnLoad(force) {
+  if (bnBusy) return; bnBusy = true; clearTimeout(bnAgain); const on = () => !document.hidden && /^(music|bestnew)$/.test(curHash());
+  try {
+    await bnOpen();
+    if (force || Date.now() - bn.t > 6 * 3600e3) {
+      const r = await Promise.allSettled(BN_SRC.map(([id]) => dz(`playlist/${id}/tracks?limit=200`))), l = bnRank(r.map(x => x.status === 'fulfilled' ? x.value : null));
+      if (l.length) { const was = bnSongs(), m = {}; for (const t of l) if (bn.m[t.i] && (bn.m[t.i].x || Date.now() - bn.m[t.i].t < 2 * 864e5)) m[t.i] = bn.m[t.i]; bn = { t: r[0].status === 'fulfilled' ? Date.now() : Date.now() - 5.5 * 3600e3, l, m, old: was.length ? was : null }; bnErr = ''; bnSave(); }
+      else if (!bn.l.length) bnErr = 'net'; else bn.t = Date.now() - 5.5 * 3600e3;
+    }
+    const need = () => bn.l.slice(0, curHash() === 'bestnew' ? BN_MAX : BN_N).filter(t => !bn.m[t.i]);
+    while (on() && need().length) {
+      if (Date.now() < rlUntil) { bnErr = 'slow'; break; }
+      const l = need().slice(0, 4), r = await Promise.allSettled(l.map(bnFind)); r.forEach((x, i) => { if (x.status === 'fulfilled') bn.m[l[i].i] = { t: Date.now(), x: x.value }; });
+      const bad = r.find(x => x.status === 'rejected'); if (bad) { bnErr = bad.reason && bad.reason.status === 429 ? 'slow' : 'net'; break; } bnErr = '';
+      if (bn.old && bn.l.slice(0, BN_N).every(t => bn.m[t.i])) bn.old = null;
+      bnDraw(); bnSave(); await sleep(BN_GAP);
+    }
+  } catch { if (!bnSongs().length) bnErr = 'net'; }
+  bnBusy = false; bnDraw(); if (bnErr === 'slow' && on()) bnAgain = setTimeout(bnLoad, Math.max(8000, rlUntil - Date.now() + 1500));
+}
+const bnSk = n => `<div class="sgrid bn-sk" aria-hidden="true">${'<div class="scell"><span class="lead"></span><span class="ttxt"><i></i><i></i></span></div>'.repeat(n)}</div>`;
+function bnHtml() {
+  const l = bnSongs().slice(0, BN_N); ctxs.set('bn', { uris: l.map(t => t.uri) });
+  const b = l.length ? songGrid(l, 'bn') : bnErr === 'net' ? '<div class="rel-empty"><p>Couldn’t load new songs just now.</p><button class="pill" data-act="bn-retry">Try Again</button></div>' : bnErr === 'slow' ? '<div class="rel-empty"><p>Spotify asked White Horse to slow down. New songs will show up here in about a minute.</p></div>' : bn && bn.t && !bn.l.length ? '' : bnSk(8);
+  return `<div id="bn">${b ? section('Best New Songs', b, '#bestnew') : ''}</div>`;
+}
+function bnPage() {
+  const l = bnSongs(); ctxs.set('bnp', { uris: l.map(t => t.uri) }); const d = bn && Math.max(0, ...bn.l.map(t => t.d || 0)), left = bn && !bn.old && bn.l.some(t => !bn.m[t.i]);
+  if (!l.length) return `<div id="bnp">${bnErr ? `<div class="rel-empty"><p>${bnErr === 'slow' ? 'Spotify asked White Horse to slow down. The songs will show up in about a minute.' : 'Couldn’t load new songs just now.'}</p>${bnErr === 'net' ? '<button class="pill" data-act="bn-retry">Try Again</button>' : ''}</div>` : '<div class="hk-sk"><i></i><i></i><i></i></div>'}</div>`;
+  return `<div id="bnp">${playButtons('bnp')}<div class="tlist">${l.map((t, i) => trackRow(t, i, 'bnp')).join('')}</div>${left ? `<p class="upd">${bnErr === 'slow' ? 'Spotify asked White Horse to slow down. The rest will fill in shortly.' : 'Finding the rest…'}</p>` : ''}<p class="upd">Picked by Deezer’s metal editor${d ? `, last updated ${esc(new Date(d * 1000).toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' }))}` : ''}. Bands and styles you play come first.</p></div>`;
+}
+function bnDraw() { if ($('#bn')) swapIn('#bn', bnHtml()); else if ($('#bnp')) swapIn('#bnp', bnPage()); else return; afterRenderLite(); }
+async function viewBest() { await bnOpen(); setTimeout(bnLoad, 0); return backBtn() + head('Best New Songs') + bnPage(); }
 
 /* ---------- Discovery ----------
    Similar-artist lists only show what's next door. This walks outward from everything you play, three steps deep:
@@ -7750,6 +7759,7 @@ const routes = [
   [/^dj$/, () => viewDJ()],
   [/^music$/, () => viewMusic()],
   [/^discovery$/, () => viewDiscovery()],
+  [/^bestnew$/, () => viewBest()],
   [/^soon$/, () => viewSoon()],
   [/^shows$/, () => viewShows()],
   [/^movielog$/, () => viewMovieLog()],
@@ -7816,7 +7826,7 @@ document.addEventListener('click', e => {
   tabJump = true; location.hash = '#' + dest;
 }, true);
 function updateNav(h) {
-  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
+  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'bestnew' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -7881,6 +7891,7 @@ function afterRender() {
   if ($('#movies')) loadMovies();
   if ($('#votd')) loadVotd();
   if ($('#hockey')) nhlLoad();
+  if ($('#bn')) setTimeout(bnLoad, 0);
   if ($('.tile[data-g]')) loadGenreArt();
   if ($('#djcard')) djArt();
   navbarSetup();
@@ -9665,7 +9676,7 @@ function closeCtx() {
    Pull down on either page to check everything right away. While White Horse is on screen it also checks by itself, and
    again each time you come back to it. A piece of the page is only redrawn when something in it really changed. */
 const drawn = new Map();
-function swapIn(sel, html) { const b = $(sel); if (!b) return; if (drawn.get(sel) === html && b.dataset.sw) return; const x = [...b.querySelectorAll('.shelf')].map(e => e.scrollLeft); b.outerHTML = html; const n = $(sel); if (n) { n.dataset.sw = '1'; if (x.some(Boolean)) n.querySelectorAll('.shelf').forEach((e, i) => { if (x[i]) e.scrollLeft = x[i]; }); } drawn.set(sel, html); }
+function swapIn(sel, html) { const b = $(sel); if (!b) return; if (drawn.get(sel) === html && b.dataset.sw) return; const x = [...b.querySelectorAll('.shelf,.sgrid')].map(e => e.scrollLeft); b.outerHTML = html; const n = $(sel); if (n) { n.dataset.sw = '1'; if (x.some(Boolean)) n.querySelectorAll('.shelf,.sgrid').forEach((e, i) => { if (x[i]) e.scrollLeft = x[i]; }); } drawn.set(sel, html); }
 const updTime = t => t ? 'Updated ' + (Date.now() - t < 90000 ? 'just now' : new Date(t).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })) : '';
 function autoFresh() {
   if (document.hidden || $('#app').hidden || document.body.classList.contains('np-on')) return;
@@ -9674,6 +9685,7 @@ function autoFresh() {
   if (h === 'home') { nhlLoad(); loadReleases(); loadWx(); loadMovies(); }
   else if (h === 'search' && !searchQ.trim()) { loadNews(); loadTrending(); }
   else if ((h === 'music' || h === 'explore') && $('.tile[data-g]:not([data-ar])')) loadGenreArt();
+  if (h === 'music' || h === 'bestnew') bnLoad();
 }
 setInterval(autoFresh, 60000);
 document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(autoFresh, 250); });
@@ -11008,6 +11020,7 @@ const acts = {
   'gb-side'(b) { const h = b.closest('[data-g]'); if (!h) return; gbSide[h.dataset.g] = b.dataset.k; drawGame(h.dataset.g); },
   'gb-pl'(b) { const h = b.closest('[data-g]'); if (h) gbPlayer(h.dataset.g, b.dataset.id); },
   'gb-retry'(b) { const h = b.closest('[data-g]'); if (!h) return; gbErr[h.dataset.g] = false; drawGame(h.dataset.g); gbLoad(h.dataset.g, true); },
+  'bn-retry'() { bnErr = ''; bnDraw(); bnLoad(true); },
   'nhl-who'(b) { hstWho = b.dataset.w; drawNhl(); loadStats(hstWho); },
   'dj-preview'() { if (gUse() && !gBad) { vKeep(); gOpeners(gReady()).then(o => { if (o) return gHear(o); vIdle(); speak(G_OPEN[openKey()]); }).catch(e => { vIdle(); gFail(e); speak(G_OPEN[openKey()]); }); } else speak(G_OPEN[openKey()]); },
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); renderDJ(); if (dj.on) djFill(); },
