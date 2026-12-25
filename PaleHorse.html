@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.25-2">
+<meta name="ph-version" content="2026.12.25-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -242,7 +242,6 @@ html[data-pal="synth"] body.np-on::before{display:none}
 .pill.lfm-save{display:flex;justify-content:center;width:100%;margin:0 0 6px}
 .rk-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .rk-t small{font-size:13px;color:var(--ink2)}
-.hero-l{margin:2px 0 0;font-size:13px;font-weight:600;color:rgba(243,237,226,.74)}
 .tmk{display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
 .tmk.new{padding:1px 5px;border-radius:5px;background:var(--accent-bg);color:var(--on-accent);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:14px}
 .tmk.up{color:var(--accent)}
@@ -5611,7 +5610,7 @@ async function mvSave() {
    reads. The job stops itself at 500 lookups a month; the free plan includes 1,000. */
 const SH_JOB = "// Made by White Horse: looks up shows near you once a day. The JamBase key stays in this repo's secrets.\n(async () => {\n  const { KEY, GH_TOKEN: TOKEN, GITHUB_REPOSITORY: R } = process.env, day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);\n  const gh = (f, o = {}) => fetch('https://api.github.com/repos/' + R + '/contents/shows/' + f, { ...o, headers: { authorization: 'Bearer ' + TOKEN, accept: 'application/vnd.github+json' } });\n  const read = async f => { const r = await gh(f); if (!r.ok) return {}; const j = await r.json(); return { sha: j.sha, v: JSON.parse(Buffer.from(j.content, 'base64').toString()) }; };\n  const c = (await read('config.json')).v, old = await read('shows.json'), was = old.v || {};\n  if (!c) return console.log('White Horse has not saved your area yet.');\n  let n = was.m === month ? was.n || 0 : 0, err = '', ev = [];\n  const jb = p => fetch('https://api.data.jambase.com/v3/' + p, { headers: { authorization: 'Bearer ' + KEY, accept: 'application/json', 'user-agent': 'WhiteHorse/1.0' } });\n  if (!KEY) err = 'nokey';\n  else {\n    const q = await jb('quota').catch(() => null), j = q && q.ok ? await q.json() : {};\n    if (q && [401, 403].includes(q.status)) err = 'key';\n    else if (n >= 500 || (j.usedCalls || 0) >= 850) err = 'quota';   // the free plan includes 1,000 a month; never get near it\n  }\n  if (!err) loop: for (const [g, max] of [['metal', 3], ['punk', 1], ['rock', 3]]) for (let p = 1; p <= max; p++) {\n    const r = await jb('events?' + new URLSearchParams({ geoLatitude: c.lat, geoLongitude: c.lon, geoRadiusAmount: c.mi, geoRadiusUnits: 'mi', genreSlug: g, perPage: 100, page: p }));\n    if (!r.ok) { console.log(r.status, (await r.text()).slice(0, 300)); err = [401, 403].includes(r.status) ? 'key' : 'net'; break loop; }\n    n++; const j = await r.json(); for (const e of j.events || []) ev.push([g, e]); if (p >= ((j.pagination || {}).totalPages || 1)) break;\n  }\n  const seen = {}, out = [];\n  for (const [g, e] of ev) {\n    if (/cancel/i.test(e.eventStatus || '') || e.deletionStatus) continue; if (seen[e.identifier]) { seen[e.identifier].g += ' ' + g; continue; }\n    const L = e.location || {}, A = L.address || {}, S = A.addressRegion || {}, P = (e.performer || []).slice().sort((a, b) => !!b['x-isHeadliner'] - !!a['x-isHeadliner'] || (a['x-performanceRank'] || 99) - (b['x-performanceRank'] || 99)), O = e.offers || [], o = O.find(x => /primary/i.test(x.category || '')) || O[0] || {};\n    const x = { id: e.identifier, t: e.name, n: (P[0] || {}).name || e.name, b: P.slice(0, 30).map(q => q.name), d: String(e.startDate || '').slice(0, 10), h: /T\\d\\d:\\d\\d/.test(e.startDate || '') ? e.startDate.slice(11, 16) : '', v: L.name || '', c: [A.addressLocality, S.alternateName || S.name].filter(Boolean).join(', ').replace('US-', ''), geo: L.geo ? [L.geo.latitude, L.geo.longitude] : null, u: o.url || e.url, p: e.image || (P[0] || {}).image || '', s: /postpon/i.test(e.eventStatus || '') ? 'Postponed' : '', f: e['@type'] === 'Festival' ? 1 : 0, g };\n    if (x.d >= day) { seen[e.identifier] = x; out.push(x); }\n  }\n  const v = err ? { ...was, err, m: month, n } : { t: Date.now(), lat: c.lat, lon: c.lon, mi: c.mi, m: month, n, err: '', l: out };\n  const w = await gh('shows.json', { method: 'PUT', body: JSON.stringify({ message: err ? 'Shows: ' + err : 'Shows: ' + out.length, content: Buffer.from(JSON.stringify(v)).toString('base64'), ...(old.sha ? { sha: old.sha } : {}) }) });\n  console.log(err || out.length + ' shows', w.status); if (!w.ok) process.exit(1);\n})().catch(e => { console.error(e); process.exit(1); });\n", SH_YML = "name: Shows near me\non:\n  schedule:\n    - cron: '23 10 * * *'\n  workflow_dispatch:\n  push:\n    paths: ['shows/config.json']\npermissions:\n  contents: write\njobs:\n  shows:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    env:\n      KEY: ${{ secrets.JAMBASE_KEY }}\n      GH_TOKEN: ${{ github.token }}\n    steps:\n      - run: |\n          gh api \"repos/$GITHUB_REPOSITORY/contents/shows/job.js\" -H \"Accept: application/vnd.github.raw+json\" > job.js\n          node job.js\n";
 const shRepo = () => `https://github.com/${encodeURIComponent(ghC.o)}/${GH_REPO}`, shHash = moveSum(SH_JOB);
-['tix'].forEach(k => store.set(k, null));   // the Ticketmaster version never took hobby projects
+['tix', 'lfm'].forEach(k => store.set(k, null));   // the Ticketmaster version never took hobby projects, and Last.fm's keys need a paid plan now
 let shC = (() => { try { return JSON.parse(store.get('showset') || 'null'); } catch { return null; } })(), shows = (() => { try { const v = JSON.parse(store.get('shows') || 'null'); return v && v.src ? v : null; } catch { return null; } })(), shBusy = false, shErr = '', shT = 0;
 const shKeep = () => store.set('showset', shC ? JSON.stringify(shC) : null), SH_MI = [25, 50, 100, 200, 400], shMi = () => +store.get('showmi') || 100, TRIB = /\btribute|salute to|experience\b|celebrating|cover band/i;
 const miles = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return Math.round(7918 * Math.asin(Math.sqrt(x))); };
@@ -6264,58 +6263,7 @@ async function loadTrending(force) {
   if (box && !searchQ.trim()) { box.outerHTML = trendHtml(); afterRenderLite(); }
 }
 
-/* ---------- Last.fm (real listener numbers; needs the user's own free API key) ---------- */
-const LFM = 'https://ws.audioscrobbler.com/2.0/';
-const lfmKey = () => store.get('lfm') || '';
 const fmtN = n => { try { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch { return String(n); } };
-let lfmJsonp = false;
-function lfmViaScript(params) {   // fallback if the browser blocks the direct request
-  return new Promise((res, rej) => {
-    const cb = '__lfm' + Math.random().toString(36).slice(2), sc = document.createElement('script');
-    const done = () => { clearTimeout(t); try { delete window[cb]; } catch {} sc.remove(); };
-    const t = setTimeout(() => { done(); rej(new Error('Last.fm didn’t answer')); }, 9000);
-    window[cb] = d => { done(); res(d); };
-    sc.onerror = () => { done(); rej(new Error('Couldn’t reach Last.fm')); };
-    sc.src = LFM + '?' + new URLSearchParams({ ...params, callback: cb });
-    document.head.appendChild(sc);
-  });
-}
-async function lfm(method, params = {}, key = lfmKey()) {
-  const p = { method, ...params, api_key: key, format: 'json' };
-  let j = null;
-  if (!lfmJsonp) { try { const r = await fetch(LFM + '?' + new URLSearchParams(p)); j = await r.json(); } catch (e) { if (e instanceof TypeError) lfmJsonp = true; else throw e; } }
-  if (lfmJsonp) j = await lfmViaScript(p);
-  if (j && j.error) { const e = new Error(j.message || 'Last.fm error'); e.code = j.error; throw e; }
-  return j;
-}
-const lfmCache = new Map();
-async function lfmArtist(name) {
-  if (!lfmKey()) return null;
-  const k = name.toLowerCase();
-  if (lfmCache.has(k)) return lfmCache.get(k);
-  let out = null;
-  try {
-    const a = ((await lfm('artist.getinfo', { artist: name, autocorrect: 1 })) || {}).artist;
-    if (a) {
-      const tmp = document.createElement('div'); tmp.innerHTML = String((a.bio && a.bio.summary) || '').replace(/<a [^>]*>Read more on Last\.fm<\/a>\.?/i, '');
-      const bio = tmp.textContent.replace(/\s+/g, ' ').trim();
-      out = { name: a.name, listeners: +((a.stats && a.stats.listeners) || 0), url: a.url, bio: bio.length > 60 ? bio : '' };
-    }
-  } catch {}
-  lfmCache.set(k, out);
-  return out;
-}
-function openLfm() {
-  const on = !!lfmKey();
-  openSheet(`<div class="sh-h">Last.fm</div><div class="lfm-b">
-    <p>White Horse uses Last.fm’s play counts to put each artist’s Top Songs in most-played order, and to show listener counts on artist pages. It needs a free Last.fm API key, which takes about two minutes.</p>
-    <ol class="steps"><li>Open <a href="https://www.last.fm/api/account/create" target="_blank" rel="noopener">last.fm/api/account/create</a> and sign in, or make a free account.</li><li>Enter your email and <b>White Horse</b> as the application name. Leave the rest blank and submit.</li><li>Copy the <b>API key</b> (not the shared secret) and paste it here.</li></ol>
-    <input id="lfm-key" class="lfm-in" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="Paste your Last.fm API key" value="${esc(lfmKey())}">
-    <button class="pill lfm-save" data-act="lfm-save">${on ? 'Save Key' : 'Connect Last.fm'}</button>
-    ${on ? `<button class="sh-i" data-act="lfm-remove">${ic('close')}<span>Remove Key</span></button>` : ''}
-  </div><button class="sh-i cancel" data-act="close-sheet">${on ? 'Done' : 'Cancel'}</button>`);
-}
-
 /* ---------- search history ---------- */
 let hist = (() => { try { return JSON.parse(store.get('hist') || '[]') || []; } catch { return []; } })();
 function addHist(e) {
@@ -6815,12 +6763,52 @@ async function viewPlaylist(id) {
   }, d => ({ items: d.items || [], next: d.next }));
 }
 
+/* ---------- an artist's Top Songs ----------
+   Spotify removed its top songs and play counts for personal apps. Deezer still ranks each artist's songs by how much they're
+   played there now, with no key, so the order comes from Deezer and every song is then found on Spotify, where it plays.
+   Plenty of bands share a name, so a Deezer artist only counts if its songs are ones Spotify lists for this artist. The list
+   is kept for a day, which also saves looking the songs up again. */
+const TS_DAY = 864e5, TS_WAIT = window.__tsWait || 4500;
+const tsBare = n => String(n || '').replace(/\s+[-–—]\s.*$|\s*[(\[].*$/, ''), tsKey = n => simKey(tsBare(n)) || simKey(n), tsThe = v => v.replace(/^the(?=.)/, '');
+const tsAlt = n => /\b(live|instrumental|karaoke|sped[- ]up|slowed|remix|acoustic|demo|a ?cappella)\b/i.test(String(n).slice(tsBare(n).length));   // another take on the song, not the song
+let tsMem = null;
+async function tsLoad() { if (tsMem) return tsMem; let v = null; try { v = await idb('readonly', st => st.get('tops1')); } catch {} return tsMem = tsMem || (v && typeof v === 'object' ? v : {}); }
+function tsSave(id, x) { tsMem[id] = x; const e = Object.entries(tsMem); if (e.length > 160) tsMem = Object.fromEntries(e.sort((a, b) => b[1].t - a[1].t).slice(0, 110)); idb('readwrite', st => st.put(tsMem, 'tops1')).catch(() => {}); }
+const tsTop = id => dz(`artist/${id}/top?limit=30`).then(l => l.filter(t => t && t.title));
+async function tsAsk(name, known) {   // who this could be on Deezer, and the likeliest one's songs; asked while Spotify is still answering
+  if (known) return { ids: [known], first: await tsTop(known), known };
+  const k = simKey(name), l = (await dz('search/artist?limit=10&q=' + encodeURIComponent(name))).filter(x => x && x.id && tsThe(simKey(x.name)) === tsThe(k)).sort((x, y) => (simKey(y.name) === k) - (simKey(x.name) === k) || (y.nb_fan || 0) - (x.nb_fan || 0)).slice(0, 4);
+  return { ids: l.map(x => x.id), first: l.length ? await tsTop(l[0].id) : [] };
+}
+async function tsRank(a, ask, pool) {   // [Spotify songs in Deezer's order], or null
+  const mine = t => t && t.uri && (t.artists || []).some(x => x && x.id === a.id), have = pool.filter(mine), keys = new Set(have.map(t => tsKey(t.name))), score = l => new Set(l.map(t => tsKey(t.title)).filter(k => keys.has(k))).size;
+  const r = await ask.catch(() => ({ ids: [], first: [] })); let best = null;
+  for (const [i, id] of r.ids.entries()) { const l = i ? await tsTop(id).catch(() => []) : r.first, n = score(l); if (!best || n > best.n) best = { id, l, n }; if (n >= 3) break; }
+  if (!best || !best.n) {   // its name is spelled another way there: go by its songs
+    best = null; const seen = new Set(r.ids);
+    for (const t of have.filter((t, i) => have.findIndex(x => tsKey(x.name) === tsKey(t.name)) === i).slice(0, 2)) {
+      const h = (await dz('search?limit=8&q=' + encodeURIComponent(`artist:"${a.name}" track:"${tsBare(t.name)}"`)).catch(() => [])).find(x => x && x.artist && !seen.has(x.artist.id) && tsKey(x.title) === tsKey(t.name)); if (!h) continue; seen.add(h.artist.id);
+      const l = await tsTop(h.artist.id).catch(() => []), n = score(l); if (n >= 2) { best = { id: h.artist.id, l, n }; break; }
+    }
+  }
+  if (!best) return null;
+  const want = [], used = new Set(); for (const t of best.l) { const k = tsKey(t.title); if (!k || used.has(k) || tsAlt(t.title)) continue; used.add(k); want.push({ k, n: tsBare(t.title) || t.title, full: simKey(t.title) }); }
+  const pick = (l, w) => { const c = l.filter(t => mine(t) && tsKey(t.name) === w.k && !tsAlt(t.name)); return c.find(t => simKey(t.name) === w.full) || c.find(t => simKey(t.name) === simKey(tsBare(t.name))) || c[0]; };
+  for (const w of want) w.t = pick(have, w);
+  let asked = 0, bad = false;
+  while (asked < 16 && Date.now() > rlUntil) {   // look up the ones Spotify's search didn't bring, a few at a time, until there are ten
+    const need = []; let n = 0; for (const w of want) { if (n + need.length >= 10) break; if (w.t) n++; else if (!w.no) need.push(w); } if (!need.length) break;
+    await Promise.all(need.slice(0, 4).map(async w => { asked++; try { w.t = pick((((await get('/search?type=track&limit=10&q=' + encodeURIComponent(`track:"${w.n.replace(/"/g, '')}" artist:"${a.name.replace(/"/g, '')}"`), 6 * 3600e3)) || {}).tracks || {}).items || [], w); } catch { bad = true; } if (!w.t) w.no = 1; }));
+  }
+  const l = []; for (const w of want) if (w.t && l.length < 10 && !l.some(x => x.uri === w.t.uri)) l.push(slimTrack(w.t)); if (l.length < Math.min(3, keys.size)) return null;   // hardly any of them are this artist's: that was another band
+  tsSave(a.id, { t: Date.now() - (bad || Date.now() < rlUntil ? TS_DAY - 30 * 60000 : 0), dz: best.id, l }); return l;   // cut short: try again in half an hour
+}
 async function viewArtist(id) {
   const a = await get('/artists/' + encodeURIComponent(id));
-  // Spotify removed its "top songs" list for personal apps, so the top 10 comes from Spotify search,
-  // which puts an artist's best-known songs first; a second page and a plain name search fill any gaps.
+  const old = (await tsLoad())[id], fresh = old && Date.now() - old.t < TS_DAY && old.l.length > 4, ask = fresh ? null : tsAsk(a.name, old && old.dz); if (ask) ask.catch(() => {});
+  // Spotify's search puts an artist's best-known songs first; a second page and a plain name search fill any gaps. It stands in if Deezer has no answer.
   const byArtist = 'artist:"' + a.name + '"';
-  const [s1, s2, s3] = await Promise.allSettled([
+  const [s1, s2, s3] = fresh ? [{}, {}, {}] : await Promise.allSettled([
     get('/search?type=track&limit=10&q=' + encodeURIComponent(byArtist), 600000),
     get('/search?type=track&limit=10&q=' + encodeURIComponent(a.name), 600000),
     get('/search?type=track&limit=10&offset=10&q=' + encodeURIComponent(byArtist), 600000),
@@ -6833,8 +6821,13 @@ async function viewArtist(id) {
     const k = t.name.toLowerCase().replace(/\s*[-(\[].*$/, '').trim();
     if (seen.has(k)) continue; seen.add(k); tracks.push(t);
   } };
-  [s1, s2, s3].forEach(r => take(((val(r) || {}).tracks || {}).items));
-  for (let off = 20; tracks.length < 10 && off <= 40; off += 10) {   // dig deeper for artists with lots of versions
+  let ranked = fresh ? old.l : null;
+  if (!fresh) {
+    [s1, s2, s3].forEach(r => take(((val(r) || {}).tracks || {}).items));
+    ranked = await Promise.race([tsRank(a, ask, [...[s1, s2, s3].flatMap(r => ((val(r) || {}).tracks || {}).items || []), ...(old ? old.l : [])]).catch(() => null), sleep(TS_WAIT)]) || (old && old.l) || null;   // a late answer is kept for next time, so the list never reshuffles under your thumb
+  }
+  if (ranked) { const l = tracks.filter(t => !ranked.some(r => r.uri === t.uri || tsKey(r.name) === tsKey(t.name))); tracks.splice(0, tracks.length, ...ranked, ...(ranked.length < 5 ? l.slice(0, 5 - ranked.length) : [])); }
+  else for (let off = 20; tracks.length < 10 && off <= 40; off += 10) {   // dig deeper for artists with lots of versions
     try { const r = await get('/search?type=track&limit=10&offset=' + off + '&q=' + encodeURIComponent(byArtist), 600000); const items = ((r || {}).tracks || {}).items || []; take(items); if (items.length < 10) break; } catch { break; }
   }
   const cid = regCtx({ context_uri: a.uri, uris: [] });
@@ -6842,25 +6835,7 @@ async function viewArtist(id) {
   const photo = big ? `<img class="hero-blur" src="${esc(big)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(big)}" alt="" decoding="async">` : art('');
   const gl = (a.genres || []).slice(0, 3).join(' · ');
   let h = backBtn(true) + `<div class="ahead"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero">${photo}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><h1>${esc(a.name)}</h1>${gl ? `<p class="hero-g">${esc(gl)}</p>` : ''}</div><div class="hero-b"><button class="pill-s" data-act="save" data-save="${esc(a.uri)}" data-kind="artist">Follow</button><button class="hero-play" data-act="playall" data-c="${cid}" aria-label="Play ${esc(a.name)}">${ic('play')}</button><button class="hero-ic" data-act="share" data-url="${esc('https://open.spotify.com/artist/' + a.id)}" data-name="${esc(a.name)}" aria-label="Share ${esc(a.name)}">${ic('share')}</button></div></div></div><div class="hero-tail"></div></div>`;
-  // most-played order needs real play counts; Spotify removed those, so Last.fm supplies them when connected
-  let byPlays = false;
-  if (lfmKey()) {
-    try {
-      const tt = ((((await lfm('artist.gettoptracks', { artist: a.name, autocorrect: 1, limit: 30 })) || {}).toptracks) || {}).track || [];
-      const pool = [s1, s2, s3].flatMap(r => ((val(r) || {}).tracks || {}).items || []).filter(t => t && t.uri && (t.artists || []).some(x => x && x.id === id));
-      const nk = v => String(v || '').toLowerCase().replace(/\s*[-(\[].*$/, '').replace(/[^a-z0-9]+/g, ' ').trim();
-      const ordered = [], used = new Set();
-      for (const x of tt) {
-        if (ordered.length >= 10) break;
-        const k = nk(x.name); if (!k || used.has(k)) continue;
-        let t = pool.find(p => nk(p.name) === k);
-        if (!t) { try { const r = await get('/search?type=track&limit=5&q=' + encodeURIComponent(`track:"${x.name}" artist:"${a.name}"`), 6 * 3600e3); t = ((((r || {}).tracks) || {}).items || []).find(p => p && p.uri && nk(p.name) === k && (p.artists || []).some(z => z && z.id === id)); } catch {} }
-        if (t) { used.add(k); ordered.push(t); }
-      }
-      if (ordered.length >= 5) { tracks.splice(0, tracks.length, ...ordered); byPlays = true; }
-    } catch {}
-  }
-  if (tracks.length) h += section('Top Songs', `${byPlays ? '<p class="t2 trend-n">Most played, by Last.fm listeners.</p>' : `<p class="t2 trend-n">From Spotify search. <button class="lnk" data-act="lfm-setup">Show most played</button></p>`}<div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, regCtx({ uris: tracks.map(x => x.uri) }))).join('')}</div>`);
+  if (tracks.length) { const tc = regCtx({ uris: tracks.map(x => x.uri) }); h += section('Top Songs', `<p class="t2 trend-n">${ranked ? 'What Deezer listeners play most right now.' : 'In Spotify’s search order.'}</p><div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, tc)).join('')}</div>`); }
   const dc = discCached(id);
   h += `<div id="artist-rel" data-id="${esc(id)}" data-name="${esc(a.name)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
   h += `<div id="artist-vid" data-id="${esc(id)}" data-name="${esc(a.name)}"></div>`;
@@ -7058,14 +7033,14 @@ async function ytSave() {
 }
 /* ---------- Similar Artists ----------
    Spotify closed its related-artists list to personal apps. Deezer's is open and needs no key, so the names and photos come
-   from there; the artist is matched by one of their songs, because plenty of bands share a name. Last.fm (if connected) and
-   then Spotify's own list for the subgenre stand in if Deezer doesn't answer. Tapping one finds that artist on Spotify. */
+   from there; the artist is matched by one of their songs, because plenty of bands share a name.
+   Spotify's own list for the subgenre stands in if Deezer doesn't answer. Tapping one finds that artist on Spotify. */
 const simMem = new Map(), simIds = new Map();
 const simKey = n => String(n || '').normalize('NFKD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^\p{L}\p{N}]+/gu, '');
 const dz = path => jsonp('https://api.deezer.com/' + path + (path.includes('?') ? '&' : '?') + 'output=jsonp', 8000).then(r => { if (!r || r.error) throw new Error('deezer'); return r.data || []; });
-async function simDeezer(name, songs) {
-  const k = simKey(name); let id = 0;
-  for (const s of songs.slice(0, 2)) {
+async function simDeezer(name, songs, self) {
+  const k = simKey(name); let id = ((tsMem || {})[self] || {}).dz || 0;
+  if (!id) for (const s of songs.slice(0, 2)) {
     const hit = (await dz('search?limit=8&q=' + encodeURIComponent(`artist:"${name}" track:"${s}"`))).find(x => x && x.artist && simKey(x.artist.name) === k);
     if (hit) { id = hit.artist.id; break; }
   }
@@ -7076,8 +7051,7 @@ async function simDeezer(name, songs) {
 async function simLoad(name, songs, genre, self) {
   const k = simKey(name), out = [], seen = new Set([k]), add = l => { for (const x of l) { const q = simKey(x.n); if (q && !seen.has(q) && out.length < 14) { seen.add(q); out.push(x); } } };
   let src = '';
-  try { add(await simDeezer(name, songs)); if (out.length) src = 'Deezer'; } catch {}
-  if (out.length < 6 && lfmKey()) { try { const r = await lfm('artist.getsimilar', { artist: name, autocorrect: 1, limit: 14 }), n = out.length; add((((r || {}).similarartists || {}).artist || []).map(x => ({ n: x.name, img: '' }))); if (out.length > n) src = src ? src + ' and Last.fm' : 'Last.fm'; } catch {} }
+  try { add(await simDeezer(name, songs, self)); if (out.length) src = 'Deezer'; } catch {}
   if (out.length < 3 && genre) { try { const r = await get('/search?type=artist&limit=10&q=' + encodeURIComponent('genre:"' + genre + '"'), 86400000); const l = (((r || {}).artists || {}).items || []).filter(x => x && x.id && x.id !== self); l.forEach(x => simIds.set(simKey(x.name), x.id)); if (l.length) { out.length = 0; seen.clear(); seen.add(k); add(l.map(x => ({ n: x.name, img: pic(x.images, 300) }))); src = 'genre'; } } catch {} }
   return { list: out, src };
 }
@@ -7114,10 +7088,8 @@ async function simOpen(b) {
 }
 async function loadArtistExtra(box) {
   const name = box.dataset.name;
-  const [wiki, fm] = await Promise.all([wikiBio(name), lfmArtist(name)]);
+  const bio = await wikiBio(name);
   if (!box.isConnected) return;
-  if (fm && fm.listeners) { const tx = $('.hero-tx'); if (tx && !tx.querySelector('.hero-l')) tx.insertAdjacentHTML('beforeend', `<p class="hero-l">${fmtN(fm.listeners)} listeners on Last.fm</p>`); }
-  const bio = wiki || (fm && fm.bio ? { src: 'Last.fm', text: fm.bio, url: fm.url } : null);
   let h = '';
   if (bio) h += section('About', `<div class="bio"><p class="bio-t">${esc(bio.text)}</p><button class="bio-more" data-act="bio-more">More</button><a class="bio-src" href="${esc(bio.url)}" target="_blank" rel="noopener">From ${bio.src}</a></div>`);
   const sh = await artistShows(name); if (!box.isConnected) return;
@@ -7628,7 +7600,7 @@ async function viewChart(k) { await chOpen(); setTimeout(chLoad, 0); return back
    Similar-artist lists only show what's next door. This walks outward from everything you play, three steps deep:
    1. Your listening (top artists, liked songs, saved albums, playlists, follows) picks about 14 starting bands, weighted
       by how much you play them and different every time.
-   2. Each band leads to the bands its listeners also play (Deezer's open data, plus Last.fm if it's connected). The best
+   2. Each band leads to the bands its listeners also play (Deezer's open data). The best
       of those are followed again, and again, which maps out a few hundred bands and how they connect.
    3. A random walk over that map (the idea behind Google's PageRank, always restarting from your own bands) finds the ones
       many of your trails lead to. Famous bands are held back, and everyone you've played, saved or been shown is dropped.
@@ -7711,7 +7683,6 @@ async function dvDig() {
     const open = async g => { if (!g.id) g.id = await dzId(g.n, songOf[(bag.find(b => b.k === g.k) || {}).id]); if (!g.id) return; (await dzRel(g.id)).forEach((x, i) => link(g, x[0], x[1], x[2], i)); g.done = true; dvSay(1, G.size, dvPath(G, g)); };
     const claude = dvClaude(mine, styles).catch(() => []), sound = dvSound(tops).catch(() => []);
     await dvEach([...G.values()], 4, open);
-    if (lfmKey()) await dvEach(bag.slice(0, 8), 3, async b => { const r = await lfm('artist.getsimilar', { artist: b.n, autocorrect: 1, limit: 60 }); (((r || {}).similarartists || {}).artist || []).slice(12, 60).forEach((x, i) => link(G.get(b.k), x.name, 0, 0, i + 6)); });
     const reach = g => [...g.src.values()].reduce((a, b) => a + b, 0), next = (hop, n) => [...G.values()].filter(g => !g.done && g.hop === hop && g.id).sort((a, b) => reach(b) * dvHub(b) - reach(a) * dvHub(a)).slice(0, n);
     await dvEach(next(1, 26), 4, open); await dvEach(next(2, 20), 4, open); dzSave();
     // 3. the walk
@@ -11213,18 +11184,6 @@ const acts = {
     shDone('Claude'); toast('Claude is connected'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {}
   },
   'claude-remove'() { store.set('claude', null); shDone('Claude'); toast('Claude key removed'); if (curHash() === 'nutrition') nRender(); try { LiftLog.refresh(); } catch {} },
-  'lfm-setup'() { openLfm(); },
-  async 'lfm-save'(b) {
-    const key = (($('#lfm-key') || {}).value || '').trim();
-    if (!/^[0-9a-f]{32}$/i.test(key)) { toast('That doesn’t look like a Last.fm API key. It’s 32 letters and numbers.'); return; }
-    b.disabled = true; b.textContent = 'Checking…';
-    try { await lfm('artist.getinfo', { artist: 'Lorna Shore' }, key); }
-    catch (e) { b.disabled = false; b.textContent = 'Connect Last.fm'; toast(e.code === 10 || e.code === 26 ? 'Last.fm didn’t accept that key. Copy the API key, not the shared secret.' : (e.message || 'Couldn’t reach Last.fm.')); return; }
-    store.set('lfm', key); store.set('trend4', null); trend = null; lfmCache.clear();
-    shDone('Last.fm'); toast('Last.fm connected');
-    if (curHash().startsWith('artist/')) route();
-  },
-  'lfm-remove'() { store.set('lfm', null); store.set('trend4', null); trend = null; lfmCache.clear(); shDone('Last.fm'); toast('Last.fm key removed'); if (curHash() === 'search' && !searchQ.trim()) { const box = $('#trend'); if (box) box.outerHTML = trendHtml(); } },
   'rel-retry'() { rwErr = null; store.set('arblock', null); rwDraw(); loadReleases(true); },
   'disc-f'(b) { const box = b.closest('#artist-rel'); if (!box) return; box.dataset.f = b.dataset.k; box.dataset.more = '0'; renderDisc(box); },
   'disc-more'(b) {
@@ -11299,7 +11258,7 @@ const acts = {
         + R('cal-auto', 'cal', 'Automatic Schedule', !ghC ? 'Off' : ghC.err ? 'Needs a Key' : ghC.ok ? 'On' : 'Finish Setup')
         + R('off-set', 'phone', 'Works Offline', { on: 'Ready', miss: 'Needs sw.js', off: 'Off', no: 'Not Here' }[offS] || 'Getting Ready'),
         `Your logs are stored in this Home Screen icon. Deleting the icon deletes them, ${bk && bk.on && !bk.err ? 'but you can restore your last automatic backup.' : 'so save a backup first.'}`)
-      + G('Connections', R('claude-setup', 'spark', 'Claude', on(clKey())) + R('yt-setup', 'play', 'YouTube', on(ytKey)) + R('lfm-setup', 'chart', 'Last.fm', on(lfmKey())) + R('mv-setup', 'moon', 'Horror Movies', on(mvKey)) + R('tix-setup', 'note', 'Shows Near You', on(shC && shC.on)), 'All optional. Each one uses a key of your own.')
+      + G('Connections', R('claude-setup', 'spark', 'Claude', on(clKey())) + R('yt-setup', 'play', 'YouTube', on(ytKey)) + R('mv-setup', 'moon', 'Horror Movies', on(mvKey)) + R('tix-setup', 'note', 'Shows Near You', on(shC && shC.on)), 'All optional. Each one uses a key of your own.')
       + G('Spotify', `<a class="sh-i set-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span class="set-n">Open Spotify</span></a>
         <button class="sh-i set-i" data-act="signout">${ic('person')}<span class="set-n">Sign Out</span></button>
         <button class="sh-i set-i" data-act="forget">${ic('close')}<span class="set-n">Sign Out and Forget Client ID</span></button>`, 'Music, artwork and playback come from Spotify.'));
