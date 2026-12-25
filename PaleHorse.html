@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.24-3">
+<meta name="ph-version" content="2026.12.24-4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -5015,7 +5015,7 @@ function votdVerSheet() {
 /* ---------- Hockey: Utah Mammoth news, then NHL standings in wild card view ----------
    Standings come from the NHL's own feed, which marks the division spots and wild cards, or from ESPN's
    if the NHL feed won't load (then White Horse works out the wild cards itself: points, then fewer games
-   played, regulation wins, regulation and overtime wins, wins). News comes from ESPN's Utah Mammoth feed. */
+   played, regulation wins, regulation and overtime wins, wins). News comes from ESPN and NHL.com. */
 const UTA_ESPN = 129764;
 const NHL_DIVS = {
   C: ['Blackhawks', 'Avalanche', 'Stars', 'Wild', 'Predators', 'Blues', 'Mammoth', 'Jets'],
@@ -5067,17 +5067,53 @@ function agoShort(iso) {
   const m = Math.round(ms / 60000);
   return m < 1 ? 'now' : m < 60 ? m + 'm' : m < 1440 ? Math.round(m / 60) + 'h' : Math.round(m / 1440) + 'd';
 }
-/* NHL news, newest first, with Mammoth stories moved up as if they were a day newer. ESPN's automatic game previews are left out. */
-function nhlNews(uta, all) {
-  const teamsOf = a => (a.categories || []).filter(c => c && (c.type === 'team' || c.teamId)).map(c => +(c.teamId || (c.team && c.team.id))), seen = new Set(), out = [];
+/* NHL news, from ESPN and NHL.com. Newest first, with real news (signings, injuries, trades, records) and Mammoth stories
+   counted as a day newer, and light features as a day older. Game recaps come last, since Scores has the results. News seen here stays up to
+   four days, even after the feeds have moved on. A story that both sites carry shows once.
+   Left out: game previews, highlight clips (except the Mammoth's), fantasy and betting, lineups, review rulings, podcasts, team blogs. */
+const NW_API = 'https://forge-dapi.d3.nhle.com/v2/content/en-us/stories?', NW_KEEP = 4 * 864e5;
+const NW_SKIP = /^(game-preview|game-recap|pregame|live-blog|blog|week-ahead|fantasy|lineup|nhl-edge|situation-room|podcast|ahl|pwhl|short-shifts)$/;
+const NW_SOFT = /^(feature|column|mailbag|nhl-history|nhl-insider|rookie-watch|road-to-.+|unmasked|coaches-room|nhl-draft|prospect|world-juniors|notebook|power-rankings|hockey-fights-cancer|community|foundation|this-date|three-stars-week)$/;
+const NW_BIG = /\b(dies|died|dead|death|passe[sd] away|trade[sd]?|acquire[sd]?|signs?|signed|extension|contract|injur(?:y|ies|ed)|surgery|benched|suspend(?:ed|s)?|suspension|fined|fire[sd]|hire[sd]?|named|waive(?:s|d|rs)|claimed|retire[sd]?|retirement|arrest(?:ed)?|lawsuit|return(?:s|ed)? (?:from|for)|recalled|sidelined|out (?:indefinitely|for|\d+)|day.to.day|status report)\b/i;
+const NW_WORDS = new Set('about after ahead among another around back because been before being between break both break coach could during each early earlier ever every final first four five game games getting give gives goal goals great have head history hockey home into just last late later lead leads league leading make makes making more most much need next night over past period player players points practice ready report return returns says season second seven several shift shifts should sign signs signed since some start starts still streak than that their them there these they third this three through time times today tonight under until watch week well were what when where which while will with without wins would year years your million contract extension injury injured injuries lower upper body agree agrees agreed deal junior juniors world championship preview winter classic break holiday christmas'.split(' '));
+const NW_BETS = /\b(draftkings|fanduel|betmgm|betting|bets?|odds|picks, props|fantasy)\b/i;
+let nwNicks = null;
+function nwTokens(t) {   // the names in a headline, and the teams, kept apart
+  nwNicks = nwNicks || Object.values(NHL_DIVS).flat().map(x => x.toLowerCase()); let l = ' ' + t.toLowerCase().replace(/[’']s\b/g, '').replace(/[^a-z0-9àâäçéèêëîïôöûüåæøñ -]/g, ' ').replace(/\s+/g, ' ') + ' '; const teams = new Set();
+  for (const k of nwNicks) if (l.includes(' ' + k + ' ')) { teams.add(k); l = l.split(' ' + k + ' ').join(' '); }
+  return { teams, w: new Set(l.split(' ').filter(x => x.length > 3 && !/\d/.test(x) && !NW_WORDS.has(x))) };
+}
+function nwSame(a, b) {
+  const A = nwTokens(a.title), B = nwTokens(b.title), n = [...A.w].filter(x => B.w.has(x)).length, dt = Math.abs(Date.parse(a.when) - Date.parse(b.when));
+  return dt < 48 * 3600e3 && (n >= 3 || (n >= 2 && a.k !== 's' && b.k !== 's') || (n >= 1 && a.k === 'b' && b.k === 'b' && [...A.teams].some(x => B.teams.has(x))));
+}
+function nhlNews(uta, all, league, team, prev) {
+  const now = Date.now(), seen = new Set(), out = [];
+  const add = n => { const k = n.title.toLowerCase(); if (!n.url || !n.title || seen.has(k) || !(Date.parse(n.when) > now - 21 * 864e5)) return; seen.add(k); out.push(n); };
+  const teamsOf = a => (a.categories || []).filter(c => c && (c.type === 'team' || c.teamId)).map(c => +(c.teamId || (c.team && c.team.id)));
   for (const a of [...((uta && uta.articles) || []), ...((all && all.articles) || [])]) {
-    const url = safeUrl(((a && a.links && a.links.web && a.links.web.href) || '').replace(/^http:/, 'https:')); if (!a || !a.headline || !url) continue;
-    const ts = teamsOf(a), me = /mammoth|utah/i.test(a.headline + ' ' + (a.description || '')) || (ts.includes(UTA_ESPN) && ts.length <= 4), k = plainText(a.headline).toLowerCase();
-    if (seen.has(k) || a.type === 'Preview' || (a.type === 'Media' && !me)) continue; seen.add(k);
-    out.push({ title: plainText(a.headline), when: a.published || a.lastModified || '', url, img: safeUrl(a.images && a.images[0] && a.images[0].url), me });
+    if (!a || !a.headline) continue;
+    const title = plainText(a.headline), when = a.published || a.lastModified || '', ts = teamsOf(a), me = /mammoth|utah/i.test(a.headline + ' ' + (a.description || '')) || (ts.includes(UTA_ESPN) && ts.length <= 4);
+    if (a.type === 'Preview' || (a.type === 'Media' && !me) || (/^NHL Tonight\b/i.test(title) && now - Date.parse(when) > 15 * 3600e3) || NW_BETS.test(title)) continue;
+    add({ title, when, url: safeUrl(((a.links && a.links.web && a.links.web.href) || '').replace(/^http:/, 'https:')), img: safeUrl(a.images && a.images[0] && a.images[0].url), me, src: 'ESPN', k: a.type === 'Recap' || a.type === 'Media' ? 'r' : a.type === 'HeadlineNews' || NW_BIG.test(title) ? 'b' : 's' });
   }
-  const at = n => (Date.parse(n.when) || 0) + (n.me ? 864e5 : 0);
-  return out.sort((a, b) => at(b) - at(a)).slice(0, 14);
+  const espn = out.slice();
+  for (const a of [...((team && team.items) || []).map(x => ({ ...x, uta: true })), ...((league && league.items) || [])]) {
+    if (!a || !a.headline || !a.slug || !/^[\w-]+$/.test(a.slug)) continue;
+    const tg = (a.tags || []).map(t => (t && t.slug) || ''), title = plainText(a.headline), hurt = tg.includes('injury');
+    if (tg.some(t => NW_SKIP.test(t) && !(t === 'game-recap' && !espn.length && !a.uta)) || NW_BETS.test(title) || /^(nhl )?on tap\b|schedule, results|how to watch/i.test(title) || (tg.includes('press-release') && !a.uta && !NW_BIG.test(title))) continue;
+    // NHL.com dates tomorrow's stories at midnight and posts them the evening before, so a date still to come means "when it was posted"
+    const c = Date.parse(a.contentDate), when = c > now ? a.lastUpdatedDate || new Date(now).toISOString() : a.contentDate, tm = tg.filter(t => /^teamid-\d+$/.test(t)), soft = tg.some(t => NW_SOFT.test(t));
+    const n = { title, when, url: `https://www.nhl.com/${a.uta ? 'utah/' : ''}news/${a.slug}`, img: safeUrl(((a.thumbnail && a.thumbnail.templateUrl) || '').replace('{formatInstructions}', 't_ratio16_9-size20')), me: !!a.uta || /mammoth|utah/i.test(title) || (tg.includes('teamid-68') && tm.length <= 2), src: 'NHL.com', k: tg.includes('game-recap') ? 'r' : !soft && (hurt || NW_BIG.test(title)) ? 'b' : soft ? 'f' : 's', wj: tg.includes('world-juniors') };
+    const twin = espn.find(x => x.k !== 'r' && nwSame(x, n)); if (twin) { if (twin.k !== 'b' && n.k === 'b') twin.k = 'b'; seen.add(title.toLowerCase()); continue; }
+    add(n);
+  }
+  for (const n of prev || []) if (n && n.k === 'b' && !out.some(x => x.k !== 'r' && (x.url === n.url || (x.src !== n.src && nwSame(x, n))))) add(n);   // still news, though the feeds have dropped it
+  const age = n => now - Date.parse(n.when), at = n => -age(n) + (n.me ? 864e5 : 0) + (n.k === 'b' ? 864e5 : n.k === 'f' ? (n.me ? -432e5 : -864e5) : 0), by = (a, b) => at(b) - at(a);
+  const rec = out.filter(n => n.k === 'r' && !(n.me && age(n) < 3 * 864e5)).sort(by); let f = 0, wj = 0, sr = 0;
+  const top = out.filter(n => !rec.includes(n) && (n.k !== 'b' || age(n) < NW_KEEP || n.me)).sort(by).filter(n => (!n.wj || ++wj <= 3) && (n.k !== 'f' || ++f <= 4) && (!/status report/i.test(n.title) || ++sr <= 1));
+  const pick = top.filter((n, i) => i < 14 || ((n.k === 'b' || n.me) && age(n) < NW_KEEP)).slice(0, 20);
+  return [...pick, ...rec.slice(0, Math.max(2, 22 - pick.length))].map(({ wj, ...n }) => n);
 }
 /* one ESPN game, from the Mammoth schedule or a day's scoreboard */
 const GAMES_URL = 'https://www.espn.com/nhl/team/schedule/_/name/utah/utah-mammoth';
@@ -5139,9 +5175,10 @@ async function sbGet(d, force) {
   if (!d || sbBusy[d] || (x && !force && Date.now() - x.t < (sbLive(d) ? 45e3 : done ? 12 * 3600e3 : 10 * 60000))) return;
   sbBusy[d] = true;
   try {
-    const j = await getJSON('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?limit=40&dates=' + d.replace(/-/g, ''), 20000);
+    const j = await getJSON('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/scoreboard?limit=40&dates=' + d.replace(/-/g, ''), 20000), was = new Map(((x && x.g) || []).map(g => [g.id, g.s]));
     const cal = ((((j || {}).leagues || [])[0] || {}).calendar || []).filter(c => typeof c === 'string').map(c => c.slice(0, 10)); if (cal.length) sb.cal = cal;
     sb.days[d] = { t: Date.now(), g: ((j || {}).events || []).map(evGame).filter(Boolean) };
+    if (sb.days[d].g.some(g => g.s === 'post' && was.has(g.id) && was.get(g.id) !== 'post')) hstEnd = Date.now();   // a game just ended: the stats are due
     for (const k of Object.keys(sb.days).sort().slice(0, -6)) if (k !== sbDay && k !== d) delete sb.days[k];
     store.set('nhlsb', JSON.stringify(sb)); sbErr = false;
   } catch { sbErr = true; }
@@ -5152,7 +5189,7 @@ function sbTile() { const t = hkDay(), x = sb.days[t]; return x && x.g.some(g =>
 async function loadScores(force) {
   const t = hkDay(); await sbGet(t, force); if (sbTile() !== t) await sbGet(sbTile(), force);
   if (sbDay && curHash() === 'nhl/scores' && sbDay !== t) await sbGet(sbDay, force);
-  drawNhl(); swapIn('#games', gamesHtml());
+  drawNhl(); swapIn('#games', gamesHtml()); if (curHash() === 'home' && hst.l && hstEnd > hst.l.t) loadStats('l');
 }
 const sbSort = g => (isUta(g.h) || isUta(g.a) ? 0 : g.s === 'in' ? 1 : 2);
 const sbList = d => ((sb.days[d] || {}).g || []).slice().sort((a, b) => sbSort(a) - sbSort(b) || Date.parse(a.at) - Date.parse(b.at));
@@ -5162,8 +5199,14 @@ const sbLabel = d => { const n = hkDay(); return d === n ? 'Today' : d === dAdd(
 /* ---------- NHL stats: the league's leaders and the Mammoth's own ---------- */
 const ST_CATS = [['points', 'Points'], ['goals', 'Goals'], ['assists', 'Assists'], ['plusMinus', 'Plus/Minus'], ['wins', 'Goalie Wins'], ['savePct', 'Save Percentage'], ['avgGoalsAgainst', 'Goals-Against Average'], ['shutouts', 'Shutouts'], ['penaltyMinutes', 'Penalty Minutes']];
 let hst = (() => { try { return JSON.parse(store.get('nhlst') || '{}') || {}; } catch { return {}; } })(), hstWho = 'l'; const hstBusy = {}, hstErr = {};
+let hstEnd = 0;
+/* how long the stats are good for: 15 minutes from the first puck drop until about an hour and a half after the last game, otherwise 3 hours */
+function hstFor(t) {
+  const now = Date.now(); if (hstEnd > t && now - t > 60000) return 0;
+  return Object.values(sb.days).some(d => d.g.some(g => { if (g.tbd) return false; const st = Date.parse(g.at); return st < now && now - st < 24 * 3600e3 && (g.s === 'in' || (g.s === 'pre' && now - st < 4 * 3600e3) || t < st + 4.25 * 3600e3); })) ? 15 * 60000 : 3 * 3600e3;
+}
 async function loadStats(who = 'l', force) {
-  if (hstBusy[who] || (hst[who] && Date.now() - hst[who].t < (force ? 10 * 60000 : 3 * 3600e3))) return;
+  if (hstBusy[who] || (hst[who] && Date.now() - hst[who].t < (force ? 10 * 60000 : hstFor(hst[who].t)))) return;
   hstBusy[who] = true;
   try {
     const j = await getJSON('https://site.api.espn.com/apis/site/v3/sports/hockey/nhl/leaders?limit=5' + (who === 'u' ? '&team=' + UTA_ESPN : ''), 20000), c = {};
@@ -5177,11 +5220,13 @@ async function loadHockey(force) {
   const gm = loadGames(force);
   if (hockeyLoading) return;
   if (!force && hockey && Date.now() - hockey.t < 5 * 60000) return;
-  hockeyLoading = true;
+  hockeyLoading = true; const hadNews = hockey && hockey.news && hockey.news.some(n => n.k === 'b') ? hockey.news : null;   // the first time, look further back
   const res = await Promise.allSettled([
     getJSON('https://api-web.nhle.com/v1/standings/now').then(fromNhl).then(t => { if (t.length < 16) throw new Error('short'); return t; })
       .catch(() => getJSON('https://site.api.espn.com/apis/v2/sports/hockey/nhl/standings').then(fromEspn)),
-    Promise.allSettled([getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?team=${UTA_ESPN}&limit=15`), getJSON('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?limit=40')]).then(r => { const l = nhlNews(r[0].value, r[1].value); if (!l.length) throw new Error('empty'); return l; }),
+    Promise.allSettled([getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?team=${UTA_ESPN}&limit=15`), getJSON('https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/news?limit=50'),
+      getJSON(NW_API + 'tags.slug=nhl-created&$limit=' + (hadNews ? 50 : 100), 15000), getJSON(NW_API + 'tags.slug=uta-created&$limit=8')])
+      .then(r => { if (r.every(x => x.status === 'rejected')) throw new Error('news'); const l = nhlNews(r[0].value, r[1].value, r[2].value, r[3].value, hadNews); if (!l.length) throw new Error('empty'); return l; }),
   ]);
   const st = res[0].status === 'fulfilled' && res[0].value.length ? res[0].value : null;
   const nw = res[1].status === 'fulfilled' ? res[1].value : null;
@@ -5193,7 +5238,7 @@ async function loadHockey(force) {
 function newsHtml() {
   const n = hockey && hockey.news;
   const body = !n ? (hockey && hockey.nwErr ? `<div class="hk-err"><p>Couldn’t load NHL news.</p><a class="pill" href="https://www.espn.com/nhl/" target="_blank" rel="noopener">${ic('out')}Open on ESPN</a></div>` : '<div class="hk-sk"><i></i><i></i><i></i></div>')
-    : `<div class="shelf hnshelf">${n.map(a => `<a class="hn" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="hn-p">${ic('puck')}${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span><b>${esc(a.title)}</b><small>${[a.me ? '<em>Mammoth</em>' : '', 'ESPN', esc(agoShort(a.when))].filter(Boolean).join(' · ')}</small></a>`).join('')}</div>`;
+    : `<div class="shelf hnshelf">${n.map(a => `<a class="hn" href="${esc(a.url)}" target="_blank" rel="noopener"><span class="hn-p">${ic('puck')}${a.img ? `<img src="${esc(a.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}</span><b>${esc(a.title)}</b><small>${[a.me ? '<em>Mammoth</em>' : '', esc(a.src || 'ESPN'), esc(agoShort(a.when))].filter(Boolean).join(' · ')}</small></a>`).join('')}</div>`;
   return `<div id="hk-news">${body}</div>`;
 }
 function standRow(t, rank, cls) {
@@ -5254,7 +5299,7 @@ function viewNhl(k) {
 function drawNhl() { swapIn('#hk-tiles', nhlTiles()); const m = /^nhl\/(\w+)$/.exec(curHash()); if (m && $('#nhl-b')) swapIn('#nhl-b', nhlBody(m[1])); }
 function nhlLoad(force) {
   const k = curHash(); if (k === 'home') return Promise.allSettled([loadHockey(force), loadScores(force), loadStats('l', force)]);
-  return k === 'nhl/scores' ? loadScores(force) : k === 'nhl/standings' ? loadHockey(force) : loadStats(hstWho, force);
+  return k === 'nhl/scores' ? loadScores(force) : k === 'nhl/standings' ? loadHockey(force) : Promise.allSettled([loadStats(hstWho, force), sbGet(hkDay()).then(() => loadStats(hstWho))]);
 }
 /* ===== end Home extras ===== */
 
