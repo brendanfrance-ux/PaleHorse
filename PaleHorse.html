@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.25-6">
+<meta name="ph-version" content="2026.12.25-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -240,10 +240,6 @@ html[data-pal="synth"] body.np-on::before{display:none}
 .pill.lfm-save{display:flex;justify-content:center;width:100%;margin:0 0 6px}
 .rk-t{flex:1;min-width:0;display:flex;flex-direction:column}
 .rk-t small{font-size:13px;color:var(--ink2)}
-.tmk{display:inline-flex;align-items:center;justify-content:center;margin-right:6px;vertical-align:1px}
-.tmk.new{padding:1px 5px;border-radius:5px;background:var(--accent-bg);color:var(--on-accent);font-size:10px;font-weight:700;letter-spacing:.04em;line-height:14px}
-.tmk.up{color:var(--accent)}
-.tmk.up .i{width:13px;height:13px;stroke-width:2.6}
 .anew{display:flex;align-items:center;gap:14px;margin:2px 0 26px;padding:10px;min-height:106px;border-radius:26px;background:color-mix(in srgb,var(--ink) 7%,var(--bg));box-shadow:inset 0 0 0 .5px var(--hair);transition:transform .3s var(--spring)}.anew:active{transform:scale(.98)}
 .anew-p{position:relative;flex:none;width:86px;height:86px;border-radius:17px;overflow:hidden;background:var(--bg3)}.anew-p img,.anew-p .ph-art{width:100%;height:100%;object-fit:cover;display:block}.anew-p::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 .5px var(--hair)}
 .anew-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px;padding-right:8px;font-size:15px;line-height:20px;color:var(--ink2)}.anew-t small{font-size:14px;line-height:19px}.anew-t b{font-size:17px;line-height:22px;font-weight:600;color:var(--ink);display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
@@ -1597,7 +1593,7 @@ a.rel-more{width:max-content;text-decoration:none}
 .rc-g{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 16px}.rc-g>div{min-width:0}.rc-g b{display:block;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.rc-g span{display:block;font-size:14px;line-height:19px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rc-n{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}.rc-n b{font-size:17px;font-weight:600}.rc-n .hm-x[disabled]{opacity:.3}
 .rc-r{display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 0;border-bottom:1px solid var(--sep);color:inherit;text-decoration:none;width:100%;text-align:left}.rc-r .rk{flex:none;width:20px;font-weight:700;color:var(--ink2);text-align:right}.rc-r .ttxt{flex:1;min-width:0}.rc-r>b{flex:none;font-size:16px;font-variant-numeric:tabular-nums}.rc-w{flex:none;width:38px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--bg2);color:var(--ink2)}.rc-w.w{background:var(--accent-bg);color:var(--on-accent)}
-.rc-c{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
+#rc-h .rc{margin-bottom:26px}.rc-c{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
 /* ---------- Lift Mode ---------- */
 #lm{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 18px calc(max(12px,env(safe-area-inset-bottom)) + 2px);background:linear-gradient(to bottom,var(--lmt),transparent 110px),radial-gradient(120% 62% at 50% -6%,color-mix(in srgb,var(--accent-bg) 27%,var(--bg)),var(--bg) 72%) var(--lmt);color:var(--ink);transform:translateY(100%);transition:transform .42s var(--spring);touch-action:pan-y;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
 #lm.on{transform:none}body.lm-on{overflow:hidden}
@@ -5550,7 +5546,7 @@ async function mvSave() {
    The job stops itself at 800 lookups a month; the free plan includes 1,000. */
 const SH_JOB = "// Made by White Horse: looks up shows near you once a day, and tour dates for bands whose pages you open. The JamBase key stays in this repo's secrets.\n(async () => {\n  const { KEY, GH_TOKEN: TOKEN, GITHUB_REPOSITORY: R, GITHUB_EVENT_NAME: EV } = process.env, day = new Date().toISOString().slice(0, 10), month = day.slice(0, 7);\n  const gh = (f, o = {}) => fetch('https://api.github.com/repos/' + R + '/contents/shows/' + f, { ...o, headers: { authorization: 'Bearer ' + TOKEN, accept: 'application/vnd.github+json' } });\n  const read = async f => { const r = await gh(f); if (!r.ok) return {}; const j = await r.json(); return { sha: j.sha, v: JSON.parse(Buffer.from(j.content, 'base64').toString()) }; };\n  const save = async (f, v, sha, msg) => { for (let i = 0; i < 3; i++) { const r = await gh(f, { method: 'PUT', body: JSON.stringify({ message: msg, content: Buffer.from(JSON.stringify(v)).toString('base64'), ...(sha ? { sha } : {}) }) }); if (r.ok) return true; if (![409, 422].includes(r.status)) { console.log(f, r.status); return false; } await new Promise(z => setTimeout(z, 1200)); sha = (await read(f)).sha; } return false; };\n  const c = (await read('config.json')).v, old = await read('shows.json'), was = old.v || {};\n  if (!c) return console.log('White Horse has not saved your area yet.');\n  let n = was.m === month ? was.n || 0 : 0, err = '', ev = [];\n  const near = EV !== 'push' || !was.l || !!was.err || (was.at || 0) !== (c.at || 0) || was.lat !== c.lat || was.lon !== c.lon || was.mi !== c.mi;   // opening a band's page doesn't look up your area again\n  const jb = p => fetch('https://api.data.jambase.com/v3/' + p, { headers: { authorization: 'Bearer ' + KEY, accept: 'application/json', 'user-agent': 'WhiteHorse/1.0' } });\n  if (!KEY) err = 'nokey';\n  else {\n    const q = await jb('quota').catch(() => null), j = q && q.ok ? await q.json() : {};\n    if (q && [401, 403].includes(q.status)) err = 'key';\n    else if (n >= 800 || (j.usedCalls || 0) >= 850) err = 'quota';   // the free plan includes 1,000 a month; never get near it\n  }\n  const shape = (e, g) => {\n    const L = e.location || {}, A = L.address || {}, S = A.addressRegion || {}, C = A.addressCountry || {}, home = !C.identifier || /^(US|CA)$/.test(C.identifier), P = (e.performer || []).slice().sort((a, b) => !!b['x-isHeadliner'] - !!a['x-isHeadliner'] || (a['x-performanceRank'] || 99) - (b['x-performanceRank'] || 99)), O = e.offers || [], o = O.find(x => /primary/i.test(x.category || '')) || O[0] || {};\n    const x = { id: e.identifier, t: e.name, n: (P[0] || {}).name || e.name, b: P.slice(0, 30).map(q => q.name), d: String(e.startDate || '').slice(0, 10), h: /T\\d\\d:\\d\\d/.test(e.startDate || '') ? e.startDate.slice(11, 16) : '', v: L.name || '', c: [A.addressLocality, !home && C.name ? C.name : S.alternateName || S.name].filter(Boolean).join(', ').replace('US-', ''), geo: L.geo ? [L.geo.latitude, L.geo.longitude] : null, u: o.url || e.url, p: e.image || (P[0] || {}).image || '', s: /postpon/i.test(e.eventStatus || '') ? 'Postponed' : '', f: e['@type'] === 'Festival' ? 1 : 0, g };\n    return x;\n  };\n  /* tour dates: bands you just opened, and once a day the ones you play most if theirs are getting old */\n  const ix = await read('tours.json'), T = Object.fromEntries(Object.entries((ix.v || {}).a || {}).filter(x => x[1] > Date.now() - 40 * 864e5)), want = [...(c.w || [])];\n  if (EV === 'schedule') for (const x of c.p || []) if (!want.some(y => y[0] === x[0]) && !(T[x[0]] > Date.now() - 6 * 864e5)) want.push(x);\n  const todo = want.filter(x => /^[0-9A-Za-z]{22}$/.test(x[0]) && !(T[x[0]] > Date.now() - 12 * 36e5)).slice(0, 15), key = q => String(q || '').normalize('NFKD').toLowerCase().replace(/[^\\p{L}\\p{N}]+/gu, '');\n  for (const [id, name] of todo) {\n    const f = 't/' + id + '.json', pre = await read(f); let v = null, bad = err || (n >= 600 ? 'quota' : '');   // the last 200 of the month's lookups are kept for shows near you\n    if (!bad) {\n      let r = await jb('artists/id/spotify:' + id + '?expandUpcomingEvents=true');\n      if ([400, 404].includes(r.status)) {   // JamBase doesn't know its Spotify page: go by name, only for a heavy band and only if there's just one\n        const q = await jb('artists?' + new URLSearchParams({ artistName: name, perPage: 10 })); if (q.ok) n++;\n        const l = (q.ok ? (await q.json()).artists || [] : []).filter(a => key(a.name) === key(name) && /metal|punk|rock|core/i.test([].concat(a.genre || []).join(' ')));\n        if (l.length === 1) r = await jb('artists/id/' + l[0].identifier + '?expandUpcomingEvents=true'); else v = { t: Date.now(), n: name, l: [], x: 1 };\n      }\n      if (!v && r.ok) { n++; const a = (await r.json()).artist || {}; v = { t: Date.now(), n: name, u: a.url || '', l: (a.events || []).filter(e => e['@type'] !== 'Stream' && !/cancel/i.test(e.eventStatus || '') && !e.deletionStatus).map(e => shape(e, '')).filter(x => x.d >= day).sort((a, b) => a.d < b.d ? -1 : 1).slice(0, 80) }; }\n      else if (!v) { console.log(name, r.status, (await r.text()).slice(0, 200)); bad = [401, 403].includes(r.status) ? 'key' : 'net'; }\n    }\n    if (!v) v = { ...(pre.v || {}), err: bad, at: Date.now() }; else T[id] = v.t;\n    await save(f, v, pre.sha, 'Tour dates: ' + name); console.log(name, v.err || (v.l || []).length + ' dates');\n  }\n  if (todo.length) await save('tours.json', { a: T }, ix.sha, 'Tour dates');\n  if (near && !err) loop: for (const [g, max] of [['metal', 3], ['punk', 1], ['rock', 3]]) for (let p = 1; p <= max; p++) {\n    const r = await jb('events?' + new URLSearchParams({ geoLatitude: c.lat, geoLongitude: c.lon, geoRadiusAmount: c.mi, geoRadiusUnits: 'mi', genreSlug: g, perPage: 100, page: p }));\n    if (!r.ok) { console.log(r.status, (await r.text()).slice(0, 300)); err = [401, 403].includes(r.status) ? 'key' : 'net'; break loop; }\n    n++; const j = await r.json(); for (const e of j.events || []) ev.push([g, e]); if (p >= ((j.pagination || {}).totalPages || 1)) break;\n  }\n  const seen = {}, out = [];\n  for (const [g, e] of ev) {\n    if (/cancel/i.test(e.eventStatus || '') || e.deletionStatus) continue; if (seen[e.identifier]) { seen[e.identifier].g += ' ' + g; continue; }\n    const x = shape(e, g);\n    if (x.d >= day) { seen[e.identifier] = x; out.push(x); }\n  }\n  if (!near && n === (was.n || 0) && was.m === month) return;\n  const v = !near ? { ...was, m: month, n } : err ? { ...was, err, m: month, n } : { t: Date.now(), lat: c.lat, lon: c.lon, mi: c.mi, at: c.at || 0, m: month, n, err: '', l: out };\n  if (!await save('shows.json', v, old.sha, err ? 'Shows: ' + err : 'Shows: ' + (v.l || []).length)) process.exit(1); console.log(err || (v.l || []).length + ' shows');\n})().catch(e => { console.error(e); process.exit(1); });\n", SH_YML = "name: Shows near me\non:\n  schedule:\n    - cron: '23 10 * * *'\n  workflow_dispatch:\n  push:\n    paths: ['shows/config.json']\npermissions:\n  contents: write\njobs:\n  shows:\n    runs-on: ubuntu-latest\n    timeout-minutes: 5\n    env:\n      KEY: ${{ secrets.JAMBASE_KEY }}\n      GH_TOKEN: ${{ github.token }}\n    steps:\n      - run: |\n          gh api \"repos/$GITHUB_REPOSITORY/contents/shows/job.js\" -H \"Accept: application/vnd.github.raw+json\" > job.js\n          node job.js\n";
 const shRepo = () => `https://github.com/${encodeURIComponent(ghC.o)}/${GH_REPO}`, shHash = moveSum(SH_JOB);
-['tix', 'lfm', 'votd', 'votdv'].forEach(k => store.set(k, null));   // the Ticketmaster version never took hobby projects, and Last.fm's keys need a paid plan now
+['tix', 'lfm', 'votd', 'votdv', 'trend', 'trend2', 'trend3', 'trend4', 'trend5'].forEach(k => store.set(k, null));   // the Ticketmaster version never took hobby projects, and Last.fm's keys need a paid plan now
 let shC = (() => { try { return JSON.parse(store.get('showset') || 'null'); } catch { return null; } })(), shows = (() => { try { const v = JSON.parse(store.get('shows') || 'null'); return v && v.src ? v : null; } catch { return null; } })(), shBusy = false, shErr = '', shT = 0;
 const shKeep = () => store.set('showset', shC ? JSON.stringify(shC) : null), SH_MI = [25, 50, 100, 200, 400], shMi = () => +store.get('showmi') || 100, TRIB = /\btribute|salute to|experience\b|celebrating|cover band/i;
 const miles = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return Math.round(7918 * Math.asin(Math.sqrt(x))); };
@@ -5959,9 +5955,9 @@ async function rdSave(id, back) {
 }
 
 /* ---------- the week in review ----------
-   Monday to Sunday: what you lifted, ate and played, and how the Mammoth did. It's on Home every Sunday, and on Monday for the
-   week that just ended. Everything comes from what's already on this phone, plus the Mammoth's schedule. */
-let gamesAll = null; const rcOff = () => new Date().getDay() === 0 ? 0 : -1, rcWeek = off => { const t = dayKey(), a = dAdd(t, -((new Date().getDay() + 6) % 7) + off * 7); return [a, dAdd(a, 6)]; }, rcSpan = ([a, b]) => { const f = (k, o) => new Date(k + 'T12:00').toLocaleDateString('en-US', o), m = { month: 'short', day: 'numeric' }; return `${f(a, m)} – ${a.slice(0, 7) === b.slice(0, 7) ? f(b, { day: 'numeric' }) : f(b, m)}`; };
+   Monday to Sunday: what you lifted, ate and played, and how the Mammoth did. On Home it fills in as the week goes, wraps up on
+   Sunday, and stays up through Monday. Everything comes from what's already on this phone, plus the Mammoth's schedule. */
+let gamesAll = null; const rcOff = () => new Date().getDay() !== 1 && rcData(rcWeek(0)).any ? 0 : -1, rcWeek = off => { const t = dayKey(), a = dAdd(t, -((new Date().getDay() + 6) % 7) + off * 7); return [a, dAdd(a, 6)]; }, rcSpan = ([a, b]) => { const f = (k, o) => new Date(k + 'T12:00').toLocaleDateString('en-US', o), m = { month: 'short', day: 'numeric' }; return `${f(a, m)} – ${a.slice(0, 7) === b.slice(0, 7) ? f(b, { day: 'numeric' }) : f(b, m)}`; };
 function rcData([a, b]) {
   const o = { a, b }, today = dayKey(); try { o.lift = LiftLog.week(a, b); o.was = LiftLog.week(dAdd(a, -7), dAdd(a, -1)); } catch { o.lift = { n: 0, prs: [], days: [], sets: 0, vol: 0 }; }
   const fd = { n: 0, k: 0, p: 0, ph: 0, on: 0, days: [] }; for (let i = 0; i < 7; i++) { const d = dAdd(a, i), t = d <= today ? nTotals(d) : { n: 0, kcal: 0, p: 0 }, tg = nDayTargets(d); fd.days.push({ d, k: Math.round(t.kcal) }); if (!t.n) continue; fd.n++; fd.k += t.kcal; fd.p += t.p; if (tg) { fd.tg = 1; fd.gk = (fd.gk || 0) + tg.kcal; fd.gp = (fd.gp || 0) + tg.p; if (t.p >= tg.p * .95) fd.ph++; if (Math.abs(t.kcal - tg.kcal) <= Math.max(100, tg.kcal * .05)) fd.on++; } } o.food = fd;
@@ -5973,14 +5969,14 @@ function rcData([a, b]) {
 const rcS = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, rcHrs = ms => ms >= 36e5 ? rcS(Math.round(ms / 36e5), 'hour') : rcS(Math.round(ms / 6e4), 'minute');
 function rcSay(o) {
   const p = [], L = o.lift, n = L.prs.length; if (L.n) p.push(rcS(L.n, 'workout')); if (n) p.push(rcS(n, 'PR')); if (o.mu.n > 2) p.push(rcHrs(o.mu.ms) + ' of music'); if (o.food.tg && o.food.ph) p.push(`protein hit on ${rcS(o.food.ph, 'day')}`);
-  if (!p.length) return ''; const s = p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0]; return s[0].toUpperCase() + s.slice(1) + '.' + (o.saw.length ? ` You also saw ${goN(o.saw[0])} live.` : '');
+  if (!p.length) return ''; const s = p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0]; return s[0].toUpperCase() + s.slice(1) + (o.a === rcWeek(0)[0] && new Date().getDay() !== 0 ? ' so far' : '') + '.' + (o.saw.length ? ` You also saw ${goN(o.saw[0])} live.` : '');
 }
 function rcTiles(o) {
   const c = [], L = o.lift, f = o.food, t = (b, s) => c.push(`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`);
   if (L.n) t(rcS(L.n, 'workout'), `${rcS(L.sets, 'set')}${L.prs.length ? `, ${rcS(L.prs.length, 'PR')}` : ''}`); if (f.n) f.tg ? t(`${f.ph} of ${f.n}`, 'days at your protein') : t(nNum(f.k / f.n), 'kcal a day'); if (o.mu.n > 2) t(hm(o.mu.ms), o.mu.who[0] ? 'mostly ' + o.mu.who[0].n : rcS(o.mu.n, 'song')); if (o.nhl.rec) t(o.nhl.rec, 'Mammoth this week'); return c;
 }
 function rcCard() {
-  const d = new Date().getDay(); if (d > 1) return '<div id="rc-h"></div>'; const w = rcWeek(rcOff()), o = rcData(w); if (!o.any) return '<div id="rc-h"></div>'; const c = rcTiles(o);
+  const w = rcWeek(rcOff()), o = rcData(w); if (!o.any) return '<div id="rc-h"></div>'; const c = rcTiles(o);
   return `<div id="rc-h"><a class="hm rc" href="#recap"><div class="hm-h"><h2 class="tc-e">${ic('chart')}<span>Your Week</span></h2><small>${rcSpan(w)}</small></div><p class="rc-s">${esc(rcSay(o))}</p>${c.length > 1 ? `<div class="rc-g">${c.join('')}</div>` : ''}</a></div>`;
 }
 const rcDraw = () => { swapIn('#rc-h', rcCard()); const b = $('#rcp'); if (b) { const y = scrollY; b.innerHTML = rcPage(+b.dataset.o); if (scrollY !== y) scrollTo(0, y); } };
@@ -6412,11 +6408,11 @@ function todayHtml() {
    Every section of Home, in the order you put them. New sections in later updates slot in after the one they follow here. */
 const HOME = {
   sum: ['Today at a Glance', () => sumHtml()],
-  recap: ['Weekly Recap', () => rcCard()],
   sched: ['Schedule', () => schedHtml()],
   going: ['Concerts You’re Going To', () => goHtml()],
   ready: ['Ready to Train', () => readyHtml()],
   today: ['Workout and Nutrition', () => section('Today', todayHtml())],
+  recap: ['Your Week', () => rcCard()],
   hockey: ['Mammoth and NHL', () => hockeyHtml()],
   rel: ['New Releases', () => relHtml()],
   soon: ['Coming Soon', () => soonHtml()],
@@ -6494,49 +6490,16 @@ async function viewMusic() {
 }
 
 let searchQ = '', sTimer = null, sSeq = 0;
-/* ---------- Your trending (shown under the search bar) ----------
-   What you've played most in the last 4 weeks, marked when it's climbing compared with the last 6 months. */
-let trend = (() => { try { ['trend', 'trend2', 'trend3', 'trend4'].forEach(k => store.set(k, null)); const c = JSON.parse(store.get('trend5') || 'null'); return c && Date.now() - c.t < 72 * 3600e3 ? c : null; } catch { return null; } })();
-let trendLoading = false;
+/* ---------- under the search bar: Best New Songs and Trending Artists, then the news ---------- */
 const trendOpen = {};
 const foldMore = (k, n, first, rest, at = 5) => n <= at ? first : `${first}<div class="tr-w${trendOpen[k] ? ' open' : ''}" id="tr-${k}"><div>${rest}</div></div><button class="tr-x" data-act="trend-more" data-k="${k}" data-n="${n - at}" aria-expanded="${!!trendOpen[k]}" aria-controls="tr-${k}"><span>${trendOpen[k] ? 'Show Less' : `Show ${n - at} More`}</span>${ic('chevD')}</button>`;
 const slimTrack = t => ({ id: t.id, uri: t.uri, name: t.name, duration_ms: t.duration_ms, explicit: t.explicit, external_urls: t.external_urls,
   artists: (t.artists || []).map(a => ({ id: a.id, name: a.name })), album: t.album ? { id: t.album.id, name: t.album.name, uri: t.album.uri, images: (t.album.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) } : null });
 function trendHtml() {
-  if (!trend) return `<div id="trend"><p class="t2">Loading your trending…</p></div>`;
-  if (!trend.songs.length && !trend.artists.length) return `<div id="trend">${emptyMsg('Nothing trending yet', 'Play some music on Spotify and what you’re into right now shows up here.')}</div>`;
-  const mark = m => m === 'new' ? '<span class="tmk new">NEW</span>' : m === 'up' ? `<span class="tmk up" aria-label="Climbing">${ic('arrowUp')}</span>` : '';
-  let h = '';
-  if (trend.songs.length) {
-    const cid = regCtx({ uris: trend.songs.map(t => t.uri) });
-    h += section('Your Trending Songs', `<p class="t2 trend-n">What you’ve played most the last 4 weeks.</p>${(() => { const r = trend.songs.map((t, i) => trackRow(t, i, cid).replace('<span class="t1">', '<span class="t1">' + mark(t.mark)));
-      return foldMore('songs', r.length, `<div class="tlist ranked">${r.slice(0, 5).join('')}</div>`, `<div class="tlist ranked r6">${r.slice(5).join('')}</div>`); })()}`);
-  }
-  if (trend.artists.length) { const r = trend.artists.map((a, i) => `<li><a href="#artist/${esc(a.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(pic(a.images, 120))}</span><span class="rk-t"><span class="rk-n">${mark(a.mark)}${esc(a.name)}</span></span>${ic('chevR')}</a></li>`);
-    h += section('Your Trending Artists', foldMore('artists', r.length, `<ol class="rank">${r.slice(0, 5).join('')}</ol>`, `<ol class="rank" start="6">${r.slice(5).join('')}</ol>`)); }
-  return `<div id="trend">${h}</div>`;
-}
-async function loadTrending(force) {
-  if (trendLoading || (trend && !force && Date.now() - trend.t < 3600e3)) return;
-  const had = trend && (trend.songs.length || trend.artists.length) ? trend : null;
-  trendLoading = true;
-  try {
-    const [st, mt, sa, ma] = await Promise.all([
-      getPage('/me/top/tracks?time_range=short_term', 50), getPage('/me/top/tracks?time_range=medium_term', 50),
-      getPage('/me/top/artists?time_range=short_term', 50), getPage('/me/top/artists?time_range=medium_term', 50),
-    ].map(p => p.catch(() => ({}))));
-    const items = r => ((r && r.items) || []).filter(x => x && x.id);
-    const marker = (list, older) => { const pos = new Map(items(older).map((x, i) => [x.id, i])); return x => { const i = list.indexOf(x), o = pos.get(x.id); return o == null ? 'new' : o - i >= 5 ? 'up' : ''; }; };
-    const songs = items(st).filter(t => t.uri && !t.is_local), artists = items(sa);
-    const ms = marker(songs, mt), ma2 = marker(artists, ma);
-    trend = { t: Date.now(),
-      songs: songs.slice(0, 10).map(t => ({ ...slimTrack(t), mark: ms(t) })),
-      artists: artists.slice(0, 10).map(a => ({ id: a.id, name: a.name, mark: ma2(a), images: (a.images || []).map(i => ({ url: i.url, width: i.width, height: i.height })) })) };
-    if (trend.songs.length || trend.artists.length) store.set('trend5', JSON.stringify(trend)); else if (had) trend = { ...had, t: Date.now() };
-  } catch { trend = had ? { ...had, t: Date.now() } : { t: Date.now(), songs: [], artists: [] }; }
-  trendLoading = false;
-  const box = $('#trend');
-  if (box && !searchQ.trim()) { box.outerHTML = trendHtml(); afterRenderLite(); }
+  const sk = '<div class="hk-sk"><i></i><i></i><i></i></div>', r = ch ? chReady(ch.l) : { l: [] }, l = ch && ch.old && !r.done && r.l.length < 10 ? ch.old : r.l, id = 'chs-new'; ctxs.set(id, { uris: l.map(t => t.uri) });
+  const s = l.slice(0, 10).map((t, i) => trackRow(t, i, id, { sub: chSub(t, 'new') })), { l: b, done } = chBands();
+  const a = b.map((x, i) => `<li><a href="#artist/${esc(x.id)}"><span class="rk">${i + 1}</span><span class="arow-img">${art(x.img)}</span><span class="rk-t"><span class="rk-n">${esc(x.n)}</span></span>${ic('chevR')}</a></li>`);
+  return `<div id="trend">${section('Best New Songs', s.length ? foldMore('songs', s.length, `<div class="tlist ranked">${s.slice(0, 5).join('')}</div>`, `<div class="tlist ranked r6">${s.slice(5).join('')}</div>`) : chMsg() || sk, '#bestnew')}${a.length ? section('Trending Artists', `<p class="t2 trend-n">The metal bands with the most going on right now.</p>${foldMore('artists', a.length, `<ol class="rank">${a.slice(0, 5).join('')}</ol>`, `<ol class="rank" start="6">${a.slice(5).join('')}</ol>`)}`) : done || chErr ? '' : section('Trending Artists', sk)}</div>`;
 }
 
 const fmtN = n => { try { return new Intl.NumberFormat('en', { notation: 'compact', maximumFractionDigits: 1 }).format(n); } catch { return String(n); } };
@@ -6629,13 +6592,13 @@ function trendNewsHtml() {
   return `<div id="news">${section('Trending News', seg + body)}</div>`;
 }
 async function viewSearch() {
-  setTimeout(() => { if (searchQ) runSearch(searchQ); else loadTrending(); }, 0);
+  await chOpen(); setTimeout(() => { if (searchQ) runSearch(searchQ); else chLoad(); }, 0);
   return head('Search') + `<label class="sfield mobile-only">${ic('search')}<input id="q" type="search" placeholder="Music, lifts, foods" value="${esc(searchQ)}" autocomplete="off" enterkeyhint="search" aria-label="Search music, workouts and foods"></label><div id="sres">${histHtml()}${trendHtml()}${trendNewsHtml()}</div>`;
 }
 async function runSearch(q) {
   const box = $('#sres'); if (!box) return;
   q = (q || '').trim();
-  if (!q) { ++sSeq; box.innerHTML = histHtml() + trendHtml() + trendNewsHtml(); afterRender(); loadTrending(); return; }
+  if (!q) { ++sSeq; box.innerHTML = histHtml() + trendHtml() + trendNewsHtml(); afterRender(); chLoad(); return; }
   const seq = ++sSeq;
   const loc = localResults(q);
   if (loc) box.innerHTML = loc + '<p class="t2">Searching music…</p>';
@@ -7820,7 +7783,7 @@ const CH_DAYS = 60, CH_N = 40, CH_POOL = 56, CH_YT = 60, CH_GAP = window.__bnGap
 const chSkip = /\blive\b|re-?record|remaster|sped up|slowed|\bcover\b|\bkaraoke\b|\bversion\b/i;
 const chNo = /\breact|\bcovers?\b|\bguitar|\bdrum|\bbass\b|play-?\s?through|\bpiano\b|\d\s?hz\b|#|\bshorts?\b|karaoke|tutorial|lesson|interview|review|teaser|trailer|\blive\b|remix|slowed|sped up|nightcore|\b8d\b|instrumental|behind the scenes|making of|breakdown|first listen|full album|\btabs?\b/i;
 const CH_TOP = 'Linkin Park|In the End|3523659961|1384233|24;Linkin Park|Numb|3043440247|1197018|24;Evanescence|Bring Me To Life|2336727848|1714563|24;Metallica|Enter Sandman|2332289475|1069609|23;System Of A Down|Chop Suey!|2218617310|918142|24;Black Sabbath|Paranoid|1803960846|762400|23;Metallica|Nothing Else Matters|1801174613|816355|23;System Of A Down|Toxicity|1712933876|748745|24;Papa Roach|Last Resort|1708979722|710983|24;Linkin Park|What I\'ve Done|1612167502|983554|24;Linkin Park|Faint|1564446797|952562|24;Three Days Grace|I Hate Everything About You|1423821457|835043|24;Metallica|Master Of Puppets|1361893802|585139|24;Linkin Park|One Step Closer|1358026095|575975|24;Rage Against The Machine|Killing In The Name|1350596968|573210|24;Limp Bizkit|Break Stuff|1321324982|709441|24;Linkin Park|Somewhere I Belong|1311121515|982683|24;Slipknot|Duality|1306422858|663389|24;Skillet|Monster|1242712441|593162|24;Three Days Grace|Animal I Have Become|1234758199|854953|24;System Of A Down|Lonely Day|1164867156|651284|24;System Of A Down|Aerials|1101704484|687297|24;Disturbed|Down With The Sickness|1096868363|389786|24;Linkin Park|Crawling|1083479355|564565|24;Disturbed|The Sound Of Silence|1078346469|299522|24;Ozzy Osbourne|Crazy Train|1076272504|430705|24;Limp Bizkit|Rollin\' (Air Raid Vehicle)|1074012331|620793|24;Linkin Park|Bleed It Out|1057283748|546304|24;Linkin Park|The Emptiness Machine|1029396097|808203|24;Ghost|Mary On A Cross|1024224307|387420|24;Slipknot|Psychosocial|972654805|438586|22;Bring Me The Horizon|Can You Feel My Heart|949972610|330071|24;Metallica|One|932749367|461319|24;Rammstein|Sonne|922278739|424812|24;Linkin Park|Papercut|919835194|394743|24;System Of A Down|B.Y.O.B.|915801331|449276|24;Rammstein|Du hast|906712470|375356|24;Korn|Freak On A Leash|898419252|579539|24;Breaking Benjamin|The Diary Of Jane|894764419|355206|24;Deftones|Change (In The House Of Flies)|877857674|495069|24;Avenged Sevenfold|Hail To The King|875957008|330601|24;Metallica|For Whom The Bell Tolls|839404317|386015|24;Drowning Pool|Bodies|829018146|494791|24;Linkin Park|BURN IT DOWN|827922624|683573|24;Slipknot|Before I Forget|825151534|346758|24;Deftones|My Own Summer (Shove It)|794232453|548838|24;Rob Zombie|Dragula|791653234|430228|24;Black Sabbath|Iron Man|790303696|508744|24;Metallica|The Unforgiven|784008003|332991|23;Linkin Park|Breaking The Habit|769373001|365560|24;Limp Bizkit|Take A Look Around|737159868|412949|20;Limp Bizkit|Behind Blue Eyes|737075777|469240|20;Linkin Park|Given Up|723645938|694739|24;Rammstein|Deutschland|721386933|254325|24'.split(';').map(x => { const [a, n, v, d, on] = x.split('|'); return { i: 'top:' + gNorm(a) + ':' + gNorm(n), a, n, s: n, c: '', v0: +v, d1: +d, on: Date.parse(`2026-12-${on}T12:00:00Z`) }; });
-let ch = null, chBusy = false, chErr = '', chAgain = null, chOpening = null;
+let ch = null, chBusy = false, chErr = '', chAgain = null, chOpening = null, chMore = false;
 const chDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });   // YouTube's daily count starts over at midnight Pacific
 const chLeft = () => { const [d, n] = (store.get('ytn') || '').split('|'); return d === chDay() ? Math.max(0, CH_YT - (+n || 0)) : CH_YT; }, chUsed = n => store.set('ytn', chDay() + '|' + (CH_YT - chLeft() + n));
 const chNum = n => n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e7 ? Math.round(n / 1e6) + 'M' : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(n);
@@ -7828,10 +7791,32 @@ const chTitle = n => String(n || '').replace(/\s*[-–(]\s*(\d{4}\s+)?(digital\s
 const chTop = () => CH_TOP.map(t => ({ ...t, v: Math.round(t.v0 + t.d1 * Math.max(0, Date.now() - t.on) / 864e5) })).sort((p, q) => q.v - p.v);
 const chOpen = () => ch ? Promise.resolve() : chOpening || (chOpening = (async () => { let c = null; try { c = await idb('readonly', st => st.get('charts1')); } catch {} ch = c && c.l && c.m ? c : { t: 0, src: '', l: [], m: {}, rd: {}, y: {}, old: null }; idb('readwrite', st => st.delete('bn1')).catch(() => {}); })());
 const chSave = () => idb('readwrite', st => st.put(ch, 'charts1')).catch(() => {});
+/* Trending Artists: how popular the band's songs that the metal lists added in the last 60 days are, how many lists added them in
+   the last 30, plus any recent songs of theirs on the metal chart. Old favorites that never leave the chart don't count. (Deezer has a
+   metal artist chart too, but what it returns is its overall one.) */
+function chHot(cl, ls, no, y) {
+  const now = Date.now(), A = new Map(), late = [], g = n => { n = n.replace(/\s*\([^)]*\)$/, '') || n; const k = gNorm(n); if (!A.has(k)) A.set(k, { n, s: new Map(), l: new Set(), c: 0 }); return A.get(k); };
+  ls.forEach((l, i) => l.forEach(x => {
+    if (!x || !(x.artist || {}).name || /^various/i.test(x.artist.name)) return; const age = (now - x.time_add * 1000) / 864e5, yr = +String(x.isrc || '').slice(5, 7); if (yr === y || yr === y - 1) late.push(+x.id);
+    if (age > CH_DAYS || no(x)) return; const a = g(x.artist.name), k = gBase(x.title); if (age <= 30) a.l.add(i); if ((a.s.get(k) || [0])[0] < x.rank) a.s.set(k, [x.rank, x.title_short || x.title]);
+  }));
+  late.sort((p, q) => p - q); const lo = late[Math.floor(late.length * .1)] || Infinity; cl.forEach((x, i) => { if (x && (x.artist || {}).name && +x.id >= lo) g(x.artist.name).c += 1 - i / 150; });
+  ch.ar = [...A.values()].map(a => { const s = [...a.s.values()].sort((p, q) => q[0] - p[0]); return { n: a.n, t: (s[0] || [])[1] || '', v: s.slice(0, 3).reduce((p, q, i) => p + (q[0] / 1e6) ** 2 * [1, .6, .4][i], 0) * (1 + .3 * Math.min(4, a.l.size)) + .06 * a.c }; }).filter(a => a.v > 0 && gNorm(a.n)).sort((p, q) => q.v - p.v).slice(0, 18);
+  const am = ch.am || {}, keep = {}; for (const a of ch.ar) if (am[gNorm(a.n)]) keep[gNorm(a.n)] = am[gNorm(a.n)]; ch.am = keep;
+}
+/* the bands ready to show, in order, up to the first one still being looked up */
+function chBands() { const out = []; let done = !!(ch && ch.ar); for (const a of (ch && ch.ar) || []) { const m = (ch.am || {})[gNorm(a.n)]; if (!m) { done = false; break; } if (m.x && !out.some(x => x.id === m.x.id)) out.push(m.x); if (out.length > 9) break; } return { l: out, done }; }
+async function chBand(a) {   // the band's page on Spotify; when bands share a name, its new song says which one it is
+  const k = 'b:' + gNorm(a.n), c = gartCache()[k], cut = x => ({ id: x.id, n: x.n, img: x.img }), q = s => s.replace(/["\\]/g, ' '); if (c && c.x && Date.now() - c.t < GART_TTL) return cut(c.x);
+  const l = ((((await api('/search?type=artist&limit=10&q=' + encodeURIComponent(a.n), { waits: 1 })) || {}).artists || {}).items || []).filter(x => x && x.id && gNorm(x.name) === gNorm(a.n)); let x = l.length === 1 ? l[0] : l.find(y => (y.genres || []).some(g => HEAVY.test(g)));
+  if (!x && a.t) { const t = ((((await api('/search?type=track&limit=5&q=' + encodeURIComponent(`track:"${q(a.t)}" artist:"${q(a.n)}"`), { waits: 1 })) || {}).tracks || {}).items || []).flatMap(t => (t && t.artists) || []).find(y => y && gNorm(y.name) === gNorm(a.n)); if (t) x = l.find(y => y.id === t.id) || await get('/artists/' + t.id); }
+  x = x || l[0]; if (!x) return null; const v = { id: x.id, n: x.name, img: pic(x.images, 320), big: pic(x.images, 1000) }, gc = gartCache(); gc[k] = { t: Date.now(), x: v }; store.set('gart2', JSON.stringify(gc)); return cut(v);
+}
 /* what counts as new: on one of the lists in the last 60 days, recorded this year, and released in the last 60 days */
 async function chPool() {
   const now = Date.now(), y = new Date().getFullYear() % 100, yrs = new Set([y, ...(new Date(now - CH_DAYS * 864e5).getFullYear() % 100 !== y ? [y - 1] : [])]), all = new Map(), ids = [], bad = x => !x || !x.id || !x.title || !(x.artist || {}).name || gNotSong.test(x.title) || chSkip.test(x.title);
   const [cl, ...ls] = await Promise.allSettled([dz('chart/464/tracks?limit=100'), ...CH_SRC.map(i => dz(`playlist/${i}/tracks?limit=300`))]); if (!ls.some(r => r.status === 'fulfilled' && r.value.length)) throw new Error('deezer');
+  chHot((cl.status === 'fulfilled' && cl.value) || [], ls.map(r => (r.status === 'fulfilled' && r.value) || []), x => bad(x) || x.isrc && !yrs.has(+x.isrc.slice(5, 7)), y);
   const add = x => { const k = gNorm(x.artist.name) + '|' + gBase(x.title), q = all.get(k); if (!q || x.rank > q.r) all.set(k, { i: String(x.id), n: x.title, s: x.title_short || x.title, a: x.artist.name, c: x.isrc || '', r: x.rank || 0 }); };
   for (const r of ls) for (const x of (r.status === 'fulfilled' && r.value) || []) { if (bad(x) || now - x.time_add * 1000 > CH_DAYS * 864e5 || x.isrc && !yrs.has(+x.isrc.slice(5, 7))) continue; ids.push(+x.id); add(x); }
   // Deezer numbers songs as they arrive, so only chart songs numbered like the new ones can be new
@@ -7877,24 +7862,29 @@ async function chFind(t) {   // the same recording on Spotify, or nothing
 function chReady(l) { const out = []; let done = true; for (const t of l) { const m = ch.m[t.i]; if (!m) { done = false; break; } if (m.x) out.push({ ...m.x, name: chTitle(m.x.name), _v: t.v }); if (out.length >= CH_N) break; } return { l: out, done }; }
 function chList(k) { if (!ch) return { l: [], done: false }; if (k === 'top') return chReady(chTop()); const r = chReady(ch.l); return !r.done && ch.old ? { l: ch.old, done: true, was: true } : r; }
 async function chLoad(force) {
-  if (chBusy) return; chBusy = true; clearTimeout(chAgain); const on = () => !document.hidden && /^(music|bestnew|topmetal)$/.test(curHash()), want = ytKey ? 'yt' : 'dz';
+  if (chBusy) { chMore = true; return; } chBusy = true; chMore = false; clearTimeout(chAgain); const on = () => !document.hidden && (/^(music|bestnew|topmetal)$/.test(curHash()) || curHash() === 'search' && !searchQ.trim()), want = ytKey ? 'yt' : 'dz';
   try {
-    await chOpen();
-    if (force === true || Date.now() - ch.t > 12 * 3600e3 || ch.src !== want && !(want === 'yt' && Date.now() - (ch.yf || 0) < 6 * 3600e3)) {
+    await chOpen(); if (chErr && ch.l.length && Date.now() >= rlUntil) chErr = '';   // an old hiccup doesn't hold up a new try
+    if (force === true || !ch.ar || Date.now() - ch.t > 12 * 3600e3 || ch.src !== want && !(want === 'yt' && Date.now() - (ch.yf || 0) < 6 * 3600e3)) {
       try {
         let l = await chPool(), src = 'dz'; if (ytKey) { try { l = await chViews(l); src = 'yt'; ch.yf = 0; } catch { ch.yf = Date.now(); } }
         l.sort((p, q) => (q.v || 0) - (p.v || 0) || q.r - p.r); if (src === 'dz') l.forEach(t => { delete t.v; });
         if (l.length) { const was = chList('new').l; ch.old = was.length > 7 ? was : null; const keep = new Set([...l, ...CH_TOP].map(t => t.i)); for (const i in ch.m) if (!keep.has(i) || !ch.m[i].x && Date.now() - ch.m[i].t > 2 * 864e5) delete ch.m[i]; ch.l = l; ch.src = src; ch.t = Date.now(); chErr = ''; chSave(); }
-      } catch { if (ch.l.length) ch.t = Date.now() - 11.5 * 3600e3; else chErr = 'net'; }
+      } catch { if (ch.l.length) { ch.t = Date.now() - 11.5 * 3600e3; ch.ar = ch.ar || []; } else chErr = 'net'; }
     }
-    for (const k of curHash() === 'topmetal' ? ['top', 'new'] : ['new', 'top']) while (on()) {
+    for (const k of curHash() === 'topmetal' ? ['top', 'new'] : curHash() === 'search' ? ['new'] : ['new', 'top']) while (on()) {
+      if (curHash() === 'search' && chReady(ch.l).l.length > 9) break;   // Search shows ten; the full chart fills in on Music or its own page
       const src = k === 'top' ? chTop() : ch.l; if (chReady(src).done || !src.length) break; if (Date.now() < rlUntil) { chErr = 'slow'; break; }
       const g = src.filter(t => !ch.m[t.i]).slice(0, 4), r = await Promise.allSettled(g.map(chFind)); r.forEach((x, i) => { if (x.status === 'fulfilled') ch.m[g[i].i] = { t: Date.now(), x: x.value }; });
       const bad = r.find(x => x.status === 'rejected'); if (bad) { chErr = bad.reason && bad.reason.status === 429 ? 'slow' : 'net'; break; } if (chErr !== 'net' || ch.l.length) chErr = '';
       if (k === 'new' && chReady(ch.l).done) ch.old = null; chDraw(); chSave(); await sleep(CH_GAP);
     }
+    while (curHash() === 'search' && on() && !chErr && chBands().l.length < 10) {
+      const am = ch.am = ch.am || {}, g = (ch.ar || []).filter(a => { const m = am[gNorm(a.n)]; return !m || !m.x && Date.now() - m.t > 2 * 864e5; }).slice(0, 3); if (!g.length) break; if (Date.now() < rlUntil) { chErr = 'slow'; break; }
+      const r = await Promise.allSettled(g.map(chBand)); r.forEach((x, i) => { if (x.status === 'fulfilled') am[gNorm(g[i].n)] = { t: Date.now(), x: x.value }; }); const no = r.find(x => x.status === 'rejected'); chDraw(); chSave(); if (no) { if (no.reason && no.reason.status === 429) chErr = 'slow'; break; } await sleep(CH_GAP);
+    }
   } catch { chErr = 'net'; }
-  chBusy = false; chDraw(); if (chErr === 'slow' && on()) chAgain = setTimeout(chLoad, Math.max(8000, rlUntil - Date.now() + 1500));
+  chBusy = false; chDraw(); if (chMore && on() && !chErr) setTimeout(chLoad, 60); if (chErr === 'slow' && on()) chAgain = setTimeout(chLoad, Math.max(8000, rlUntil - Date.now() + 1500));
 }
 const chSk = n => `<div class="sgrid bn-sk" aria-hidden="true">${'<div class="scell"><span class="lead"></span><span class="ttxt"><i></i><i></i></span></div>'.repeat(n)}</div>`;
 const chMsg = () => chErr === 'net' ? '<div class="rel-empty"><p>Couldn’t load the chart just now.</p><button class="pill" data-act="ch-retry">Try Again</button></div>' : chErr === 'slow' ? '<div class="rel-empty"><p>Spotify asked White Horse to slow down. The songs will show up here in about a minute.</p></div>' : '';
@@ -7911,7 +7901,7 @@ function chPage(k) {
     : yt ? `Views on official uploads, checked ${esc(updTime(ch.t).replace(/^Updated /, ''))}. The songs come from Deezer’s metal editor and metal chart.` : `Spotify doesn’t share play counts with apps like this one, so Deezer’s set the order.${ytKey ? '' : ' <button class="lnk" data-act="yt-setup">Rank by YouTube views</button>'}`;
   return `<div id="${id}"><p class="ch-say">${say}</p>${l.length ? `${playButtons(id)}<div class="tlist ranked">${l.map((t, i) => trackRow(t, i, id, { sub: chSub(t, k) })).join('')}</div>${done ? '' : `<p class="upd">${chErr === 'slow' ? 'Spotify asked White Horse to slow down. The rest will fill in shortly.' : 'Finding the rest…'}</p>`}<p class="upd">${foot}</p>` : chMsg() || '<div class="hk-sk"><i></i><i></i><i></i></div>'}</div>`;
 }
-function chDraw() { let n = 0; for (const k of ['new', 'top']) { if ($('#ch-' + k)) { swapIn('#ch-' + k, chHtml(k)); n++; } if ($('#chp-' + k)) { swapIn('#chp-' + k, chPage(k)); n++; } } if (n) afterRenderLite(); }
+function chDraw() { let n = 0; for (const k of ['new', 'top']) { if ($('#ch-' + k)) { swapIn('#ch-' + k, chHtml(k)); n++; } if ($('#chp-' + k)) { swapIn('#chp-' + k, chPage(k)); n++; } } if ($('#trend') && !searchQ.trim()) { swapIn('#trend', trendHtml()); n++; } if (n) afterRenderLite(); }
 async function viewChart(k) { await chOpen(); setTimeout(chLoad, 0); return backBtn() + head(k === 'top' ? 'Top Metal Songs' : 'Best New Songs') + chPage(k); }
 
 /* ---------- Discovery ----------
@@ -8245,7 +8235,7 @@ function afterRender() {
   if ($('#rel')) loadReleases(); if ($('#soon')) setTimeout(loadUp, 2500); if ($('#shows')) loadShows(); if ($('#mlog-h')) setTimeout(mlPicks, 3500);
   if ($('#wx')) loadWx();
   if ($('#movies')) loadMovies();
-  if ($('#rc-h') && new Date().getDay() < 2 && !plays) plSync().then(rcDraw);
+  if ($('#rc-h') && !plays) plSync().then(rcDraw);
   if ($('#hockey')) nhlLoad();
   if ($('#ch-new')) setTimeout(chLoad, 0);
   if ($('.tile[data-g]')) loadGenreArt();
@@ -10035,7 +10025,7 @@ function autoFresh() {
   const h = curHash();
   if (h.startsWith('nhl/')) nhlLoad();
   if (h === 'home') { nhlLoad(); loadReleases(); loadWx(); loadMovies(); }
-  else if (h === 'search' && !searchQ.trim()) { loadNews(); loadTrending(); }
+  else if (h === 'search' && !searchQ.trim()) { loadNews(); chLoad(); }
   else if ((h === 'music' || h === 'explore') && $('.tile[data-g]:not([data-ar])')) loadGenreArt();
   if (h === 'music' || h === 'bestnew' || h === 'topmetal') chLoad();
 }
@@ -10046,7 +10036,7 @@ async function refreshPage() {
   if (h === 'home') { homeTiles(); return Promise.allSettled([nhlLoad(true), Promise.race([loadReleases(true), sleep(3500)]), loadWx(true), loadMovies(true), ghC ? ghPull(true) : null]); }
   if (h.startsWith('nhl/')) return nhlLoad(true);
   if (searchQ.trim()) { dropCache('/search'); return runSearch(searchQ); }
-  dropCache('/me/top'); return Promise.allSettled([loadNews(true), loadTrending(true)]);
+  return Promise.allSettled([loadNews(true), Promise.race([chLoad(!ch || Date.now() - ch.t > 36e5), sleep(6000)])]);
 }
 {
   const ios = /iPhone|iPad|iPod/.test(navigator.userAgent), GO = 68;
