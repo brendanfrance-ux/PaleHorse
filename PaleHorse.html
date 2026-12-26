@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.25-5">
+<meta name="ph-version" content="2026.12.25-6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1582,6 +1582,22 @@ html:has(>body>.trl.on),body:has(>.trl.on){background:#040308}
 #artist-tour{scroll-margin-top:calc(env(safe-area-inset-top) + 64px)}
 a.rel-more{width:max-content;text-decoration:none}
 .ts-by{margin:-14px 0 16px;font-size:17px;color:var(--ink2)}.ts-by a{color:var(--accent);text-decoration:none}#ts-all .btns{margin-bottom:12px}
+/* ---------- workout music, concerts you're going to, the weekly recap, notifications ---------- */
+.gy-seg{grid-template-columns:repeat(2,1fr);margin:0}.gy-l{max-height:min(58vh,480px);overflow-y:auto;overscroll-behavior:contain;padding:0 18px 6px}
+.gy-r{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:6px 0;text-align:left;border-bottom:1px solid var(--sep)}.gy-r .lead{flex:none}.gy-r .ttxt{flex:1;min-width:0}.gy-r>.i{flex:none;width:20px;height:20px;color:var(--accent)}.gy-ic{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(150deg,var(--lg1),var(--lg2));color:#fff}.gy-ic .i{width:22px;height:22px}
+.gy-q{padding:0 18px 10px}#gy-q{font-family:var(--font);letter-spacing:0}button.lm-mt{background:none;padding:0;color:inherit}
+.set-b{margin:0 14px 18px}.set-b .pill{width:100%;height:48px;flex:none}
+.sho-a{display:flex;gap:10px;margin:0 0 14px}.sho-a .pill{height:48px;padding:0 10px;font-size:16px;text-decoration:none}.sho-a .pill.lfm-save{height:48px}.go-on{display:flex;align-items:center;gap:7px;color:var(--ink)!important;font-weight:600}.go-on .i{width:19px;height:19px;color:var(--accent)}
+.goc{position:relative;display:block;width:100%;aspect-ratio:16/9;border-radius:22px;overflow:hidden;text-align:left;color:#fff;background:var(--bg2);transition:transform .3s var(--spring)}.goc:active{transform:scale(.985)}.goc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.goc .up-c b{display:none}.goc::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.82),rgba(0,0,0,.3) 52%,rgba(0,0,0,.12));box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18);border-radius:inherit}
+.goc-x{position:absolute;z-index:1;right:12px;top:12px;min-width:62px;padding:8px 10px 9px;border-radius:16px;text-align:center;background:rgba(12,10,16,.62);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.26)}.goc-x b{display:block;font-size:26px;line-height:1;font-weight:700;font-variant-numeric:tabular-nums}.goc-x small{font-size:12px;font-weight:600;opacity:.9}.goc-x.w b{font-size:17px;line-height:1.2}
+.goc-t{position:absolute;z-index:1;left:16px;right:16px;bottom:14px;display:flex;flex-direction:column;gap:2px}.goc-t b{font-size:22px;line-height:1.15;font-weight:700;text-wrap:balance}.goc-t small{font-size:14px;line-height:19px;opacity:.92;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.goshelf{grid-auto-columns:min(86%,420px)}.hm-ev .hm-n button{font:inherit;color:var(--accent);text-align:left;padding:0}
+.rd-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:22px 0 2px;font-size:19px;font-weight:700}.rd-h a{color:inherit;text-decoration:none}.rd-h small{font-size:14px;font-weight:400;color:var(--ink2)}
+.rc{width:100%;color:inherit;text-decoration:none}.rc .hm-h small{font-size:14px;color:var(--ink2);font-weight:500;white-space:nowrap}.rc-s{margin:0;font-size:17px;line-height:1.42;text-wrap:pretty}
+.rc-g{display:grid;grid-template-columns:repeat(2,1fr);gap:14px 16px}.rc-g>div{min-width:0}.rc-g b{display:block;font-size:24px;line-height:1.15;font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}.rc-g span{display:block;font-size:14px;line-height:19px;color:var(--ink2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rc-n{display:flex;align-items:center;justify-content:space-between;margin:0 0 20px}.rc-n b{font-size:17px;font-weight:600}.rc-n .hm-x[disabled]{opacity:.3}
+.rc-r{display:flex;align-items:center;gap:12px;min-height:52px;padding:7px 0;border-bottom:1px solid var(--sep);color:inherit;text-decoration:none;width:100%;text-align:left}.rc-r .rk{flex:none;width:20px;font-weight:700;color:var(--ink2);text-align:right}.rc-r .ttxt{flex:1;min-width:0}.rc-r>b{flex:none;font-size:16px;font-variant-numeric:tabular-nums}.rc-w{flex:none;width:38px;height:28px;border-radius:9px;display:grid;place-items:center;font-size:14px;font-weight:700;background:var(--bg2);color:var(--ink2)}.rc-w.w{background:var(--accent-bg);color:var(--on-accent)}
+.rc-c{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
 /* ---------- Lift Mode ---------- */
 #lm{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 18px calc(max(12px,env(safe-area-inset-bottom)) + 2px);background:linear-gradient(to bottom,var(--lmt),transparent 110px),radial-gradient(120% 62% at 50% -6%,color-mix(in srgb,var(--accent-bg) 27%,var(--bg)),var(--bg) 72%) var(--lmt);color:var(--ink);transform:translateY(100%);transition:transform .42s var(--spring);touch-action:pan-y;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
 #lm.on{transform:none}body.lm-on{overflow:hidden}
@@ -3553,7 +3569,7 @@ function readBackup(file){
   fr.onload=()=>{
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|upsave)\/[^/]{1,80}$/.test(k));
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/.test(k));
     if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
@@ -3845,6 +3861,7 @@ function ensureActive(){
   if(S.active) return S.active;
   const d=dayOf(S.day);
   S.active={id:'w'+uid(),dayKey:S.day,dayName:d.name,date:localDate(),startedAt:new Date().toISOString(),entries:{},extras:[]};
+  try{window.dispatchEvent(new Event('wh-started'))}catch(e){}
   return S.active;
 }
 function readEntry(exId){
@@ -4029,7 +4046,7 @@ const lm={
     const items=ids.map((id,i)=>{
       const it=d.items.find(x=>x.ex===id)||{},ex=getEx(id),sets=en[id]||[],last=lastTime(id),f=ex.fields||[],note=it.note||ex.note||'',wr=f.includes('w')&&f.includes('r'),W=last?last.sets.map(x=>+x.w||0):[],mx=Math.max(0,...W);
       const n=Math.max(lmPlan(tg[id])||lmPlan(note)||(last?last.sets.length:3),1),flat=!W.length||W.every(x=>x===mx),top=wr?(flat?n-1:Math.min(n-1,W.lastIndexOf(mx))):-1,reps=wr&&last?(last.sets[W.lastIndexOf(mx)]||{}).r||0:0;
-      return {id,name:ex.name,n,top,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x))}:null,
+      return {id,name:ex.name,n,top,mx:wr?mx:0,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x))}:null,
         fields:f.filter(k=>!(ex.timer&&k==='sec')).map(k=>({k,v:entryVals(ex,it)[k],label:k==='w'&&ex.bw?'added lb':k==='w'&&ex.perHand?'lb per hand':FIELD[k].label}))};
     });
     const a=S.active,fl=H().flags.active||{};return {day:tcap(d.name),items,on:!!a,start:a?Date.parse(a.startedAt):0,rest:S.rest,sw:S.sw,sheet:!!S.sheet,prs:a?Object.values(fl).reduce((n,o)=>n+Object.keys(o).length,0):0,vol:a?volume({exercises:Object.entries(en).map(([ex,sets])=>({ex,sets}))}):0};
@@ -4081,7 +4098,14 @@ function saveHealth(o){
 }
 function openCheckin(){ensureData();ensureLayer();const cur=S.ready[localDate()]||{};S.sheet={type:'checkin',v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:Object.assign({},cur.q||{})};renderSheet()}
 function sleepEnd(t){const m=String(t||'').split(/cal\s*=/i)[0].match(/end\s*[=:]([\s\S]*)$/i);const d=m?healthDates(m[1].replace(/[\u00a0\u202f\u2009\u200a]/g,' '),Date.now()):[];return d.length?Math.max(...d):null}
-return {lm,docs:backupDocs,restore:doRestore,sleepEnd,readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
+/* a stretch of days for the weekly recap; dates are YYYY-MM-DD, both ends included */
+function week(a,b){
+  ensureData();const ws=finished().filter(w=>w.date>=a&&w.date<=b),fl=H().flags,prs=[];
+  for(const w of ws) for(const e of (w.exercises||[])){const f=(fl[w.id]||{})[e.ex];if(!f) continue;const i=Math.max(...Object.keys(f).map(Number)),ex=getEx(e.ex),x=(e.sets||[])[i];if(x) prs.push({n:ex.name,s:fmtSet(ex,x),d:w.date})}
+  const sets=w=>w.totalSets||(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).length,0);
+  return {n:ws.length,sets:ws.reduce((n,w)=>n+sets(w),0),vol:ws.reduce((n,w)=>n+volume(w),0),prs,days:ws.map(w=>({d:w.date,n:tcap(w.dayName||'Workout'),s:sets(w)}))};
+}
+return {lm,week,docs:backupDocs,restore:doRestore,sleepEnd,readyNow,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
 })();
 /* ===== end Lift Log ===== */
 
@@ -4329,6 +4353,7 @@ const I = {
   repeat1: REPEAT + '<text x="12" y="15" text-anchor="middle" font-size="8" font-weight="700" font-family="system-ui,sans-serif">1</text>',
   heart: '<path d="' + HEART + '"/>',
   heartO: S('<path d="' + HEART + '"/>'),
+  bell: S('<path d="M6.2 16.6V11a5.8 5.8 0 0 1 11.6 0v5.6l1.4 1.9H4.8z"/><path d="M10.2 21a2 2 0 0 0 3.6 0"/>'),
   star: S('<path d="M12 3.7l2.55 5.2 5.75.83-4.16 4.05.98 5.72L12 16.8l-5.12 2.7.98-5.72L3.7 9.73l5.75-.83z"/>'),
   starF: '<path d="M12 3.7l2.55 5.2 5.75.83-4.16 4.05.98 5.72L12 16.8l-5.12 2.7.98-5.72L3.7 9.73l5.75-.83z" fill="currentColor" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>',
   trash: S('<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.9 12.2h9.2L17.5 7M10.2 10.8v5M13.8 10.8v5"/>'),
@@ -4426,7 +4451,7 @@ function randStr(n) {
   return [...a].map(x => c[x % c.length]).join('');
 }
 const b64url = buf => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-async function login() {
+async function login(more) {
   const clientId = store.get('clientId');
   if (!clientId) return showLogin();
   try {
@@ -4435,7 +4460,7 @@ async function login() {
     const state = randStr(16);
     store.set('pkce_verifier', verifier); store.set('pkce_state', state);
     location.href = ACC + '/authorize?' + new URLSearchParams({
-      response_type: 'code', client_id: clientId, scope: SCOPES, redirect_uri: REDIRECT,
+      response_type: 'code', client_id: clientId, scope: SCOPES + (more || plOk() ? ' playlist-modify-private' : ''), redirect_uri: REDIRECT,
       code_challenge_method: 'S256', code_challenge: challenge, state,
     });
   } catch {
@@ -4447,7 +4472,7 @@ async function handleCallback() {
   const p = new URLSearchParams(location.search);
   if (!p.has('code') && !p.has('error')) return;
   history.replaceState(null, '', location.pathname + location.hash);
-  if (p.get('error')) { loginError = p.get('error') === 'access_denied' ? 'Sign-in was cancelled.' : 'Spotify returned an error: ' + p.get('error'); return; }
+  if (p.get('error')) { if (store.get('plwant')) { store.set('plwant', null); return; } loginError = p.get('error') === 'access_denied' ? 'Sign-in was cancelled.' : 'Spotify returned an error: ' + p.get('error'); return; }
   if (!p.get('state') || p.get('state') !== store.get('pkce_state')) { loginError = 'The sign-in check didn’t match. Please try again.'; return; }
   const r = await fetchT(ACC + '/api/token', {
     method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -4461,7 +4486,7 @@ async function handleCallback() {
 function saveTokens(j) {
   store.set('access', j.access_token);
   store.set('expires', String(Date.now() + ((j.expires_in || 3600) - 60) * 1000));
-  if (j.refresh_token) store.set('refresh', j.refresh_token);
+  if (j.refresh_token) store.set('refresh', j.refresh_token); if (j.scope) store.set('scopes', j.scope);
 }
 let refreshing = null;
 async function getToken(force) {
@@ -5087,14 +5112,14 @@ function gamesNow() {   // the game that's on or the last one played, then what'
 }
 const utaOn = () => gamesNow().some(g => g.s === 'in' || (g.s === 'pre' && Date.parse(g.at) < Date.now()));
 async function loadGames(force) {
-  if (gamesBusy || (!force && games && Date.now() - games.t < (utaOn() ? 3 : 20) * 60000 && gamesNow().length)) return;
+  if (gamesBusy || (!force && games && Date.now() - games.t < (utaOn() ? 3 : 20) * 60000 && games.wk && gamesNow().length)) return;
   gamesBusy = true; gamesErr = false;
   try {
     const all = (((await getJSON(`https://site.api.espn.com/apis/site/v2/sports/hockey/nhl/teams/${UTA_ESPN}/schedule`, 20000)) || {}).events || []).map(evGame).filter(Boolean).sort((x, y) => Date.parse(x.at) - Date.parse(y.at));
-    if (!all.length) throw new Error('empty');
-    games = { t: Date.now(), list: [...all.filter(g => g.s === 'post').slice(-1), ...all.filter(g => g.s !== 'post' && Date.parse(g.at) + 12 * 3600e3 > Date.now()).slice(0, 12)] }; store.set('games2', JSON.stringify(games));
+    if (!all.length) throw new Error('empty'); gamesAll = all.filter(g => g.s === 'post');
+    games = { t: Date.now(), wk: gamesAll.filter(g => Date.parse(g.at) > Date.now() - 15 * 864e5), list: [...all.filter(g => g.s === 'post').slice(-1), ...all.filter(g => g.s !== 'post' && Date.parse(g.at) + 12 * 3600e3 > Date.now()).slice(0, 12)] }; store.set('games2', JSON.stringify(games));
   } catch { gamesErr = true; }
-  gamesBusy = false; swapIn('#games', gamesHtml());
+  gamesBusy = false; swapIn('#games', gamesHtml()); rcDraw();
 }
 function gameDay(at) {
   const d = new Date(at), k = dayKey(d), n = dayKey();
@@ -5582,9 +5607,13 @@ async function viewShows() {
   return backBtn() + head('Shows') + `<div class="shm" role="group" aria-label="Distance">${SH_MI.map(m => `<button class="chip${m === shMi() ? ' on' : ''}" data-act="show-mi" data-m="${m}" aria-pressed="${m === shMi()}">${m} mi</button>`).join('')}</div><div id="showsl">${showsList()}</div><p class="foot">Concert data by <a href="https://www.jambase.com" target="_blank" rel="nofollow noopener">JamBase</a>. Checked once a day, up to six months out.</p>`;
 }
 const shPool = new Map();
+function goAct(x) {
+  const tix = safeUrl(x.u) && x.d >= dayKey() ? `<a class="pill" href="${esc(safeUrl(x.u))}" target="_blank" rel="nofollow noopener">See Tickets</a>` : '', n = goDays(x.d); if (n < 0) return goHas(x.id) ? `<p class="go-on">${ic('check')}You were there</p>` : '';
+  return goHas(x.id) ? `<p class="go-on">${ic('check')}You’re going${n < 1 ? ' tonight' : n === 1 ? ' tomorrow' : `. ${n} days to go`}</p><div class="sho-a">${tix}<button class="pill lfm-save" data-act="go-ready" data-id="${esc(x.id)}">Get Ready</button></div>` : `<div class="sho-a">${tix}<button class="pill lfm-save" data-act="go-tog" data-id="${esc(x.id)}">I’m Going</button></div>`;
+}
 function showOpen(id) {
-  const x = shNow().find(e => e.id === id) || shPool.get(id); if (!x) return; const m = shMine();
-  openSheet(`<div class="sho"><span class="sho-p">${shPicH(x)}</span><b class="sho-n">${esc(x.t)}</b><p>${esc(shDay(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}${x.h ? ' at ' + esc(shTime(x.h)) : ''}<br>${esc([x.v, x.c].filter(Boolean).join(', '))}${x.mi != null ? `, about ${x.mi} miles away` : ''}${x.s ? `<br><b>${x.s}</b>` : ''}</p>${x.b.length ? `<div class="sho-b">${x.b.map(n => `<a class="chip${m.has(simKey(n)) ? ' on' : ''}" data-act="sho-go" href="${m.has(simKey(n)) ? '#artist/' + esc(m.get(simKey(n))) : '#search/' + esc(encodeURIComponent(n))}">${esc(n)}</a>`).join('')}</div>` : ''}${x.u ? `<a class="pill lfm-save" href="${esc(x.u)}" target="_blank" rel="nofollow noopener">See Tickets</a>` : ''}${shBy}</div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+  const x = shNow().find(e => e.id === id) || shPool.get(id) || goDoc().find(e => e.id === id); if (!x) return; const m = shMine();
+  openSheet(`<div class="sho"><span class="sho-p">${shPicH(x)}</span><b class="sho-n">${esc(x.t)}</b><p>${esc(shDay(x.d, { weekday: 'long', month: 'long', day: 'numeric' }))}${x.h ? ' at ' + esc(shTime(x.h)) : ''}<br>${esc([x.v, x.c].filter(Boolean).join(', '))}${x.mi != null ? `, about ${x.mi < 2 ? 'a mile' : x.mi + ' miles'} away` : ''}${x.s ? `<br><b>${x.s}</b>` : ''}</p>${x.b.length ? `<div class="sho-b">${x.b.map(n => `<a class="chip${m.has(simKey(n)) ? ' on' : ''}" data-act="sho-go" href="${m.has(simKey(n)) ? '#artist/' + esc(m.get(simKey(n))) : '#search/' + esc(encodeURIComponent(n))}">${esc(n)}</a>`).join('')}</div>` : ''}${goAct(x)}${shBy}</div>${goHas(x.id) ? `<button class="sh-i" data-act="go-tog" data-id="${esc(x.id)}">${ic('close')}<span>${x.d < dayKey() ? 'Remove from Your Concerts' : 'I’m Not Going'}</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Done</button>`);
 }
 /* ---------- tour dates on artist pages ----------
    The page shows the dates it has right away. If they're more than three days old, or this is the first visit, it asks the job
@@ -5826,6 +5855,202 @@ async function viewMusicLog() {
   return backBtn() + head('Music Log') + `<form class="upf" id="muf"><input id="mu-q" class="lfm-in" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Rate a song or album" aria-label="Find a song or album to rate"></form><div id="mu-r"></div><div id="mu-b">${muBody()}</div>`;
 }
 
+/* ---------- workout music ----------
+   Your gym playlist starts when Lift Mode opens or when you log the first set, and leaves whatever is already playing alone
+   unless you say otherwise. One song can be saved for the heaviest set of the day: it starts when the rest before it runs out. */
+let gy = (() => { try { return JSON.parse(store.get('gym') || 'null'); } catch { return null; } })() || {}; const gyKeep = () => store.set('gym', Object.keys(gy).length ? JSON.stringify(gy) : null);
+const sRow = (act, icon, label, val, x = '') => `<button class="sh-i set-i" data-act="${act}"${x}>${ic(icon)}<span class="set-n">${label}</span>${val ? `<span class="set-v">${esc(val)}</span>` : ''}${ic('chevR')}</button>`, sSw = (act, icon, label, on, x = '') => `<button class="sh-i set-i" data-act="${act}" role="switch" aria-checked="${!!on}"${x}>${ic(icon)}<span class="set-n">${label}</span><span class="sw${on ? ' on' : ''}"></span></button>`, sGrp = (name, rows, note, bare) => `<section class="set-s">${name ? `<h3>${name}</h3>` : ''}${bare ? rows : `<div class="set-g">${rows}</div>`}${note ? `<p>${note}</p>` : ''}</section>`;
+function gymSheet() {
+  const seg = (k, l) => `<button class="${(gy.at || 'open') === k ? 'on' : ''}" data-act="gym-at" data-k="${k}" role="radio" aria-checked="${(gy.at || 'open') === k}">${l}</button>`;
+  openSheet(`<div class="sh-h">Workout Music</div>`
+    + sGrp('Gym Playlist', sRow('gym-pick', 'plist', 'Playlist', gy.uri ? gy.n : 'Choose') + (gy.uri ? sSw('gym-sw', 'shuffle', 'Shuffle', gy.sh !== 0, ' data-k="sh"') : ''), gy.uri ? '' : 'Pick one and it starts by itself when you train.')
+    + (gy.uri ? sGrp('Starts When You', `<div class="seg gy-seg" role="radiogroup" aria-label="Starts when you">${seg('open', 'Open Lift Mode')}${seg('set', 'Log a Set')}</div>`, '', true) + sGrp('', sSw('gym-sw', 'play', 'Start Over Other Music', gy.any === 1, ' data-k="any"'), 'When this is off, White Horse leaves the music alone if something’s already playing.') : '')
+    + sGrp('Top Sets', sRow('gym-song', 'bolt', 'Heaviest Set', gy.top ? gy.top.n : 'Choose a Song') + sSw('gym-hv', 'lift', 'Heavy Songs on Top Sets', lmHeavyOn()), 'These play in Lift Mode, when the rest before the set runs out. Your song is for the heaviest lift of the day, and the others get one of your hardest-hitting songs.')
+    + (gy.uri ? `<button class="sh-i" data-act="gym-off">${ic('close')}<span>Remove Gym Playlist</span></button>` : '') + '<button class="sh-i cancel" data-act="close-sheet">Done</button>');
+}
+const gyRow = (act, x, on, i) => `<button class="gy-r" data-act="${act}" data-i="${i}"><span class="lead">${x.p ? art(x.p) : `<span class="gy-ic">${ic(x.uri === 'mix' ? 'bolt' : 'note')}</span>`}</span><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${esc(x.s || '')}</span></span>${on ? ic('check') : ''}</button>`;
+let gyL = [], gyQT = 0, gyQN = 0;
+async function gymPick() {
+  gyL = [{ uri: 'mix', n: 'Heavy Mix', s: 'The hardest-hitting songs you play', p: '' }]; const list = () => `<div class="gy-l" id="gy-l">${gyL.map((x, i) => gyRow('gym-use', x, gy.uri === x.uri, i)).join('')}</div>`, html = m => `<div class="sh-h">Gym Playlist</div>${list()}${m ? `<p class="sh-note">${m}</p>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
+  openSheet(html('Loading your playlists…'));
+  try { const r = await getPage('/me/playlists', 50); gyL.push(...((r && r.items) || []).filter(p => p && p.uri).map(p => { const c = (p.items && p.items.total) ?? (p.tracks && p.tracks.total); return { uri: p.uri, n: p.name, p: pic(p.images, 160), c: c || 0, s: c ? `${c} song${c === 1 ? '' : 's'}` : 'Playlist' }; })); if (shNav.t === 'Gym Playlist') openSheet(html('')); }
+  catch (e) { if (shNav.t === 'Gym Playlist') openSheet(html(esc(whyText(e)))); }
+}
+function gymSong() {
+  const l = []; for (const t of [...muHigh(8).slice(0, 12), ...(muTops || [])]) if (!l.some(x => x.uri === t.uri) && l.length < 20) l.push(t); gyL = l.map(gySlim);
+  openSheet(`<div class="sh-h">Heaviest Set Song</div><div class="gy-q"><input id="gy-q" class="lfm-in" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Find a song" aria-label="Find a song"></div><div class="gy-l" id="gy-l">${gySongs()}</div>${gy.top ? `<button class="sh-i" data-act="gym-notop">${ic('close')}<span>Remove Song</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`);
+  if (!muTops) topTracks('short_term').then(x => { muTops = x.slice(0, 60); if (shNav.t === 'Heaviest Set Song' && !$('#gy-q').value) gymSong(); }).catch(() => {});
+}
+const gySlim = t => ({ uri: t.uri, n: t.name, s: names(t.artists), p: pic(t.album && t.album.images, 160), t }), gySongs = () => gyL.length ? gyL.map((x, i) => gyRow('gym-top', x, gy.top && gy.top.uri === x.uri, i)).join('') : '<p class="sh-note">Search for the song you want.</p>';
+document.addEventListener('input', e => { if (e.target.id !== 'gy-q') return; clearTimeout(gyQT); const q = e.target.value.trim(), n = ++gyQN; if (!q) return gymSong(); gyQT = setTimeout(async () => { try { const r = await api('/search?type=track&limit=10&q=' + encodeURIComponent(q), { waits: 1 }); if (n !== gyQN) return; gyL = (((r || {}).tracks || {}).items || []).filter(t => t && t.uri).map(gySlim); } catch { return; } const b = $('#gy-l'); if (b) b.innerHTML = gySongs(); }, 400); });
+async function heavyList() {   // the songs you play most, hardest first
+  const r = await Promise.allSettled([topTracks('short_term'), topTracks('medium_term'), getPage('/me/tracks', 50)]), seen = new Set(), l = []; [...(r[0].value || []), ...(r[1].value || []), ...(((r[2].value || {}).items || []).map(i => i.track))].forEach(t => { if (t && t.id && !t.is_local && !seen.has(t.id)) { seen.add(t.id); l.push(slimTrack(t)); } });
+  let f = null; try { f = await featOf(l.map(t => t.id)); } catch {} const h = t => { const x = f && f[t.id]; return x ? heavyOf(x[0], x[4], x[5]) : 0; }; l.forEach(t => { t.hv = h(t); });
+  const bad = t => { const e = muSong(t); return e && e.r < 5; }; l.splice(0, l.length, ...l.filter(t => !bad(t))); l.forEach(t => { const e = muSong(t); if (e && t.hv > .62) t.hv += .2 * muLift(e.r); }); const hot = l.filter(t => t.hv > .62).sort((a, b) => b.hv - a.hv).slice(0, 40);
+  return (hot.length >= 5 ? hot : l.slice(0, 20)).map(t => [Math.random() * .5 + (t.hv || 0), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
+}
+let gyBusy = false;
+async function gymGo(tap) {   // tap: you pressed play. Otherwise the workout is starting, so it only steps in once, and never opens a sheet
+  if (!gy.uri || gyBusy || (!tap && (store.get('gymfor') === dayKey() || dj.on || dj.building))) return; if (!tap) store.set('gymfor', dayKey());
+  if (!tap && ps && ps.playing && gy.any !== 1) return; gyBusy = true;
+  try {
+    if (!tap && !(ps && ps.device)) { const d = await api('/me/player/devices').catch(() => null), l = ((d && d.devices) || []).filter(x => x.id && !x.is_restricted); if (!l.length) { toast(`Tap play to start ${gy.n}`); return; } }
+    let body; if (gy.uri === 'mix') { const l = lmS && lmS.mix.length ? lmS.mix : await heavyList(); if (!l.length) return toast('Play some music on Spotify first, so there’s something to pick from.'); l.forEach(t => noteT(t)); body = { uris: l.map(t => t.uri), offset: { position: 0 } }; }
+    else { let c = 0; if (gy.sh !== 0) { const r = await get('/playlists/' + gy.uri.split(':').pop(), 6e5).catch(() => null); c = r ? ((r.items || {}).total ?? (r.tracks || {}).total ?? 0) : 0; } body = { context_uri: gy.uri, ...(c > 1 ? { offset: { position: Math.floor(Math.random() * c) } } : {}) }; }   // shuffle always opens on a playlist's first song, so start somewhere else in it
+    await playCtx(body, gy.uri === 'mix' ? false : gy.sh !== 0); if (!tap && ps && ps.device) toast(gy.n + ' is on');
+  } catch (e) { if (tap) handlePlayErr(e); } finally { gyBusy = false; }
+}
+window.addEventListener('wh-started', () => gymGo(false)); window.addEventListener('wh-finished', () => store.set('gymfor', null));
+
+/* ---------- concerts you're going to ----------
+   Tap I'm Going on any show. It goes on your Home schedule with a countdown, and Get Ready lines up the best-known songs of
+   every band on the bill. They're kept with your other logs, so the ones you've been to stay as a record. */
+const goDoc = () => ((nd.get('shows/going') || {}).l || []).filter(x => x && x.id && x.d), goHas = id => goDoc().find(x => x.id === id), goDays = d => Math.round((new Date(d + 'T12:00') - new Date(dayKey() + 'T12:00')) / 864e5), goBy = (a, b) => a.d < b.d ? -1 : a.d > b.d ? 1 : 0;
+function goL() {   // a changed time or a postponed date comes through from the latest list
+  const l = goDoc(); if (!l.length) return l; const now = new Map(((shows && shows.l) || []).map(x => [x.id, x])); if (trMem) for (const v of Object.values(trMem)) for (const x of (v && v.l) || []) now.set(x.id, x); let ch = false;
+  l.forEach(x => { const n = now.get(x.id); if (n && x.d >= dayKey() && (n.d !== x.d || (n.h || '') !== (x.h || '') || (n.s || '') !== (x.s || ''))) { x.d = n.d; x.h = n.h; x.s = n.s; ch = true; } shPool.set(x.id, shPool.get(x.id) || x); }); if (ch) nd.set('shows/going', { l }); return l;
+}
+const goUp = () => goL().filter(x => x.d >= dayKey()).sort(goBy), goN = x => x.f ? x.t : x.me || x.n, goWord = n => n < 1 ? 'Tonight' : n === 1 ? 'Tomorrow' : '';
+function goTog(id) {
+  const l = goDoc(), i = l.findIndex(x => x.id === id); if (i >= 0) { l.splice(i, 1); nd.set('shows/going', l.length ? { l } : null); toast('Taken off your schedule'); goDraw(); return false; }
+  const x = shNow().find(e => e.id === id) || shPool.get(id); if (!x) return false; const m = shMine(), me = x.me || [x.n, ...(x.b || [])].find(n => m.has(simKey(n))) || '';
+  l.push({ id: x.id, t: x.t, n: x.n, b: (x.b || []).slice(0, 14), me, d: x.d, h: x.h || '', v: x.v || '', c: x.c || '', geo: x.geo || null, u: x.u || '', p: x.p || '', s: x.s || '', f: x.f || 0, at: Date.now() }); nd.set('shows/going', { l }); haptic(); toast('It’s on your Home schedule'); goDraw(); return true;
+}
+const goCard = x => { const n = goDays(x.d), w = goWord(n); return `<button class="goc" data-act="show" data-id="${esc(x.id)}" aria-label="${esc(`${goN(x)}, ${w || n + ' days'}, ${shDay(x.d)}, ${x.v}`)}">${safeUrl(x.p) ? `<img src="${esc(safeUrl(x.p))}" alt="" loading="lazy" decoding="async">` : '<span class="up-c"><b></b></span>'}<span class="goc-x${w ? ' w' : ''}">${w ? `<b>${w}</b>` : `<b>${n}</b><small>days</small>`}</span><span class="goc-t"><b>${esc(goN(x))}</b><small>${esc(shDay(x.d))}${x.h ? ' · ' + esc(shTime(x.h)) : ''}</small><small>${esc([x.v, x.c].filter(Boolean).join(', '))}</small></span></button>`; };
+const goHtml = () => { const l = goUp(); return `<div id="going-h">${l.length ? section('You’re Going', l.length === 1 ? goCard(l[0]) : `<div class="shelf goshelf">${l.map(goCard).join('')}</div>`, '#going') : ''}</div>`; };
+function goDraw() { swapIn('#going-h', goHtml()); sumDraw(); const c = $('#hm-cal'); if (c) c.outerHTML = schedHtml(); const g = $('#going'); if (g) g.innerHTML = goPage(); }
+const goPage = () => { const l = goL(), up = l.filter(x => x.d >= dayKey()).sort(goBy), was = l.filter(x => x.d < dayKey()).sort(goBy).reverse(), row = x => shRow({ ...x, me: goN(x), p: safeUrl(x.p) }); return (up.length ? section('Coming Up', up.map(row).join('')) : '') + (was.length ? section('Been There', was.map(row).join('')) : '') || emptyMsg('No concerts yet', 'Tap a show, then I’m Going.'); };
+const viewGoing = () => backBtn() + head('Your Concerts') + `<div id="going">${goPage()}</div>${shBy}`;
+const goSched = day => { const l = goL().filter(x => x.d === day); return l.length ? `<ul class="hm-ev">${l.map(x => `<li><span class="hm-t num">${esc(shTime(x.h) || 'Show')}</span><span class="hm-n"><button data-act="show" data-id="${esc(x.id)}">${esc(goN(x))}${x.v ? ' at ' + esc(x.v) : ''}</button></span></li>`).join('')}</ul>` : ''; };
+/* Get Ready: ten songs by the headliner and five by everyone else */
+let rdBusy = '', rdMem = null; const rdLoad = async () => { if (rdMem) return rdMem; try { rdMem = await idb('readonly', st => st.get('ready1')); } catch {} return rdMem = rdMem || {}; }, rdKeep = () => { const e = Object.entries(rdMem).sort((a, b) => b[1].t - a[1].t).slice(0, 12); rdMem = Object.fromEntries(e); idb('readwrite', st => st.put(rdMem, 'ready1')).catch(() => {}); };
+const rdBill = x => { const s = new Set(), l = []; for (const n of [x.f ? '' : x.n, ...(x.b || [])]) { const k = simKey(n); if (k && !s.has(k)) { s.add(k); l.push(n); } } const m = shMine(); return x.f ? l.filter(n => m.has(simKey(n))).concat(l.filter(n => !m.has(simKey(n)))).slice(0, 8) : l.slice(0, 8); };   // a festival leads with the bands you play
+async function rdSongs(name, n) {
+  let id = shMine().get(simKey(name)) || '', a = null; if (id) a = { id, name };
+  else { const r = await api('/search?type=artist&limit=10&q=' + encodeURIComponent(`artist:"${name.replace(/"/g, '')}"`), { waits: 1 }), l = (((r || {}).artists || {}).items || []).filter(y => y && y.id && simKey(y.name) === simKey(name)); a = l.find(y => (y.genres || []).some(g => HEAVY.test(g))) || l[0]; if (!a) return null; }
+  const c = (await tsLoad())[a.id]; let l = c && c.l.length > 4 && Date.now() - c.t < 14 * TS_DAY ? c.l : null;
+  if (!l) { const r = await get('/search?type=track&limit=10&q=' + encodeURIComponent(`artist:"${a.name.replace(/"/g, '')}"`), 600000), pool = (((r || {}).tracks || {}).items || []).filter(t => t && t.uri && (t.artists || []).some(y => y && y.id === a.id)); l = await Promise.race([tsRank(a, tsAsk(a.name), pool), sleep(9000)]).catch(() => null) || pool.filter((t, i) => !gNotSong.test(t.name) && pool.findIndex(y => tsKey(y.name) === tsKey(t.name)) === i).map(slimTrack); }
+  return l.length ? { n: a.name, id: a.id, l: l.slice(0, n) } : null;
+}
+async function rdMake(x) {
+  if (rdBusy === x.id) return; rdBusy = x.id; const bill = rdBill(x), out = []; let bad = false;
+  for (const [i, n] of bill.entries()) { if (Date.now() < rlUntil) { bad = true; break; } try { const r = await rdSongs(n, i ? 5 : 10); if (r) out.push(r); } catch { bad = true; } rdMem[x.id] = { ...(rdMem[x.id] || {}), t: bad ? 0 : Date.now(), b: out.slice() }; rdDraw(x); if (!$('#rd')) { rdMem[x.id].t = 0; break; } await sleep(250); }
+  rdBusy = ''; rdKeep(); rdDraw(x);
+}
+function rdBody(x) {
+  const v = rdMem[x.id], b = (v && v.b) || [], all = b.flatMap(y => y.l), c = 'rd-' + x.id.replace(/\W/g, '_'), busy = rdBusy === x.id; ctxs.set(c, { uris: all.map(t => t.uri) }); let i = 0; if (!all.length) return busy || !v ? '<div class="hk-sk"><i></i><i></i><i></i></div><p class="upd">Finding their songs…</p>' : emptyMsg('Couldn’t find these bands', 'They might not be on Spotify yet.');
+  return playButtons(c) + b.map(y => `<h2 class="rd-h"><a href="#artist/${esc(y.id)}">${esc(y.n)}</a></h2><div class="tlist">${y.l.map(t => trackRow(t, i++, c)).join('')}</div>`).join('') + (busy ? '<p class="upd">Finding the rest…</p>' : `<div class="btns" style="margin-top:22px"><button class="pill" data-act="rd-save" data-id="${esc(x.id)}">${ic(v.pl ? 'check' : 'plus')}${v.pl ? 'Update the Spotify Playlist' : 'Save as a Spotify Playlist'}</button></div><p class="upd">Each band’s best-known songs, from Deezer listeners.</p>`);
+}
+const rdDraw = x => { const b = $('#rd'); if (b && b.dataset.id === x.id) { b.innerHTML = rdBody(x); afterRenderLite(); highlightRows(); } };
+async function viewReady(id) {
+  const x = goL().find(e => e.id === id) || shPool.get(id) || shNow().find(e => e.id === id); if (!x) return backBtn() + head('Get Ready') + emptyMsg('That show isn’t here anymore', 'Open it again from Shows Near You.'); await rdLoad(); const v = rdMem[id], n = goDays(x.d); if (!v || !v.t || Date.now() - v.t > 4 * 864e5) setTimeout(() => rdMake(x), 0);
+  return backBtn() + head('Get Ready') + `<p class="ts-by">${esc(goN(x))} · ${esc(goWord(n) || (n > 0 ? `in ${n} days` : shDay(x.d)))}</p><div id="rd" data-id="${esc(id)}">${rdBody(x)}</div>`;
+}
+/* Spotify asks for its own OK before an app can make playlists, so that's only requested the first time you save one */
+const plOk = () => /playlist-modify-private/.test(store.get('scopes') || '');
+async function rdSave(id, back) {
+  const x = goL().find(e => e.id === id) || shPool.get(id), v = (await rdLoad())[id]; if (!x || !v || !v.b.length) return;
+  if (!plOk()) { if (back) return; store.set('plwant', id); return openSheet(`<div class="sh-h">Save to Spotify</div><div class="lfm-b"><p>Spotify needs your OK before White Horse can make playlists. You’ll see Spotify’s page once, then come right back here.</p><button class="pill lfm-save" data-act="pl-ok">Continue to Spotify</button></div><button class="sh-i cancel" data-act="close-sheet">Not Now</button>`); }
+  const uris = v.b.flatMap(y => y.l.map(t => t.uri)).slice(0, 100), name = `${goN(x)}, ${shDay(x.d, { month: 'short', day: 'numeric' })}`; toast('Saving…');
+  try {
+    if (v.pl) { try { await api(`/playlists/${v.pl}/items`, { method: 'PUT', body: { uris } }); return toast('Playlist updated'); } catch (e) { if (!e || e.status !== 404) throw e; } }
+    const p = await api('/me/playlists', { method: 'POST', body: { name, public: false, description: `Songs to know before the show${x.v ? ' at ' + x.v : ''}. Made with White Horse.` } }); await api(`/playlists/${p.id}/items`, { method: 'POST', body: { uris } }); v.pl = p.id; rdKeep(); dropCache('/me/playlists'); rdDraw(x); toast(`“${name}” is in your Spotify library`);
+  } catch (e) { if (e && e.status === 403) { store.set('scopes', null); return toast('Spotify didn’t allow that. Tap Save again to give it your OK.'); } toast(e && e.message || 'Couldn’t save it. Try again in a minute.'); }
+}
+
+/* ---------- the week in review ----------
+   Monday to Sunday: what you lifted, ate and played, and how the Mammoth did. It's on Home every Sunday, and on Monday for the
+   week that just ended. Everything comes from what's already on this phone, plus the Mammoth's schedule. */
+let gamesAll = null; const rcOff = () => new Date().getDay() === 0 ? 0 : -1, rcWeek = off => { const t = dayKey(), a = dAdd(t, -((new Date().getDay() + 6) % 7) + off * 7); return [a, dAdd(a, 6)]; }, rcSpan = ([a, b]) => { const f = (k, o) => new Date(k + 'T12:00').toLocaleDateString('en-US', o), m = { month: 'short', day: 'numeric' }; return `${f(a, m)} – ${a.slice(0, 7) === b.slice(0, 7) ? f(b, { day: 'numeric' }) : f(b, m)}`; };
+function rcData([a, b]) {
+  const o = { a, b }, today = dayKey(); try { o.lift = LiftLog.week(a, b); o.was = LiftLog.week(dAdd(a, -7), dAdd(a, -1)); } catch { o.lift = { n: 0, prs: [], days: [], sets: 0, vol: 0 }; }
+  const fd = { n: 0, k: 0, p: 0, ph: 0, on: 0, days: [] }; for (let i = 0; i < 7; i++) { const d = dAdd(a, i), t = d <= today ? nTotals(d) : { n: 0, kcal: 0, p: 0 }, tg = nDayTargets(d); fd.days.push({ d, k: Math.round(t.kcal) }); if (!t.n) continue; fd.n++; fd.k += t.kcal; fd.p += t.p; if (tg) { fd.tg = 1; fd.gk = (fd.gk || 0) + tg.kcal; fd.gp = (fd.gp || 0) + tg.p; if (t.p >= tg.p * .95) fd.ph++; if (Math.abs(t.kcal - tg.kcal) <= Math.max(100, tg.kcal * .05)) fd.on++; } } o.food = fd;
+  const tr = nTrend(), w0 = nTrendAt(tr, dAdd(a, -1)), w1 = nTrendAt(tr, b); if (w0 && w1 && tr.some(x => x.d >= a && x.d <= b)) o.wt = Math.round((w1 - w0) * 10) / 10;
+  const mu1 = { ms: 0, n: 0, who: [], top: null }; if (plays && plays.p.length) { const s = +new Date(a + 'T00:00'), e = +new Date(dAdd(b, 1) + 'T00:00'), W = new Map(), T = new Map(); plays.p.forEach(([at, id], i) => { if (at < s || at >= e) return; const t = plays.t[id] || [], v = plMs(i); mu1.ms += v; mu1.n++; if (t[1]) { const q = W.get(t[1]) || { n: t[1], id: t[2], c: 0, ms: 0 }; q.c++; q.ms += v; W.set(t[1], q); } const q = T.get(id) || { n: t[0], a: t[1], c: 0 }; q.c++; T.set(id, q); }); mu1.who = [...W.values()].sort((x, y) => y.c - x.c || y.ms - x.ms); mu1.top = [...T.values()].sort((x, y) => y.c - x.c)[0] || null; } o.mu = mu1;
+  const gs = (gamesAll || (games && games.wk) || []).filter(g => { const k = dayKey(new Date(g.at)); return k >= a && k <= b; }).map(g => { const uh = isUta(g.h), me = uh ? g.h : g.a, op = uh ? g.a : g.h, x = (/SO|OT/.exec(g.d) || [])[0] || ''; return { g, uh, me, op, x, r: me.s > op.s ? 'W' : x ? 'OTL' : 'L' }; }), cn = k => gs.filter(x => x.r === k).length; o.nhl = { l: gs, rec: gs.length ? [cn('W'), cn('L'), cn('OTL')].join('-') : '' };
+  o.saw = goDoc().filter(x => x.d >= a && x.d <= b && (x.d < today || a !== rcWeek(0)[0])); o.any = !!(o.lift.n || fd.n || mu1.n > 2); return o;
+}
+const rcS = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`, rcHrs = ms => ms >= 36e5 ? rcS(Math.round(ms / 36e5), 'hour') : rcS(Math.round(ms / 6e4), 'minute');
+function rcSay(o) {
+  const p = [], L = o.lift, n = L.prs.length; if (L.n) p.push(rcS(L.n, 'workout')); if (n) p.push(rcS(n, 'PR')); if (o.mu.n > 2) p.push(rcHrs(o.mu.ms) + ' of music'); if (o.food.tg && o.food.ph) p.push(`protein hit on ${rcS(o.food.ph, 'day')}`);
+  if (!p.length) return ''; const s = p.length > 1 ? p.slice(0, -1).join(', ') + ' and ' + p[p.length - 1] : p[0]; return s[0].toUpperCase() + s.slice(1) + '.' + (o.saw.length ? ` You also saw ${goN(o.saw[0])} live.` : '');
+}
+function rcTiles(o) {
+  const c = [], L = o.lift, f = o.food, t = (b, s) => c.push(`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`);
+  if (L.n) t(rcS(L.n, 'workout'), `${rcS(L.sets, 'set')}${L.prs.length ? `, ${rcS(L.prs.length, 'PR')}` : ''}`); if (f.n) f.tg ? t(`${f.ph} of ${f.n}`, 'days at your protein') : t(nNum(f.k / f.n), 'kcal a day'); if (o.mu.n > 2) t(hm(o.mu.ms), o.mu.who[0] ? 'mostly ' + o.mu.who[0].n : rcS(o.mu.n, 'song')); if (o.nhl.rec) t(o.nhl.rec, 'Mammoth this week'); return c;
+}
+function rcCard() {
+  const d = new Date().getDay(); if (d > 1) return '<div id="rc-h"></div>'; const w = rcWeek(rcOff()), o = rcData(w); if (!o.any) return '<div id="rc-h"></div>'; const c = rcTiles(o);
+  return `<div id="rc-h"><a class="hm rc" href="#recap"><div class="hm-h"><h2 class="tc-e">${ic('chart')}<span>Your Week</span></h2><small>${rcSpan(w)}</small></div><p class="rc-s">${esc(rcSay(o))}</p>${c.length > 1 ? `<div class="rc-g">${c.join('')}</div>` : ''}</a></div>`;
+}
+const rcDraw = () => { swapIn('#rc-h', rcCard()); const b = $('#rcp'); if (b) { const y = scrollY; b.innerHTML = rcPage(+b.dataset.o); if (scrollY !== y) scrollTo(0, y); } };
+function rcPage(off) {
+  const w = rcWeek(off), o = rcData(w), L = o.lift, f = o.food, live = off === 0, wd = d => new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' }), stat = l => `<div class="stg">${l.map(([a, b]) => `<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`, nav = (n, i, l, dis) => `<button class="hm-x" data-act="rc-go" data-n="${n}" aria-label="${l}"${dis ? ' disabled' : ''}>${ic(i)}</button>`;
+  let h = `<div class="rc-n">${nav(off - 1, 'chevL', 'The week before', off <= -12)}<b>${rcSpan(w)}</b>${nav(off + 1, 'chevR', 'The week after', off >= 0)}</div>`; if (!o.any && !o.nhl.rec) return h + emptyMsg(live ? 'Nothing logged yet this week' : 'Nothing logged that week'); const say = rcSay(o); if (say) h += `<p class="rc-s" style="margin:0 0 26px">${esc(say)}</p>`;
+  if (L.n) { const dv = o.was && o.was.n ? Math.round(L.vol - o.was.vol) : 0; h += section('Training', stat([[String(L.n), L.n === 1 ? 'workout' : 'workouts'], [String(L.sets), 'sets'], [nNum(Math.round(L.vol)), 'lb moved'], [String(L.prs.length), L.prs.length === 1 ? 'PR' : 'PRs']]) + (o.was && o.was.n && Math.abs(dv) > 50 && !live ? `<p class="rc-c">That’s ${nNum(Math.abs(dv))} lb ${dv > 0 ? 'more' : 'less'} than the week before.</p>` : '') + L.days.map(x => `<a class="rc-r" href="#workout"><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${esc(wd(x.d))}</span></span><b>${rcS(x.s, 'set')}</b></a>`).join('')); if (L.prs.length) h += section('New PRs', L.prs.map(x => `<div class="rc-r"><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${esc(wd(x.d))}</span></span><b>${esc(x.s)}</b></div>`).join('')); }
+  if (f.n) h += section('Nutrition', stat([[nNum(f.k / f.n), 'kcal a day'], [Math.round(f.p / f.n) + ' g', 'protein a day'], [String(f.n), f.n === 1 ? 'day logged' : 'days logged']]) + stCols(f.days.map(x => ({ v: x.k, n: wd(x.d).slice(0, 3), t: x.k ? `${wd(x.d)}: ${nNum(x.k)} kcal` : `${wd(x.d)}: nothing logged`, on: false })), 'wk', f.tg ? `You hit your protein on ${f.ph} of ${rcS(f.n, 'day')} and landed near your calories on ${f.on}.` : 'Tap a day for its total.') + (o.wt != null ? `<p class="rc-c">Your trend weight ${o.wt === 0 ? 'held steady' : `went ${o.wt > 0 ? 'up' : 'down'} ${Math.abs(o.wt)} lb`}.</p>` : ''));
+  if (o.mu.n > 2) h += section('Music', stat([[hm(o.mu.ms), 'listened'], [String(o.mu.n), 'songs'], [String(o.mu.who.length), o.mu.who.length === 1 ? 'band' : 'bands']]) + o.mu.who.slice(0, 5).map((x, i) => `<a class="rc-r" href="${x.id ? '#artist/' + esc(x.id) : '#search/' + esc(encodeURIComponent(x.n))}"><span class="rk">${i + 1}</span><span class="ttxt"><span class="t1">${esc(x.n)}</span></span><b>${rcS(x.c, 'play')}</b></a>`).join('') + (o.mu.top && o.mu.top.c > 2 ? `<p class="rc-c">Your song of the week was ${esc(o.mu.top.n)} by ${esc(o.mu.top.a)}, ${o.mu.top.c} times.</p>` : ''));
+  if (o.nhl.l.length) h += section('Mammoth', o.nhl.l.map(x => `<a class="rc-r" ${gOpen(x.g)}><span class="rc-w${x.r === 'W' ? ' w' : ''}">${x.r}</span><span class="ttxt"><span class="t1">${x.uh ? 'vs.' : 'at'} ${esc(x.op.n)}</span><span class="t2">${esc(wd(dayKey(new Date(x.g.at))))}${x.x ? (x.x === 'SO' ? ', shootout' : ', overtime') : ''}</span></span><b>${x.me.s}–${x.op.s}</b></a>`).join('') + `<p class="rc-c">${o.nhl.rec} on the week.</p>`);
+  if (o.saw.length) h += section('Live', o.saw.map(x => shRow({ ...x, me: goN(x), p: safeUrl(x.p) })).join('')); return h;
+}
+async function viewRecap(off) { if (!plays) await plSync(); if (!gamesAll) loadGames(true); return backBtn() + head('Your Week') + `<div id="rcp" data-o="${off}">${rcPage(off)}</div>`; }
+
+/* ---------- notifications ----------
+   iPhone delivers these for Home Screen web apps through Apple's own service. A second small job in your private GitHub repo
+   looks for new music and new shows each morning and sends them, encrypted for this phone alone. The key it signs with is made
+   here and kept in that repo, never in the public one. */
+const AL_JOB = "// Made by White Horse: each morning, looks for new music by your bands and new shows near you, and sends them to your iPhone. Nothing here is shared with anyone but Apple's notification service.\n(async () => {\n  const C = require('crypto'), { GH_TOKEN: TOKEN, GITHUB_REPOSITORY: R, GITHUB_EVENT_NAME: EV } = process.env, wait = ms => new Promise(z => setTimeout(z, ms));\n  const gh = (f, o = {}, raw) => fetch('https://api.github.com/repos/' + R + '/contents/' + f, { ...o, headers: { authorization: 'Bearer ' + TOKEN, accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json' } });\n  const read = async f => { const r = await gh(f, {}, true); if (!r.ok) return null; try { return JSON.parse(await r.text()); } catch { return null; } };\n  const save = async (f, v, msg) => { for (let i = 0; i < 4; i++) { const g = await gh(f), sha = g.ok ? (await g.json()).sha : ''; const r = await gh(f, { method: 'PUT', body: JSON.stringify({ message: msg, content: Buffer.from(JSON.stringify(v)).toString('base64'), ...(sha ? { sha } : {}) }) }); if (r.ok) return true; console.log(f, r.status); await wait(1500); } return false; };\n  const c = await read('alerts/config.json'), st = await read('alerts/state.json') || {}; if (!c || !c.sub || !c.sub.endpoint) return console.log('Notifications are not set up in White Horse yet.');\n  /* one notification: encrypted for this iPhone alone (RFC 8291) and signed with White Horse's own key (RFC 8292) */\n  const hmac = (k, ...d) => { const h = C.createHmac('sha256', k); d.forEach(x => h.update(x)); return h.digest(); }, b64 = x => Buffer.from(x, 'base64url'), one = Buffer.from([1]);\n  const seal = text => {\n    const ua = b64(c.sub.keys.p256dh), e = C.createECDH('prime256v1'), me = e.generateKeys(), ikm = hmac(hmac(b64(c.sub.keys.auth), e.computeSecret(ua)), 'WebPush: info\\0', ua, me, one), salt = C.randomBytes(16), prk = hmac(salt, ikm);\n    const g = C.createCipheriv('aes-128-gcm', hmac(prk, 'Content-Encoding: aes128gcm\\0', one).subarray(0, 16), hmac(prk, 'Content-Encoding: nonce\\0', one).subarray(0, 12)), head = Buffer.alloc(21); salt.copy(head); head.writeUInt32BE(4096, 16); head[20] = 65;\n    return Buffer.concat([head, me, g.update(Buffer.concat([Buffer.from(text), Buffer.from([2])])), g.final(), g.getAuthTag()]);\n  };\n  const send = async (title, body, go) => {\n    const enc = o => Buffer.from(JSON.stringify(o)).toString('base64url'), t = enc({ typ: 'JWT', alg: 'ES256' }) + '.' + enc({ aud: new URL(c.sub.endpoint).origin, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: new URL(c.app).origin }), sig = C.sign('sha256', Buffer.from(t), { key: C.createPrivateKey({ key: c.key, format: 'jwk' }), dsaEncoding: 'ieee-p1363' }).toString('base64url');\n    for (let i = 0; i < 3; i++) {\n      const r = await fetch(c.sub.endpoint, { method: 'POST', headers: { authorization: `vapid t=${t}.${sig}, k=${c.pub}`, 'content-encoding': 'aes128gcm', 'content-type': 'application/octet-stream', ttl: '57600', urgency: 'normal' }, body: seal(JSON.stringify({ web_push: 8030, notification: { title, body, lang: 'en-US', dir: 'ltr', navigate: c.app + go } })) }).catch(e => ({ status: 0, text: async () => String(e) }));\n      if (r.status >= 200 && r.status < 300) return 200; console.log('push', r.status, (await r.text()).slice(0, 200)); if ([400, 403, 404, 410].includes(r.status)) return r.status; await wait(3000);\n    } return 500;\n  };\n  if (EV === 'push') {   // the test from White Horse\n    const t = await read('alerts/test.json') || {}, s = await send('White Horse', 'Notifications are on. New music and shows from your bands will show up here.', '#home'); st.test = { at: t.at || 0, s, t: Date.now() }; st.bad = s === 200 ? 0 : s; await save('alerts/state.json', st, 'Alerts: test ' + s); return;\n  }\n  const tz = { timeZone: c.tz || 'America/Chicago' }, day = new Date().toLocaleDateString('en-CA', tz), ago = n => new Date(Date.now() - n * 864e5).toLocaleDateString('en-CA', tz), key = q => String(q || '').normalize('NFKD').replace(/[\\u0300-\\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^\\p{L}\\p{N}]+/gu, ''), bare = q => key(String(q || '').replace(/\\s*[(\\[].*$/, '').replace(/\\s+-\\s+(single|ep)$/i, '')) || key(q);\n  const out = [], on = c.on || {}, bands = (c.b || []).slice(0, 260);\n  /* new music, from Deezer's public catalog */\n  if (on.r) {\n    const dz = async p => { for (let i = 0; i < 4; i++) { try { const j = await (await fetch('https://api.deezer.com/' + p)).json(); if (j && j.error && j.error.code === 4) { await wait(5200); continue; } return j && !j.error ? j : null; } catch { await wait(1500); } } return null; };\n    const albums = async id => { let l = [], n = 0; for (;;) { const j = await dz(`artist/${id}/albums?limit=100&index=${n}`); if (!j) return n ? l : null; const g = j.data || []; l = l.concat(g); n += g.length; if (!g.length || n >= (j.total || 0) || n >= 400) return l; } };\n    const ids = st.dz = st.dz || {}, seen = st.r || null, now = {}, heavy = l => l.filter(x => [464, 152].includes(x.genre_id)).length;\n    const who = async name => {   // plenty of bands share a name: the one with metal or rock records wins, then the one with more fans\n      const k = key(name), had = ids[k]; if (had && (had.i || Date.now() - had.t < 30 * 864e5)) return had.i; const j = await dz('search/artist?limit=15&q=' + encodeURIComponent(name)); if (!j) return 0;\n      const l = (j.data || []).filter(x => key(x.name) === k).sort((a, b) => (b.nb_fan || 0) - (a.nb_fan || 0)).slice(0, 4); let best = l[0]; if (l.length > 1) { let n = 0; for (const x of l) { const h = heavy(await albums(x.id) || []); if (h > n) { n = h; best = x; } } } ids[k] = { i: best ? best.id : 0, t: Date.now() }; return ids[k].i;\n    };\n    let done = 0; const found = [], from = ago(4);\n    for (let i = 0; i < bands.length; i += 6) { const t = Date.now(); await Promise.all(bands.slice(i, i + 6).map(async ([name, sp, did], j) => {\n      const id = did || await who(name), l = id ? await albums(id) : null; if (!l) return; done++;\n      for (const x of l) if (x.release_date >= from && x.release_date <= day && x.record_type !== 'compile') { const q = key(name) + '|' + bare(x.title); if (now[q]) continue; now[q] = x.release_date; if (seen && !seen[q]) found.push({ i: i + j, name, sp, t: x.title, k: { ep: 'EP', album: 'album' }[x.record_type] || 'single' }); }\n    })); await wait(Math.max(0, 900 - (Date.now() - t))); }\n    st.r = { ...Object.fromEntries(Object.entries(seen || {}).filter(x => x[1] >= ago(30))), ...now }; found.sort((a, b) => a.i - b.i); console.log(done + ' bands checked, ' + found.length + ' new');\n    if (found.length > 3) { const n = [...new Set(found.map(x => x.name))]; out.push([`${found.length} new releases from your bands`, n.slice(0, 6).join(', ') + (n.length > 6 ? ` and ${n.length - 6} more` : ''), '#home']); }\n    else for (const x of found) out.push([x.name, `New ${x.k} out now: “${x.t}”`, x.sp ? '#artist/' + x.sp : '#home']);\n  }\n  /* new shows, from the list the shows job made earlier this morning */\n  if (on.s) {\n    const s = await read('shows/shows.json'), at = s ? [s.lat, s.lon, s.mi].join() : ''; if (s && s.l && s.l.length) {\n      const mine = new Set(bands.map(b => key(b[0]))), seen = st.s && st.sat === at ? st.s : null, now = {}, found = [], trib = /\\btribute|salute to|experience\\b|celebrating|cover band/i;\n      const mi = (a, b) => { const r = Math.PI / 180, x = Math.sin((b[0] - a[0]) * r / 2) ** 2 + Math.cos(a[0] * r) * Math.cos(b[0] * r) * Math.sin((b[1] - a[1]) * r / 2) ** 2; return Math.round(7918 * Math.asin(Math.sqrt(x))); };\n      for (const x of s.l) { if (x.d < day || trib.test(x.t || '')) continue; const me = [x.n, ...(x.b || [])].find(n => mine.has(key(n))); if (!me) continue; const q = key(me) + '|' + x.d; if (now[q]) continue; now[q] = x.d; if (seen && !seen[q]) found.push({ ...x, me, m: x.geo ? mi([s.lat, s.lon], x.geo) : null }); }\n      st.s = { ...Object.fromEntries(Object.entries(seen || {}).filter(x => x[1] >= day)), ...now }; st.sat = at; found.sort((a, b) => a.d < b.d ? -1 : 1); console.log(Object.keys(now).length + ' shows by your bands, ' + found.length + ' new');\n      const when = d => new Date(d + 'T12:00:00Z').toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', timeZone: 'UTC' });\n      if (found.length > 3) out.push([`${found.length} new shows near you`, [...new Set(found.map(x => x.me))].slice(0, 6).join(', '), '#shows']);\n      else for (const x of found) out.push([x.me + ' near you', `${when(x.d)}, ${[x.v, x.c].filter(Boolean).join(', ')}${x.m != null ? `. About ${x.m < 2 ? 'a mile' : x.m + ' miles'} away.` : ''}`, '#shows']);\n    }\n  }\n  let bad = 0; for (const m of out) { const s = await send(...m); console.log(s, m[0]); if (s !== 200) bad = s; await wait(400); }\n  st.t = Date.now(); if (out.length || st.bad) st.bad = bad; st.n = out.length; if (!await save('alerts/state.json', st, 'Alerts: ' + (out.length ? out.length + ' sent' : 'nothing new'))) process.exit(1);\n})().catch(e => { console.error(e); process.exit(1); });\n", AL_YML = "name: White Horse alerts\non:\n  schedule:\n    - cron: '7 HOUR * * *'\n  workflow_dispatch:\n  push:\n    paths: ['alerts/test.json']\npermissions:\n  contents: write\njobs:\n  alerts:\n    runs-on: ubuntu-latest\n    timeout-minutes: 8\n    env:\n      GH_TOKEN: ${{ github.token }}\n    steps:\n      - run: |\n          gh api \"repos/$GITHUB_REPOSITORY/contents/alerts/job.js\" -H \"Accept: application/vnd.github.raw+json\" > job.js\n          node job.js\n";
+const alHash = moveSum(AL_JOB); let al = (() => { try { return JSON.parse(store.get('alerts') || 'null'); } catch { return null; } })(), alNew = null, alMsg = '', alBusy = false; const alKeep = () => store.set('alerts', al ? JSON.stringify(al) : null);
+const alCan = () => 'Notification' in window && (!!window.pushManager || ('PushManager' in window && 'serviceWorker' in navigator)), alMgr = async () => window.pushManager || (await navigator.serviceWorker.ready).pushManager, alYes = () => 'Notification' in window && Notification.permission === 'granted';
+const alWord = () => !al || !al.on ? 'Off' : al.bad || !alYes() ? 'Needs a Fix' : al.ok ? 'On' : 'Finish Setup', alYml = () => { const d = new Date(); d.setHours(7, 7, 0, 0); return AL_YML.replace("'7 HOUR ", `'${d.getUTCMinutes()} ${d.getUTCHours()} `); };
+const alBands = () => Object.entries(rw.a).filter(([id, e]) => e.k !== 'd' && /^[0-9A-Za-z]{22}$/.test(id) && muBand(e.n) > -.35).sort((a, b) => (b[1].w || 0) + (b[1].k === 'f' ? 1 : 0) - (a[1].w || 0) - (a[1].k === 'f' ? 1 : 0)).slice(0, 260).map(([id, e]) => { const d = ((tsMem || {})[id] || {}).dz || ((dzMem && dzMem.id) || {})[simKey(e.n)]; return d ? [e.n, id, d] : [e.n, id]; });
+async function alPush(test) {
+  const put = (f, t, sha, m) => bkAt('/contents/alerts/' + f, { method: 'PUT', body: JSON.stringify({ message: m, content: b64u(t), ...(sha ? { sha } : {}) }) }), no = r => r.status === 401 ? 'key' : r.status === 403 ? 'perm' : 'net';
+  try {
+    await Promise.all([tsLoad(), dzLoad()]); const l = await bkAt('/contents/alerts'), k = l.ok ? await l.json() : []; if (!l.ok && l.status !== 404) return no(l); const sha = f => (k.find(x => x.name === f) || {}).sha;
+    if (al.jv !== alHash || !sha('job.js')) { const r = await put('job.js', AL_JOB, sha('job.js'), 'White Horse: notifications job'); if (!r.ok) return no(r); al.jv = alHash; }
+    const c = JSON.stringify({ sub: al.sub, key: al.key, pub: al.pub, app: location.origin + location.pathname, tz: Intl.DateTimeFormat().resolvedOptions().timeZone, on: { r: al.r ? 1 : 0, s: al.s ? 1 : 0 }, b: alBands() }), h = moveSum(c); if (al.h !== h || !sha('config.json')) { const r = await put('config.json', c, sha('config.json'), 'White Horse: notification settings'); if (!r.ok) return no(r); al.h = h; }
+    al.t = Date.now(); alKeep(); if (test) { const r = await put('test.json', JSON.stringify({ at: test }), sha('test.json'), 'White Horse: test notification'); if (!r.ok) return no(r); } return 'ok';
+  } catch { return 'net'; }
+}
+const AL_BAD = { key: 'GitHub stopped accepting your key. Fix it under Automatic Backups.', perm: 'Your GitHub key can’t save files. Fix that under Automatic Backups.', net: 'Couldn’t reach GitHub. Try again in a minute.', no: 'Notifications are turned off for White Horse. On your iPhone, open Settings, then Notifications, then White Horse, and allow them.', sub: 'iPhone didn’t turn them on. Close White Horse, open it again from your Home Screen, and try once more.', late: 'Nothing came back from GitHub. Check that you added the daily job and tapped Commit changes, then try again.', gone: 'This iPhone stopped accepting them. Turn them off and on again.', send: 'Apple didn’t accept the message. Turn notifications off and on again.' };
+async function alReady() {   // everything that takes a moment happens before the tap, because iPhone only asks during one
+  if (alNew || (al && al.key)) return; try { const k = await crypto.subtle.generateKey({ name: 'ECDSA', namedCurve: 'P-256' }, true, ['sign', 'verify']), j = await crypto.subtle.exportKey('jwk', k.privateKey), p = b64url(await crypto.subtle.exportKey('raw', k.publicKey)); alNew = { key: { kty: j.kty, crv: j.crv, x: j.x, y: j.y, d: j.d }, pub: p }; } catch {}
+}
+function alSheet(msg) {
+  const say = msg != null ? msg : alMsg, note = `<p id="al-msg" class="gh-msg" role="alert">${say ? esc(say) : ''}</p>`, done = '<button class="sh-i cancel" data-act="close-sheet">Done</button>', H = '<div class="sh-h">Notifications</div>', yml = ghC ? shRepo() + '/new/main?' + new URLSearchParams({ filename: '.github/workflows/alerts.yml', value: alYml() }) : '';
+  if (!ghC || !bk || !bk.on || ['perm', 'key', 'gone'].includes(bk.err)) return openSheet(H + `<div class="lfm-b"><p>Notifications use the same private GitHub repo as your backups. Turn on Automatic Backups first, then come back here.</p><button class="pill lfm-save" data-act="bk">Automatic Backups</button></div>${done}`);
+  if (!isStandalone() || !alCan()) return openSheet(H + `<div class="lfm-b"><p>iPhone only allows these for web apps on the Home Screen. Open White Horse from its icon, then come back here.</p></div>${done}`);
+  if (!al || !al.on) { alReady(); return openSheet(H + `<div class="lfm-b"><p>Each morning around 7, White Horse checks the bands you play and lets you know about new music, and new shows near you.</p><p>The check runs in your private GitHub repo. Setup takes about two minutes.</p>${note}<button class="pill lfm-save" id="al-go" data-act="al-on">Turn On</button></div>${done}`); }
+  const fix = al.bad || !alYes(); if (fix && !say) alMsg = '';
+  openSheet(H + (fix ? `<div class="lfm-b"><p>${!alYes() ? AL_BAD.no : AL_BAD.gone}</p>${note}<button class="pill lfm-save" id="al-go" data-act="al-on">Turn On Again</button></div>`
+    : al.ok ? sGrp('Let Me Know About', sSw('al-sw', 'disc', 'New Music', al.r, ' data-k="r"') + sSw('al-sw', 'ticket', 'Shows Near You', al.s, ' data-k="s"'), `It checks once a day, around 7 in the morning.${shC && shC.on ? '' : ' Shows need Shows Near You turned on too.'}`) + `<div class="lfm-b">${note}</div>` + sGrp('', `<button class="sh-i set-i" id="al-test" data-act="al-test">${ic('bell')}<span class="set-n">Send a Test</span></button>`)
+      : `<div class="lfm-b"><p>Your iPhone is ready. Two steps left:</p><ol class="steps"><li><a href="${esc(yml)}" target="_blank" rel="noopener">Add the daily check</a> on GitHub. It’s filled in, so just tap <b>Commit changes</b>, twice. If the page is blank, <button class="lnk" data-act="al-copy">copy the job</button> and paste it in.</li><li>Come back here and send a test. It takes about a minute to arrive.</li></ol>${note}<button class="pill lfm-save" id="al-test" data-act="al-test">Send a Test</button></div>`)
+    + `<button class="sh-i" data-act="al-off">${ic('close')}<span>Turn Off</span></button>${done}`);
+}
+async function alOn() {
+  const b = $('#al-go'), say = m => { alMsg = m; const e = $('#al-msg'); if (e) e.textContent = m; if (b && b.isConnected) { b.disabled = false; b.textContent = al && al.on ? 'Turn On Again' : 'Turn On'; } }; let p; b.disabled = true; b.textContent = 'Turning on…';
+  try { p = await Notification.requestPermission(); } catch { p = 'default'; } if (p !== 'granted') return say(p === 'denied' ? AL_BAD.no : 'Tap Turn On again, then tap Allow when iPhone asks.');
+  try {
+    if (!al || !al.key) await alReady(); const k = al && al.key ? al : alNew, mg = await alMgr(); const old = await mg.getSubscription().catch(() => null); if (old) await old.unsubscribe().catch(() => {});
+    const raw = Uint8Array.from(atob(k.pub.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)), s = (await mg.subscribe({ userVisibleOnly: true, applicationServerKey: raw })).toJSON(); if (!s || !s.endpoint || !s.keys) throw new Error('sub');
+    al = { r: 1, s: 1, ...(al || {}), on: 1, bad: 0, key: k.key, pub: k.pub, sub: { endpoint: s.endpoint, keys: s.keys } };
+  } catch (e) { console.warn('push', e); return say(AL_BAD.sub); }
+  const r = await alPush(); if (r !== 'ok') { al.on = al.h ? 1 : 0; alKeep(); return say(AL_BAD[r]); } alMsg = ''; alKeep(); alSheet(al.ok ? 'They’re back on. Send a test to be sure.' : '');
+}
+async function alTest() {
+  if (alBusy) return; alBusy = true; const say = m => { alMsg = m; const e = $('#al-msg'); if (e) e.textContent = m; }, at = Date.now(), b = $('#al-test'); if (b) b.disabled = true; say('Asking GitHub to send one…');
+  const r = await alPush(at); let out = ''; if (r !== 'ok') out = AL_BAD[r]; else {
+    say('Sent to GitHub. It should arrive within a minute or two.'); const end = at + (window.__alWait || 200000); while (Date.now() < end && !out) { await sleep(window.__alEvery || 6000); if (document.hidden && Date.now() < end) continue; try { const g = await bkAt('/contents/alerts/state.json', {}, true); if (g.ok) { const v = JSON.parse(await g.text()); if (v.test && v.test.at === at) out = v.test.s === 200 ? 'ok' : [404, 410].includes(v.test.s) ? AL_BAD.gone : AL_BAD.send; } } catch {} } if (!out) out = AL_BAD.late;
+  }
+  alBusy = false; alMsg = ''; if (out === 'ok') { const first = !al.ok; al.ok = Date.now(); al.bad = 0; alKeep(); if (shNav.t === 'Notifications') alSheet('It worked. You should have a notification.'); else toast(first ? 'Notifications are on' : 'Test sent'); shFresh(); } else if (shNav.t === 'Notifications') alSheet(out); else toast(out);
+}
+async function alSync() {   // keep the band list current, and notice when Apple or iPhone has stopped delivering
+  if (!al || !al.on || !ghC || !alCan() || document.hidden || Date.now() < rlUntil) return; if (Date.now() - (al.c || 0) < 20 * 36e5) return; al.c = Date.now(); alKeep(); if (!alYes()) return;
+  try { const s = await (await alMgr()).getSubscription(); if (!s) { al.bad = 1; alKeep(); return; } const j = s.toJSON(); if (j.endpoint !== al.sub.endpoint) { al.sub = { endpoint: j.endpoint, keys: j.keys }; al.h = ''; } const g = await bkAt('/contents/alerts/state.json', {}, true); if (g.ok) { const v = JSON.parse(await g.text()); al.bad = [404, 410].includes(v.bad) ? v.bad : 0; } } catch {} alKeep(); if (!al.h || Date.now() - al.t > 3 * 864e5 || al.jv !== alHash) await alPush();
+}
+setTimeout(alSync, 25000); document.addEventListener('visibilitychange', () => { if (!document.hidden) setTimeout(alSync, 6000); });
+
 /* ---------- Home: the weather where you are ----------
    Open-Meteo, free and without a key. The phone's location is asked for once, on a tap; it's rounded to about a kilometer
    and kept on this phone, so opening White Horse doesn't ask again. */
@@ -5886,7 +6111,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 /* ---------- automatic backups ----------
    Your logs, ratings and settings, saved as one file in the same private GitHub repo your schedule uses. Every save is kept
    as a version you can go back to. Keys and sign-ins are never part of it. */
-const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'musort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast'];
+const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'musort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast', 'gym'];
 let bk = (() => { try { return JSON.parse(store.get('bk') || 'null'); } catch { return null; } })(), bkBusy = false, bkTried = 0; const bkKeep = () => store.set('bk', bk ? JSON.stringify(bk) : null);
 const bkAt = (path, o = {}, raw) => fetchT('https://api.github.com/repos/' + encodeURIComponent(ghC.o) + '/' + GH_REPO + path, { cache: 'no-store', ...o, headers: { Authorization: 'Bearer ' + ghC.k, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }, 45000);
 const b64u = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 32768) r += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(r); };
@@ -6107,7 +6332,7 @@ function schedHtml(dir) {
   const date = at(day).toLocaleDateString([], { month: 'short', day: 'numeric' }), wd = k => at(k).toLocaleDateString([], { weekday: 'long' });
   const label = (day === dAdd(now, 1) ? 'Tomorrow' : day === dAdd(now, -1) ? 'Yesterday' : wd(day)) + ', ' + date;
   const wide = day > now ? calD && calD.fw : calD && calD.bk;
-  const list = ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>` : `<p class="hm-p">Nothing on your calendar${off ? '' : ' today'}.</p>`;
+  const gone = goSched(day), list = ev.length ? `<ul class="hm-ev">${ev.map(e => `<li><span class="hm-t num">${esc(calTime(e.t))}</span><span class="hm-n">${esc(e.n)}</span></li>`).join('')}</ul>` : gone ? '' : `<p class="hm-p">Nothing on your calendar${off ? '' : ' today'}.</p>`;
   const auto = off ? '' : !ghC ? '<button class="lnk hm-au" data-act="cal-auto">Update this automatically</button>' : ghC.err ? `<p class="hm-p">${ghFix()} <button class="lnk" data-act="cal-auto">Fix It</button></p>` : ghC.bad ? '<p class="hm-p">The last automatic update couldn’t be read, so this is the one before it.</p>' : '';
   const run = ghC && ghC.ok && !ghC.err;
   const stale = known && calD.d !== now && day >= now ? `<p class="hm-p hm-old">Last updated ${calD.d === dAdd(now, -1) ? 'yesterday' : esc(at(calD.d).toLocaleDateString([], { weekday: 'long', month: 'short', day: 'numeric' }))}.</p>` : '';
@@ -6119,7 +6344,7 @@ function schedHtml(dir) {
     : `<p class="hm-p">Your shortcut only sends today so far. A small change brings in the days around it.</p><div class="hm-b"><button class="pill pri" data-act="cal-week">Show Me How</button></div>`;
   const [lo, hi] = calSpan(), arrow = (n, i, l, dis) => `<button class="hm-x" data-act="cal-day" data-n="${n}" aria-label="${l}"${dis ? ' disabled' : ''}>${ic(i)}</button>`;
   const nav = calD ? `<span class="hm-nav">${off ? '<button class="hm-td" data-act="cal-day" data-n="0">Today</button>' : run ? `<button class="hm-x" data-act="cal-pull" aria-label="Check for schedule changes">${ic('sync')}</button>` : known ? `<button class="hm-x" data-act="home-paste" aria-label="Paste an update from your shortcut">${ic('paste')}</button>` : ''}${arrow(-1, 'chevL', 'Previous day', day <= lo)}${arrow(1, 'chevR', 'Next day', day >= hi)}</span>` : '';
-  return `<section class="hm" id="hm-cal" aria-label="Schedule for ${esc(wd(day))}, ${esc(date)}"><div class="hm-h"><h2 class="tc-e">${ic('cal')}<span>${esc(label)}</span></h2>${nav}</div><div class="hm-day${dir ? ' in-' + dir : ''}">${body}</div></section>`;
+  return `<section class="hm" id="hm-cal" aria-label="Schedule for ${esc(wd(day))}, ${esc(date)}"><div class="hm-h"><h2 class="tc-e">${ic('cal')}<span>${esc(label)}</span></h2>${nav}</div><div class="hm-day${dir ? ' in-' + dir : ''}">${gone}${body}</div></section>`;
 }
 function readyHtml() {
   let r = null; try { r = LiftLog.readyNow(); } catch {}
@@ -6187,7 +6412,9 @@ function todayHtml() {
    Every section of Home, in the order you put them. New sections in later updates slot in after the one they follow here. */
 const HOME = {
   sum: ['Today at a Glance', () => sumHtml()],
+  recap: ['Weekly Recap', () => rcCard()],
   sched: ['Schedule', () => schedHtml()],
+  going: ['Concerts You’re Going To', () => goHtml()],
   ready: ['Ready to Train', () => readyHtml()],
   today: ['Workout and Nutrition', () => section('Today', todayHtml())],
   hockey: ['Mammoth and NHL', () => hockeyHtml()],
@@ -6209,6 +6436,7 @@ function sumHtml() {
   try { const n = nutToday(); if (n.set) { const left = Math.round(n.tg.kcal - n.t.kcal), p = Math.round(n.tg.p - n.t.p); out.push(left > 0 ? `You have ${b(nNum(left) + ' kcal', '#nutrition')} left${p > 0 ? `, with ${p} g of protein to go` : ', and your protein is done'}.` : `You’re ${b(nNum(-left) + ' kcal', '#nutrition')} over for the day.`); } } catch {}
   const mins = now.getHours() * 60 + now.getMinutes(), ev = calD ? calD.ev.filter(e => e.d === day && e.t > mins).sort((x, y) => x.t - y.t)[0] : null; if (ev) out.push(`Next up is ${b(ev.n, 'sched')} at ${calTime(ev.t)}.`);
   const g = gamesNow().find(x => x.s !== 'post' && (x.s === 'in' || dayKey(new Date(x.at)) === day)); if (g) { const uh = isUta(g.h), op = uh ? g.a : g.h; out.push(g.s === 'in' ? `The ${b('Mammoth', 'hockey')} are playing right now, ${(uh ? g.h : g.a).s}–${op.s} against the ${esc(op.n)}.` : `The ${b('Mammoth', 'hockey')} ${uh ? 'host' : 'visit'} the ${esc(op.n)} at ${esc(gameTime(g))}.`); }
+  const go = goUp()[0], gn = go ? goDays(go.d) : 99; if (gn < 8) { const t = `You’re seeing ${b(goN(go), '#going')} ${gn < 1 ? 'tonight' : gn === 1 ? 'tomorrow' : 'on ' + new Date(go.d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' })}${go.h ? ' at ' + shTime(go.h) : ''}.`; if (gn < 2) out.unshift(t); else out.push(t); }
   const r = rwLists(), fresh = [...r.f, ...r.l].filter(a => Date.now() - relTime(a) < 7 * 864e5), so = upList().find(x => (x.own || x.saved) && upDays(x.d) <= 7);
   if (fresh.length) out.push(fresh.length === 1 ? `${b(fresh[0].name, '#album/' + fresh[0].id)} by ${esc(names(fresh[0].artists.slice(0, 1)))} is new this week.` : `${b(fresh.length + ' new releases', 'rel')} this week from bands you play.`);
   if (so) out.push(`${b(so.n, '#soon/' + encodeURIComponent(so.k))} by ${esc(so.by)} comes out ${upDays(so.d) === 1 ? 'tomorrow' : new Date(so.d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' })}.`);
@@ -6565,7 +6793,7 @@ async function viewStats(r) {
   if (!artists.length && !tracks.length) return h + emptyMsg('Not enough listening yet', 'Play more music on Spotify and your stats will fill in.');
   const top = artists[0], tw = top ? was(top) : -1;
   if (top) h += `<a class="stat-hero" href="#artist/${esc(top.id)}"><span class="stat-hero-img">${art(pic(top.images, 640))}</span><span class="stat-hero-tx"><small>Your #1 band · ${esc(label)}</small><b>${esc(top.name)}</b><em>${!moved ? '' : tw === 0 ? `#1 over ${cmp} too` : tw > 0 ? `Up from #${tw + 1} over ${cmp}` : 'New to your top 50'}</em></span></a>`;
-  h += `<div id="st-gl">${glanceHtml()}</div><button class="pill pri stat-share" data-act="stats-share">${ic('out')}Share My Stats</button><div id="st-snd">${soundHtml()}</div>`;
+  h += `<div id="st-gl">${glanceHtml()}</div><button class="pill pri stat-share" data-act="stats-share">${ic('out')}Share My Stats</button><a class="tour" href="#recap" style="margin:0 0 26px">${ic('chart')}<span><b>Your Week</b><small>Training, food, music and the Mammoth, Monday to Sunday</small></span>${ic('chevR')}</a><div id="st-snd">${soundHtml()}</div>`;
   if (moved) {
     const up = artists.map((a, i) => ({ a, i, w: was(a) })).filter(x => x.i < 40 && (x.w < 0 ? x.i < 25 : x.w - x.i >= 5)).map(x => ({ ...x, s: (x.w < 0 ? 55 : x.w) - x.i })).sort((a, b) => b.s - a.s).slice(0, 10);
     if (up.length > 1) h += section('On the Rise', `<p class="t2 trend-n">Climbing fastest compared with ${cmp}.</p>` + shelf(up.map(x => artistCard(x.a).replace('</a>', `<span class="cs center">${x.w < 0 ? `New at #${x.i + 1}` : `#${x.w + 1} → #${x.i + 1}`}</span></a>`))));
@@ -7887,6 +8115,9 @@ const routes = [
   [/^shows$/, () => viewShows()],
   [/^movielog$/, () => viewMovieLog()],
   [/^musiclog$/, () => viewMusicLog()],
+  [/^going$/, () => viewGoing()],
+  [/^ready\/(.+)$/, m => viewReady(decodeURIComponent(m[1]))],
+  [/^recap(?:\/(\d+))?$/, m => viewRecap(m[1] ? -m[1] : rcOff())],
   [/^topsongs\/([A-Za-z0-9]+)$/, m => viewTop(m[1])],
   [/^soon\/(.+)$/, m => viewSoonOne(decodeURIComponent(m[1]))],
   [/^nutrition$/, () => viewNutrition()],
@@ -7951,7 +8182,7 @@ document.addEventListener('click', e => {
   tabJump = true; location.hash = '#' + dest;
 }, true);
 function updateNav(h) {
-  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'bestnew' || h === 'topmetal' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'musiclog' || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
+  const tab = h === 'workout' ? 'workout' : h === 'nutrition' ? 'nutrition' : h.startsWith('search') ? 'search' : h === 'home' || h === 'recap' || h.startsWith('recap/') || h === 'going' || h.startsWith('nhl/') ? 'home' : (h === 'music' || h === 'bestnew' || h === 'topmetal' || h === 'dj' || h.startsWith('library') || h.startsWith('stats') || h === 'musiclog' || h === 'explore' || h.startsWith('genre/')) ? 'music' : lastTab;
   lastTab = tab;
   $$('[data-tab]').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
   $$('[data-nav]').forEach(a => a.classList.toggle('on', a.dataset.nav === h));
@@ -8014,6 +8245,7 @@ function afterRender() {
   if ($('#rel')) loadReleases(); if ($('#soon')) setTimeout(loadUp, 2500); if ($('#shows')) loadShows(); if ($('#mlog-h')) setTimeout(mlPicks, 3500);
   if ($('#wx')) loadWx();
   if ($('#movies')) loadMovies();
+  if ($('#rc-h') && new Date().getDay() < 2 && !plays) plSync().then(rcDraw);
   if ($('#hockey')) nhlLoad();
   if ($('#ch-new')) setTimeout(chLoad, 0);
   if ($('.tile[data-g]')) loadGenreArt();
@@ -9638,14 +9870,14 @@ function lmOpen() {
   el.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (x0 >= 0 && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) { suppressClick = Date.now() + 350; lmGo(dx < 0 ? 1 : -1); } }, { passive: true });
   el.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.lmf; if (!f) return; const v = LiftLog.lm.set(LiftLog.lm.state().items[lmS.i].id, f, parseFloat(String(e.target.value).replace(',', '.'))); e.target.value = v; });
   el.addEventListener('focusin', e => { if (e.target.select) setTimeout(() => { try { e.target.select(); } catch {} }, 30); });
-  clearInterval(lmT); lmT = setInterval(lmTick, 250); lmMix();
+  clearInterval(lmT); lmT = setInterval(lmTick, 250); lmMix(); if (gy.at !== 'set') gymGo(false);
 }
 function lmClose() { const el = $('#lm'); clearInterval(lmT); lmS = null; document.body.classList.remove('lm-on'); LiftLog.lm.show(false); LiftLog.refresh(); if (el) { el.classList.remove('on'); setTimeout(() => el.remove(), 320); } }
 function lmGo(d) { const n = LiftLog.lm.state().items.length, i = lmS.i + d; if (i < 0 || i >= n) return; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); lmS.i = i; lmS.dir = d > 0 ? 'r' : 'l'; lmS.sum = false; haptic(); lmDraw(); lmS.dir = ''; }
 const lmNextUp = st => { const c = st.items[lmS.i]; if (c && !lmFull(c)) return lmS.i; for (let k = 1; k <= st.items.length; k++) { const j = (lmS.i + k) % st.items.length, x = st.items[j]; if (!x.hold && !lmFull(x)) return j; } return -1; };
 function lmBar() {
   const has = ps && ps.uri, im = has && ps.album ? pic(ps.album.images, 120) : '';
-  return `<div class="lm-m"><span class="lm-ma">${im ? `<img src="${esc(im)}" alt="">` : ic('note')}</span><span class="lm-mt"><b>${esc(has ? ps.name : 'Not Playing')}</b><small>${esc(has ? names(ps.artists) : 'Start something in Spotify')}</small></span><button data-act="toggle" aria-label="${has && ps.playing ? 'Pause' : 'Play'}">${ic(has && ps.playing ? 'pause' : 'play')}</button><button data-act="next" aria-label="Next">${ic('next')}</button></div>`;
+  return `<div class="lm-m"><span class="lm-ma">${im ? `<img src="${esc(im)}" alt="">` : ic('note')}</span>${has ? `<span class="lm-mt"><b>${esc(ps.name)}</b><small>${esc(names(ps.artists))}</small></span>` : `<button class="lm-mt" data-act="${gy.uri ? 'gym-go' : 'gym-set'}"><b>${esc(gy.uri ? gy.n : 'Not Playing')}</b><small>${gy.uri ? 'Tap to start your gym playlist' : 'Pick a gym playlist'}</small></button>`}<button data-act="${!has && gy.uri ? 'gym-go' : 'toggle'}" aria-label="${has && ps.playing ? 'Pause' : 'Play'}">${ic(has && ps.playing ? 'pause' : 'play')}</button><button data-act="next" aria-label="Next">${ic('next')}</button></div>`;
 }
 function lmDraw() {
   const el = $('#lm'); if (!el || !lmS) return; const st = LiftLog.lm.state(), x = st.items[lmS.i] || st.items[0], j = x.sets.length, all = st.items.filter(q => !q.hold).every(lmFull) && st.on, rest = lmResting(st), nx = lmNextUp(st), N = st.items[nx], total = st.items.reduce((n, q) => n + q.sets.length, 0);
@@ -9677,21 +9909,17 @@ function lmTick() {
   const m = $('#lm-m'), h = lmBar(); if (m && lmS.bar !== h) { lmS.bar = h; m.innerHTML = h; }
 }
 function lmAdvance(st) { const n = lmNextUp(st || LiftLog.lm.state()); if (n >= 0) lmS.i = n; }
-async function lmMix() {   // the songs you play most, hardest first
-  if (!lmHeavyOn() || lmS.mix.length) return; const me0 = lmS;
-  try {
-    const r = await Promise.allSettled([topTracks('short_term'), topTracks('medium_term'), getPage('/me/tracks', 50)]), seen = new Set(), l = []; [...(r[0].value || []), ...(r[1].value || []), ...(((r[2].value || {}).items || []).map(i => i.track))].forEach(t => { if (t && t.id && !t.is_local && !seen.has(t.id)) { seen.add(t.id); l.push(slimTrack(t)); } });
-    let f = null; try { f = await featOf(l.map(t => t.id)); } catch {} const h = t => { const x = f && f[t.id]; return x ? heavyOf(x[0], x[4], x[5]) : 0; }; l.forEach(t => { t.hv = h(t); });
-    const bad = t => { const e = muSong(t); return e && e.r < 5; }; l.splice(0, l.length, ...l.filter(t => !bad(t))); l.forEach(t => { const e = muSong(t); if (e && t.hv > .62) t.hv += .2 * muLift(e.r); }); const hot = l.filter(t => t.hv > .62).sort((a, b) => b.hv - a.hv).slice(0, 30); if (lmS === me0) lmS.mix = (hot.length >= 5 ? hot : l.slice(0, 20)).map(t => [Math.random() * .5 + (t.hv || 0), t]).sort((a, b) => b[0] - a[0]).map(x => x[1]);
-  } catch {}
+async function lmMix() {
+  if (!lmHeavyOn() || lmS.mix.length) return; const me0 = lmS; try { const l = await heavyList(); if (lmS === me0) lmS.mix = l.slice(0, 30); } catch {}
 }
 async function lmHeavy(st) {
-  const x = st.items[lmS.i]; if (!lmHeavyOn() || !x || !x.big || x.sets.length !== x.top || dj.on || !ps || !ps.device || lmS.hot === x.id + x.top) return; lmS.hot = x.id + x.top;
-  const c = ps.uri && feat && feat[ps.uri.split(':').pop()]; if (ps.playing && c && heavyOf(c[0], c[4], c[5]) > .72 && curProgress() < 75000) return;   // a hard one has only just started
-  const t = lmS.mix.find(q => !lmS.used.has(q.uri) && q.uri !== ps.uri); if (!t) return; lmS.used.add(t.uri);
+  const x = st.items[lmS.i]; if (!x || !x.big || x.sets.length !== x.top || dj.on || !ps || !ps.device || lmS.hot === x.id + x.top) return;
+  const own = gy.top && !lmS.own && st.items.filter(q => q.big).sort((a, b) => b.mx - a.mx)[0].id === x.id; if (!own && !lmHeavyOn()) return; lmS.hot = x.id + x.top; if (own) { lmS.own = 1; if (ps.uri === gy.top.uri) return; }   // the song you saved for the heaviest lift of the day
+  const c = ps.uri && feat && feat[ps.uri.split(':').pop()]; if (!own && ps.playing && c && heavyOf(c[0], c[4], c[5]) > .72 && curProgress() < 75000) return;   // a hard one has only just started
+  const t = own ? { ...gy.top, name: gy.top.n } : lmS.mix.find(q => !lmS.used.has(q.uri) && q.uri !== ps.uri); if (!t) return; lmS.used.add(t.uri);
   try {
     await api('/me/player/queue?uri=' + encodeURIComponent(t.uri), { method: 'POST' }); const q = ((await api('/me/player/queue')) || {}).queue || []; nq.for = '';
-    if (q[0] && q[0].uri === t.uri) { jumpTo(t); cmd(() => sdkActive() ? sdkPlayer.nextTrack() : api('/me/player/next', { method: 'POST' })); } else toast(`${t.name} is in your queue`);
+    if (q[0] && q[0].uri === t.uri) { jumpTo(own ? q[0] : t); cmd(() => sdkActive() ? sdkPlayer.nextTrack() : api('/me/player/next', { method: 'POST' })); } else toast(`${t.name} is in your queue`);
   } catch {}
 }
 /* long-press menus on songs, albums, playlists, artists and the mini player */
@@ -9893,7 +10121,7 @@ async function refreshPage() {
 /* Settings works like the iPhone's: a menu, and screens that open from it. shNav keeps the way back: the screens under this
    one and how far each was scrolled. Going back opens the earlier screen again rather than a saved copy, so what it says is
    up to date. Sheets that aren't settings (song menus, movies, food) never have anything under them and look as they did. */
-const SH_BACK = { Settings: () => acts.account(), Theme: () => acts.appearance(), 'App Icon': () => iconSheet(), 'Add This Icon': () => iconHere(), 'Automatic Schedule': () => calAuto(), 'Automatic Backups': () => bkSheet(), 'Shows Near You': () => tixSetup() };
+const SH_BACK = { Settings: () => acts.account(), Theme: () => acts.appearance(), 'App Icon': () => iconSheet(), 'Add This Icon': () => iconHere(), 'Automatic Schedule': () => calAuto(), 'Automatic Backups': () => bkSheet(), 'Shows Near You': () => tixSetup(), 'Workout Music': () => gymSheet(), Notifications: () => alSheet() };
 const SH_T = /<div class="sh-h">([\s\S]*?)<\/div>/;
 let shNav = { t: '', up: [], on: false, bk: null };
 function shDress(html) {   // Back and Close stay at the top while the screen scrolls
@@ -10090,7 +10318,7 @@ const nTrendAt = (s, d) => { let v = null; for (const x of s) { if (x.d <= d) v 
 function nNextCheckin() {
   const p = nProfile(), tg = nTargets(); if (!p || !tg || p.mode === 'manual') return null;
   let d = nAdd(tg.lastCheckin || tg.since, 6);
-  while (nParse(d).getDay() !== +p.checkDay) d = nAdd(d, 1);
+  const k = +p.checkDay >= 0 && +p.checkDay < 7 ? +p.checkDay : 0; while (nParse(d).getDay() !== k) d = nAdd(d, 1);
   return d;
 }
 const nCheckinDue = () => { const n = nNextCheckin(); return !!n && n <= nDate(); };
@@ -11118,6 +11346,15 @@ const acts = {
   'ml-no'(b) { const d = mlDoc(); d.no.push(+b.dataset.id); nd.set('movies/log', d); closeSheet(); mlDraw(); toast('You won’t see that one again'); clearTimeout(mlPut.t); mlPut.t = setTimeout(mlPicks, 4000); },
   'ml-rate'(b) { const x = mlDoc().l.find(q => mlKey(q) === b.dataset.k); if (x) mlRate(x); },
   'ml-new'(b) { const i = +b.dataset.i, q = $('#ml-q').value.trim(); if (i >= 0 ? mlFound[i] : q) mlRate(i >= 0 ? mlFound[i] : { n: q, y: 0 }); },
+  'gym-set'() { gymSheet(); }, 'gym-pick'() { gymPick(); }, 'gym-song'() { gymSong(); }, 'gym-go'() { gymGo(true); },
+  'gym-use'(b) { const x = gyL[+b.dataset.i]; if (!x) return; gy = { ...gy, uri: x.uri, n: x.n, p: x.p || '', c: x.c || 0 }; gyKeep(); store.set('gymfor', null); gymSheet(); }, 'gym-top'(b) { const x = gyL[+b.dataset.i]; if (!x) return; gy.top = { uri: x.uri, n: x.n, s: x.s, p: x.p }; gyKeep(); gymSheet(); },
+  'gym-notop'() { delete gy.top; gyKeep(); gymSheet(); }, 'gym-off'() { ['uri', 'n', 'p', 'c'].forEach(k => delete gy[k]); gyKeep(); gymSheet(); }, 'gym-at'(b) { gy.at = b.dataset.k; gyKeep(); gymSheet(); },
+  'gym-sw'(b) { const k = b.dataset.k; gy[k] = k === 'sh' ? (gy.sh === 0 ? 1 : 0) : gy.any === 1 ? 0 : 1; gyKeep(); gymSheet(); }, 'gym-hv'() { store.set('lmheavy', lmHeavyOn() ? '0' : '1'); if (lmS && lmHeavyOn()) lmMix(); gymSheet(); },
+  'go-tog'(b) { const on = goTog(b.dataset.id); if (on) showOpen(b.dataset.id); else closeSheet(); }, 'go-ready'(b) { closeSheet(); location.hash = '#ready/' + encodeURIComponent(b.dataset.id); }, 'rd-save'(b) { rdSave(b.dataset.id); }, 'pl-ok'() { login(true); },
+  'rc-go'(b) { const n = +b.dataset.n; if (n > 0) return; const e = $('#rcp'); e.dataset.o = n; e.innerHTML = rcPage(n); },
+  alerts() { alMsg = ''; alSheet(''); }, 'al-on'() { alOn(); }, 'al-test'() { alTest(); }, async 'al-copy'() { try { await navigator.clipboard.writeText(alYml()); toast('Copied'); } catch { toast('iPhone didn’t allow the copy. Try again.'); } },
+  'al-sw'(b) { const k = b.dataset.k; al[k] = al[k] ? 0 : 1; alKeep(); alSheet(''); clearTimeout(alPush.t); alPush.t = setTimeout(async () => { const r = await alPush(); if (r !== 'ok') toast(AL_BAD[r]); }, 1500); },
+  'al-off'() { const x = al; al = { ...al, on: 0, ok: 0, r: 0, s: 0 }; alPush().then(() => { al = { ...x, on: 0, ok: 0, h: '' }; alKeep(); }); alKeep(); alMgr().then(m => m.getSubscription()).then(q => q && q.unsubscribe()).catch(() => {}); shDone('Notifications'); toast('Notifications are off'); },
   'mu-rate'(b) { closeSheet(); muRate(b.dataset.uri); }, 'np-rate'() { if (ps && ps.uri) muRate(ps.uri); },
   'mu-save'() { if (!muCur) return; const r = +$('#mlv').value, x = { ...muCur, r, t: Date.now() }, had = mu().by.get(x.u); muKeep(l => { const i = l.findIndex(e => e.u === x.u); if (i >= 0) l[i] = x; else l.push(x); }); closeSheet(); haptic(); toast(`${x.n}: ${mlNum(r)}`); },
   'mu-del'() { if (!muCur) return; muKeep(l => { const i = l.findIndex(e => e.u === muCur.u); if (i >= 0) l.splice(i, 1); }); closeSheet(); toast('Rating removed'); },
@@ -11344,12 +11581,13 @@ const acts = {
     const G = (name, rows, note) => `<section class="set-s">${name ? `<h3>${name}</h3>` : ''}<div class="set-g">${rows}</div>${note ? `<p>${note}</p>` : ''}</section>`;
     openSheet(`<div class="sh-h">Settings</div><div class="set-me"><span class="wl" role="img" aria-label="White Horse"><img class="h" alt="" src="${window.whHorse}"><canvas></canvas></span><b>${esc((me && me.display_name) || 'Your Spotify account')}</b></div>`
       + G('', `<button class="sh-i set-i" data-act="update">${ic('arrowUp')}<span class="set-n">Check for Update</span><span class="set-v">${esc(PH_VERSION)}</span></button>`)
+      + G('', R('alerts', 'bell', 'Notifications', alWord()))
       + G('Look', R('appearance', 'palette', 'Theme', THEMES[th.p].n)
         + (isStandalone() || inBrowser() ? R('icons', 'horse', 'App Icon', iconNow() && !inBrowser() ? ICONS[iconNow()][0] : '') : '')
         + R('fonts', '<span class="i fnt-ic" aria-hidden="true">Aa</span>', 'Fonts', !store.get('font') && !store.get('tfont') ? 'From Theme' : TFONTS[tfontNow()].n)
         + R('fx', 'disc', 'Player Effects', fxN ? fxN + ' On' : 'Off') + R('home-edit', 'home', 'Edit Home')
         + `<button class="sh-i set-i" data-act="toggle-rt" role="switch" aria-checked="${store.get('rt') === '1'}">${ic('contrast')}<span class="set-n">Reduce Transparency</span><span class="sw${store.get('rt') === '1' ? ' on' : ''}"></span></button>`)
-      + G('Music', R('devices', 'devices', 'Play On', dv ? (dv.id === sdkId ? 'White Horse' : dv.name) : '') + R('sound', 'sliders', 'Equalizer &amp; Crossfade', eq && eq.n) + R('dj-settings', 'vol1', 'White Horse DJ'))
+      + G('Music', R('devices', 'devices', 'Play On', dv ? (dv.id === sdkId ? 'White Horse' : dv.name) : '') + R('sound', 'sliders', 'Equalizer &amp; Crossfade', eq && eq.n) + R('dj-settings', 'vol1', 'White Horse DJ') + R('gym-set', 'lift', 'Workout Music', gy.uri ? gy.n : gy.top ? 'On' : 'Off'))
       + G('Logs and Schedule', R('bk', 'sync', 'Automatic Backups', !bk || !bk.on ? 'Off' : bk.err === 'more' ? 'Paused' : bk.err ? 'Needs a Fix' : 'On')
         + R('cal-auto', 'cal', 'Automatic Schedule', !ghC ? 'Off' : ghC.err ? 'Needs a Key' : ghC.ok ? 'On' : 'Finish Setup')
         + R('off-set', 'phone', 'Works Offline', { on: 'Ready', miss: 'Needs sw.js', off: 'Off', no: 'Not Here' }[offS] || 'Getting Ready'),
@@ -11725,7 +11963,7 @@ function bind() {
 async function init() {
   $$('[data-i]').forEach(el => { el.outerHTML = ic(el.dataset.i); });
   bind();
-  try { await handleCallback(); } catch { loginError = 'Couldn’t finish signing in. Check your connection and try again.'; }
+  try { await handleCallback(); const w = store.get('plwant'); if (w && plOk()) { store.set('plwant', null); history.replaceState(null, '', location.pathname + '#ready/' + encodeURIComponent(w)); setTimeout(() => rdSave(w, true), 2500); } } catch { loginError = 'Couldn’t finish signing in. Check your connection and try again.'; }
   checkUpdate();
   if (!store.get('refresh')) return showLogin();
   showApp();
