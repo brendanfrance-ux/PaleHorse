@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-3">
+<meta name="ph-version" content="2026.12.29-4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -790,14 +790,15 @@ html.np-full{background:var(--np-top)}
   body.np-on::after{opacity:1}
 }
 .np-in{position:relative;height:100%;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 6px) 26px calc(env(safe-area-inset-bottom) + 16px)}
-.np-top{display:flex;justify-content:center;height:34px;flex:none}
+.np{--rt:0px}html[data-rest] .np{--rt:74px}
+.np-top{display:flex;justify-content:center;height:34px;flex:none;margin-bottom:var(--rt);transition:margin-bottom .35s var(--spring)}
 .np-close{width:72px;height:34px;display:grid;place-items:center;color:rgba(255,255,255,.8)}
 .np-close::before{content:"";width:38px;height:5px;border-radius:3px;background:rgba(255,255,255,.45)}
 .np-close .i{display:none;width:26px;height:26px}
 .np-body{flex:1;display:flex;flex-direction:column;gap:14px;justify-content:center;align-items:center;min-height:0}
 .np-main{width:100%;max-width:440px;display:flex;flex-direction:column;justify-content:center;gap:clamp(10px,2.3vh,22px);min-height:0;flex:1}
 .np-artw{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
-.np-art{position:relative;width:100%;max-width:min(440px,46vh);aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.12);box-shadow:0 12px 32px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.12);transition:transform .55s cubic-bezier(.34,1.35,.64,1),box-shadow .55s}
+.np-art{position:relative;width:100%;max-width:min(440px,calc(46vh - var(--rt)));aspect-ratio:1;border-radius:12px;overflow:hidden;background:rgba(255,255,255,.12);box-shadow:0 12px 32px rgba(0,0,0,.28),0 2px 6px rgba(0,0,0,.12);transition:transform .55s cubic-bezier(.34,1.35,.64,1),box-shadow .55s}
 .np:not(.playing) .np-art{transform:scale(.82);box-shadow:0 10px 30px rgba(0,0,0,.3)}
 .np-art img{width:100%;height:100%;object-fit:cover}
 .np-ph{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.45)}
@@ -811,9 +812,9 @@ html.np-full{background:var(--np-top)}
   .np.ly .np-main>.np-info+div{margin-top:auto}
   .np.ly #np-t{font-size:20px}
   .np.ly #np-a{font-size:16px}
-  .np.ly .np-main>.np-artw{display:block;position:absolute;z-index:3;left:max(26px,calc(50% - 220px));top:calc(env(safe-area-inset-top) + 40px);width:56px;height:56px;flex:none}
+  .np.ly .np-main>.np-artw{display:block;position:absolute;z-index:3;left:max(26px,calc(50% - 220px));top:calc(env(safe-area-inset-top) + 40px + var(--rt));width:56px;height:56px;flex:none}
   .np.ly .np-art{width:56px;max-width:none;border-radius:8px;transform:none;box-shadow:0 4px 14px rgba(0,0,0,.3)}
-  .np.ly .np-lyrics{position:absolute;order:0;z-index:1;top:calc(env(safe-area-inset-top) + 108px);bottom:0;left:max(26px,calc(50% - 220px));right:max(26px,calc(50% - 220px));width:auto}
+  .np.ly .np-lyrics{position:absolute;order:0;z-index:1;top:calc(env(safe-area-inset-top) + 108px + var(--rt));bottom:0;left:max(26px,calc(50% - 220px));right:max(26px,calc(50% - 220px));width:auto}
   .np.ly .lyb.plain{padding:36px 0 calc(var(--lych,330px) + 60px)}
   .np.ly:not(.imm) .lyb.plain,.np.ly:not(.imm) .lyb.free{-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 44px,#000 calc(100% - var(--lych,330px) - 64px),transparent calc(100% - var(--lych,330px)));mask-image:linear-gradient(to bottom,transparent 0,#000 44px,#000 calc(100% - var(--lych,330px) - 64px),transparent calc(100% - var(--lych,330px)))}
   .np.ly.imm .np-main>*:not(.np-info):not(.np-artw){opacity:0;transform:translateY(26px);pointer-events:none}
@@ -1723,9 +1724,9 @@ a.rel-more{width:max-content;text-decoration:none}
   .np.ly .np-em,.np.ly .np-fx{z-index:0}.np.ly .np-em.on{opacity:.8}.np.ly .np-fx{opacity:min(.62,calc(var(--bko,.3) * 1.9))}
   .np.ly.fx-ly .np-main>.np-artw{display:flex;z-index:0;left:10px;top:calc(env(safe-area-inset-top) + 13vh);width:calc(100% - 20px);max-width:none;height:46vh;opacity:var(--bko,.3);pointer-events:none}
   .np.ly.fx-ly.imm .np-main>.np-artw{transform:translateY(7vh)}
-  .np.ly.fx-ly .np-art{width:100%;max-width:min(440px,46vh);border-radius:12px;box-shadow:none}.np.ly.fx-ly:not(.playing) .np-art{transform:scale(.82)}
+  .np.ly.fx-ly .np-art{width:100%;max-width:min(440px,calc(46vh - var(--rt)));border-radius:12px;box-shadow:none}.np.ly.fx-ly:not(.playing) .np-art{transform:scale(.82)}
   .np.ly.fx-ly .np-th:not([hidden]){display:block;position:absolute;left:0;top:0;width:56px;height:56px;border-radius:8px;object-fit:cover;box-shadow:0 4px 14px rgba(0,0,0,.3);animation:np-thin .5s ease}
-  .np.fx-flow:is(:not(.ly),.fx-ly) .np-art,.np.fx-vin:is(:not(.ly),.fx-ly) .np-art,.np-cf,.np-vin{--cw:min(440px,46vh,80%)}
+  .np.fx-flow:is(:not(.ly),.fx-ly) .np-art,.np.fx-vin:is(:not(.ly),.fx-ly) .np-art,.np-cf,.np-vin{--cw:min(440px,calc(46vh - var(--rt)),80%)}
   .np.fx-flow:is(:not(.ly),.fx-ly) .np-art,.np.fx-vin:is(:not(.ly),.fx-ly) .np-art{max-width:var(--cw)}
   .np.fx-vin:is(:not(.ly),.fx-ly) .np-art{left:-8.5%}
   .np.fx-vin .np-vin{display:block;position:absolute;z-index:1;left:41.5%;top:50%;width:var(--cw);aspect-ratio:1;--out:35%;transform:translate(-50%,-50%) translateX(calc(var(--out) + var(--mx,0px)));transition:transform .5s cubic-bezier(.3,1.1,.4,1),opacity .3s}
@@ -2819,6 +2820,13 @@ a.big{text-decoration:none}
 .restin.done{color:var(--pr-ink)}
 .restin.done button{background:rgba(255,255,255,.2)}
 #rest:not([hidden])~#toast .toast{bottom:calc(230px + env(safe-area-inset-bottom,0px))}
+/* over Now Playing: up under the handle, white on dark like the rest of the player, whatever the theme */
+:host([data-np]) #rest{top:calc(env(safe-area-inset-top,0px) + 44px);bottom:auto;padding-left:26px;padding-right:26px;max-width:492px;animation:restnp .4s}
+@keyframes restnp{from{opacity:0}}
+:host([data-np]) .restin:not(.done){color:#fff;background:rgba(18,18,20,.62)}
+:host([data-np]) .restin:not(.done) button{color:#fff;background:rgba(255,255,255,.16)}
+:host([data-np]) .restin:not(.done) .bar{background:rgba(255,255,255,.85)}
+:host([data-np]) .restin:not(.done) .lbl small{opacity:.85}
 .tgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:4px 0 10px}
 .tgrid .big{margin:0;font-variant-numeric:tabular-nums}
 .tcustom{display:flex;gap:8px;margin:0 0 12px}
@@ -3993,8 +4001,10 @@ function chart(pts,m){
 }
 
 /* ----- rest bar, sheet, toast ----- */
+function restNp(){const n=document.getElementById('np');if(LH) LH.toggleAttribute('data-np',!!n&&n.classList.contains('open'))}   // in the player it moves to the top, clear of play and skip
+{const n=document.getElementById('np');if(n) new MutationObserver(restNp).observe(n,{attributes:true,attributeFilter:['class']})}
 function renderRest(){
-  const el=$('#rest');
+  const el=$('#rest');document.documentElement.toggleAttribute('data-rest',!!S.rest);restNp();
   if(!S.rest){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
   if(!el.firstChild){
