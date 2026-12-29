@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.28-2">
+<meta name="ph-version" content="2026.12.28-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -10820,7 +10820,7 @@ function nCheckin(apply, o = {}) {
   const tracked = days.filter(nTracked), trackedWk = days.slice(0, 7).filter(nTracked).length;
   const met = how === 'met' && days.slice(0, 7).map(d => nBaseAt(tg, d)), given = how === 'other' ? o.avg : met ? { kcal: nMeanOf(met, 'kcal'), p: nMeanOf(met, 'p'), c: nMeanOf(met, 'c'), f: nMeanOf(met, 'f') } : null;
   const win = !given && tracked.length >= 10 ? 14 : 7, start = nAdd(today, -win), wk = nAdd(today, -7);
-  const series = nTrend(), wins = nWeights().filter(x => x.d > start && x.d <= today);
+  const series = nTrend(), wins = nWeights().filter(x => x.d >= start && x.d <= today);
   const t0 = nTrendAt(series, start) != null ? nTrendAt(series, start) : (wins[0] && wins[0].w), t1 = nTrendAt(series, today);
   const prior = nRealCheckins().filter(d => d < today).pop(), away = prior ? nGap(prior, today) : 0, was = t1 != null ? nTrendAt(series, prior || wk) : null;
   const rep = { date: today, how, trackedWk, weighIns: wins.filter(x => x.d > wk).length, prev: { kcal: tg.kcal, p: tg.p, c: tg.c, f: tg.f }, comp: how === 'some' || how === 'none' ? null : nComp(wk, today, given),
@@ -10833,7 +10833,7 @@ function nCheckin(apply, o = {}) {
   else if (!given && trackedWk < 5) hold(`You tracked ${trackedWk} of the last 7 days. The coach needs at least 5 fully tracked days to make a fair call, so your targets stay the same this week.`);
   else if (wins.length < 3 || t0 == null || t1 == null) hold(`You weighed in ${wins.length} time${wins.length === 1 ? '' : 's'} ${win === 14 ? 'in two weeks' : 'this week'}. The coach needs at least 3 weigh-ins to read your trend, so your targets stay the same.`);
   else {
-    const intake = given ? given.kcal : nMean(tracked.filter(d => d > start).map(d => nTotals(d).kcal)), perWeek = (t1 - t0) / win * 7;
+    const intake = given ? given.kcal : nMean(tracked.filter(d => d >= start).map(d => nTotals(d).kcal)), perWeek = (t1 - t0) / win * 7;
     const est = intake - (t1 - t0) / win * 3500, now = Object.assign({}, p, { weightLb: t1 }), b = nBmr(now), floor = nFloor(now);
     exp = Math.max(b * 1.1, Math.min(b * 2.6, tg.exp ? .5 * tg.exp + .5 * est : est));   // blend with last week so one odd week can't swing it
     Object.assign(rep, { intake: Math.round(intake), rate: Math.round(perWeek * 100) / 100, exp: Math.round(exp) });
@@ -11019,9 +11019,21 @@ function nPin(ws, d, m) {
 /* At midnight, a day you didn't lock gets locked with the targets it had that day, so it stops moving and the rest
    of the week balances around it. If White Horse wasn't open at midnight, this happens the next time it opens.
    Match still sets a locked day to what you actually tracked. */
+/* The last day before check-in is the one that balances the week, so it can't be locked ahead of time. A size you set for it
+   holds only while the other open days can make up the difference. On the day itself it's like any other. */
+function nEaseLast(today = nDate()) {
+  let n = 0;
+  for (const [ws] of nd.list('nplan')) {
+    const wk = nWeekOf(ws), last = nAdd(wk.e, -1); if (wk.s !== ws || last <= today) continue;
+    const pl = nPlanDoc(ws), pin = pl.pins[last]; if (!pin) continue;
+    const w = pin.how === 'lock' ? null : nPlanWeek(ws, today); if (w && Math.abs(w.planned - w.budget) < 10) continue;
+    delete pl.pins[last]; nPlanSave(ws, pl); n++;
+  }
+  return n;
+}
 function nAutoLock(today = nDate()) {
   if (!nTargets()) return 0;
-  let n = 0;
+  let n = nEaseLast(today);
   const cur = nWeekStart(today);
   for (const ws of [nWeekStart(nAdd(cur, -1)), cur]) {
     for (let d = ws, e = nWeekOf(ws).e; d < e; d = nAdd(d, 1)) {
@@ -11373,7 +11385,8 @@ function nPlanPanelHtml(w) {
   else if (x.pin && x.pin.how === 'auto') h += `<p class="np-note">Locked at midnight with the targets it had that day, so the rest of the week balances around it.${t.n ? ' To use what you tracked instead, tap Match.' : ''}</p>`;
   if (misDays.length && !(misDays.length === 1 && mis)) h += `<div class="np-banner"><span class="x">${ic('close')}</span><span>${misDays.length} day${misDays.length === 1 ? '' : 's'} not matching tracked</span><button class="pill" data-act="nu-pmatchall">${ic('check')}Match All</button></div>`;
   if (t.n) h += `<div class="np-tr"><div><b class="num">${nNum(t.kcal)} kcal tracked</b><span class="np-chips"><span class="p">P ${Math.round(t.p)}</span><span class="c">C ${Math.round(t.c)}</span><span class="f">F ${Math.round(t.f)}</span></span></div>${mis ? `<button class="pill" data-act="nu-pmatch">${ic('check')}Match</button>` : `<span class="np-ok">${ic('check')}Matches</span>`}</div>`;
-  h += `<button class="np-lock${x.pin ? ' on' : ''}" data-act="nu-plock" aria-pressed="${!!x.pin}">${x.pin ? NLOCK : NUNLOCK}<span><b>${x.pin ? 'Locked' : 'Lock day'}</b><small>${x.pin ? (x.pin.how === 'auto' ? 'Locked automatically at midnight. Tap to unlock.' : 'Keeps its targets. Tap to let it share the week again.') : x.past ? 'You unlocked this day, so it won’t lock at midnight' : 'Keeps its targets when other days change. Locks itself at midnight'}</small></span></button>`;
+  if (!x.pin && x.d > today && x === w.days[w.days.length - 1]) h += `<div class="np-lock">${NUNLOCK}<span><b>Always open</b><small>${esc(nFmt(x.d, { weekday: 'long' }))} is the last day before your check-in, so it balances the week.</small></span></div>`;
+  else h += `<button class="np-lock${x.pin ? ' on' : ''}" data-act="nu-plock" aria-pressed="${!!x.pin}">${x.pin ? NLOCK : NUNLOCK}<span><b>${x.pin ? 'Locked' : 'Lock day'}</b><small>${x.pin ? (x.pin.how === 'auto' ? 'Locked automatically at midnight. Tap to unlock.' : 'Keeps its targets. Tap to let it share the week again.') : x.past ? 'You unlocked this day, so it won’t lock at midnight' : 'Keeps its targets when other days change. Locks itself at midnight'}</small></span></button>`;
   const pc = (k, v) => Math.max(0, Math.min(100, (v - R[k][0]) / ((R[k][1] - R[k][0]) || 1) * 100)).toFixed(1) + '%';
   const sl = (k, lbl, v, dis) => `<div class="np-sl ${k}"><label for="np-${k}">${lbl}</label><div class="np-row"><input type="range" id="np-${k}" min="${R[k][0]}" max="${R[k][1]}" step="${R[k][2]}" value="${v}" style="--p:${pc(k, v)}"${dis ? ' disabled' : ''} aria-label="${lbl}"><input class="np-num num" id="np-${k}n" type="number" inputmode="numeric" min="0" value="${v}"${dis ? ' disabled' : ''} aria-label="${lbl}${k === 'kcal' ? '' : ' grams'}"></div></div>`;
   h += sl('kcal', 'Calories', x.kcal, false);
@@ -11428,7 +11441,7 @@ function viewNutrition() {
   try { nAutoLock(); } catch {}
   return head('Nutrition', `<span class="hbtns"><button class="hbtn" data-act="nu-settings" aria-label="Nutrition settings">${ic('sliders')}</button></span>`) + `<div id="nu-root">${nBody()}</div>`;
 }
-function nRender() { const r = $('#nu-root'); if (r) { r.innerHTML = nBody(); if (nut.view === 'plan') nPlanScroll(); } }
+function nRender() { const r = $('#nu-root'); if (r) { if (nut.view === 'plan' && nTargets()) nEaseLast(); r.innerHTML = nBody(); if (nut.view === 'plan') nPlanScroll(); } }
 function nAfter() { if (nut.pending) { const id = nut.pending; nut.pending = null; const f = nd.get(nFoodKey(id)) || COMMON.find(x => x.id === id); if (f) nServing(f, nMealNow()); } }
 const nMealNow = () => { const h = new Date().getHours() + new Date().getMinutes() / 60; return h < 10.5 ? 0 : h < 15 ? 1 : h < 21 ? 2 : 3; };
 window.addEventListener('wh-restored', () => { if (curHash() === 'nutrition') nRender(); });
@@ -11780,7 +11793,7 @@ function nCheckinSheet() {
   nut.sh = { type: 'checkin' };
   const fld = (k, l) => `<label class="nu-f">${l}<input id="ci-${k}" type="number" inputmode="decimal" value="${esc(c.avg[k] || '')}"></label>`;
   nSheet('Weekly Check-in', `<div class="ci-wk">${wk.map(d => { const t = nTracked(d), g = nd.get('nweight/' + d); return `<button data-act="nu-ciday2" data-d="${d}" class="${t ? 'on' : ''}" aria-label="${esc(nFmt(d, { weekday: 'long' }))}: ${t ? 'tracked' : 'not fully tracked'}, ${g ? 'weighed in' : 'no weigh-in'}"><small>${WEEKDAYS[nParse(d).getDay()]}</small>${ic(t ? 'check' : 'plus')}<i class="${g ? 'w' : ''}"></i></button>`; }).join('')}</div>
-    <p class="t2">${on} of 7 days tracked, and ${wk.concat(today).filter(d => nd.get('nweight/' + d)).length} weigh-ins (the dots). Forgot something? Tap a day to add it first.</p>
+    <p class="t2">${on} of 7 days tracked, and ${wk.filter(d => nd.get('nweight/' + d)).length} weigh-ins (the dots). Forgot something? Tap a day to add it first.</p>
     <h4>How did you track this week?</h4><div class="ci-o" role="radiogroup">${HOW.map(([k, l, s]) => `<button role="radio" aria-checked="${c.how === k}" class="${c.how === k ? 'on' : ''}" data-act="nu-cihow" data-v="${k}"><i></i><span><b>${l}</b><small>${s}</small></span></button>`).join('')}</div>
     ${c.how === 'other' ? `<div class="chips nu-mc"><button class="chip${c.per === 'day' ? ' on' : ''}" data-act="nu-ciper" data-v="day">Daily average</button><button class="chip${c.per === 'week' ? ' on' : ''}" data-act="nu-ciper" data-v="week">Weekly total</button></div><div class="nu-g4">${fld('kcal', 'Calories')}${fld('p', 'Protein g')}${fld('c', 'Carbs g')}${fld('f', 'Fat g')}</div>` : ''}
     <label class="nu-f">Weight today (lb)<input id="ci-w" type="number" inputmode="decimal" step="0.1" value="${esc(c.w)}" placeholder="${esc((nWeights().slice(-1)[0] || {}).w || '')}"></label>${nLateNote()}
@@ -12042,7 +12055,7 @@ document.addEventListener('change', e => {
   if (t.id === 'ns-unit') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); return; }
   // typed numbers commit when you're done typing; a slider redraws the whole panel once you let go
   const m = t.id.match(/^np-(kcal|p|c|f)(n?)$/);
-  if (m) { if (m[2]) { if (t.value !== '' && +t.value >= 0) nPlanEdit(m[1], +t.value, t.id); } nut.pdrag = null; nRender(); }
+  if (m) { if (m[2]) { if (t.value !== '' && +t.value >= 0) nPlanEdit(m[1], +t.value, t.id); } nut.pdrag = null; const e = nEaseLast(); nRender(); if (e) toast('The other days can’t make up that much, so your last day went back to balancing the week.'); }
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { const p = document.getElementById('nu-page'); if (p && !p.hidden) { nClosePage(); return; } }
