@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-2">
+<meta name="ph-version" content="2026.12.29-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -5858,20 +5858,20 @@ function mvWhere(m, k, x) {   // the services the list already knows show right 
 }
 async function mvOpen(id, k) {
   const m = (k === 'p' ? mlList() : (mv && (k === 's' ? mv.st : mv.th)) || []).find(x => String(x.id) === id); if (!m) return; omFrom = { id, k };
-  const a = k === 'p' ? 0 : mvAge(m.d), when = k === 'p' ? `${m.y} · White Horse’s guess: ${m.g}` : k === 's' ? `On ${m.sv[0].n} · ${mvDay(m.d, { month: 'long', day: 'numeric' })}` : (a < 0 ? 'Opens ' : a ? 'Opened ' : 'Opens today, ') + mvDay(m.d, { weekday: 'long', month: 'long', day: 'numeric' });
-  let mine = false; const draw = (x, o, wait) => {
+  const a = k === 'p' ? 0 : mvAge(m.d), when = k === 'p' ? String(m.y || '') : k === 's' ? `On ${m.sv[0].n} · ${mvDay(m.d, { month: 'long', day: 'numeric' })}` : (a < 0 ? 'Opens ' : a ? 'Opened ' : 'Opens today, ') + mvDay(m.d, { weekday: 'long', month: 'long', day: 'numeric' });
+  let mine = false; const pk = k === 'p' ? { g: m.g, up: true, th: [], like: m.why, miss: 0 } : null, draw = (x, o, wait) => {
     const us = x && (((x.release_dates || {}).results || []).find(r => r.iso_3166_1 === 'US') || {}).release_dates, cert = ((us || []).find(r => r.certification) || {}).certification, v = x && mvSvc(x['watch/providers']);
     const tr = x && ((x.videos || {}).results || []).filter(y => y.site === 'YouTube' && /trailer|teaser/i.test(y.type)).sort((p, q) => (q.type === 'Trailer') - (p.type === 'Trailer') || q.official - p.official)[0];
     const facts = x ? [cert, x.runtime ? `${Math.floor(x.runtime / 60) ? Math.floor(x.runtime / 60) + 'h ' : ''}${x.runtime % 60}m` : ''].filter(Boolean).join(' · ') : '';
     const cast = x ? ((x.credits || {}).cast || []).slice(0, 4).map(c => c.name).join(', ') : '';
-    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}${k === 'p' && m.why ? `<span>Because you gave ${esc(m.why.n)} ${mlAn(m.why.r)}</span>` : ''}</div></div>${mvScores(x, o, wait)}${mine && x ? mvMine(null) : ''}${mvWhere(m, k, x)}${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${omKey ? '<p class="mv-n">IMDb, Metacritic and Rotten Tomatoes scores come from OMDb.</p>' : ''}${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
+    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}</div></div>${mvScores(x, o, wait)}${mine && (x || pk) ? mvMine(pk) : ''}${mvWhere(m, k, x)}${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${omKey ? '<p class="mv-n">IMDb, Metacritic and Rotten Tomatoes scores come from OMDb.</p>' : ''}${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
   };
-  const L = mlDoc().l, at = mlHit(L, { id: m.id, n: m.n, y: m.y || +String(m.d).slice(0, 4) }), out = k === 'p' || a >= 0; mine = k !== 'p' && at < 0;
+  const L = mlDoc().l, at = mlHit(L, { id: m.id, n: m.n, y: m.y || +String(m.d).slice(0, 4) }), out = k === 'p' || a >= 0; mine = at < 0;
   openSheet(`<div class="lfm-b" id="mv-s" data-id="${esc(id)}">${draw(null)}</div>${out ? `<button class="sh-i" data-act="mv-rate" data-id="${m.id}" data-n="${esc(m.n)}" data-y="${m.y || String(m.d).slice(0, 4)}" data-p="${esc(m.p)}">${ic('check')}<span>${at >= 0 ? `You Gave It ${mlNum(L[at].r)}` : 'I’ve Seen It'}</span></button>` : ''}${k === 'p' ? `<button class="sh-i" data-act="ml-no" data-id="${m.id}">${ic('close')}<span>Not for Me</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   const here = () => { const b = $('#mv-s'); return b && b.dataset.id === id ? b : null; };
   try {
     const x = await tm('/movie/' + id, { append_to_response: 'videos,credits,watch/providers,release_dates' + (mine ? ',keywords' : '') }), ask = !!(omKey && x.imdb_id); let b = here(); if (b) b.innerHTML = draw(x, null, ask);
-    if (mine) { const pk = mlList().find(y => y.id === m.id); (pk ? Promise.resolve({ g: pk.g, up: true, th: [], like: pk.why, miss: 0 }) : mlGuess(x)).catch(() => ({ off: true })).then(q => { const c = here() && $('#mv-me'); if (c) c.outerHTML = mvMine(q); }); }   // a movie already in your picks keeps the number shown there
+    if (mine) mlGuess(x).catch(() => ({ off: true })).then(q => { const c = here() && $('#mv-me'); if (c && (q.g || !pk)) c.outerHTML = mvMine(pk && pk.like ? { ...q, like: pk.like } : q); });
     if (ask) { const o = await omGet(x.imdb_id, x.release_date); b = here(); const c = b && b.querySelector('#mv-sc'); if (c) c.outerHTML = mvScores(x, o); }
   } catch { const b = here(); if (b) { b.querySelectorAll('#mv-sc,#mv-me').forEach(c => c.remove()); b.lastElementChild.textContent = 'Couldn’t load the details. Check your connection.'; } }
 }
@@ -6103,7 +6103,8 @@ async function tixSave() {
 
 /* ---------- Movie Log ----------
    Your ratings out of 10, kept with your training and nutrition logs so they're backed up with them. Picks come from what
-   TMDB says goes with the ones you rated high, then get a guessed score from the kinds of story you tend to rate up or down. */
+   TMDB says goes with the ones you rated high and from the themes you rate up, then get the same guessed score as the movie
+   pop-ups (see "your guess for any movie" below). */
 const mlDoc = () => { const d = nd.get('movies/log') || {}; return { l: d.l || [], no: d.no || [], fl: d.fl || 0 }; }, mlKey = x => x.id ? 't' + x.id : 'n' + simKey(x.n) + (x.y || '');
 const mlNum = r => String(Math.round(r * 100) / 100), mlHit = (l, x) => l.findIndex(e => (x.id && e.id === x.id) || ((!x.id || !e.id) && simKey(e.n) === simKey(x.n) && (!x.y || !e.y || Math.abs(x.y - e.y) <= 1)));
 let mlp = (() => { try { return JSON.parse(store.get('mlp') || 'null'); } catch { return null; } })(), mlk = (() => { try { return JSON.parse(store.get('mlk') || '{}') || {}; } catch { return {}; } })(), mlBusy = '', mlSortK = store.get('mlsort') || 'new', mlFound = [];
@@ -6118,7 +6119,7 @@ async function mlMatch() {   // titles added without a match get their poster an
   if (!mvKey) return; for (let i = 0; i < 80; i += 5) { const d = mlDoc(), t = d.l.filter(x => !x.id && !(x.mt > Date.now() - 7 * 864e5)).slice(0, 5); if (!t.length) return; const r = await Promise.all(t.map(x => mlFind(x.n, x.y).catch(() => undefined))); if (r.every(x => x === undefined)) return;
     const e = mlDoc(); t.forEach((x, j) => { const at = e.l.findIndex(q => !q.id && q.n === x.n && q.t === x.t); if (at < 0 || r[j] === undefined) return; const m = r[j] && tmSlim(r[j]); if (m && !e.l.some(q => q.id === m.id)) e.l[at] = { ...e.l[at], ...m }; else e.l[at].mt = Date.now(); }); nd.set('movies/log', e); mlDraw(); }
 }
-const mlSig = d => d.l.map(x => (x.id || x.n) + ':' + x.r).join() + '|' + d.no.join() + '|' + d.fl;
+const mlSig = d => '2|' + d.l.map(x => (x.id || x.n) + ':' + x.r).join() + '|' + d.no.join() + '|' + d.fl;
 async function mlPicks(force) {
   const d0 = mlDoc(); if (!mvKey || mlBusy || d0.l.length < 3 || (!force && mlp && mlp.sig === mlSig(d0) && Date.now() - mlp.t < 3 * 864e5)) return; mlBusy = 'Finding movies for you…'; mlDraw();
   try {
@@ -6128,17 +6129,17 @@ async function mlPicks(force) {
     await each(top, async x => { const j = await tm('/movie/' + x.id, { append_to_response: 'recommendations,similar,keywords' }); mlk[x.id] = kw(j); [[(j.recommendations || {}).results || [], 1], [(j.similar || {}).results || [], .35]].forEach(([l, w]) => l.slice(0, 20).forEach((m, i) => { const e = rec.get(m.id) || { m, v: 0, by: [] }; e.v += w * (x.r - mean + .8) * (1 - i / 30); e.by.push({ n: x.n, r: x.r, w: w * x.r * (1 - i / 40) }); rec.set(m.id, e); })); });
     await each(have.filter(x => !mlk[x.id]), async x => { mlk[x.id] = kw(await tm('/movie/' + x.id, { append_to_response: 'keywords' })); });
     await each(d.no.filter(x => !mlk[x]).slice(-30), async x => { mlk[x] = kw(await tm('/movie/' + x, { append_to_response: 'keywords' })); });
-    const eff = new Map(), add = (id, r) => (mlk[id] || []).forEach(k => { const e = eff.get(k) || { s: 0, n: 0 }; e.s += r - mean; e.n++; eff.set(k, e); }); have.forEach(x => add(x.id, x.r)); d.no.forEach(x => add(x, Math.max(1, mean - 2.5)));
-    const good = [...eff].filter(([, e]) => e.n >= 2).sort((a, b) => b[1].s / (b[1].n + 2) - a[1].s / (a[1].n + 2)).slice(0, 8).filter(([, e]) => e.s > 0).map(([k]) => k), lang = d.fl ? {} : { with_original_language: 'en' };
+    const f = mlFit(), noK = new Map(); d.no.forEach(x => (mlk[x] || []).forEach(k => noK.set(k, (noK.get(k) || 0) + 1)));
+    const good = [...f.w].filter(([k, v]) => v > .05 && f.seen.get(k) >= 2).sort((a, b) => b[1] - a[1]).slice(0, 8).map(([k]) => k), lang = d.fl ? {} : { with_original_language: 'en' };
     if (good.length) for (const page of ['1', '2']) ((await tm('/discover/movie', { with_genres: '27', with_keywords: good.join('|'), 'vote_count.gte': '120', sort_by: 'vote_average.desc', include_adult: 'false', page, ...lang }).catch(() => ({}))).results || []).forEach(m => { if (!rec.has(m.id)) rec.set(m.id, { m, v: 0, by: [] }); });
     const out = new Set([...have.map(x => x.id), ...d.no]), names = new Set(d.l.map(x => simKey(x.n) + (x.y || ''))), today = dayKey();
-    const pool = [...rec.values()].filter(({ m }) => !out.has(m.id) && m.poster_path && m.release_date && m.release_date <= today && (m.genre_ids || []).includes(27) && (d.fl || m.original_language === 'en') && m.vote_count > 60 && m.vote_average >= 5 && !names.has(simKey(m.title) + String(m.release_date).slice(0, 4))).sort((a, b) => b.v + (b.m.vote_average - 6) * .5 - a.v - (a.m.vote_average - 6) * .5).slice(0, 60);
+    const fit = [...rec.values()].filter(({ m }) => !out.has(m.id) && m.poster_path && m.release_date && m.release_date <= today && (m.genre_ids || []).includes(27) && (d.fl || m.original_language === 'en') && m.vote_count > 60 && m.vote_average >= 5 && !names.has(simKey(m.title) + String(m.release_date).slice(0, 4))).sort((a, b) => b.v + (b.m.vote_average - 6) * .5 - a.v - (a.m.vote_average - 6) * .5), pool = [...fit.filter(e => e.v).slice(0, 50), ...fit.filter(e => !e.v).slice(0, 20)];
     const picks = []; await each(pool, async e => {
-      const j = await tm('/movie/' + e.m.id, { append_to_response: 'keywords,watch/providers' }), ks = kw(j); let s = 0, w = 0; ks.forEach(k => { const f = eff.get(k); if (f) { const v = Math.sqrt(f.n); s += f.s / (f.n + 1.5) * v; w += v; } });
-      const kwv = w ? s / (w + 1.2) * 1.5 : 0, rv = e.v / (e.by.length + 1.6) * .7 + Math.min(.5, e.by.length * .1), raw = kwv + rv + (e.m.vote_average - 6.4) * .45, room = Math.max(1, 9.75 - mean), g = Math.max(1, mean + (raw > 0 ? room * Math.tanh(raw * .62 / room) : raw)), by = e.by.sort((a, b) => b.w - a.w)[0];
-      picks.push({ ...tmSlim(e.m), g: Math.round(g * 4) / 4, v: g, why: by ? { n: by.n, r: by.r } : null, sv: mvSvc(j['watch/providers']).list.slice(0, 3) });
+      const j = await tm('/movie/' + e.m.id, { append_to_response: 'keywords,watch/providers' }), q = mlSay(j, true), by = e.by.sort((a, b) => b.w - a.w)[0]; if (!q.g) return;
+      const ks = kw(j), not = ks.reduce((n, k) => n + (noK.get(k) || 0), 0) / Math.max(4, ks.length), rv = e.v / (e.by.length + 1.6) * .7 + Math.min(.5, e.by.length * .1);   // among equal guesses: what goes with your favorites first, what's like a Not for Me last
+      picks.push({ ...tmSlim(e.m), g: q.g, v: q.g + (Math.tanh(rv - not) + 1) * .1, why: by ? { n: by.n, r: by.r } : q.like || null, sv: mvSvc(j['watch/providers']).list.slice(0, 3) });
     });
-    if (picks.length) { mlp = { t: Date.now(), sig, l: picks.sort((a, b) => b.v - a.v).slice(0, 30) }; store.set('mlp', JSON.stringify(mlp)); } const keep = {}; [...have.map(x => x.id), ...d.no].forEach(i => { if (mlk[i]) keep[i] = mlk[i]; }); mlk = keep; store.set('mlk', JSON.stringify(mlk));
+    const top2 = picks.filter(x => x.g >= mean); if (picks.length) { mlp = { t: Date.now(), sig, miss: f.miss, N: f.N, no: f.no, l: (top2.length > 5 ? top2 : picks).sort((a, b) => b.v - a.v).slice(0, 30) }; store.set('mlp', JSON.stringify(mlp)); } const keep = {}; [...have.map(x => x.id), ...d.no].forEach(i => { if (mlk[i]) keep[i] = mlk[i]; }); mlk = keep; store.set('mlk', JSON.stringify(mlk));
   } catch {} mlBusy = ''; mlDraw();
 }
 const mlList = () => { const d = mlDoc(); return ((mlp && mlp.l) || []).filter(x => !d.no.includes(x.id) && mlHit(d.l, x) < 0); };
@@ -6167,35 +6168,37 @@ function mlInv(A) {   // inverse of a symmetric, positive matrix
 }
 function mlFit() {
   const rows = mlDoc().l.filter(x => x.id && mlk[x.id]).slice().sort((a, b) => b.t - a.t).slice(0, 220).map(x => ({ id: x.id, n: x.n, r: x.r, k: new Set(mlk[x.id].filter(k => !ML_DULLID.has(k))) })), sig = rows.map(x => x.id + ':' + x.r).join(); if (mlFitC && mlFitC.sig === sig) return mlFitC;
-  const N = rows.length, sum = rows.reduce((n, x) => n + x.r, 0), mean = N ? sum / N : 0, seen = new Map(); rows.forEach(x => x.k.forEach(k => seen.set(k, (seen.get(k) || 0) + 1))); const f = { sig, rows, N, mean, seen, w: new Map(), b: mean, miss: 0, base: 0 }; if (N < 5) return mlFitC = f;
+  const N = rows.length, sum = rows.reduce((n, x) => n + x.r, 0), mean = N ? sum / N : 0, seen = new Map(); rows.forEach(x => x.k.forEach(k => seen.set(k, (seen.get(k) || 0) + 1))); const f = { sig, rows, N, mean, seen, w: new Map(), b: mean, miss: 0, base: 0 }; if (N < 3) return mlFitC = f;
   const K = rows.map(p => rows.map(q => { let n = 0; for (const k of p.k) if (q.k.has(k)) n++; return n; })); let best = null;
   for (const lam of N < 20 ? [8] : [64, 32, 16, 8, 4, 2, 1]) {
     const A = mlInv(K.map((r, i) => r.map((v, j) => v + (i === j ? lam : 0)))), u = A.map(r => r.reduce((n, v) => n + v, 0)), U = u.reduce((n, v) => n + v, 0), Ar = A.map(r => r.reduce((n, v, j) => n + v * rows[j].r, 0)), b = Ar.reduce((n, v) => n + v, 0) / U, al = Ar.map((v, i) => v - u[i] * b);
     const e = al.map((v, i) => { const g = rows[i].r - v / (A[i][i] - u[i] * u[i] / U); return Math.abs(Math.min(10, Math.max(1, g)) - rows[i].r); }), miss = e.reduce((n, v) => n + v, 0) / N; if (!best || miss < best.miss - .004) best = { lam, b, al, miss };
   }
   best.al.forEach((v, i) => rows[i].k.forEach(k => f.w.set(k, (f.w.get(k) || 0) + v)));
-  return mlFitC = Object.assign(f, { b: best.b, lam: best.lam }, N < 20 ? {} : { miss: best.miss, base: rows.reduce((n, x) => n + Math.abs((sum - x.r) / (N - 1) - x.r), 0) / N });
+  const base = rows.reduce((n, x) => n + Math.abs((sum - x.r) / (N - 1) - x.r), 0) / N; return mlFitC = Object.assign(f, { b: best.b, lam: best.lam }, N < 20 ? {} : { miss: best.miss, base, no: best.miss > base * .95 });   // shuffled ratings beat 95% about 1 time in 20
 }
-async function mlGuess(x) {   // x: the movie from TMDB, with its keywords
-  await mlLearn(); const f = mlFit(); if (f.N < 5) return mlDoc().l.length < 5 ? { few: true } : { off: true };
-  const t = ((x.keywords || {}).keywords || []).filter(k => k.name && !ML_DULL.test(k.name) && f.seen.has(k.id)); if (t.length < 2) return { thin: true };
+async function mlGuess(x) { await mlLearn(); return mlSay(x); }
+const mlOff = q => `Tested on your ${q.N} ratings, it’s off by about ${q.miss.toFixed(1)} on average${q.no ? ', no better than guessing your usual score' : ''}.`;
+function mlSay(x, easy) {   // x: the movie from TMDB, with its keywords. easy: for the picks, which start at three ratings
+  const f = mlFit(); if (f.N < (easy ? 3 : 5)) return mlDoc().l.length < 5 ? { few: true } : { off: true };
+  const t = ((x.keywords || {}).keywords || []).filter(k => k.name && !ML_DULL.test(k.name) && f.seen.has(k.id)); if (t.length < (easy ? 1 : 2)) return { thin: true };
   const g = Math.min(10, Math.max(1, t.reduce((n, k) => n + f.w.get(k.id), f.b))), up = g >= f.mean, on = t.filter(k => up ? f.w.get(k.id) > .05 : f.w.get(k.id) < -.05).sort((p, q) => Math.abs(f.w.get(q.id)) - Math.abs(f.w.get(p.id)));
   const like = f.rows.map(y => ({ y, v: t.reduce((n, k) => n + (y.k.has(k.id) ? .15 + Math.abs(f.w.get(k.id)) : 0), 0) / Math.sqrt(Math.max(3, y.k.size)) })).filter(z => z.v && (up ? z.y.r > f.mean : z.y.r < f.mean)).sort((p, q) => q.v - p.v || Math.abs(q.y.r - f.mean) - Math.abs(p.y.r - f.mean))[0];
-  return { g: Math.round(g * 4) / 4, up, th: on.slice(0, 2).map(k => k.name), like: like && { n: like.y.n, r: like.y.r }, miss: f.miss, N: f.N, no: f.miss > f.base * .95 };   // shuffled ratings beat 95% about 1 time in 20
+  return { g: Math.round(g * 4) / 4, up, th: on.slice(0, 2).map(k => k.name), like: like && { n: like.y.n, r: like.y.r }, miss: f.miss, N: f.N, no: f.no };
 }
 function mvMine(q) {   // q: the guess, or null while it's being worked out
   const say = t => `<div class="mv-me" id="mv-me"><div><small>${t}</small></div></div>`, box = (n, h, p) => `<div class="mv-me" id="mv-me"${q ? '' : ' aria-busy="true"'}>${n}<div><b>${h}</b>${p}</div></div>`; if (!q) return box('<span class="mv-g">…</span>', 'White Horse’s Guess for You', '<small>Comparing it with your ratings</small>');
   if (q.few) return say('Rate at least five movies in your <a href="#movielog" data-act="sho-go">Movie Log</a> and White Horse will guess what you’d give this one.');
   if (q.off) return say('Couldn’t work out your guess just now. Open this movie again in a minute.'); if (q.thin) return say('TMDB doesn’t list enough about this one yet to guess your rating.');
   const why = [q.th.length ? (q.up ? 'Themes you like: ' : 'Themes you rate lower: ') + q.th.join(', ') : '', q.like ? `Like ${q.like.n}, which you gave ${mlAn(q.like.r)}` : ''].filter(Boolean).map(z => esc(z) + '.').join(' ');
-  return box(`<span class="mv-g">${mlNum(q.g)}</span>`, 'White Horse’s Guess for You', `${why ? `<small>${why}</small>` : ''}${q.miss ? `<small>Tested on your ${q.N} ratings, it’s off by about ${q.miss.toFixed(1)} on average${q.no ? ', no better than guessing your usual score' : ''}.</small>` : ''}`);
+  return box(`<span class="mv-g">${mlNum(q.g)}</span>`, 'White Horse’s Guess for You', `${why ? `<small>${why}</small>` : ''}${q.miss ? `<small>${mlOff(q)}</small>` : ''}`);
 }
 const mlSorts = { new: ['Recent', (a, b) => b.t - a.t], top: ['Highest', (a, b) => b.r - a.r || b.t - a.t], low: ['Lowest', (a, b) => a.r - b.r || b.t - a.t], az: ['A to Z', (a, b) => a.n.localeCompare(b.n)] };
 function mlBody() {
   const d = mlDoc(), p = mlList(), l = d.l.slice().sort(mlSorts[mlSortK][1]), avg = d.l.reduce((n, x) => n + x.r, 0) / (d.l.length || 1);
   const row = x => `<button class="mlr" data-act="ml-rate" data-k="${esc(mlKey(x))}"><span class="mlr-p">${x.p ? `<img src="${TM_IMG}w154${esc(x.p)}" alt="" loading="lazy" decoding="async">` : ''}</span><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${x.y || ''}</span></span><b class="mlr-r">${mlNum(x.r)}</b></button>`;
   let h = ''; if (!mvKey) h += '<div class="lfm-card"><p>Posters and picks come from TMDB. Set up its free key and White Horse finds horror for you from these ratings.</p><button class="pill" data-act="mv-setup">Set Up</button></div>';
-  if (mlBusy && !p.length) h += section('Picked for You', `<p class="t2">${mlBusy}</p>`); else if (p.length) h += section('Picked for You', `<div class="mlg">${p.slice(0, 6).map(mlCard).join('')}</div>${p.length > 6 ? foldMore('mlp', p.length - 6, '', `<div class="mlg">${p.slice(6).map(mlCard).join('')}</div>`, 0) : ''}<p class="upd">The number is White Horse’s guess at your rating.</p>`);
+  if (mlBusy && !p.length) h += section('Picked for You', `<p class="t2">${mlBusy}</p>`); else if (p.length) h += section('Picked for You', `<div class="mlg">${p.slice(0, 6).map(mlCard).join('')}</div>${p.length > 6 ? foldMore('mlp', p.length - 6, '', `<div class="mlg">${p.slice(6).map(mlCard).join('')}</div>`, 0) : ''}<p class="upd">The number is White Horse’s guess at your rating.${mlp.miss ? ` ${mlOff(mlp)}` : ''}</p>`);
   h += `<button class="he-r mlt" data-act="ml-fl" role="switch" aria-checked="${!d.fl}"><span>English-language only</span><i class="sw${d.fl ? '' : ' on'}"></i></button>`;
   if (d.l.length) h += section(`Rated (${d.l.length})`, `<div class="mls"><div class="shm" role="group" aria-label="Sort">${Object.entries(mlSorts).map(([k, v]) => `<button class="chip${k === mlSortK ? ' on' : ''}" data-act="ml-sort" data-s="${k}" aria-pressed="${k === mlSortK}">${v[0]}</button>`).join('')}</div><p class="t2">Your average is ${mlNum(Math.round(avg * 10) / 10)}.</p></div>${l.map(row).join('')}`); else h += emptyMsg('No ratings yet', 'Look up a movie above, or paste a list.');
   return h;
