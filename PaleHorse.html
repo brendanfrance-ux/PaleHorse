@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.28-5">
+<meta name="ph-version" content="2026.12.29-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -2026,6 +2026,18 @@ a.nr{color:inherit}a.nht-m{display:block;margin-top:0;padding:10px 0 2px;border-
 .mv .ct{margin-top:8px;font-size:15px;font-weight:500}
 .mv .cs{font-size:13px;color:var(--ink2)}
 #mv-s{padding-top:12px}
+.mv-sc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin:0 0 14px}.mv-sc:has(>:nth-child(3)){grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.42fr)}
+.mv-sc>div,.mv-sa{min-width:0;padding:11px 10px 12px;border-radius:14px;background:var(--surf2);text-align:left}
+.mv-sc>.mv-s1{box-shadow:inset 0 0 0 1.5px var(--accent)}
+.mv-sc p{margin:0;display:flex;align-items:baseline;gap:2px}
+.mv-sc p b{font-size:25px;line-height:1.1;font-weight:700;font-variant-numeric:tabular-nums}
+.mv-sc p i{font-style:normal;font-size:13px;color:var(--ink2)}
+.mv-sc span{display:block;margin-top:4px;font-size:13px;font-weight:600;line-height:1.25}
+.mv-sc small{display:block;margin-top:2px;font-size:12px;line-height:1.3;color:var(--ink2)}
+.mv-sa{color:inherit}.mv-sa b{display:block;font-size:15px;line-height:1.25;color:var(--accent)}
+.mv-sc .sk{height:89px;box-shadow:none;opacity:.6}
+.mv-sc .mv-s0{font-size:15px;color:var(--ink2);display:block}
+.mv-on{margin:0 0 14px}.mv-on h4{margin:0 0 4px;font-size:15px;font-weight:700}.mv-on .mv-no{margin:0;font-size:15px;color:var(--ink2)}
 .mv-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
 .mv-h img{width:104px;border-radius:9px;flex:none}
 .mv-h b{display:block;font-size:21px;line-height:1.2}
@@ -5806,19 +5818,71 @@ function moviesHtml() {
   return `<div id="movies">${section('Horror in Theaters', sh(mv && mv.th, 't', 'No horror openings listed right now.'))}${section('New Horror on Streaming', sh(mv && mv.st, 's', 'Nothing new on streaming right now.') + (mv ? `<p class="upd">${updTime(mv.t)} · TMDB and JustWatch</p>` : ''))}</div>`;
 }
 const TM_NOTE = '<p class="mv-n">This product uses the TMDB API but is not endorsed or certified by TMDB. Streaming services come from JustWatch.</p>';
+/* ---------- movie scores ----------
+   IMDb's average leads, because it has by far the most votes and a grade says more than a thumbs up. Metacritic and Rotten
+   Tomatoes are the critics. All three come from OMDb in one look-up, with a free key of your own (1,000 a day). Without one, or
+   before a film has an IMDb score, TMDB's own average stands in. */
+let omKey = store.get('omdb') || '', omBad = false, omFrom = null;
+const omC = (() => { try { return JSON.parse(store.get('omc') || '{}') || {}; } catch { return {}; } })();
+async function omAsk(id, key = omKey) {
+  const url = 'https://www.omdbapi.com/?apikey=' + encodeURIComponent(key) + '&i=' + encodeURIComponent(id); let j;
+  try { j = await (await fetchT(url, { credentials: 'omit' }, 10000)).json(); } catch (e) { if (!(e instanceof TypeError)) throw e; j = await jsonp(url, 9000); }
+  if (!j || j.Response !== 'True') throw Object.assign(new Error((j && j.Error) || 'OMDb'), { key: /api key/i.test((j && j.Error) || ''), lim: /limit/i.test((j && j.Error) || ''), none: !!(j && j.Error) }); return j;
+}
+async function omGet(id, day) {   // looked up again twice a day while a film is new, then once a week
+  const c = omC[id], age = day ? mvAge(day) : 999; if (c && Date.now() - c.t < (age < 90 ? 12 : 168) * 3600e3) return c;
+  try {
+    const j = await omAsk(id), num = v => { const n = parseFloat(String(v || '').replace(/,/g, '')); return n > 0 ? n : 0; }, rt = (j.Ratings || []).find(r => r.Source === 'Rotten Tomatoes');
+    omBad = false; omC[id] = { t: Date.now(), im: num(j.imdbRating), iv: num(j.imdbVotes), mc: num(j.Metascore), rt: rt && /^\d+%$/.test(rt.Value) ? rt.Value : '' };
+    const ks = Object.keys(omC).sort((p, q) => omC[q].t - omC[p].t); ks.slice(60).forEach(k => { delete omC[k]; }); store.set('omc', JSON.stringify(omC)); return omC[id];
+  } catch (e) { if (e.key) omBad = true; return c || (e.none && !e.key && !e.lim ? {} : null); }
+}
+function mvScores(x, o, wait) {   // o: what OMDb said, wait: still asking
+  if (!x || wait) return '<div class="mv-sc" id="mv-sc" aria-busy="true"><div class="mv-s1 sk"></div></div>';
+  const vote = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M votes' : n >= 1e4 ? Math.round(n / 1e3) + 'K votes' : n.toLocaleString('en-US') + ' vote' + (n === 1 ? '' : 's'), t = [], c = o || {};
+  const big = (v, n, by) => `<div class="mv-s1"><p><b>${v.toFixed(1)}</b><i>/10</i></p><span>${by}</span><small>${n < 1000 ? 'Early: ' : ''}${vote(n)}</small></div>`;
+  if (c.im) t.push(big(c.im, c.iv, 'IMDb')); else if (x.vote_count > 20) t.push(big(x.vote_average, x.vote_count, 'TMDB'));
+  if (c.mc) t.push(`<div><p><b>${c.mc}</b><i>/100</i></p><span>Metacritic</span><small>Critics</small></div>`);
+  if (c.rt) t.push(`<div><p><b>${c.rt}</b></p><span>Rotten Tomatoes</span><small>Critics who liked it</small></div>`);
+  const add = !omKey || omBad ? `<button class="mv-sa" data-act="om-setup"><b>${omBad ? 'Fix Your Scores Key' : 'Add IMDb Scores'}</b><small>${omBad ? 'OMDb stopped accepting it' : 'Plus Metacritic and Rotten Tomatoes'}</small></button>` : '';
+  return `<div class="mv-sc" id="mv-sc">${t.join('')}${add}${t.length || add ? '' : `<p class="mv-s0">${o === null && x.imdb_id ? 'Couldn’t load scores. Try again in a minute.' : 'No scores yet. They usually show up around opening day.'}</p>`}</div>`;
+}
+function mvWhere(m, k, x) {   // the services the list already knows show right away
+  const w = x && x['watch/providers'], l = x ? mvSvc(w).list : m.sv || [], us = (w && w.results && w.results.US) || {}, rent = !!((us.rent || []).length || (us.buy || []).length);
+  if (l.length) return `<div class="mv-on"><h4>Streaming On</h4>${l.slice(0, 5).map(p => `<div class="mv-w"><img src="${TM_IMG}w92${esc(p.l)}" alt="">${esc(p.n)}<small>${p.free ? 'Free with ads' : p.add ? 'Channel add-on' : 'Subscription'}</small></div>`).join('')}${l.length > 5 ? `<p class="hm-p">And ${l.length - 5} more</p>` : ''}</div>`;
+  if (!x || k === 't' && mvAge(m.d) < 0) return ''; const no = k === 't' ? 'In theaters. Not on a streaming service yet' : 'Not on a streaming service right now';
+  return `<div class="mv-on"><p class="mv-no">${no}${rent ? ', but you can rent or buy it at home' : ''}.</p></div>`;
+}
 async function mvOpen(id, k) {
-  const m = (k === 'p' ? mlList() : (mv && (k === 's' ? mv.st : mv.th)) || []).find(x => String(x.id) === id); if (!m) return;
+  const m = (k === 'p' ? mlList() : (mv && (k === 's' ? mv.st : mv.th)) || []).find(x => String(x.id) === id); if (!m) return; omFrom = { id, k };
   const a = k === 'p' ? 0 : mvAge(m.d), when = k === 'p' ? `${m.y} · White Horse’s guess: ${m.g}` : k === 's' ? `On ${m.sv[0].n} · ${mvDay(m.d, { month: 'long', day: 'numeric' })}` : (a < 0 ? 'Opens ' : a ? 'Opened ' : 'Opens today, ') + mvDay(m.d, { weekday: 'long', month: 'long', day: 'numeric' });
-  const draw = x => {
+  const draw = (x, o, wait) => {
     const us = x && (((x.release_dates || {}).results || []).find(r => r.iso_3166_1 === 'US') || {}).release_dates, cert = ((us || []).find(r => r.certification) || {}).certification, v = x && mvSvc(x['watch/providers']);
     const tr = x && ((x.videos || {}).results || []).filter(y => y.site === 'YouTube' && /trailer|teaser/i.test(y.type)).sort((p, q) => (q.type === 'Trailer') - (p.type === 'Trailer') || q.official - p.official)[0];
-    const facts = x ? [cert, x.runtime ? `${Math.floor(x.runtime / 60) ? Math.floor(x.runtime / 60) + 'h ' : ''}${x.runtime % 60}m` : '', x.vote_count > 20 ? `${x.vote_average.toFixed(1)} out of 10 on TMDB` : ''].filter(Boolean).join(' · ') : '';
+    const facts = x ? [cert, x.runtime ? `${Math.floor(x.runtime / 60) ? Math.floor(x.runtime / 60) + 'h ' : ''}${x.runtime % 60}m` : ''].filter(Boolean).join(' · ') : '';
     const cast = x ? ((x.credits || {}).cast || []).slice(0, 4).map(c => c.name).join(', ') : '';
-    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}${k === 'p' && m.why ? `<span>Because you gave ${esc(m.why.n)} a ${mlNum(m.why.r)}</span>` : ''}</div></div>${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}${v.list.length ? v.list.map(p => `<div class="mv-w"><img src="${TM_IMG}w92${esc(p.l)}" alt="">${esc(p.n)}<small>${p.free ? 'Free with ads' : p.add ? 'Channel add-on' : 'Subscription'}</small></div>`).join('') : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
+    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}${k === 'p' && m.why ? `<span>Because you gave ${esc(m.why.n)} a ${mlNum(m.why.r)}</span>` : ''}</div></div>${mvScores(x, o, wait)}${mvWhere(m, k, x)}${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${omKey ? '<p class="mv-n">IMDb, Metacritic and Rotten Tomatoes scores come from OMDb.</p>' : ''}${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
   };
   const L = mlDoc().l, at = mlHit(L, { id: m.id, n: m.n, y: m.y || +String(m.d).slice(0, 4) }), out = k === 'p' || a >= 0;
   openSheet(`<div class="lfm-b" id="mv-s" data-id="${esc(id)}">${draw(null)}</div>${out ? `<button class="sh-i" data-act="mv-rate" data-id="${m.id}" data-n="${esc(m.n)}" data-y="${m.y || String(m.d).slice(0, 4)}" data-p="${esc(m.p)}">${ic('check')}<span>${at >= 0 ? `You Gave It ${mlNum(L[at].r)}` : 'I’ve Seen It'}</span></button>` : ''}${k === 'p' ? `<button class="sh-i" data-act="ml-no" data-id="${m.id}">${ic('close')}<span>Not for Me</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Done</button>`);
-  try { const x = await tm('/movie/' + id, { append_to_response: 'videos,credits,watch/providers,release_dates' }), b = $('#mv-s'); if (b && b.dataset.id === id) b.innerHTML = draw(x); } catch { const b = $('#mv-s'); if (b && b.dataset.id === id) b.lastElementChild.textContent = 'Couldn’t load the details. Check your connection.'; }
+  const here = () => { const b = $('#mv-s'); return b && b.dataset.id === id ? b : null; };
+  try {
+    const x = await tm('/movie/' + id, { append_to_response: 'videos,credits,watch/providers,release_dates' }), ask = !!(omKey && x.imdb_id); let b = here(); if (b) b.innerHTML = draw(x, null, ask);
+    if (ask) { const o = await omGet(x.imdb_id, x.release_date); b = here(); const c = b && b.querySelector('#mv-sc'); if (c) c.outerHTML = mvScores(x, o); }
+  } catch { const b = here(); if (b) { const c = b.querySelector('#mv-sc'); if (c) c.remove(); b.lastElementChild.textContent = 'Couldn’t load the details. Check your connection.'; } }
+}
+function omSetup() {
+  const on = omKey && !omBad; openSheet(`<div class="sh-h">Movie Scores</div><div class="lfm-b"><p>${on ? 'Your OMDb key is on. Tap any movie on Home to see its IMDb, Metacritic and Rotten Tomatoes scores.' : 'See IMDb, Metacritic and Rotten Tomatoes scores when you tap a movie. They come from OMDb, which needs a free key of your own.'}</p>
+    ${on ? '' : `<ol class="steps"><li>Open <a href="https://www.omdbapi.com/apikey.aspx" target="_blank" rel="noopener">OMDb’s key page</a>, choose <b>FREE</b>, type your email and submit the form.</li>
+    <li>OMDb emails you the key, which can take up to an hour. If the email has an activation link, tap it first.</li>
+    <li>Copy the key from the email and paste it here.</li></ol>
+    <input id="om-key" class="lfm-in gh-key" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="OMDb key" aria-label="OMDb key"><p id="om-msg" class="gh-msg" role="alert"></p><button class="pill lfm-save" id="om-go" data-act="om-save">Turn On Scores</button><p class="hm-p">It’s free for 1,000 look-ups a day. The key stays on this phone.</p>`}</div>${omKey ? '<button class="sh-i" data-act="om-off"><span>Remove Key</span></button>' : ''}<button class="sh-i cancel" data-act="close-sheet">${on ? 'Done' : 'Cancel'}</button>`);
+}
+async function omSave() {
+  const f = $('#om-key'), msg = $('#om-msg'), b = $('#om-go'), k = f.value.trim(); if (!/^[0-9a-z]{6,20}$/i.test(k)) { msg.textContent = 'That doesn’t look like an OMDb key. It’s a short code, about 8 letters and numbers.'; return; }
+  b.disabled = true; b.textContent = 'Checking…'; msg.textContent = '';
+  try { await omAsk('tt1457767', k); omKey = k; omBad = false; store.set('omdb', k); toast('Movie scores are on'); const from = omFrom; if (!shNav.up.length && from) mvOpen(from.id, from.k); else shDone('Movie Scores'); }
+  catch (e) { b.disabled = false; b.textContent = 'Turn On Scores'; msg.textContent = e.key ? 'OMDb didn’t accept that key. If the email has an activation link, tap it, then try again.' : e.lim ? 'That key has used its look-ups for today. Try again tomorrow.' : 'Couldn’t reach OMDb. Try again in a minute.'; }
 }
 /* ---------- trailers ----------
    A trailer plays inside White Horse, so it knows exactly when you start and finish: the song pauses first, and picks up
@@ -12226,6 +12290,7 @@ const acts = {
   'sh-again'() { loadShows(true); }, 'sh-off'() { shC = null; shKeep(); shows = null; store.set('shows', null); shDone('Shows Near You'); swapIn('#shows', showsHtml()); toast('Shows are off. You can delete the job and key on GitHub.'); },
   async 'sh-copy'(b) { try { await navigator.clipboard.writeText(b.dataset.w === 'name' ? 'JAMBASE_KEY' : SH_YML); toast('Copied'); } catch { toast('iPhone didn’t allow the copy. Try again.'); } },
   'mv-setup'() { mvSetup(); },
+  'om-setup'() { omSetup(); }, 'om-save'() { omSave(); }, 'om-off'() { omKey = ''; omBad = false; store.set('omdb', null); store.set('omc', null); for (const k in omC) delete omC[k]; shDone('Movie Scores'); toast('OMDb key removed'); },
   'mv-save'() { mvSave(); }, 'mv-off'() { mvKey = ''; mvErr = ''; mv = null; store.set('tmdb', null); shDone('Horror Movies'); swapIn('#movies', moviesHtml()); mlDraw(); toast('TMDB key removed'); },
   'wx-on'() { wxLocate(); },
   wx() { openSheet(`<div class="sh-h">Weather</div><div class="lfm-b" id="wx-b">${wxBody()}</div><button class="sh-i" data-act="wx-loc">${ic('sync')}<span>Update My Location</span></button><button class="sh-i cancel" data-act="close-sheet">Done</button>`); loadWx(!wxFresh()); },
@@ -12451,7 +12516,7 @@ const acts = {
         + R('cal-auto', 'cal', 'Automatic Schedule', !ghC ? 'Off' : ghC.err ? 'Needs a Key' : ghC.ok ? 'On' : 'Finish Setup')
         + R('off-set', 'phone', 'Works Offline', { on: 'Ready', miss: 'Needs sw.js', off: 'Off', no: 'Not Here' }[offS] || 'Getting Ready'),
         `Your logs are stored in this Home Screen icon. Deleting the icon deletes them, ${bk && bk.on && !bk.err ? 'but you can restore your last automatic backup.' : 'so save a backup first.'}`)
-      + G('Connections', R('claude-setup', 'spark', 'Claude', on(clKey())) + R('yt-setup', 'play', 'YouTube', on(ytKey)) + R('mv-setup', 'moon', 'Horror Movies', on(mvKey)) + R('tix-setup', 'note', 'Shows Near You', on(shC && shC.on)), 'All optional. Each one uses a key of your own.')
+      + G('Connections', R('claude-setup', 'spark', 'Claude', on(clKey())) + R('yt-setup', 'play', 'YouTube', on(ytKey)) + R('mv-setup', 'moon', 'Horror Movies', on(mvKey)) + R('om-setup', 'star', 'Movie Scores', on(omKey)) + R('tix-setup', 'note', 'Shows Near You', on(shC && shC.on)), 'All optional. Each one uses a key of your own.')
       + G('Spotify', `<a class="sh-i set-i" href="https://open.spotify.com" target="_blank" rel="noopener">${ic('out')}<span class="set-n">Open Spotify</span></a>
         <button class="sh-i set-i" data-act="signout">${ic('person')}<span class="set-n">Sign Out</span></button>
         <button class="sh-i set-i" data-act="forget">${ic('close')}<span class="set-n">Sign Out and Forget Client ID</span></button>`, 'Music, artwork and playback come from Spotify.'));
