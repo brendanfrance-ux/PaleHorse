@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-7">
+<meta name="ph-version" content="2026.12.29-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1250,6 +1250,14 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .nu-wt span:first-child{display:flex;flex-direction:column}
 .nu-wt small{color:var(--ink2);font-size:13px}
 .nu-wb{font-weight:600;color:var(--accent);font-size:15px}
+.nu-mic{border-radius:12px;background:var(--bg2);padding:0 12px}.nu-mic summary,.mi-r summary{list-style:none;cursor:pointer;-webkit-tap-highlight-color:transparent}.nu-mic summary::-webkit-details-marker,.mi-r summary::-webkit-details-marker{display:none}
+.nu-mic>summary{display:flex;align-items:center;min-height:46px;font-size:15.5px;font-weight:600}.nu-mic>summary::after{content:"";width:8px;height:8px;margin:-4px 4px 0 auto;border:solid var(--ink2);border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s}.nu-mic[open]>summary::after{transform:rotate(225deg);margin-top:4px}
+.nu-mic .t2{margin:2px 0 12px;font-size:12.5px}.mi-c>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--sep);font-size:14.5px}.mi-c .num{color:var(--ink2);white-space:nowrap}.mi-c .num b{color:var(--ink);font-weight:600}.mi-c small{display:inline-block;min-width:46px;text-align:right;font-size:12.5px}
+.mi-in{display:grid;grid-template-columns:1fr 1fr;gap:10px 8px;padding:2px 0 8px}.mi-in input{background:var(--raise)!important;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink2) 34%,transparent)}
+.nu-pbody .mi-seg{grid-template-columns:1fr 1fr}.mi-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px;margin-top:6px}.nu-pbody .mi-h+.t2{margin:-2px 0 0}.mi-h b{font-size:30px;font-weight:700;letter-spacing:-.01em;white-space:nowrap}.mi-h span{font-size:15px;color:var(--ink2);flex:1 1 160px}
+.mi-g{display:flex;flex-direction:column}.mi-r{border-bottom:1px solid var(--sep)}.mi-r:last-child{border-bottom:0}.mi-r summary{display:flex;flex-direction:column;gap:6px;padding:11px 0}.mi-t{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:16px}.mi-t>b{font-weight:600}.mi-t .num{font-size:14.5px;color:var(--ink2);white-space:nowrap}.mi-t .num b{font-size:16px;color:var(--ink)}
+.mi-b{display:block;height:6px;border-radius:3px;background:var(--surf2);overflow:hidden}.mi-b em{display:block;height:100%;border-radius:3px;background:var(--accent)}.mi-b.met em{background:var(--okc)}.mi-b.lim em{background:var(--ink2)}.mi-b.over em{background:var(--mF)}.mi-r small{font-size:12.5px;color:var(--ink2)}
+.mi-f{padding:0 0 12px}.mi-f p{margin:0 0 4px;font-size:12.5px;font-weight:600;color:var(--ink2)}.mi-f div{display:flex;justify-content:space-between;gap:12px;padding:4px 0;font-size:14px}.mi-f div span:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.mi-f .num{color:var(--ink2);white-space:nowrap}.mi-s{margin-top:12px;font-size:12.5px}
 .nu-meal{padding:4px 0 2px}
 .nu-mh{display:flex;align-items:center;gap:6px;padding:6px 0;border-bottom:1px solid var(--sep)}
 .nu-mt{flex:1;display:flex;flex-direction:column;min-width:0}
@@ -3910,7 +3918,7 @@ function readBackup(file){
     let o=null;try{o=JSON.parse(fr.result)}catch(e){}
     if(o&&o.kind==='program'){if(!progLoad(o)){S.sheet={type:'restore',err:'That program file has no workouts in it.'};renderSheet()}return}
     const docs=o&&o.docs&&typeof o.docs==='object'?o.docs:null;
-    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/.test(k));
+    const ok=docs&&Object.keys(docs).filter(k=>/^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nmic|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/.test(k));
     if(!ok||!ok.length){S.sheet={type:'restore',err:'That file isn’t a workout backup or a program.'};renderSheet();return}
     const clean={};ok.forEach(k=>clean[k]=docs[k]);
     S.sheet={type:'restore',docs:clean,when:o.exported||'',nW:ok.filter(k=>k.startsWith('workouts/')).length,nL:ok.filter(k=>k.startsWith('exercises/')).length};renderSheet();
@@ -6681,7 +6689,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 /* ---------- automatic backups ----------
    Your logs, ratings and settings, saved as one file in the same private GitHub repo your schedule uses. Every save is kept
    as a version you can go back to. Keys and sign-ins are never part of it. */
-const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'musort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast', 'gym'];
+const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nmic|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'musort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast', 'gym'];
 let bk = (() => { try { return JSON.parse(store.get('bk') || 'null'); } catch { return null; } })(), bkBusy = false, bkTried = 0; const bkKeep = () => store.set('bk', bk ? JSON.stringify(bk) : null);
 const bkAt = (path, o = {}, raw) => fetchT('https://api.github.com/repos/' + encodeURIComponent(ghC.o) + '/' + GH_REPO + path, { cache: 'no-store', ...o, headers: { Authorization: 'Bearer ' + ghC.k, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }, 45000);
 const b64u = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 32768) r += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(r); };
@@ -11352,7 +11360,7 @@ function normFdc(x) {
   const pr = l => /medium/i.test(l) ? 0 : /\b(fruit|whole|large|small|item|piece|slice|egg)\b/i.test(l) ? 1 : 2;
   servs.sort((p, q) => pr(p.label) - pr(q.label));
   const generic = /Foundation|SR Legacy|Survey/i.test(x.dataType || '');
-  return { id: 'fdc:' + x.fdcId, src: 'fdc', ref: String(x.fdcId), generic, name: titleCase(String(x.description || 'Food')), brand: generic ? '' : titleCase(String(x.brandName || x.brandOwner || '')), per100: { kcal, p, c, f }, servs, gtin: x.gtinUpc || '' };
+  return { id: 'fdc:' + x.fdcId, src: 'fdc', ref: String(x.fdcId), generic, name: titleCase(String(x.description || 'Food')), brand: generic ? '' : titleCase(String(x.brandName || x.brandOwner || '')), per100: { kcal, p, c, f }, servs, gtin: x.gtinUpc || '', mi: micMi('100', micFdc(x), generic) };
 }
 function normOff(p) {
   const n = p.nutriments || {}, g = k => (n[k] == null || n[k] === '') ? null : +n[k];
@@ -11363,8 +11371,9 @@ function normOff(p) {
   if (!per100 && !perServ) return null;
   const sq = +p.serving_quantity || 0;
   return { id: 'off:' + p.code, src: 'off', ref: String(p.code), name: String(p.product_name || p.product_name_en || 'Unnamed product').trim(), brand: String(p.brands || '').split(',')[0].trim(),
-    per100, perServ, servs: sq > 0 && per100 ? [{ label: String(p.serving_size || 'serving').trim() + (/\d\s*(g|ml|oz)\b/i.test(p.serving_size || '') ? '' : ` (${Math.round(sq)} g)`), g: sq }] : [], servLabel: p.serving_size || '1 serving' };
+    per100, perServ, servs: sq > 0 && per100 ? [{ label: String(p.serving_size || 'serving').trim() + (/\d\s*(g|ml|oz)\b/i.test(p.serving_size || '') ? '' : ` (${Math.round(sq)} g)`), g: sq }] : [], servLabel: p.serving_size || '1 serving', mi: per100 ? micMi('100', micOff(n, '100g')) : micMi('s', micOff(n, 'serving')) };
 }
+const micMi = (b, v, full) => v ? { b, v, p: full && v.filter(x => x != null).length < 11 ? 1 : undefined } : null;   // p: a basic food's search result may be cut short, so its full record is still worth a look
 /* Everyday foods built in, so the basics are instant and work without a key or connection.
    Values per 100 g from USDA standard reference data (SR Legacy / FNDDS). */
 const COMMON = [
@@ -11458,6 +11467,156 @@ async function nJson(url) {
   const r = await fetch(url); if (!r.ok) { const e = new Error('HTTP ' + r.status); e.status = r.status; throw e; }
   const j = await r.json(); nCache.set(url, j); return j;
 }
+/* ---------- micronutrients ----------
+   What a food holds lives apart from the diary, once per food ('nmic/' + its id), so meals logged before this get their
+   numbers too and nothing is stored twice. b: per 100 g or per serving (g: that serving's grams). null means the source
+   doesn't say, which is not the same as zero: every total carries the share of calories it really covers. */
+const MIC = [['fib', 'Fiber', 'g', ['291', '293'], 'fiber'], ['sug', 'Sugar', 'g', ['269', '269.3'], 'sugars'], ['sod', 'Sodium', 'mg', ['307'], 'sodium'], ['sat', 'Saturated Fat', 'g', ['606'], 'saturated-fat'], ['chol', 'Cholesterol', 'mg', ['601'], 'cholesterol'],
+  ['pot', 'Potassium', 'mg', ['306'], 'potassium'], ['cal', 'Calcium', 'mg', ['301'], 'calcium'], ['iron', 'Iron', 'mg', ['303'], 'iron'], ['mag', 'Magnesium', 'mg', ['304'], 'magnesium'], ['zinc', 'Zinc', 'mg', ['309'], 'zinc'],
+  ['a', 'Vitamin A', 'mcg', ['320', '318'], 'vitamin-a'], ['c', 'Vitamin C', 'mg', ['401'], 'vitamin-c'], ['d', 'Vitamin D', 'mcg', ['328', '324'], 'vitamin-d'], ['b12', 'Vitamin B12', 'mcg', ['418'], 'vitamin-b12']];
+/* Recommended amounts for adults (National Academies, RDA or AI): ages 19-30, 31-50, 51-70, over 70. */
+const MIC_RDA = { m: { fib: [38, 38, 30, 30], pot: [3400, 3400, 3400, 3400], cal: [1000, 1000, 1000, 1200], iron: [8, 8, 8, 8], mag: [400, 420, 420, 420], zinc: [11, 11, 11, 11], a: [900, 900, 900, 900], c: [90, 90, 90, 90], d: [15, 15, 15, 20], b12: [2.4, 2.4, 2.4, 2.4] },
+  f: { fib: [25, 25, 21, 21], pot: [2600, 2600, 2600, 2600], cal: [1000, 1000, 1200, 1200], iron: [18, 18, 8, 8], mag: [310, 320, 320, 320], zinc: [8, 8, 8, 8], a: [700, 700, 700, 700], c: [75, 75, 75, 75], d: [15, 15, 15, 20], b12: [2.4, 2.4, 2.4, 2.4] } };
+const MIC_DV = { fib: 28, pot: 4700, cal: 1300, iron: 18, mag: 420, zinc: 11, a: 900, c: 90, d: 20, b12: 2.4 };   // FDA Daily Values, until there's an age to go by
+const MIC_LIM = { sod: 2300, sat: 20, chol: 300 };   // National Academies for sodium, FDA Daily Values for the other two
+/* The built-in foods, per 100 g, in the order above. USDA National Nutrient Database, SR28. */
+const MIC_C = { 'cf:orange-raw': [2.4, 9.35, 0, .015, 0, 181, 40, .1, 10, .07, 11, 53.2, 0, 0],
+  'cf:banana-raw': [2.6, 12.2, 1, .112, 0, 358, 5, .26, 27, .15, 3, 8.7, 0, 0],
+  'cf:apple-raw-with-skin': [2.4, 10.4, 1, .028, 0, 107, 6, .12, 5, .04, 3, 4.6, 0, 0],
+  'cf:blueberries-raw': [2.4, 9.96, 1, .028, 0, 77, 6, .28, 6, .16, 3, 9.7, 0, 0],
+  'cf:blueberries-frozen-unsweetened': [2.7, 8.45, 1, .053, 0, 54, 8, .18, 5, .07, 2, 2.5, 0, 0],
+  'cf:strawberries-raw': [2, 4.89, 1, .015, 0, 153, 16, .41, 13, .14, 1, 58.8, 0, 0],
+  'cf:raspberries-raw': [6.5, 4.42, 1, .019, 0, 151, 25, .69, 22, .42, 2, 26.2, 0, 0],
+  'cf:grapes-raw': [.9, 15.5, 2, .054, 0, 191, 10, .36, 7, .07, 3, 3.2, 0, 0],
+  'cf:pineapple-raw': [1.4, 9.85, 1, .009, 0, 109, 13, .29, 12, .12, 3, 47.8, 0, 0],
+  'cf:mango-raw': [1.6, 13.7, 1, .092, 0, 168, 11, .16, 10, .09, 54, 36.4, 0, 0],
+  'cf:watermelon-raw': [.4, 6.2, 1, .016, 0, 112, 7, .24, 10, .1, 28, 8.1, 0, 0],
+  'cf:pear-raw': [3.1, 9.75, 1, .022, 0, 116, 9, .18, 7, .1, 1, 4.3, 0, 0],
+  'cf:peach-raw': [1.5, 8.39, 0, .019, 0, 190, 6, .25, 9, .17, 16, 6.6, 0, 0],
+  'cf:clementine-raw': [1.7, 9.18, 1, null, null, 177, 30, .14, 10, .06, null, 48.8, 0, null],
+  'cf:grapefruit-raw-pink-or-red': [1.6, 6.89, 0, .021, 0, 135, 22, .08, 9, .07, 58, 31.2, 0, 0],
+  'cf:avocado-raw': [6.7, .66, 7, 2.13, 0, 485, 12, .55, 29, .64, 7, 10, 0, 0],
+  'cf:broccoli-raw': [2.6, 1.7, 33, .039, 0, 316, 47, .73, 21, .41, 31, 89.2, 0, 0],
+  'cf:broccoli-cooked': [3.3, 1.39, 41, .079, 0, 293, 40, .67, 21, .45, 77, 64.9, 0, 0],
+  'cf:spinach-raw': [2.2, .42, 79, .063, 0, 558, 99, 2.71, 79, .53, 469, 28.1, 0, 0],
+  'cf:carrots-raw': [2.8, 4.74, 69, .037, 0, 320, 33, .3, 12, .24, 835, 5.9, 0, 0],
+  'cf:sweet-potato-baked-in-skin': [3.3, 6.48, 36, .052, 0, 475, 38, .69, 27, .32, 961, 19.6, 0, 0],
+  'cf:potato-baked-with-skin': [2.2, 1.18, 10, .034, 0, 535, 15, 1.08, 28, .36, 1, 9.6, 0, 0],
+  'cf:green-beans-raw': [2.7, 3.26, 6, .05, 0, 211, 37, 1.03, 25, .24, 35, 12.2, 0, 0],
+  'cf:romaine-lettuce-raw': [2.1, 1.19, 8, .039, 0, 247, 33, .97, 14, .23, 436, 4, 0, 0],
+  'cf:tomato-raw': [1.2, 2.63, 5, .028, 0, 237, 10, .27, 11, .17, 42, 13.7, 0, 0],
+  'cf:cucumber-with-peel-raw': [.5, 1.67, 2, .037, 0, 147, 16, .28, 13, .2, 5, 2.8, 0, 0],
+  'cf:bell-pepper-red-raw': [2.1, 4.2, 4, .027, 0, 211, 7, .43, 12, .25, 157, 128, 0, 0],
+  'cf:onion-raw': [1.7, 4.24, 4, .042, 0, 146, 23, .21, 10, .17, 0, 7.4, 0, 0],
+  'cf:zucchini-raw': [1, 2.5, 8, .084, 0, 261, 16, .37, 18, .32, 10, 17.9, 0, 0],
+  'cf:asparagus-cooked': [2, 1.3, 14, .048, 0, 224, 23, .91, 14, .6, 50, 7.7, 0, 0],
+  'cf:chicken-breast-cooked-skinless': [0, 0, 74, 1.01, 85, 256, 15, 1.04, 29, 1, 6, 0, .1, .34],
+  'cf:chicken-breast-raw-skinless': [0, 0, 45, .563, 73, 334, 5, .37, 28, .68, 9, 0, 0, .21],
+  'cf:chicken-thigh-cooked-skinless': [0, 0, 106, 2.31, 133, 269, 9, 1.13, 24, 1.92, 8, 0, .2, .42],
+  'cf:ground-beef-90-lean-raw': [0, 0, 66, 3.93, 65, 321, 12, 2.24, 20, 4.79, 4, 0, .1, 2.21],
+  'cf:salmon-atlantic-farmed-cooked': [0, 0, 61, 2.4, 63, 384, 15, .34, 30, .43, 69, 3.7, 13.1, 2.8],
+  'cf:pork-tenderloin-cooked-lean': [0, 0, 57, 1.2, 73, 421, 6, 1.15, 29, 2.42, 0, 0, .2, .57],
+  'cf:egg-whole': [0, .37, 142, 3.13, 372, 138, 56, 1.75, 12, 1.29, 160, 0, 2, .89],
+  'cf:egg-white': [0, .71, 166, 0, 0, 163, 7, .08, 11, .03, 0, 0, 0, .09],
+  'cf:greek-yogurt-plain-nonfat': [0, 3.24, 36, .117, 5, 141, 110, .07, 11, .52, 1, 0, 0, .75],
+  'cf:cottage-cheese-2': [0, 4, 308, 1.24, 12, 125, 111, .13, 9, .51, 68, 0, 0, .47],
+  'cf:milk-2': [0, 5.06, 47, 1.26, 8, 140, 120, .02, 11, .48, 55, .2, 1.2, .53],
+  'cf:milk-whole': [0, 5.05, 43, 1.86, 10, 132, 113, .03, 10, .37, 46, 0, 1.3, .45],
+  'cf:milk-skim': [0, 5.09, 42, .056, 2, 156, 122, .03, 11, .42, 61, 0, 1.2, .5],
+  'cf:white-rice-cooked': [.4, .05, 1, .077, 0, 35, 10, 1.2, 12, .49, 0, 0, 0, 0],
+  'cf:oats-dry': [10.1, .99, 6, 1.11, 0, 362, 52, 4.25, 138, 3.64, 0, 0, 0, 0],
+  'cf:pasta-cooked': [1.8, .56, 1, .176, 0, 44, 7, 1.28, 18, .51, 0, 0, 0, 0],
+  'cf:quinoa-cooked': [2.8, .87, 7, .231, 0, 172, 17, 1.49, 64, 1.09, 0, 0, 0, 0],
+  'cf:barley-pearled-cooked': [3.8, .28, 3, .093, 0, 93, 11, 1.33, 22, .82, 0, 0, 0, 0],
+  'cf:black-beans-cooked': [8.7, .32, 1, .139, 0, 355, 27, 2.1, 70, 1.12, 0, 0, 0, 0],
+  'cf:peanut-butter-smooth': [5, 10.5, 426, 10.3, 0, 558, 49, 1.74, 168, 2.51, 0, 0, 0, 0],
+  'cf:almonds': [12.5, 4.35, 1, 3.8, 0, 733, 269, 3.71, 270, 3.12, 0, 0, 0, 0],
+  'cf:olive-oil': [0, 0, 2, 13.8, 0, 1, 1, .56, 0, 0, 0, 0, 0, 0],
+  'cf:butter': [0, .06, 643, 51.4, 215, 24, 24, .02, 2, .09, 684, 0, 0, .17],
+  'cf:honey': [.2, 82.1, 4, 0, 0, 52, 6, .42, 2, .22, 0, .5, 0, 0] };
+const micIU = { a: .3, d: .025 }, micG = { g: 1, mg: 1e-3, ug: 1e-6, mcg: 1e-6 }, micR = v => +(+v).toPrecision(3);
+function micTo(v, unit, i) { const u = String(unit || '').toLowerCase().replace(/^[µμ]/, 'u'), m = MIC[i]; if (v == null || !(+v >= 0)) return null; if (u === 'iu') return micIU[m[0]] ? +v * micIU[m[0]] : null; return micG[u] ? +v * micG[u] / micG[m[2]] : null; }
+function micFdc(x) {   // from a search result, a short record or a full one
+  const by = new Map(); for (const n of (x && x.foodNutrients) || []) { const o = n.nutrient || {}, k = String(n.nutrientNumber || n.number || o.number || ''), v = n.value != null ? n.value : n.amount; if (k && v != null) by.set(k, [v, n.unitName || o.unitName]); }
+  const v = MIC.map((m, i) => { for (const k of m[3]) if (by.has(k)) { const y = micTo(by.get(k)[0], by.get(k)[1], i); if (y != null) return micR(y); } return null; }); return v.some(y => y != null) ? v : null;
+}
+function micOff(n, per) {   // Open Food Facts keeps everything in grams
+  const v = MIC.map((m, i) => { const y = n[m[4] + '_' + per]; return y == null || y === '' || !(+y >= 0) || per === '100g' && +y > 100 ? null : micR(micTo(+y, 'g', i)); }); return v.some(y => y != null) ? v : null;
+}
+const micMem = new Map(), micKnown = d => d && d.v ? d.v.filter(x => x != null).length : 0;
+function micDoc(id) { if (!id) return null; if (MIC_C[id]) return { b: '100', v: MIC_C[id] }; if (!micMem.has(id)) micMem.set(id, nd.get('nmic/' + id)); return micMem.get(id); }
+function micPut(id, d) { if (!id || MIC_C[id]) return; if (d) d.t = Date.now(); micMem.set(id, d || null); nd.set('nmic/' + id, d || null); }
+const micWant = id => { if (!/^(fdc|off):./.test(id || '')) return false; const d = micDoc(id); return !d || d.p || d.x && Date.now() - d.t > 14 * 864e5; };
+function micFor(e, deep = 0) {   // one diary entry: amounts, and the calories each amount speaks for
+  const kc = +e.kcal || 0;
+  if (e.src === 'recipe') {
+    const f = deep < 3 && nd.get(nFoodKey(e.fid)), it = f && nItems(f); if (!it || !it.length) return null; const q = e.qty == null ? 1 : +e.qty, r = { v: MIC.map(() => null), k: MIC.map(() => 0) }; let all = 0;
+    it.forEach(x => { all += +x.kcal || 0; const y = micFor(x, deep + 1); if (y) y.v.forEach((a, i) => { if (a != null) { r.v[i] = (r.v[i] || 0) + a * q; r.k[i] += y.k[i]; } }); }); r.k = r.k.map(a => all ? a / all * kc : 0); return r.v.some(a => a != null) ? r : null;
+  }
+  const d = micDoc(e.fid); if (!d || !d.v || !e.food) return null; const u = nUnits(e.food).find(x => x.label === e.unit), q = +e.qty || 0, g = u && u.g != null ? q * u.g : null;
+  const k = d.b === '100' ? (g == null ? null : g / 100) : g == null ? q * ((u && u.mult) || 1) : d.g ? g / d.g : null; if (k == null) return null; return { v: d.v.map(a => a == null ? null : a * k), k: d.v.map(a => a == null ? 0 : kc) };
+}
+function micSum(list) {
+  const r = { v: MIC.map(() => null), k: MIC.map(() => 0), kcal: 0, some: 0, n: list.length, no: [], from: MIC.map(() => new Map()) };
+  list.forEach(e => { const y = micFor(e), kc = +e.kcal || 0; r.kcal += kc; if (!y) { if (!r.no.includes(e.name)) r.no.push(e.name); return; } r.some += kc; y.v.forEach((a, i) => { if (a == null) return; r.v[i] = (r.v[i] || 0) + a; r.k[i] += y.k[i]; if (a > 0) r.from[i].set(e.name, (r.from[i].get(e.name) || 0) + a); }); }); return r;
+}
+const micList = d => ((nDay(d).meals) || []).flat().filter(Boolean);
+function micWeek(d) {   // seven finished days: up to yesterday, or up to the day on screen when that's an earlier one
+  const end = d >= nDate() ? nAdd(nDate(), -1) : d, ds = []; for (let i = 6; i >= 0; i--) { const x = nAdd(end, -i); if (micList(x).length) ds.push(x); }
+  const r = micSum(ds.flatMap(micList)), n = ds.length || 1; r.v = r.v.map(a => a == null ? null : a / n); r.from.forEach(m => m.forEach((a, k) => m.set(k, a / n))); r.days = ds.length; r.a = nAdd(end, -6); r.b = end; return r;
+}
+function micTg() { const p = nProfile(), age = p ? +p.age : 0; if (!(age >= 19)) return { t: MIC_DV, who: '' }; const i = age < 31 ? 0 : age < 51 ? 1 : age < 71 ? 2 : 3, t = {}; for (const k in MIC_RDA.m) t[k] = MIC_RDA[p.sex === 'f' ? 'f' : 'm'][k][i]; return { t, who: `${p.sex === 'f' ? 'women' : 'men'} ${['19–30', '31–50', '51–70', 'over 70'][i]}` }; }
+const micN = v => v > 0 && v < .05 ? '<0.1' : v < 10 ? String(+v.toFixed(1)) : nNum(v), micMet = (r, t) => MIC.filter((m, i) => t[m[0]] && r.v[i] != null && r.v[i] >= t[m[0]] * .995).length;
+const micCov = (r, i) => r.kcal > 0 ? Math.min(100, Math.round((i == null ? r.some : r.k[i]) / r.kcal * 100)) : r.n > r.no.length ? 100 : 0;
+function micCard(d) {
+  const r = micSum(micList(d)), t = micTg().t, n = Object.keys(t).length; return `<button class="nu-card nu-wt" id="nu-micc" data-act="nu-mic"><span><b>Micronutrients</b><small>${!r.n ? 'Fills in as you log foods' : r.no.length === r.n ? (micRun ? 'Looking up your foods…' : 'No data for these foods yet') : `${micMet(r, t)} of ${n} targets met · data for ${micCov(r)}% of calories`}</small></span><span class="nu-wb">View</span></button>`;
+}
+function micRow(r, i, t, week) {
+  const [k, name, unit] = MIC[i], v = r.v[i], aim = t[k], lim = MIC_LIM[k], to = aim || lim, pct = to && v != null ? v / to * 100 : 0, over = lim && v > lim * 1.005, top = [...r.from[i]].sort((a, b) => b[1] - a[1]).slice(0, 5), cov = micCov(r, i);
+  const say = v == null ? 'None of these foods list it' : [aim ? (pct >= 99.5 ? 'Target met' : Math.round(pct) + '% of target') : over ? `${micN(v - lim)} ${unit} over` : lim ? Math.round(pct) + '% of the limit' : '', cov < 98 ? `data for ${cov}% of calories` : ''].filter(Boolean).join(' · ');
+  return `<details class="mi-r" data-k="${k}"><summary><span class="mi-t"><b>${name}</b><span class="num"><b>${v == null ? '–' : micN(v)}</b>${to ? ` / ${nNum(to) === '2' ? to : nNum(to)}` : ''} ${unit}</span></span>${to ? `<i class="mi-b${over ? ' over' : aim && pct >= 99.5 ? ' met' : lim ? ' lim' : ''}"><em style="width:${Math.min(100, pct).toFixed(1)}%"></em></i>` : ''}<small>${say ? say[0].toUpperCase() + say.slice(1) : ''}</small></summary><div class="mi-f">${top.length ? `<p>${week ? 'Mostly from, on an average day' : 'Mostly from'}</p>` + top.map(([n, a]) => `<div><span>${esc(n)}</span><span class="num">${micN(a)} ${unit}</span></div>`).join('') : '<p>Nothing you logged has any on record.</p>'}</div></details>`;
+}
+function micPage() {
+  const d = nut.day, week = nut.micv === 'week', r = week ? micWeek(d) : micSum(micList(d)), { t, who } = micTg(), today = nDate(), lab = d === today ? 'Today' : d === nAdd(today, -1) ? 'Yesterday' : nFmt(d, { month: 'short', day: 'numeric' }), body = $('#nu-pbody'), same = body && $('#mi-pg'), y = same ? body.scrollTop : 0, open = same ? $$('.mi-r[open]', body).map(x => x.dataset.k) : [];
+  const n = Object.keys(t).length, seg = `<div class="seg mi-seg" role="tablist">${[['day', lab], ['week', '7-Day Average']].map(([k, l]) => `<button role="tab" data-act="nu-micv" data-v="${k}" aria-selected="${(k === 'week') === week}" class="${(k === 'week') === week ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  const grp = (h, ks) => `<h4>${h}</h4><div class="mi-g">${MIC.map((m, i) => ks(m[0]) ? micRow(r, i, t, week) : '').join('')}</div>`, range = week ? `${nFmt(r.a, { month: 'short', day: 'numeric' })} to ${nFmt(r.b, { month: 'short', day: 'numeric' })}` : '';
+  const look = micRun && micLeft ? `<p class="t2" id="mi-look">Looking up ${micLeft} food${micLeft === 1 ? '' : 's'} from your diary…</p>` : micErr ? '<p class="t2">Couldn’t reach the food database just now, so some foods may be missing. White Horse tries again next time you open Nutrition.</p>' : '';
+  nut.sh = { type: 'mic', meal: nut.sh && nut.sh.meal };
+  nPage('Micronutrients', `<div id="mi-pg" hidden></div>${seg}${!r.n ? `<p class="t2">${week ? `Nothing tracked from ${range}.` : 'Nothing logged yet. This fills in as you add foods.'}</p>` : `<div class="mi-h"><b class="num">${micMet(r, t)} of ${n}</b><span>daily targets met${week ? `, averaged over ${r.days} tracked day${r.days === 1 ? '' : 's'} from ${range}` : ''}</span></div>
+    <p class="t2">These numbers cover ${micCov(r)}% of your calories.${r.no.length ? ` No data for ${esc(r.no.slice(0, 4).join(', '))}${r.no.length > 4 ? ` and ${r.no.length - 4} more` : ''}.` : ''} A low number can also mean a food’s label didn’t list it.</p>`}${look}
+    ${r.n ? grp('Aim For', k => t[k]) + grp('Keep Under', k => MIC_LIM[k]) + grp('No Set Target', k => k === 'sug') + `<p class="t2 mi-s">${who ? `Targets are the National Academies’ recommended amounts for ${who}.` : 'Targets are the FDA’s Daily Values. Add your age in Nutrition Settings for ones that fit you.'} The sodium limit is theirs too${who ? '' : ' (National Academies)'}, and saturated fat and cholesterol use the FDA’s Daily Values. Total sugar has no official limit. These are general guides, not medical advice.</p>` : ''}`.replace('The sodium limit is theirs too (National Academies)', 'The sodium limit comes from the National Academies'), { done: 'Done' });
+  if (same) { open.forEach(k => { const x = $(`.mi-r[data-k="${k}"]`); if (x) x.open = true; }); $('#nu-pbody').scrollTop = y; }
+}
+/* Fills in foods that are already in the diary, newest first: 20 at a time from the USDA, one by one from Open Food Facts. */
+let micRun = false, micLeft = 0, micErr = false, micAt = 0;
+function micIds() {
+  const s = new Set(), add = e => { if (e && micWant(e.fid)) s.add(e.fid); }; nd.list('nday').sort((a, b) => a[0] < b[0] ? 1 : -1).forEach(([, v]) => ((v && v.meals) || []).flat().forEach(add)); nMyFoods().forEach(f => { if (micWant(f.id)) s.add(f.id); (f.items || []).forEach(add); }); return [...s];
+}
+async function micFetch(ids, step, on = () => true) {
+  const usda = ids.filter(x => x.startsWith('fdc:')), off = ids.filter(x => x.startsWith('off:')), miss = id => { const o = micDoc(id); if (!o || !o.v) micPut(id, { x: 1 }); else micPut(id, { ...o, p: undefined }); };
+  for (let i = 0; i < usda.length && on(); i += 20) {
+    const g = usda.slice(i, i + 20); let j; try { j = await getJSON(`https://api.nal.usda.gov/fdc/v1/foods?fdcIds=${g.map(x => encodeURIComponent(x.slice(4))).join(',')}&format=abridged&api_key=${encodeURIComponent(nKey() || 'DEMO_KEY')}`, 25000); } catch (e) { if (e && e.status === 404) j = []; else throw e; }
+    const by = new Map((Array.isArray(j) ? j : []).map(x => ['fdc:' + x.fdcId, x])); g.forEach(id => { const v = by.has(id) && micFdc(by.get(id)); if (v) micPut(id, { b: '100', v }); else miss(id); }); if (step) step(g.length);
+  }
+  for (let i = 0; i < off.length && on(); i++) {
+    if (i) await sleep(window.__micGap || 4500); const id = off[i], f = nd.get(nFoodKey(id)); let p; try { const j = await getJSON(`https://world.openfoodfacts.org/api/v2/product/${encodeURIComponent(id.slice(4))}.json?fields=code,nutriments`, 15000); p = j && j.product; } catch (e) { if (!(e && e.status === 404)) throw e; }
+    const n = (p && p.nutriments) || {}, h = micOff(n, '100g'), v = h || micOff(n, 'serving'); if (v && !(f && !f.per100 && h)) micPut(id, { b: h ? '100' : 's', v }); else { const w = f && !f.per100 && micOff(n, 'serving'); if (w) micPut(id, { b: 's', v: w }); else miss(id); } if (step) step(1);
+  }
+}
+function micPaint() { const c = $('#nu-micc'); if (c) { const t = document.createElement('template'); t.innerHTML = micCard(nut.day); c.replaceWith(t.content); } if (nut.sh && nut.sh.type === 'mic' && $('#mi-pg')) micPage(); }
+async function micFill() {
+  if (micRun || Date.now() - micAt < 5 * 6e4) return; const ids = micIds(), go = [...ids.filter(x => x.startsWith('fdc:')).slice(0, 300), ...ids.filter(x => x.startsWith('off:')).slice(0, 30)]; micAt = Date.now(); if (!go.length) return;
+  micRun = true; micErr = false; micLeft = go.length; micPaint(); try { await micFetch(go, n => { micLeft -= n; micPaint(); }, () => !document.hidden); } catch { micErr = true; } micRun = false; micLeft = 0; micPaint();
+}
+/* the numbers for the amount on a food's page */
+const micServPaint = () => { const b = $('#ns-micb'); if (b) b.innerHTML = micServ(); };
+function micServ() {
+  const sh = nut.sh; if (!sh || sh.type !== 'serving') return ''; const f = sh.food, qty = $('#ns-qty') ? +$('#ns-qty').value || 0 : 0, u = sh.units[$('#ns-unit') ? +$('#ns-unit').value : 0], y = u && micFor({ fid: f.id, src: f.src, qty, unit: u.label, kcal: nMac(f, qty, u).kcal, food: nSnap(f) }), t = micTg().t;
+  if (!y) return `<p class="t2">${sh.micw ? 'Looking it up…' : f.src === 'custom' ? 'Nothing entered yet. Tap Edit This Food to copy them from the label.' : f.src === 'recipe' ? 'No data for this recipe’s ingredients.' : 'This food’s record doesn’t list any.'}</p>`;
+  return `<div class="mi-c">${MIC.map((m, i) => { const to = t[m[0]] || MIC_LIM[m[0]], v = y.v[i]; return `<div><span>${m[1]}</span><span class="num">${v == null ? '–' : `<b>${micN(v)}</b> ${m[2]}`}${v != null && to ? `<small>${Math.round(v / to * 100)}%</small>` : ''}</span></div>`; }).join('')}</div><p class="t2">The percentages are of your daily target or limit. A dash means it isn’t listed.</p>`;
+}
+const micFormHtml = d => `<details class="nu-mic"${micKnown(d) ? ' open' : ''}><summary>Micronutrients (Optional)</summary><div class="mi-in">${MIC.map((m, i) => `<label class="nu-f">${m[1]} ${m[2]}<input id="nc-m${i}" type="number" inputmode="decimal" step="any" min="0"${d && d.v && d.v[i] != null ? ` value="${d.v[i]}"` : ''}></label>`).join('')}</div><p class="t2">Copy what the label lists and leave the rest blank.</p></details>`;
+function micFormSave(id, g) { const v = MIC.map((m, i) => { const x = nVal('#nc-m' + i); return x == null || x < 0 ? null : x; }); if (v.some(x => x != null)) micPut(id, { b: 's', g: g > 0 ? g : undefined, v }); else if (micDoc(id)) micPut(id, null); }
 async function fdcSearch(q) {
   const key = encodeURIComponent(nKey() || 'DEMO_KEY'), qq = encodeURIComponent(q), base = `https://api.nal.usda.gov/fdc/v1/foods/search?api_key=${key}&query=${qq}&requireAllWords=true`;
   const generic = nJson(`${base}&pageSize=30&dataType=${encodeURIComponent('Foundation,SR Legacy,Survey (FNDDS)')}`).catch(e => e && e.status === 400 ? nJson(`${base}&pageSize=30`) : Promise.reject(e));
@@ -11497,6 +11656,7 @@ const nFoodKey = id => 'nfood/' + id.replace(/[^\w.:-]/g, '_').slice(0, 80);
 function nRemember(f, extra) {
   const old = nd.get(nFoodKey(f.id)) || {};
   nd.set(nFoodKey(f.id), Object.assign({}, old, { id: f.id, src: f.src, ref: f.ref || '', name: f.name, brand: f.brand || '' }, nSnap(f), { used: Date.now(), n: (old.n || 0) + 1 }, extra || {}));
+  const d = micDoc(f.id), h = nd.get('nmic/' + f.id); if (f.mi && !h || d && !h && !MIC_C[f.id]) micPut(f.id, { ...(d && d.v ? d : f.mi) });
 }
 /* ---------- what's in a recipe ----------
    A recipe keeps its ingredients, each as the amount in one serving, so it can be logged as separate foods. Recipes saved
@@ -11557,7 +11717,7 @@ function nDiaryHtml() {
   if (tg) h += `<section class="nu-card nu-sum-c">${nSummary(t, tg)}</section>`;
   h += `<button class="nu-card nu-typebox" data-act="nu-type">${ic('plus')}<span>Type what you ate, like “170 g chicken, 1 cup rice”</span></button>`;
   const w = nd.get('nweight/' + d), tr = nTrendAt(nTrend(), d);
-  h += `<button class="nu-card nu-wt" data-act="nu-weight"><span><b>Weight</b><small>${w ? `${w.lb} lb${tr ? ` · trend ${tr.toFixed(1)}` : ''}` : 'Weigh in first thing in the morning'}</small></span><span class="nu-wb">${w ? 'Edit' : 'Log'}</span></button>`;
+  h += `<button class="nu-card nu-wt" data-act="nu-weight"><span><b>Weight</b><small>${w ? `${w.lb} lb${tr ? ` · trend ${tr.toFixed(1)}` : ''}` : 'Weigh in first thing in the morning'}</small></span><span class="nu-wb">${w ? 'Edit' : 'Log'}</span></button>` + micCard(d);
   const day = nDay(d);
   MEALS.forEach((name, m) => {
     const list = (day.meals && day.meals[m]) || [];
@@ -11586,6 +11746,7 @@ function nAskPrompt(d, note) {
   if (w || tr) L.push(`Weight: ${[w ? w.lb + ' lb that morning' : '', tr ? 'trend ' + tr.toFixed(1) + ' lb' : ''].filter(Boolean).join(', ')}.`);
   if (tg) L.push(`Targets: ${nNum(tg.kcal)} kcal, ${Math.round(tg.p)} g protein, ${Math.round(tg.c)} g carbs, ${Math.round(tg.f)} g fat.`);
   L.push(`Eaten: ${nNum(t.kcal)} kcal, ${Math.round(t.p)} g protein, ${Math.round(t.c)} g carbs, ${Math.round(t.f)} g fat.`);
+  const mi = micSum(micList(d)), mt = micTg().t; if (mi.some) L.push(`Micronutrients (from foods covering ${micCov(mi)}% of the calories): ${MIC.map((m, i) => mi.v[i] == null ? '' : `${m[1].toLowerCase()} ${micN(mi.v[i])} ${m[2]}${mt[m[0]] ? ` of ${mt[m[0]]}` : ''}`).filter(Boolean).join(', ')}.`);
   MEALS.forEach((m, i) => { const list = (day.meals && day.meals[i]) || []; if (list.length) L.push(`${m}: ` + list.map(e => `${e.name} (${[nQtyText(e), nNum(e.kcal) + ' kcal'].filter(Boolean).join(', ')})`).join('; ')); });
   return L.join('\n');
 }
@@ -11729,7 +11890,7 @@ function nBody() {
   return `<nav class="nu-nav" aria-label="Nutrition">${tabs.map(([k, l]) => `<button class="${nut.view === k ? 'on' : ''}" data-act="nu-view" data-v="${k}">${l}</button>`).join('')}</nav><div class="nu-v">${nut.view === 'coach' ? nCoachHtml() : nut.view === 'plan' ? nPlanHtml() : nut.view === 'foods' ? nFoodsHtml() : nDiaryHtml()}</div>`;
 }
 function viewNutrition() {
-  try { nAutoLock(); } catch {} try { nItemsAll(); } catch {}
+  try { nAutoLock(); } catch {} try { nItemsAll(); } catch {} setTimeout(micFill, 900);
   return head('Nutrition', `<span class="hbtns"><button class="hbtn" data-act="nu-settings" aria-label="Nutrition settings">${ic('sliders')}</button></span>`) + `<div id="nu-root">${nBody()}</div>`;
 }
 function nRender() { const r = $('#nu-root'); if (r) { if (nut.view === 'plan' && nTargets()) nEaseLast(); r.innerHTML = nBody(); if (nut.view === 'plan') nPlanScroll(); } }
@@ -11745,7 +11906,7 @@ function nPageEl() {
 }
 function nPage(title, body, o = {}) {
   const p = nPageEl();
-  p.innerHTML = `<header class="nu-ph"><button class="nu-pb" data-act="${o.cancel || (o.back ? 'nu-pageback' : 'nu-pageclose')}">${o.back ? ic('chevL') + '<span>Back</span>' : '<span>Cancel</span>'}</button><b class="nu-pt">${esc(title)}</b>${o.action ? `<button class="nu-pa" data-act="${o.action[0]}">${esc(o.action[1])}</button>` : '<span class="nu-pa"></span>'}</header><div class="nu-pbody" id="nu-pbody">${body}</div>`;
+  p.innerHTML = `<header class="nu-ph"><button class="nu-pb" data-act="${o.cancel || (o.back ? 'nu-pageback' : 'nu-pageclose')}">${o.back ? ic('chevL') + '<span>Back</span>' : `<span>${o.done || 'Cancel'}</span>`}</button><b class="nu-pt">${esc(title)}</b>${o.action ? `<button class="nu-pa" data-act="${o.action[0]}">${esc(o.action[1])}</button>` : '<span class="nu-pa"></span>'}</header><div class="nu-pbody" id="nu-pbody">${body}</div>`;
   if (p.hidden) { p.hidden = false; document.documentElement.classList.add('nu-lock'); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('open'))); }
   nFit();
 }
@@ -11836,12 +11997,15 @@ function nServing(food, meal, edit, back, pre) {
   nPage(pre ? 'Adjust Amount' : edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
     <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>
     <div id="ns-mac">${nServMac()}</div>
+    ${food.src === 'quick' ? '' : `<details class="nu-mic" id="ns-mic"${nut.micO ? ' open' : ''}><summary>Micronutrients</summary><div id="ns-micb"></div></details>`}
     ${nut.recOn ? '' : `<h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>`}
     ${nut.recOn ? '' : parts ? `<div id="ns-as">${nAsHtml(Object.assign({}, nut.sh))}</div>` : !pre && !edit && food.src === 'recipe' ? '<p class="t2 nu-old">This recipe was saved before White Horse kept ingredients, so it goes in as one item. To fix that, tap Edit Recipe and add its ingredients.</p>' : ''}
     <div class="nu-btns"><button class="pill pri" data-act="nu-log"${pre ? '' : ' id="ns-go"'}>${pre ? 'Use This Amount' : nLogWord(nut.sh)}</button>${food.src !== 'quick' ? `<button class="pill" data-act="nu-fav">${fav ? '★ Favorite' : '☆ Favorite'}</button>` : ''}</div>
     ${edit ? `<button class="pill nu-delb" data-act="nu-delentry">Remove from ${MEALS[edit.m]}</button>` : ''}
     ${!pre && !nut.recOn && (food.src === 'custom' || food.src === 'recipe') && nd.get(nFoodKey(food.id)) ? `<button class="pill nu-edb" data-act="nu-efood">${food.src === 'recipe' ? 'Edit Recipe' : 'Edit This Food'}</button>` : ''}
     ${!edit && !nut.recOn && (food.src === 'custom' || food.src === 'recipe') ? `<button class="pill nu-delb" data-act="nu-delfood">Delete This ${food.src === 'recipe' ? 'Recipe' : 'Food'}</button>` : ''}`, { back, action: ['nu-log', pre ? 'Done' : edit ? 'Save' : 'Add'] });
+  const id = food.id, sh = nut.sh, mic = () => { const b = $('#ns-micb'); if (b && nut.sh === sh) b.innerHTML = micServ(); }; if (food.mi && !micDoc(id)) micMem.set(id, { ...food.mi });
+  if (micWant(id)) { sh.micw = !micKnown(micDoc(id)); micFetch([id]).catch(() => {}).then(() => { sh.micw = false; mic(); }); } mic(); const md = $('#ns-mic'); if (md) md.addEventListener('toggle', () => { nut.micO = md.open; });
   $('#ns-mac').innerHTML = nServMac(); const pl = $('#ns-parts'); if (pl) pl.innerHTML = nPartsHtml(nut.sh.parts, nServN());
 }
 function nServMac() {
@@ -12029,6 +12193,7 @@ function nCreate(prefill) {
     <label class="nu-f">Brand (optional)<input id="nc-b" type="text"${ed ? val(ed.brand) : ''}></label>
     <div class="nu-g2"><label class="nu-f">Serving<input id="nc-s" type="text" placeholder="1 bar"${ed ? val(ed.servLabel) : ''}></label><label class="nu-f">Grams per serving<input id="nc-g" type="number" inputmode="decimal" step="any" placeholder="optional"${ed ? val(gr) : ''}></label></div>
     <div class="nu-g4"><label class="nu-f">Calories<input id="nc-k" type="number" inputmode="decimal" step="any" placeholder="auto"${ed ? val(w.kcal) : ''}></label><label class="nu-f">Protein g<input id="nc-p" type="number" inputmode="decimal" step="any"${ed ? val(w.p) : ''}></label><label class="nu-f">Carbs g<input id="nc-c" type="number" inputmode="decimal" step="any"${ed ? val(w.c) : ''}></label><label class="nu-f">Fat g<input id="nc-f" type="number" inputmode="decimal" step="any"${ed ? val(w.f) : ''}></label></div>
+    ${micFormHtml(ed && micDoc(ed.id))}
     <p class="t2">Numbers are for one serving, straight from the label.${ed ? ' Meals you’ve already logged get the new name but keep their calories and macros.' : ''}</p>
     <div class="nu-btns"><button class="pill pri" data-act="nu-createsave">Save Food</button></div>`, ed ? { cancel: 'nu-reback', action: ['nu-createsave', 'Save'] } : { back: true, action: ['nu-createsave', 'Save'] });
 }
@@ -12334,13 +12499,14 @@ const NUT_ACTS = {
     const sl = ((($('#nc-s') || {}).value) || '').trim() || '1 serving', g = nVal('#nc-g');
     const food = { id: 'c:' + nUid(), src: 'custom', ref: (nut.sh && nut.sh.code) || '', barcode: (nut.sh && nut.sh.code) || '', name, brand: ((($('#nc-b') || {}).value) || '').trim(), perServ: { kcal: k, p, c, f }, servLabel: sl };
     if (g > 0) { food.per100 = { kcal: k * 100 / g, p: p * 100 / g, c: c * 100 / g, f: f * 100 / g }; food.servs = [{ label: `${sl} (${Math.round(g)} g)`, g }]; }
-    const ed = nut.sh && nut.sh.ed, was = ed && nd.get(nFoodKey(ed.id));
+    const ed = nut.sh && nut.sh.ed, was = ed && nd.get(nFoodKey(ed.id)); micFormSave(was ? ed.id : food.id, g);
     if (was) { nd.set(nFoodKey(ed.id), Object.assign(was, { name, brand: food.brand }, nSnap(food))); nRename(ed.id, name, true); nRender(); nEditBack(Object.assign({ id: ed.id }, ed.from)); toast('Food saved'); return; }
     nRemember(food, { barcode: food.barcode });
     const meal = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
     toast('Saved ' + name); nServing(nd.get(nFoodKey(food.id)), meal, null, true);
   },
   'nu-weight'() { nWeightSheet(); },
+  'nu-mic'() { nut.micv = 'day'; micPage(); setTimeout(micFill, 300); }, 'nu-micv'(b) { nut.micv = b.dataset.v; const x = $('#mi-pg'); if (x) x.remove(); micPage(); },
   'nu-wsave'() { const w = nVal('#nw'); if (!(w >= 60 && w <= 700)) { toast('Enter your weight in pounds'); return; } nd.set('nweight/' + nut.day, { lb: Math.round(w * 10) / 10 }); nut.sh = null; closeSheet(); nRender(); toast('Weight saved'); },
   'nu-wdel'() { nd.set('nweight/' + nut.day, null); nut.sh = null; closeSheet(); nRender(); },
   'nu-checkin'() { nut.ci = null; nCheckinSheet(); },
@@ -12396,13 +12562,13 @@ document.addEventListener('input', e => {
   if (t.id === 'nt-text') { nut.typed = Object.assign(nut.typed || {}, { text: t.value }); return; }
   if (/^np-(kcal|p|c|f)$/.test(t.id)) { nPlanEdit(t.id.slice(3), +t.value, t.id); return; }
   if (t.id === 'nf-q') { nut.q = t.value.trim(); nut.results = null; nut.searching = false; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); clearTimeout(nut.qt); if (nKey() && nut.q.length >= 3) { const q = nut.q; nut.qt = setTimeout(() => { if (nut.q === q && !nut.results) nDbSearch(q, true); }, 700); } }
-  else if (t.id === 'ns-qty') { const m = $('#ns-mac'), l = $('#ns-parts'); if (m) m.innerHTML = nServMac(); if (l && nut.sh && nut.sh.parts) l.innerHTML = nPartsHtml(nut.sh.parts, nServN()); }
+  else if (t.id === 'ns-qty') { const m = $('#ns-mac'), l = $('#ns-parts'); if (m) m.innerHTML = nServMac(); micServPaint(); if (l && nut.sh && nut.sh.parts) l.innerHTML = nPartsHtml(nut.sh.parts, nServN()); }
   else if (t.id === 'nu-fq') { nut.fq = t.value; const l = $('#nu-fl'); if (l) { const list = nSearchLocal(t.value); l.innerHTML = list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">No foods match.</p>`; } }
   else if (/^su-/.test(t.id)) { nReadSetup(); const p = $('#su-prev'); if (p) p.innerHTML = nSetupPreview(); }
 });
 document.addEventListener('change', e => {
   const t = e.target; if (!t || !t.id) return;
-  if (t.id === 'ns-unit') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); return; }
+  if (t.id === 'ns-unit') { const m = $('#ns-mac'); if (m) m.innerHTML = nServMac(); micServPaint(); return; }
   // typed numbers commit when you're done typing; a slider redraws the whole panel once you let go
   const m = t.id.match(/^np-(kcal|p|c|f)(n?)$/);
   if (m) { if (m[2]) { if (t.value !== '' && +t.value >= 0) nPlanEdit(m[1], +t.value, t.id); } nut.pdrag = null; const e = nEaseLast(); nRender(); if (e) toast('The other days can’t make up that much, so your last day went back to balancing the week.'); }
