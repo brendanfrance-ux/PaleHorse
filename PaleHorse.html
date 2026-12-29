@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-6">
+<meta name="ph-version" content="2026.12.29-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -4762,6 +4762,7 @@ const I = {
   horse: '<g transform="translate(0 -.3) scale(.12)"><path fill-rule="evenodd" d="M66 6 L82 38 L100 30 L118 38 L134 6 L146 44 L156 70 L152 92 L136 124 L132 146 L141 166 L133 188 L100 197 L67 188 L59 166 L68 146 L64 124 L48 92 L44 70 L54 44 Z M48 74 L76 80 L71 89 L55 86 Z M145 86 L129 89 L124 80 L152 74 Z M63 154 L73 150 L83 165 L77 172 L68 166 Z M132 166 L123 172 L117 165 L127 150 L137 154 Z M100 76 L106 86 L107 110 L104 134 L108 150 L104 166 L100 171 L96 166 L92 150 L96 134 L93 110 L94 86 Z"/></g>',
   bolt: S('<path d="M13.5 2.5L5 13.5h6.2l-1.2 8 8.5-11.2h-6.3z"/>'),
   lift: S('<path d="M2.5 9.5v5M5.5 6.5v11M18.5 6.5v11M21.5 9.5v5M5.5 12h13"/>'),
+  chef: S('<path d="M7 14.2A4.3 4.3 0 1 1 7.9 5.8a4.6 4.6 0 0 1 8.2 0A4.3 4.3 0 1 1 17 14.2v6.2H7zM7 16.9h10"/>'),
   food: S('<path d="M7 3v7.5M4.5 3v4.8a2.5 2.5 0 0 0 5 0V3M7 10.5V21M17.5 21V3c-2.2 1.1-3.5 3.6-3.5 6.8V13h3.5"/>'),
   scan: S('<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16M8 8.5v7M11 8.5v7M14 8.5v7M17 8.5v7"/>'),
   sliders: S('<path d="M4 7h9M18 7h2M4 17h3M12 17h8"/><circle cx="15.5" cy="7" r="2.3"/><circle cx="9.5" cy="17" r="2.3"/>'),
@@ -7121,10 +7122,11 @@ function noteSearchTap(e) {
 /* ---------- Trending News: News, Sports and Entertainment ----------
    Google News, through rss2json. That service keeps a feed for up to an hour, so the address changes every ten minutes to
    get a fresh copy. Google ranks by how big a story is, so older ones are marked down and anything over a day old goes.
-   If Google won't load: Wikipedia's In the News, or ESPN for sports. */
+   If Google won't load within 7 seconds: Wikipedia's In the News, ESPN for sports, or the newest from Consequence, JoBlo and
+   Bloody Disgusting for entertainment, read straight from their sites. */
 const NEWS_CATS = { news: ['News', ''], sports: ['Sports', '/headlines/section/topic/SPORTS'], ent: ['Entertainment', '/headlines/section/topic/ENTERTAINMENT'] };
 let newsCat = NEWS_CATS[store.get('newscat')] ? store.get('newscat') : 'news';
-let news = (() => { try { store.set('news', null); const c = JSON.parse(store.get('news2') || '{}'); for (const k in c) if (Date.now() - c[k].t > 12 * 3600e3) delete c[k]; return c; } catch { return {}; } })(), newsErr = false; const newsBusy = {};
+let news = (() => { try { store.set('news', null); const c = JSON.parse(store.get('news2') || '{}'); for (const k in c) if (Date.now() - c[k].t > 24 * 3600e3) delete c[k]; return c; } catch { return {}; } })(), newsErr = false; const newsBusy = {};
 async function newsGoogle(k) {
   const feed = `https://news.google.com/rss${NEWS_CATS[k][1]}?hl=en-US&gl=US&ceid=US:en`, ask = u => getJSON('https://api.rss2json.com/v1/api.json?rss_url=' + encodeURIComponent(u)).then(j => { if (!((j && j.items) || []).length) throw new Error('empty'); return j.items; });
   const items = await ask(feed + '&wh=' + Math.floor(Date.now() / 6e5)).catch(() => ask(feed));
@@ -7133,6 +7135,12 @@ async function newsGoogle(k) {
 async function newsEspn() {
   const r = await Promise.allSettled(['hockey/nhl', 'football/nfl', 'basketball/nba', 'baseball/mlb'].map(l => getJSON(`https://site.api.espn.com/apis/site/v2/sports/${l}/news?limit=6`)));
   return r.flatMap(x => x.status === 'fulfilled' ? ((x.value || {}).articles || []) : []).map(a => ({ t: plainText(a.headline || ''), s: 'ESPN', at: a.published || '', u: safeUrl(a.links && a.links.web && a.links.web.href) })).filter(x => x.t && x.u).sort((a, b) => Date.parse(b.at) - Date.parse(a.at));
+}
+const NEWS_ENT = [['Consequence', 'consequence.net'], ['JoBlo', 'www.joblo.com'], ['Bloody Disgusting', 'bloody-disgusting.com']];
+async function newsEnt() {   // newest first, taking turns so one site can't fill the list
+  const r = await Promise.allSettled(NEWS_ENT.map(x => getJSON(`https://${x[1]}/wp-json/wp/v2/posts?per_page=8&_fields=title,link,date_gmt`, 7000)));
+  const l = r.flatMap((x, i) => (x.status === 'fulfilled' && Array.isArray(x.value) ? x.value : []).map((a, n) => ({ t: plainText((a.title && a.title.rendered) || ''), s: NEWS_ENT[i][0], at: a.date_gmt ? a.date_gmt + 'Z' : '', u: safeUrl(a.link), n }))).filter(x => x.t && x.u);
+  return l.sort((a, b) => a.n - b.n || Date.parse(b.at) - Date.parse(a.at)).map(({ n, ...x }) => x);
 }
 async function newsWiki() {
   const d = new Date(), z = n => String(n).padStart(2, '0');
@@ -7149,8 +7157,8 @@ async function loadNews(force) {
   newsBusy[k] = true; newsErr = false;
   try {
     let list, src = 'Google News';
-    try { list = newsRank(await newsGoogle(k)); if (!list.length) throw new Error('empty'); }
-    catch (e) { if (k === 'ent') throw e; list = k === 'sports' ? await newsEspn() : await newsWiki(); src = k === 'sports' ? 'ESPN' : 'Wikipedia'; if (!list.length) throw e; }
+    try { list = newsRank(await Promise.race([newsGoogle(k), sleep(7000).then(() => { throw new Error('slow'); })])); if (!list.length) throw new Error('empty'); }
+    catch (e) { list = k === 'sports' ? await newsEspn() : k === 'ent' ? await newsEnt() : await newsWiki(); src = k === 'sports' ? 'ESPN' : k === 'ent' ? [...new Set(list.map(x => x.s))].join(', ') : 'Wikipedia'; if (!list.length) throw e; }
     news[k] = { t: Date.now(), src, list: list.slice(0, 10) }; store.set('news2', JSON.stringify(news));
   } catch { if (k === newsCat) newsErr = true; }
   newsBusy[k] = false;
@@ -12208,7 +12216,7 @@ function nMealMenu(m) {
   nut.sh = { type: 'mealmenu', meal: m };
   openSheet(`<div class="sh-h">${MEALS[m]}</div>
     <button class="sh-i" data-act="nu-copy" data-m="${m}" ${ym.length ? '' : 'disabled'}>${ic('plus')}<span>Copy ${ym.length ? ym.length + ' food' + (ym.length === 1 ? '' : 's') + ' from ' : ''}yesterday’s ${MEALS[m]}</span></button>
-    <button class="sh-i" data-act="nu-recipe" data-m="${m}" ${cur.length ? '' : 'disabled'}>${ic('note')}<span>Save as a Recipe</span></button>
+    <button class="sh-i" data-act="nu-recipe" data-m="${m}" ${cur.length ? '' : 'disabled'}>${ic('chef')}<span>Save as a Recipe</span></button>
     <button class="sh-i" data-act="nu-clear" data-m="${m}" ${cur.length ? '' : 'disabled'}>${ic('close')}<span>Clear ${MEALS[m]}</span></button>
     <button class="sh-i cancel" data-act="nu-close">Cancel</button>`);
 }
