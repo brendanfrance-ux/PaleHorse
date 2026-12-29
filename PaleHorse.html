@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.28-1">
+<meta name="ph-version" content="2026.12.28-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1409,6 +1409,22 @@ button.tpill{border:0}
 .np-sum{margin:10px 0 0!important;font-size:13px;color:var(--ink2);text-align:center}
 .np-sum b{color:var(--ink)}
 .np-warn{color:var(--accent)}
+/* ---- compliance, goal progress, check-in, repeating days ---- */
+.r-green{--rc:var(--rg)}.r-yellow{--rc:var(--ry)}.r-red{--rc:var(--rr)}
+.nc-r{display:flex;align-items:center;gap:16px;margin:8px 0 6px}.nc-ring{position:relative;flex:none;display:grid;place-items:center}.nc-ring svg{position:absolute;inset:0;width:100%;height:100%}.nc-ring circle{fill:none;stroke:color-mix(in oklab,var(--ink2) 22%,transparent);stroke-width:8}.nc-ring .v{stroke:var(--rc);stroke-linecap:round}.nc-ring b{position:relative;font-size:24px;font-weight:700;letter-spacing:-.02em}
+.nc-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:10px}.nc-b p{margin:0!important;display:grid;grid-template-columns:1fr auto;gap:1px 10px;align-items:baseline;font-size:15px;color:var(--ink)}.nc-b b{font-size:17px;font-weight:700}.nc-b small{grid-column:1/-1;font-size:13px;color:var(--ink2)}
+.nc-card .np-hold{margin:10px 0;padding:10px 0;border-bottom:1px solid var(--sep)}
+.ng-t{position:relative;height:12px;margin:14px 0 6px;border-radius:999px;background:color-mix(in oklab,var(--ink2) 22%,transparent)}.ng-t i{position:absolute;inset:0 auto 0 0;min-width:12px;border-radius:999px;background:var(--accent-bg)}.ng-t.band i{left:25%;width:50%;background:color-mix(in oklab,var(--rg) 55%,transparent);border-radius:0}.ng-t u{position:absolute;top:-4px;width:6px;height:20px;margin-left:-3px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2px var(--raise)}
+.ng-l{display:flex;justify-content:space-between;font-size:13px;color:var(--ink2)}.ng-t.band+.ng-l{padding:0 25%;justify-content:space-between}.ng-t.band+.ng-l span:first-child{transform:translateX(-50%)}.ng-t.band+.ng-l span:last-child{transform:translateX(50%)}
+.ng-card p,.nc-card p{line-height:1.45}
+.ci-wk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.ci-wk button{display:flex;flex-direction:column;align-items:center;gap:5px;min-height:64px;padding:8px 0;border-radius:12px;color:var(--ink2)}.ci-wk small{font-size:12px;font-weight:600}.ci-wk .i{width:22px;height:22px;padding:4px;border-radius:50%;box-shadow:inset 0 0 0 1.5px color-mix(in oklab,var(--ink2) 50%,transparent)}.ci-wk .on .i{background:var(--accent-bg);color:var(--on-accent);box-shadow:none}.ci-wk i{width:6px;height:6px;border-radius:50%}.ci-wk i.w{background:var(--ink)}
+.ci-o{display:flex;flex-direction:column;border-radius:16px;overflow:hidden;background:var(--bg2)}.ci-o button{display:flex;align-items:center;gap:12px;padding:12px 14px;text-align:left;border-radius:0}.ci-o button+button{border-top:1px solid var(--sep)}.ci-o i{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px color-mix(in oklab,var(--ink2) 60%,transparent)}.ci-o .on i{box-shadow:inset 0 0 0 7px var(--accent-bg)}.ci-o span{display:flex;flex-direction:column;gap:2px}.ci-o b{font-size:16px;font-weight:600}.ci-o small{font-size:13px;line-height:1.35;color:var(--ink2)}
+.nr-h{margin:0;font-size:24px;font-weight:700;letter-spacing:-.02em;line-height:1.15}.nsh h4 .tpill{margin-left:6px;vertical-align:middle}.nr-m em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--ink2)}
+.nr-l{margin:0}.nr-l div{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-top:1px solid var(--sep);font-size:15px}.nr-l div:first-child{border-top:0;padding-top:2px}.nr-l dt{color:var(--ink2)}.nr-l dd{margin:0;font-weight:600;text-align:right}
+.nu-f textarea{border:0;border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;font-size:16px;font-weight:400;padding:11px 12px;resize:none}
+button.nu-hi{display:block;width:100%;text-align:left;border-radius:0}button.nu-hi b{display:flex;align-items:center;justify-content:space-between;gap:10px}button.nu-hi .i{flex:none;width:15px;height:15px;color:var(--ink2)}
+.pt-v{display:grid;place-items:center}#pt-p{display:flex;flex-direction:column;gap:12px}#pt-p h3{margin:0}#pt-p h3 small{font-weight:500}.nrs{flex-direction:column}.nrs .pill{flex:none}
+.np-rs{display:flex;align-items:center;justify-content:center;min-height:44px;margin:2px auto -8px;font-size:14px}
 .nu-card>.pill.np-fix{display:flex;gap:8px;margin:12px auto 2px;border-radius:999px}.np-fix .i{width:18px;height:18px}
 .np-ci .lnk{display:inline-flex;align-items:center;min-height:44px;margin:-14px 0;padding:0 6px;font-size:13px}
 .np-days.long{display:flex;overflow-x:auto;scrollbar-width:none;position:relative}.np-days.long::-webkit-scrollbar{display:none}.np-days.long .np-day{flex:0 0 46px}
@@ -10744,7 +10760,7 @@ const nUid = () => Date.now().toString(36) + Math.random().toString(36).slice(2,
 const MEALS = ['Breakfast', 'Lunch', 'Dinner', 'Snacks'];
 const ACTIVITY = [[1.2, 'Mostly sitting'], [1.375, 'Light', '1–3 workouts a week'], [1.55, 'Active', '3–5 workouts a week'], [1.725, 'Very active', '6+ hard sessions a week']];
 const DIETS = { balanced: ['Balanced', .8, .3], highprotein: ['High protein', 1.0, .25], lowfat: ['Low fat', .9, .2], lowcarb: ['Low carb', .9, .4], keto: ['Keto', .8, null] };
-const GOALS = { lose: ['Lose fat', [.5, 1, 1.5]], maintain: ['Maintain', [0]], gain: ['Build muscle', [.25, .5]] };
+const GOALS = { lose: ['Lose fat', [.5, 1, 1.5]], maintain: ['Maintain', [0]], gain: ['Build muscle', [.25, .5]], reverse: ['Reverse diet', [.1, .25, .5]] };
 const WEEKDAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const FDC_SIGNUP = 'https://fdc.nal.usda.gov/api-key-signup';
 
@@ -10798,45 +10814,114 @@ function nNextCheckin() {
 /* up to 2 days early, once 5 days have passed. Your day stays the same */
 const nCanEarly = (today = nDate()) => { const n = nNextCheckin(); return !!n && n > today && nGap(today, n) <= 2 && nGap(nLastCheckin(), today) >= 5; };
 const nCheckinDue = () => { const n = nNextCheckin(); return !!n && n <= nDate(); };
-function nCheckin(apply) {
-  const p = nProfile(), tg = nTargets(), today = nDate();
+function nCheckin(apply, o = {}) {
+  const p = nProfile(), tg = nTargets(), today = nDate(), how = o.how || 'all';
   const days = Array.from({ length: 14 }, (_, i) => nAdd(today, -(i + 1)));
-  const isTracked = d => { const t = nTotals(d), dt = nDayTargets(d) || tg; return t.n > 0 && t.kcal >= .5 * dt.kcal; };
-  const tracked = days.filter(isTracked), trackedWk = days.slice(0, 7).filter(isTracked).length;
-  const win = tracked.length >= 10 ? 14 : 7, start = nAdd(today, -win);
+  const tracked = days.filter(nTracked), trackedWk = days.slice(0, 7).filter(nTracked).length;
+  const met = how === 'met' && days.slice(0, 7).map(d => nBaseAt(tg, d)), given = how === 'other' ? o.avg : met ? { kcal: nMeanOf(met, 'kcal'), p: nMeanOf(met, 'p'), c: nMeanOf(met, 'c'), f: nMeanOf(met, 'f') } : null;
+  const win = !given && tracked.length >= 10 ? 14 : 7, start = nAdd(today, -win), wk = nAdd(today, -7);
   const series = nTrend(), wins = nWeights().filter(x => x.d > start && x.d <= today);
   const t0 = nTrendAt(series, start) != null ? nTrendAt(series, start) : (wins[0] && wins[0].w), t1 = nTrendAt(series, today);
-  const intakeDays = tracked.filter(d => d > start).map(d => nTotals(d).kcal);
-  const rep = { date: today, trackedWk, weighIns: wins.length, prev: { kcal: tg.kcal, p: tg.p, c: tg.c, f: tg.f } };
+  const prior = nRealCheckins().filter(d => d < today).pop(), away = prior ? nGap(prior, today) : 0, was = t1 != null ? nTrendAt(series, prior || wk) : null;
+  const rep = { date: today, how, trackedWk, weighIns: wins.filter(x => x.d > wk).length, prev: { kcal: tg.kcal, p: tg.p, c: tg.c, f: tg.f }, comp: how === 'some' || how === 'none' ? null : nComp(wk, today, given),
+    trend: t1 != null ? Math.round(t1 * 10) / 10 : null, moved: was != null ? Math.round((t1 - was) * 10) / 10 : null, since: prior || null };
   let next = rep.prev, exp = tg.exp;
-  const prior = nRealCheckins().filter(d => d < today).pop(), away = prior ? nGap(prior, today) : 0;
-  if (away > 14) { rep.decision = 'hold'; rep.why = `It’s been ${away} days since your last check-in. After more than 14, the coach leaves your targets alone and starts fresh from today.`; }
-  else if (trackedWk < 5) { rep.decision = 'hold'; rep.why = `You tracked ${trackedWk} of the last 7 days. The coach needs at least 5 fully tracked days to make a fair call, so your targets stay the same this week.`; }
-  else if (wins.length < 3 || t0 == null || t1 == null) { rep.decision = 'hold'; rep.why = `You weighed in ${wins.length} time${wins.length === 1 ? '' : 's'} this week. The coach needs at least 3 weigh-ins to read your trend, so your targets stay the same.`; }
+  const hold = why => { rep.decision = 'hold'; rep.why = why; };
+  if (away > 14) hold(`It’s been ${away} days since your last check-in. After more than 14, the coach leaves your targets alone and starts fresh from today.`);
+  else if (how === 'some') hold('Part of a week can’t show how your body responded, so your targets stay the same. Track every day this week and the coach can make a call next time.');
+  else if (how === 'none') hold('Without tracking there’s nothing to compare your weight with, so your targets stay the same this week.');
+  else if (!given && trackedWk < 5) hold(`You tracked ${trackedWk} of the last 7 days. The coach needs at least 5 fully tracked days to make a fair call, so your targets stay the same this week.`);
+  else if (wins.length < 3 || t0 == null || t1 == null) hold(`You weighed in ${wins.length} time${wins.length === 1 ? '' : 's'} ${win === 14 ? 'in two weeks' : 'this week'}. The coach needs at least 3 weigh-ins to read your trend, so your targets stay the same.`);
   else {
-    const intake = nMean(intakeDays), perWeek = (t1 - t0) / win * 7;
-    const est = intake - (t1 - t0) / win * 3500;
-    const b = nBmr(Object.assign({}, p, { weightLb: t1 }));
+    const intake = given ? given.kcal : nMean(tracked.filter(d => d > start).map(d => nTotals(d).kcal)), perWeek = (t1 - t0) / win * 7;
+    const est = intake - (t1 - t0) / win * 3500, now = Object.assign({}, p, { weightLb: t1 }), b = nBmr(now), floor = nFloor(now);
     exp = Math.max(b * 1.1, Math.min(b * 2.6, tg.exp ? .5 * tg.exp + .5 * est : est));   // blend with last week so one odd week can't swing it
-    const floor = nFloor(Object.assign({}, p, { weightLb: t1 }));
-    let kcal = exp + nDelta(p);
-    kcal = Math.max(floor, Math.min(tg.kcal + 250, Math.max(tg.kcal - 250, kcal)));
-    const m = nMacros(kcal, p, t1), diff = m.kcal - tg.kcal;
-    Object.assign(rep, { intake: Math.round(intake), rate: Math.round(perWeek * 100) / 100, exp: Math.round(exp), trend: Math.round(t1 * 10) / 10 });
-    const moved = rep.rate === 0 ? 'held steady' : `moved ${rep.rate > 0 ? '+' : ''}${rep.rate} lb a week`;
-    const aim = p.goal === 'lose' ? `To keep losing about ${p.rate} lb a week` : p.goal === 'gain' ? `To keep gaining about ${p.rate} lb a week` : 'To hold your weight';
-    rep.decision = Math.abs(diff) < 50 ? 'hold' : 'adjust';
-    rep.why = `You averaged ${nNum(intake)} kcal a day and your trend weight ${moved}, which puts what you burn at about ${nNum(exp)} kcal a day. ${aim}, ` +
-      (rep.decision === 'adjust' ? `your target moves to ${nNum(m.kcal)} kcal (${diff > 0 ? '+' : ''}${nNum(diff)}).` : 'your targets stay where they are.') +
-      (p.goal === 'lose' && kcal <= floor ? ' You’ve reached your calorie floor; a few weeks at maintenance is a good idea before cutting further.' : '');
-    if (rep.decision === 'adjust') next = m;
+    Object.assign(rep, { intake: Math.round(intake), rate: Math.round(perWeek * 100) / 100, exp: Math.round(exp) });
+    const moved = Math.abs(rep.rate) < .05 ? 'held steady' : `moved ${rep.rate > 0 ? '+' : ''}${rep.rate} lb a week`, lead = `You averaged ${nNum(intake)} kcal a day${met ? ', going by your targets,' : ''} and your trend weight ${moved}, which puts what you burn at about ${nNum(exp)} kcal a day. `;
+    const g = nGoalInfo(p, t1), aimAt = (kcal, aim, min) => {
+      kcal = Math.max(floor, Math.min(tg.kcal + 250, Math.max(tg.kcal - 250, kcal)));
+      const m = nMacros(kcal, p, t1), diff = m.kcal - tg.kcal; if (Math.abs(diff) < min) { hold(lead + aim + ' your targets stay where they are.'); return kcal; }
+      rep.decision = 'adjust'; next = m; rep.why = lead + `${aim} your target moves to ${nNum(m.kcal)} kcal (${diff > 0 ? '+' : ''}${nNum(diff)}).`; return kcal;
+    };
+    if (g.reached) { rep.reached = true; hold(lead + `You’ve reached your goal weight of ${g.goal} lb. Your targets stay the same until you pick what’s next.`); }
+    else if (p.goal === 'maintain') {   // a range, not a number: nothing changes until the trend leaves it
+      const off = t1 - g.goal, out = Math.abs(off) - g.range, side = off > 0 ? 'above' : 'below';
+      if (out <= 0) hold(lead + `That’s inside your range of ${g.lo} to ${g.hi} lb, so your targets stay the same.`);
+      else if (off * perWeek < 0 && Math.abs(perWeek) >= .1) hold(lead + `You’re ${side} your range of ${g.lo} to ${g.hi} lb but already heading back, so your targets stay the same.`);
+      else aimAt(tg.kcal - Math.sign(off) * Math.min(200, r5(60 + 40 * out)), `You’re ${out.toFixed(1)} lb ${side} your range of ${g.lo} to ${g.hi} lb, so`, 25);
+    } else if (p.goal === 'reverse') {   // small steps up, for as long as the gain stays under the limit you set
+      if (perWeek > p.rate + .05) hold(lead + `That’s faster than the ${p.rate} lb a week you set, so calories hold here for a week.`);
+      else aimAt(tg.kcal + (perWeek < -.25 ? 150 : Math.max(50, Math.min(100, r5(tg.kcal * .03)))), `You’re within the ${p.rate} lb a week you set, so`, 25);
+    } else {
+      const kcal = aimAt(exp + nDelta(p), `To keep ${p.goal === 'lose' ? 'losing' : 'gaining'} about ${p.rate} lb a week,`, 50);
+      if (p.goal === 'lose' && kcal <= floor) rep.why += ' You’ve reached your calorie floor; a few weeks at maintenance is a good idea before cutting further.';
+    }
+    rep.goal = { goal: p.goal, start: g.start, now: g.now, to: g.goal, rate: g.rate, togo: g.togo };
   }
   rep.next = next;
   if (apply) {
+    rep.was = tg; if (o.note) rep.note = o.note;   // what to put back if you redo it today
     nd.set('ntargets/current', Object.assign({}, tg, next, { exp: Math.round(exp || tg.exp || 0), lastCheckin: today, log: nTgLog(tg, next, today) }));
     nd.set('ncheckin/' + today, rep);
   }
   return rep;
+}
+/* the same day, a check-in can be taken back: the targets from before it return */
+const nCanRedo = r => { const tg = nTargets(); return !!r && r.date === nDate() && !!r.was && !!tg && !!r.next && tg.kcal === r.next.kcal && tg.p === r.next.p; };
+function nRedo() { const d = nDate(), r = nd.get('ncheckin/' + d); if (!nCanRedo(r)) return; nd.set('ntargets/current', r.was); nd.set('ncheckin/' + d, null); nut.ci = { how: r.how || 'all', avg: {}, per: 'day', note: r.note || '' }; nRender(); nCheckinSheet(); }
+
+/* ---------- compliance ----------
+   As in Carbon: a week is on target when the average day lands within 3% of your calories, either way, and protein averages
+   your target or more. Carbs and fat don't count. The score is 70 points for calories and 30 for protein. */
+const nTracked = d => { const t = nTotals(d), dt = nDayTargets(d); return t.n > 0 && (!dt || t.kcal >= .5 * dt.kcal); };
+const nMeanOf = (l, k) => nMean(l.map(x => +x[k] || 0));
+const C_WORD = { green: 'On Target', yellow: 'Close', red: 'Off Target' };
+function nComp(from, to, given) {
+  const tg = nTargets(), days = []; for (let d = from; d < to; d = nAdd(d, 1)) days.push(d);
+  const on = given ? days : days.filter(nTracked); if (!tg || !on.length) return { n: 0, of: days.length };
+  const T = on.map(d => nBaseAt(tg, d)), A = given ? [given] : on.map(nTotals), four = l => ({ kcal: Math.round(nMeanOf(l, 'kcal')), p: Math.round(nMeanOf(l, 'p')), c: Math.round(nMeanOf(l, 'c')), f: Math.round(nMeanOf(l, 'f')) }), a = four(A), t = four(T);
+  const off = a.kcal / (t.kcal || 1) - 1, pr = t.p ? a.p / t.p : 1, kOk = Math.abs(off) <= .03, pOk = a.p >= t.p - 1, cl = x => Math.max(0, Math.min(1, x));
+  const score = Math.round(70 * (kOk ? 1 : cl(1 - (Math.abs(off) - .03) / .12)) + 30 * (pOk ? 1 : cl(1 - (1 - pr) / .4)));
+  return { n: given ? days.length : on.length, of: days.length, a, t, off, score, kOk, pOk, level: kOk && pOk ? 'green' : Math.abs(off) <= .06 && pr >= .9 ? 'yellow' : 'red' };
+}
+const nRing = (c, sz = 84) => { const r = 34, L = 2 * Math.PI * r; return `<span class="nc-ring r-${c.level}" style="width:${sz}px;height:${sz}px"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="${r}"/><circle class="v" cx="40" cy="40" r="${r}" stroke-dasharray="${(L * c.score / 100).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/></svg><b class="num">${c.score}</b></span>`; };
+const nPctOff = c => { const n = Math.round(Math.abs(c.off) * 100); return n ? `${n}% ${c.off > 0 ? 'over' : 'under'}` : 'right on'; };
+const nCompRows = c => `<div class="nc-b"><p><span>Calories</span><b class="num">${nNum(c.a.kcal)}</b><small class="num">of ${nNum(c.t.kcal)} · ${nPctOff(c)}</small></p><p><span>Protein</span><b class="num">${c.a.p} g</b><small class="num">of ${c.t.p} g · ${c.pOk ? 'met' : c.t.p - c.a.p + ' g short'}</small></p></div>`;
+function nCompHtml() {
+  const today = nDate(), w = nPlanWeek(nWeekStart(today)); if (!w) return '';
+  const first = w.ws === today, inc = first || !!nut.incl, c = nComp(w.ws, inc ? nAdd(today, 1) : today), left = w.days.filter(x => inc ? x.d > today : x.d >= today);
+  const used = w.days.filter(x => !left.includes(x)).reduce((a, x) => a + (nTracked(x.d) ? nTotals(x.d).kcal : x.kcal), 0), each = left.length ? Math.round((w.budget - used) / left.length) : 0;
+  const next = nFmt(nWeekOf(today).e, { weekday: 'long' });
+  const tail = !left.length || !c.n ? '' : each < w.floor ? `This week is past what the days left can balance. Keep eating at least ${nNum(w.floor)} kcal a day. A new week starts ${next}.` : left.length === 1 ? `About ${nNum(each)} kcal on the day that’s left keeps the week on target.` : `About ${nNum(each)} kcal a day for the ${left.length} days left keeps the week on target.`;
+  return `<section class="nu-card nc-card"><div class="nu-ch"><h3>Compliance</h3>${c.n ? `<span class="tpill r-${c.level}"><i></i>${C_WORD[c.level]}</span>` : ''}</div>${c.n ? `<div class="nc-r">${nRing(c)}${nCompRows(c)}</div>` : `<p>${first ? 'A new week starts today. Track it and your score shows up here.' : 'Track a full day this week and your score shows up here.'}</p>`}
+    ${c.n && c.n < c.of ? `<p class="t2">${c.n} of ${c.of} days tracked. The rest don’t count toward the score.</p>` : ''}${tail ? `<p>${tail}</p>` : ''}
+    ${first ? '' : `<div class="np-hold"><span><b>Include Today</b><small>Turn it on once today is fully logged</small></span><button class="np-sw${nut.incl ? ' on' : ''}" role="switch" aria-checked="${!!nut.incl}" data-act="nu-incl" aria-label="Include today"><i></i></button></div>`}
+    <p class="t2">On target means average calories within 3%, and protein at your target or more. Carbs and fat can move.</p></section>`;
+}
+
+/* ---------- goal weight, maintenance range and reverse diet ---------- */
+const nRange = lb => lb >= 170 ? 2 : 1.5;
+function nGoalInfo(p = nProfile(), at) {
+  const s = nTrend(), now = at != null ? at : s.length ? s[s.length - 1].t : +p.weightLb, since = p.goalSince || p.since || nDate();
+  const start = +p.startLb || nTrendAt(s, since) || (s[0] && s[0].t) || +p.weightLb, wk = nGap(since, nDate()) / 7, rate = wk >= 1 ? (now - start) / wk : null, r1 = v => Math.round(v * 10) / 10;
+  const goal = p.goal === 'maintain' ? +p.goalLb || +p.weightLb : +p.goalLb || null, range = +p.range || nRange(goal || now), out = { start: r1(start), now: r1(now), goal: goal ? r1(goal) : null, since, rate: rate == null ? null : Math.round(rate * 100) / 100, range };
+  if (p.goal === 'maintain') { out.lo = r1(goal - range); out.hi = r1(goal + range); }
+  else if (goal && p.goal !== 'reverse') {
+    const dir = p.goal === 'lose' ? -1 : 1; out.togo = r1(Math.max(0, (goal - now) * dir)); out.reached = (goal - now) * dir <= 0; out.done = Math.max(0, Math.min(1, (now - start) / ((goal - start) || dir)));
+    if (!out.reached && wk >= 2 && rate * dir > .05) { const d = Math.round(out.togo / Math.abs(rate) * 7); if (d < 730) out.eta = nAdd(nDate(), d); }
+  }
+  return out;
+}
+function nGoalHtml(p, tg) {
+  const g = nGoalInfo(p), head = (t, l) => `<section class="nu-card ng-card"><div class="nu-ch"><h3>${t}</h3><button class="lnk" data-act="nu-setup">${l}</button></div>`, sgn = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v), sd = nFmt(g.since, { month: 'short', day: 'numeric' });
+  if (p.goal === 'maintain') {
+    const pos = Math.max(2, Math.min(98, 50 + (g.now - g.goal) / g.range * 25)), inn = g.now >= g.lo && g.now <= g.hi;
+    return head('Maintenance Range', 'Edit') + `<p class="nu-big"><b class="num">${g.now.toFixed(1)}</b> lb trend · ${inn ? 'inside your range' : `${Math.abs(g.now - (g.now > g.hi ? g.hi : g.lo)).toFixed(1)} lb ${g.now > g.hi ? 'above' : 'below'} it`}</p><div class="ng-t band" role="img" aria-label="Range ${g.lo} to ${g.hi} pounds, trend ${g.now}"><i></i><u style="left:${pos.toFixed(1)}%"></u></div><div class="ng-l num"><span>${g.lo} lb</span><span>${g.hi} lb</span></div><p class="t2">Calories only change if your trend leaves this range and isn’t already heading back.</p></section>`;
+  }
+  if (p.goal === 'reverse') { const up = Math.round(tg.kcal - (+p.startKcal || tg.kcal)); return head('Reverse Diet', 'Edit') + `<p class="nu-big"><b class="num">${sgn(up)}</b> kcal a day since ${esc(sd)}</p><p>Weight trend ${sgn(Math.round((g.now - g.start) * 10) / 10)} lb since then${g.rate != null ? `, about ${sgn(g.rate)} lb a week` : ''}. Calories climb a little at each check-in while you gain ${p.rate} lb a week or less.</p></section>`; }
+  if (!g.goal) return head('Goal Weight', 'Add') + `<p>Add a goal weight to see how far you’ve come and about when you’ll get there.</p></section>`;
+  return head('Goal Weight', 'Edit') + `<p class="nu-big"><b class="num">${g.now.toFixed(1)}</b> lb now · <span class="num">${g.reached ? 'goal reached' : g.togo + ' lb to go'}</span></p><div class="ng-t" role="img" aria-label="${Math.round(g.done * 100)}% of the way from ${g.start} to ${g.goal} pounds"><i style="width:${(g.done * 100).toFixed(1)}%"></i></div><div class="ng-l num"><span>Start ${g.start}</span><span>Goal ${g.goal}</span></div>
+    ${g.reached ? '<p>You got there. Hold it for a while before the next goal.</p><button class="pill pri" data-act="nu-tomaint">Switch to Maintenance</button>' : `<p>${g.rate != null ? `${sgn(g.rate)} lb a week since ${esc(sd)}.` : `Started ${esc(sd)}. Your weekly rate shows up after a week.`}${g.eta ? ` At this pace, around ${esc(nFmt(g.eta, { month: 'long', day: 'numeric' }))}.` : ''}</p>`}</section>`;
 }
 
 /* ---------- weekly planner (like Carbon's daily planner) ----------
@@ -10855,6 +10940,15 @@ function nUnlockFix(w, today = nDate()) {
   return each < w.floor ? null : { ahead, free, each };
 }
 const nDayList = l => { const n = l.map(x => WEEKDAYS[nParse(x.d).getDay()]); return n.length < 2 ? n[0] : n.slice(0, -1).join(', ') + ' and ' + n[n.length - 1]; };
+/* Days that repeat: nprofile.pat = {d: {weekday: {x: percent of a usual day, cs: carbs' share of what's left after protein}}}.
+   The days you didn't set share the rest, so a week still adds up to 7 usual days. */
+const nPat = () => ((nProfile() || {}).pat || {}).d || {};
+function nPatWeek(base, floor, pat = nPat()) {
+  const out = Array.from({ length: 7 }, (_, k) => { const q = pat[k], set = !!q && q.x != null; return { k, set, kcal: set ? Math.max(floor, Math.round(base.kcal * q.x / 100)) : 0, cs: q && q.cs != null ? q.cs : null }; }), free = out.filter(x => !x.set);
+  if (free.length) { const each = Math.max(floor, (base.kcal * 7 - out.reduce((a, x) => a + x.kcal, 0)) / free.length); free.forEach(x => { x.kcal = each; }); }
+  return out;
+}
+const nRef = (base, cs) => { if (cs == null) return base; const n = Math.max(0, base.kcal - base.p * 4); return { p: base.p, c: n * cs / 4, f: n * (1 - cs) / 9 }; };
 const nK = m => Math.round((+m.p || 0) * 4 + (+m.c || 0) * 4 + (+m.f || 0) * 9);
 /* A week runs from one weigh-in day to the day before the next. Change the day mid-week and only the week you're in gets
    longer or shorter (nprofile.odd = [{s, e, was}]: it starts on s, the new day takes over on e, and `was` ruled before s) */
@@ -10887,7 +10981,7 @@ function nSplit(kcal, ref, hold) {   // macros for a calorie number, keeping ref
 }
 function nPlanWeek(ws, today = nDate()) {
   const tg = nTargets(); if (!tg) return null;
-  const pl = nPlanDoc(ws), pr = nProfile(), floor = pr ? nFloor(pr) : 1200;
+  const pl = nPlanDoc(ws), pr = nProfile(), floor = pr && nFloor(pr) || 1200;
   const base = { kcal: Math.round(tg.kcal), p: tg.p, c: tg.c, f: tg.f }, len = nGap(ws, nWeekOf(ws).e);
   const days = Array.from({ length: len }, (_, i) => { const d = nAdd(ws, i); return { d, past: d < today, today: d === today, pin: pl.pins[d] || null }; });
   let fixed = 0; const flex = [];
@@ -10897,11 +10991,16 @@ function nPlanWeek(ws, today = nDate()) {
     else flex.push(x);
   }
   const budget = days.reduce((a, x) => a + nBaseAt(tg, x.d).kcal, 0);
-  let share = flex.length ? (budget - fixed) / flex.length : 0, clamped = false;
-  if (flex.length && share < floor) { share = floor; clamped = true; }
-  // whole calories that add up exactly: the first few flexible days take the leftover ones
-  const whole = Math.floor(share), spare = clamped ? 0 : Math.round(budget - fixed - whole * flex.length);
-  flex.forEach((x, i) => { const k = whole + (i < spare ? 1 : 0); Object.assign(x, nSplit(k, base, pl.hold), { kcal: k, auto: true }); });
+  // each open day starts from its usual size, and what's over or under is shared evenly. No day goes below the floor
+  const usual = nPatWeek(base, Math.min(floor, base.kcal)), q = x => usual[nParse(x.d).getDay()]; let left = budget - fixed, pool = flex.slice(), clamped = false;
+  while (pool.length) {
+    const more = (left - pool.reduce((a, x) => a + q(x).kcal, 0)) / pool.length, low = pool.filter(x => q(x).kcal + more < floor);
+    if (!low.length) { pool.forEach(x => { x.v = q(x).kcal + more; }); break; }
+    low.forEach(x => { x.v = floor; left -= floor; }); pool = pool.filter(x => !low.includes(x)); if (!pool.length) clamped = left < -.5;
+  }
+  // whole calories that add up exactly: the first few open days take the leftover ones
+  let spare = clamped ? 0 : Math.round(budget - fixed - flex.reduce((a, x) => a + Math.floor(x.v + 1e-6), 0));
+  flex.forEach(x => { const up = spare > 0 ? 1 : 0, k = Math.floor(x.v + 1e-6) + up; spare -= up; Object.assign(x, nSplit(k, nRef(base, q(x).cs), pl.hold), { kcal: k, auto: true }); delete x.v; });
   return { ws, days, base, budget, floor, clamped, hold: pl.hold, planned: days.reduce((a, x) => a + x.kcal, 0) };
 }
 function nDayTargets(d = nDate()) {
@@ -10911,6 +11010,7 @@ function nDayTargets(d = nDate()) {
 }
 const nMismatch = x => { if (x.d > nDate()) return false; const t = nTotals(x.d); return t.n > 0 && (Math.abs(t.kcal - x.kcal) >= 10 || Math.abs(t.p - x.p) >= 3 || Math.abs(t.c - x.c) >= 3 || Math.abs(t.f - x.f) >= 3); };
 function nPin(ws, d, m) {
+  nut.undo = null;
   const pl = nPlanDoc(ws);
   if (m) { pl.pins[d] = m; pl.open = pl.open.filter(x => x !== d); }
   else { delete pl.pins[d]; if (d < nDate() && !pl.open.includes(d)) pl.open.push(d); }   // you unlocked a past day: don't lock it again
@@ -11168,6 +11268,10 @@ function nDiaryHtml() {
   h += `<section class="nu-card nu-note"><b>Notes &amp; Questions</b><textarea id="nu-note" rows="3" placeholder="Hunger, cravings, energy">${esc(note)}</textarea><small>Saved on this phone for ${esc(nFmt(d, { month: 'short', day: 'numeric' }))}.</small>${clChatHtml('n', d)}${clKey() ? '' : '<a class="pill nu-ask" href="https://claude.ai/new" target="_blank" rel="noopener">Ask in the Claude App</a>'}</section>`;
   return h;
 }
+document.addEventListener('input', e => {
+  const t = e.target; if (!t) return; if (t.id === 'pt-x' || t.id === 'pt-c') nPatEdit(t.id, +t.value);
+  else if (t.id === 'nr-n') { const d = nut.sh && nut.sh.type === 'report' && nut.sh.d, r = d && nd.get('ncheckin/' + d); if (nut.ci) nut.ci.note = t.value; if (r) { r.note = t.value.trim() || undefined; nd.set('ncheckin/' + d, r); } }
+});
 /* notes and questions for a day of eating; Ask Claude copies them with the day's numbers and opens Claude */
 let nNoteT = 0;
 function nSaveNote(t) { clearTimeout(nNoteT); const v = t.value.trim(); nd.set('nnote/' + nut.day, v ? { text: v, t: Date.now() } : null); }
@@ -11211,13 +11315,14 @@ function nCoachHtml() {
   if (!p || !tg) return `<section class="nu-card nu-setup"><h3>Set your targets</h3><p>The coach needs your goal and a few details to start.</p><button class="pill pri" data-act="nu-setup">Get Started</button></section>`;
   const series = nTrend(), last = series[series.length - 1], wkAgo = nTrendAt(series, nAdd(nDate(), -7));
   const next = nNextCheckin(), due = nCheckinDue();
-  const goal = GOALS[p.goal] ? GOALS[p.goal][0] + (p.goal === 'maintain' ? '' : ` · ${p.rate} lb a week`) : '';
+  const goal = GOALS[p.goal] ? GOALS[p.goal][0] + (p.goal === 'maintain' ? '' : p.goal === 'reverse' ? ` · up to ${p.rate} lb a week` : ` · ${p.rate} lb a week`) : '';
   let h = `<section class="nu-card"><div class="nu-ch"><h3>Daily Targets</h3><button class="lnk" data-act="nu-setup">Edit Goal</button></div><div class="nu-tg"><div><b class="num">${nNum(tg.kcal)}</b><small>kcal</small></div><div class="p"><b class="num">${tg.p}</b><small>protein g</small></div><div class="c"><b class="num">${tg.c}</b><small>carbs g</small></div><div class="f"><b class="num">${tg.f}</b><small>fat g</small></div></div><p class="t2">${esc(p.mode === 'manual' ? 'Your own targets · the weekly check-in is off' : goal + ' · ' + (DIETS[p.diet] || DIETS.balanced)[0])}</p></section>`;
-  if (p.mode !== 'manual') h += `<section class="nu-card"><div class="nu-ch"><h3>Weekly Check-in</h3><button class="lnk" data-act="nu-ciday">Change Day</button></div>${due ? `<p>Your check-in is ready. The coach looks at the last week of tracking and your weight trend, then adjusts your targets or holds them.</p><button class="pill pri" data-act="nu-checkin">Check In</button>` : `<p>Next check-in: <b>${esc(nFmt(next, { weekday: 'long', month: 'short', day: 'numeric' }))}</b>. Track every day and weigh in at least 3 mornings before then.</p>${nCanEarly() ? '<p>You can also check in now. Your day stays the same.</p><button class="pill" data-act="nu-checkin">Check In Early</button>' : ''}`}</section>`;
+  if (p.mode !== 'manual') h += `<section class="nu-card"><div class="nu-ch"><h3>Weekly Check-in</h3><button class="lnk" data-act="nu-ciday">Change Day</button></div>${due ? `<p>Your check-in is ready. The coach looks at the last week of tracking and your weight trend, then adjusts your targets or holds them.</p><button class="pill pri" data-act="nu-checkin">Check In</button>` : `<p>Next check-in: <b>${esc(nFmt(next, { weekday: 'long', month: 'short', day: 'numeric' }))}</b>. Track every day and weigh in at least 3 mornings before then.</p>${nd.get('ncheckin/' + nDate()) ? `<button class="pill" data-act="nu-ciopen" data-d="${nDate()}">See Today’s Report</button>` : ''}${nCanEarly() ? '<p>You can also check in now. Your day stays the same.</p><button class="pill" data-act="nu-checkin">Check In Early</button>' : ''}`}</section>`;
+  h += nCompHtml(); if (p.mode !== 'manual') h += nGoalHtml(p, tg);
   h += `<section class="nu-card"><div class="nu-ch"><h3>Weight</h3><button class="lnk" data-act="nu-weight">Log Weight</button></div>${last ? `<p class="nu-big"><b class="num">${last.t.toFixed(1)}</b> lb trend${wkAgo != null ? ` · <span class="num">${(last.t - wkAgo) >= 0 ? '+' : ''}${(last.t - wkAgo).toFixed(1)}</span> lb this week` : ''}</p>` : ''}${nChart(series)}</section>`;
   if (p.mode !== 'manual') h += `<section class="nu-card"><div class="nu-ch"><h3>What You Burn</h3></div><p><b class="num">${nNum(tg.exp)}</b> kcal a day, estimated${nRealCheckins().length ? ' from your intake and weight trend' : ' from your size and activity until your first check-in'}.</p></section>`;
   const hist = nd.list('ncheckin').map(([d, r]) => Object.assign({ d }, r)).sort((a, b) => a.d < b.d ? 1 : -1).slice(0, 8);
-  if (hist.length) h += `<section class="nu-card"><div class="nu-ch"><h3>Check-in History</h3></div>${hist.map(r => `<div class="nu-hi"><b>${esc(nFmt(r.d, { month: 'short', day: 'numeric' }))} · ${r.decision === 'adjust' ? `${nNum(r.prev.kcal)} → ${nNum(r.next.kcal)} kcal` : 'Held steady'}</b><p>${esc(r.why)}</p></div>`).join('')}</section>`;
+  if (hist.length) h += `<section class="nu-card"><div class="nu-ch"><h3>Check-in History</h3></div>${hist.map(r => `<button class="nu-hi" data-act="nu-ciopen" data-d="${esc(r.d)}"><b><span>${esc(nFmt(r.d, { month: 'short', day: 'numeric' }))} · ${r.decision === 'adjust' ? `${nNum(r.prev.kcal)} → ${nNum(r.next.kcal)} kcal` : 'Held steady'}</span>${ic('chevR')}</b><p>${esc(r.why)}</p></button>`).join('')}</section>`;
   return h;
 }
 const NLOCK = '<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2.2"/><path d="M8 10.5V7.8a4 4 0 0 1 8 0v2.7"/></g></svg>';
@@ -11244,12 +11349,12 @@ function nPlanWeekHtml(w) {
   let sum = `Week: <b class="num">${nNum(w.planned)}</b> of <span class="num">${nNum(w.budget)}</span> kcal planned · <span class="num">${nNum(w.planned / w.days.length)}</span> a day on average`;
   const fx = nUnlockFix(w), nx = w.days.some(x => x.today) && nNextCheckin(), odd = w.days.length !== 7;
   if (odd) sum += `<br>This week runs ${w.days.length} days because you changed your weigh-in day. After that it’s 7 again.`;
-  if (fx) sum += `<br><span class="np-warn">${esc(nDayList(fx.ahead))} ${fx.ahead.length > 1 ? 'are' : 'is'} locked at ${fx.ahead.map(x => nNum(x.kcal)).join(' and ')}, so the week can’t balance. Unlock ${fx.ahead.length > 1 ? 'them' : 'it'} and ${esc(nDayList(fx.free))} ${fx.free.length > 1 ? 'get' : 'gets'} about ${nNum(fx.each)} kcal${fx.free.length > 1 ? ' each' : ''}.</span>`;
+  if (fx) sum += `<br><span class="np-warn">${esc(nDayList(fx.ahead))} ${fx.ahead.length > 1 ? 'are' : 'is'} locked at ${fx.ahead.map(x => nNum(x.kcal)).join(' and ')}, so the week can’t balance. Unlock ${fx.ahead.length > 1 ? 'them' : 'it'} and ${esc(nDayList(fx.free))} ${fx.free.length > 1 ? 'get' : 'gets'} about ${nNum(fx.each)} kcal${fx.free.length > 1 ? Object.keys(nPat()).length ? ' a day on average' : ' each' : ''}.</span>`;
   else if (w.clamped) sum += `<br><span class="np-warn">Your set days use more than this week’s budget, so the other days stay at your floor of ${nNum(w.floor)} kcal.</span>`;
   else if (!w.days.some(x => x.auto) && Math.abs(w.planned - w.budget) >= 10) sum += `<br><span class="np-warn">Every day is set, so nothing balances the week: ${nNum(Math.abs(w.planned - w.budget))} kcal ${w.planned > w.budget ? 'over' : 'under'} budget.</span>`;
   return `<div class="np-wh"><button class="nu-dn" data-act="nu-pweek" data-d="-7" aria-label="Previous week">${ic('chevL')}</button><b>${esc(range)}</b><button class="nu-dn" data-act="nu-pweek" data-d="7" aria-label="Next week">${ic('chevR')}</button></div>
     <div class="np-leg" aria-hidden="true"><span class="p">Protein</span><span class="c">Carbs</span><span class="f">Fat</span></div>
-    <div class="np-days${w.days.length > 7 ? ' long' : ''}" style="--n:${w.days.length}">${cols}</div><p class="np-sum">${sum}</p>${fx ? `<button class="pill np-fix" data-act="nu-punlock">${NUNLOCK}Unlock ${esc(nDayList(fx.ahead))}</button>` : ''}${nx ? `<p class="np-sum np-ci">${nx <= nDate() ? 'Your weekly check-in is ready in Coach.' : `Weigh-in and check-in: <b>${esc(nFmt(nx, { weekday: 'long', month: 'short', day: 'numeric' }))}</b>`} <button class="lnk" data-act="nu-ciday">Change Day</button></p>` : ''}`;
+    <div class="np-days${w.days.length > 7 ? ' long' : ''}" style="--n:${w.days.length}">${cols}</div><p class="np-sum">${sum}</p>${fx ? `<button class="pill np-fix" data-act="nu-punlock">${NUNLOCK}Unlock ${esc(nDayList(fx.ahead))}</button>` : ''}${nx ? `<p class="np-sum np-ci">${nx <= nDate() ? 'Your weekly check-in is ready in Coach.' : `Weigh-in and check-in: <b>${esc(nFmt(nx, { weekday: 'long', month: 'short', day: 'numeric' }))}</b>`} <button class="lnk" data-act="nu-ciday">Change Day</button></p>` : ''}${nut.undo && nut.undo.ws === w.ws ? '<button class="lnk np-rs" data-act="nu-rsundo">Undo Reset</button>' : w.days.some(x => x.pin && x.pin.how !== 'auto') ? '<button class="lnk np-rs" data-act="nu-reset">Reset Days</button>' : ''}`;
 }
 function nPlanRanges(w, x) {
   const b = w.base;
@@ -11280,7 +11385,7 @@ function nPlanPanelHtml(w) {
 function nPlanHtml() {
   const w = nPlanState();
   if (!w) return `<section class="nu-card nu-setup"><h3>Plan your week</h3><p>Set your targets first, then spread your week’s calories the way you like: more on training or weekend days, less on others.</p><button class="pill pri" data-act="nu-setup">Get Started</button></section>`;
-  return `<section class="nu-card np-wk" id="np-wk">${nPlanWeekHtml(w)}</section><section class="nu-card np-panel" id="np-panel">${nPlanPanelHtml(w)}</section>`;
+  return `<section class="nu-card np-wk" id="np-wk">${nPlanWeekHtml(w)}</section><section class="nu-card np-panel" id="np-panel">${nPlanPanelHtml(w)}</section>${nPatCard()}`;
 }
 function nPlanScroll(x) { const e = $('#np-wk .np-days.long'); if (!e) return; if (x != null) e.scrollLeft = x; else { const c = e.querySelector('.sel') || e.querySelector('.today'); if (c) e.scrollLeft = c.offsetLeft - (e.clientWidth - c.offsetWidth) / 2; } }
 function nPlanPaint(src) {   // live update while a slider moves: redraw the bars, sync the other inputs, keep the one being dragged
@@ -11590,11 +11695,15 @@ function nSetupSheet() {
   const s = nut.setup = nut.setup || (p ? Object.assign({}, p, { ft: Math.floor(p.heightIn / 12), inch: Math.round(p.heightIn % 12), manual: tg ? { kcal: tg.kcal, p: tg.p, c: tg.c, f: tg.f } : {} })
     : { sex: 'm', age: '', ft: '', inch: '', weightLb: (nWeights().slice(-1)[0] || {}).w || '', act: 1.55, goal: 'maintain', rate: 0, diet: 'balanced', checkDay: new Date().getDay(), mode: 'coach', manual: {} });
   const ch = (k, opts) => `<div class="chips nu-mc">${opts.map(([v, l]) => `<button class="chip${String(s[k]) === String(v) ? ' on' : ''}" data-act="nu-set" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join('')}</div>`;
+  const now = nTrend().pop(), lb = now ? Math.round(now.t * 10) / 10 : +s.weightLb || 0; if (s.range == null) s.range = nRange(lb); if (s.goal === 'maintain' && !s.goalLb && lb) s.goalLb = lb;
+  const gw = l => `<label class="nu-f">${l}<input id="su-gw" type="number" inputmode="decimal" step="0.1" value="${esc(s.goalLb || '')}" placeholder="lb"></label>`;
   nut.sh = { type: 'setup' };
   nSheet(p ? 'Edit Your Goal' : 'Set Your Targets', `${ch('mode', [['coach', 'Coach me'], ['manual', 'Use my own targets']])}
     ${s.mode === 'manual' ? `<div class="nu-g4"><label class="nu-f">Calories<input id="su-k" type="number" inputmode="numeric" value="${esc(s.manual.kcal || '')}" placeholder="auto"></label><label class="nu-f">Protein g<input id="su-p" type="number" inputmode="numeric" value="${esc(s.manual.p || '')}"></label><label class="nu-f">Carbs g<input id="su-c" type="number" inputmode="numeric" value="${esc(s.manual.c || '')}"></label><label class="nu-f">Fat g<input id="su-f" type="number" inputmode="numeric" value="${esc(s.manual.f || '')}"></label></div><p class="t2">Leave calories blank and they’re worked out from the macros.</p>` : `
     <h4>Goal</h4>${ch('goal', Object.entries(GOALS).map(([k, v]) => [k, v[0]]))}
-    ${s.goal !== 'maintain' ? `<h4>Pace</h4>${ch('rate', GOALS[s.goal][1].map(r => [r, (s.goal === 'lose' ? 'Lose ' : 'Gain ') + r + ' lb/week']))}` : ''}
+    ${s.goal === 'maintain' ? `${gw('Weight to hold (lb)')}<h4>Range</h4>${ch('range', [1, 1.5, 2, 3, 4].map(r => [r, '± ' + r + ' lb']))}<p class="t2">Calories only change when your weight trend leaves the range.</p>`
+      : s.goal === 'reverse' ? `<h4>Most you’d gain</h4>${ch('rate', GOALS.reverse[1].map(r => [r, r + ' lb/week']))}<p class="t2">Starts at what you burn now, then adds a little at each check-in while you stay under that.</p>`
+      : `<h4>Pace</h4>${ch('rate', GOALS[s.goal][1].map(r => [r, (s.goal === 'lose' ? 'Lose ' : 'Gain ') + r + ' lb/week']))}${gw('Goal weight (optional)')}`}
     <h4>About you</h4>${ch('sex', [['m', 'Male'], ['f', 'Female']])}
     <div class="nu-g4"><label class="nu-f">Age<input id="su-age" type="number" inputmode="numeric" value="${esc(s.age)}"></label><label class="nu-f">Height ft<input id="su-ft" type="number" inputmode="numeric" value="${esc(s.ft)}"></label><label class="nu-f">in<input id="su-in" type="number" inputmode="numeric" value="${esc(s.inch)}"></label><label class="nu-f">Weight lb<input id="su-w" type="number" inputmode="decimal" value="${esc(s.weightLb)}"></label></div>
     <h4>Activity</h4>${ch('act', ACTIVITY.map(a => [a[0], a[1]]))}
@@ -11607,7 +11716,7 @@ function nReadSetup() {
   const s = nut.setup; if (!s) return;
   const v = id => { const e = $(id); return e ? e.value : undefined; };
   if (s.mode === 'manual') { s.manual = { kcal: v('#su-k'), p: v('#su-p'), c: v('#su-c'), f: v('#su-f') }; return; }
-  [['age', '#su-age'], ['ft', '#su-ft'], ['inch', '#su-in'], ['weightLb', '#su-w']].forEach(([k, id]) => { const x = v(id); if (x !== undefined) s[k] = x; });
+  [['age', '#su-age'], ['ft', '#su-ft'], ['inch', '#su-in'], ['weightLb', '#su-w'], ['goalLb', '#su-gw']].forEach(([k, id]) => { const x = v(id); if (x !== undefined) s[k] = x; });
 }
 function nSetupCalc() {
   const s = nut.setup;
@@ -11615,7 +11724,7 @@ function nSetupCalc() {
     const m = s.manual || {}, pp = +m.p || 0, cc = +m.c || 0, ff = +m.f || 0, kk = +m.kcal || (pp * 4 + cc * 4 + ff * 9);
     return kk > 0 ? { kcal: Math.round(kk), p: pp, c: cc, f: ff } : null;
   }
-  const p = { sex: s.sex, age: +s.age, heightIn: (+s.ft || 0) * 12 + (+s.inch || 0), weightLb: +s.weightLb, goal: s.goal, rate: +s.rate || 0, diet: s.diet };
+  const p = { sex: s.sex, age: +s.age, heightIn: (+s.ft || 0) * 12 + (+s.inch || 0), weightLb: +s.weightLb, goal: s.goal, rate: +s.rate || 0, diet: s.diet, goalLb: +s.goalLb || undefined, range: +s.range || undefined };
   if (!(p.age >= 14 && p.age <= 100 && p.heightIn >= 48 && p.heightIn <= 96 && p.weightLb >= 70 && p.weightLb <= 600)) return null;
   const tg = nTargets(), old = nProfile();
   const exp = tg && tg.exp && old && old.mode !== 'manual' ? tg.exp : nBmr(p) * (+s.act || 1.55);
@@ -11630,8 +11739,15 @@ function nSetupSave() {
   nReadSetup(); const s = nut.setup, t = nSetupCalc();
   if (!t) { toast(s.mode === 'manual' ? 'Enter your targets' : 'Fill in age, height and weight'); return; }
   const today = nDate(), old = nTargets(), op = nProfile() || {}, day = +s.checkDay;
+  const tr = nTrend().pop(), lbNow = tr ? tr.t : t.profile && t.profile.weightLb, gl = t.profile && t.profile.goalLb;
+  if (gl) {
+    const low = Math.ceil(18.5 * t.profile.heightIn ** 2 / 703);
+    if (gl < low) { toast(`That’s under a healthy weight for your height. ${low} lb is the lowest.`); return; }
+    if (s.goal === 'lose' && gl >= lbNow || s.goal === 'gain' && gl <= lbNow) { toast(`Your goal weight should be ${s.goal === 'lose' ? 'below' : 'above'} what you weigh now`); return; }
+  }
   const prof = s.mode === 'manual' ? Object.assign({}, nProfile() || {}, { mode: 'manual' })
-    : Object.assign({}, t.profile, { mode: 'coach', act: +s.act, checkDay: op.checkDay != null ? op.checkDay : day, odd: op.odd, since: op.since || today });
+    : Object.assign({}, op, t.profile, { mode: 'coach', act: +s.act, checkDay: op.checkDay != null ? op.checkDay : day, since: op.since || today });
+  if (s.mode !== 'manual' && (op.goal !== prof.goal || String(op.goalLb || '') !== String(prof.goalLb || '') && prof.goal !== 'maintain' || op.startLb == null)) { const fresh = op.goal !== prof.goal || !op.goal; Object.assign(prof, { startLb: Math.round((fresh ? lbNow : nGoalInfo(op).start) * 10) / 10, goalSince: fresh ? today : op.goalSince || op.since || today }); if (fresh) prof.startKcal = t.kcal; }
   nd.set('nprofile/me', prof);
   const same = old && s.mode !== 'manual' && op.mode !== 'manual' && ['sex', 'age', 'heightIn', 'weightLb', 'goal', 'rate', 'diet', 'act'].every(k => String(op[k]) === String(prof[k]));   // just looking, or only a new weigh-in day
   if (!same) nd.set('ntargets/current', { kcal: t.kcal, p: t.p, c: t.c, f: t.f, exp: Math.round(t.exp || (old && old.exp) || 0), since: today, lastCheckin: today, log: old ? nTgLog(old, t, today) : undefined });
@@ -11655,15 +11771,83 @@ function nDaySheet() {
     <p class="t2">Days you’ve tracked, matched or locked stay as they are, and your targets don’t change until you check in.</p>
     <div class="nu-btns"><button class="pill pri" data-act="nu-cisave">${k === now ? 'Keep' : 'Switch to'} ${nDayName(k)}</button></div>`);
 }
+/* ---------- the weekly check-in: how you tracked, your weight, then the report ---------- */
+const HOW = [['all', 'I tracked everything', 'The coach uses what you logged.'], ['some', 'I tracked some of it', 'Your targets stay the same. Part of a week can’t give a fair answer.'], ['met', 'I didn’t track, but I hit my targets', 'The coach goes by your targets and your weight.'], ['other', 'I tracked in another app', 'Enter your numbers and the coach uses those.'], ['none', 'I didn’t track', 'Your targets stay the same.']];
+function nReadCi() { const c = nut.ci; if (!c) return; for (const k of ['kcal', 'p', 'c', 'f']) { const e = $('#ci-' + k); if (e) c.avg[k] = e.value; } const w = $('#ci-w'); if (w) c.w = w.value; }
 function nCheckinSheet() {
-  const r = nCheckin(false); nut.ciPreview = r;
+  const today = nDate(), wk = Array.from({ length: 7 }, (_, i) => nAdd(today, i - 7)), on = wk.filter(nTracked).length, w = nd.get('nweight/' + today);
+  const c = nut.ci = nut.ci || { how: on >= 5 ? 'all' : on ? 'some' : 'none', avg: {}, per: 'day', note: '' }; if (c.w == null) c.w = w ? String(w.lb) : '';
   nut.sh = { type: 'checkin' };
-  const box = (lbl, v) => `<div><b class="num">${v}</b><small>${lbl}</small></div>`;
-  nSheet('Weekly Check-in', `${r.intake != null ? `<div class="nu-mac">${box('avg kcal', nNum(r.intake))}${box('lb / week', (r.rate > 0 ? '+' : '') + r.rate)}${box('burn', nNum(r.exp))}${box('days tracked', r.trackedWk + '/7')}</div>` : ''}
-    <p class="nu-why">${esc(r.why)}</p>${nLateNote()}
-    <h4>${r.decision === 'adjust' ? 'New targets' : 'Your targets'}</h4>
-    <div class="nu-mac">${box('kcal', nNum(r.next.kcal))}<div class="p"><b class="num">${r.next.p}</b><small>protein</small></div><div class="c"><b class="num">${r.next.c}</b><small>carbs</small></div><div class="f"><b class="num">${r.next.f}</b><small>fat</small></div></div>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-ciapply">${r.decision === 'adjust' ? 'Apply New Targets' : 'Finish Check-in'}</button></div>`);
+  const fld = (k, l) => `<label class="nu-f">${l}<input id="ci-${k}" type="number" inputmode="decimal" value="${esc(c.avg[k] || '')}"></label>`;
+  nSheet('Weekly Check-in', `<div class="ci-wk">${wk.map(d => { const t = nTracked(d), g = nd.get('nweight/' + d); return `<button data-act="nu-ciday2" data-d="${d}" class="${t ? 'on' : ''}" aria-label="${esc(nFmt(d, { weekday: 'long' }))}: ${t ? 'tracked' : 'not fully tracked'}, ${g ? 'weighed in' : 'no weigh-in'}"><small>${WEEKDAYS[nParse(d).getDay()]}</small>${ic(t ? 'check' : 'plus')}<i class="${g ? 'w' : ''}"></i></button>`; }).join('')}</div>
+    <p class="t2">${on} of 7 days tracked, and ${wk.concat(today).filter(d => nd.get('nweight/' + d)).length} weigh-ins (the dots). Forgot something? Tap a day to add it first.</p>
+    <h4>How did you track this week?</h4><div class="ci-o" role="radiogroup">${HOW.map(([k, l, s]) => `<button role="radio" aria-checked="${c.how === k}" class="${c.how === k ? 'on' : ''}" data-act="nu-cihow" data-v="${k}"><i></i><span><b>${l}</b><small>${s}</small></span></button>`).join('')}</div>
+    ${c.how === 'other' ? `<div class="chips nu-mc"><button class="chip${c.per === 'day' ? ' on' : ''}" data-act="nu-ciper" data-v="day">Daily average</button><button class="chip${c.per === 'week' ? ' on' : ''}" data-act="nu-ciper" data-v="week">Weekly total</button></div><div class="nu-g4">${fld('kcal', 'Calories')}${fld('p', 'Protein g')}${fld('c', 'Carbs g')}${fld('f', 'Fat g')}</div>` : ''}
+    <label class="nu-f">Weight today (lb)<input id="ci-w" type="number" inputmode="decimal" step="0.1" value="${esc(c.w)}" placeholder="${esc((nWeights().slice(-1)[0] || {}).w || '')}"></label>${nLateNote()}
+    <div class="nu-btns"><button class="pill pri" data-act="nu-cigo">See My Report</button></div>`);
+}
+function nReport(r, live) {
+  if (!r) return; nut.sh = { type: 'report', d: r.date };
+  const diff = r.next.kcal - r.prev.kcal, ds = k => { const v = Math.round(r.next[k] - r.prev[k]); return v ? `<em class="num">${v > 0 ? '+' : '−'}${Math.abs(v)}</em>` : ''; }, g = r.goal || {}, sg = v => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v);
+  const ttl = r.reached ? 'You Reached Your Goal' : r.decision === 'adjust' ? `Calories ${diff > 0 ? 'Up' : 'Down'} ${nNum(Math.abs(diff))}` : 'Your Targets Stay the Same';
+  const rows = [['Days tracked', r.how === 'met' ? 'Hit your targets' : r.how === 'other' ? 'In another app' : r.trackedWk + ' of 7'], r.weighIns != null && ['Weigh-ins', r.weighIns], r.trend != null && ['Weight trend', `${r.trend} lb${r.moved ? ` (${sg(r.moved)})` : ''}`], r.exp && ['What you burn', `about ${nNum(r.exp)} kcal`],
+    g.start && ['Since you started', `${g.start} → ${g.now} lb`], g.rate != null && ['Average pace', `${sg(g.rate)} lb a week`], g.to && g.goal !== 'maintain' && ['Goal weight', `${g.to} lb${g.togo ? `, ${g.togo} to go` : ''}`]].filter(Boolean);
+  nSheet(live ? 'Your Report' : 'Check-in · ' + nFmt(r.date, { month: 'short', day: 'numeric' }), `<h3 class="nr-h">${ttl}</h3><p class="nu-why">${esc(r.why)}</p>
+    <div class="nu-mac nr-m"><div><b class="num">${nNum(r.next.kcal)}</b><small>kcal</small>${ds('kcal')}</div><div class="p"><b class="num">${r.next.p}</b><small>protein</small>${ds('p')}</div><div class="c"><b class="num">${r.next.c}</b><small>carbs</small>${ds('c')}</div><div class="f"><b class="num">${r.next.f}</b><small>fat</small>${ds('f')}</div></div>
+    ${r.comp && r.comp.n ? `<h4>Compliance <span class="tpill r-${r.comp.level}"><i></i>${C_WORD[r.comp.level]}</span></h4><div class="nc-r">${nRing(r.comp, 72)}${nCompRows(r.comp)}</div>` : ''}
+    <h4>This Week</h4><dl class="nr-l">${rows.map(([a, b]) => `<div><dt>${a}</dt><dd class="num">${esc(b)}</dd></div>`).join('')}</dl>
+    <label class="nu-f">Note<textarea id="nr-n" rows="2" placeholder="Travel, poor sleep, a big game">${esc((live ? nut.ci && nut.ci.note : r.note) || '')}</textarea></label>${live ? nLateNote() : ''}
+    <div class="nu-btns">${live ? `<button class="pill pri" data-act="nu-ciapply">${r.decision === 'adjust' ? 'Apply New Targets' : 'Finish Check-in'}</button>` : nCanRedo(r) ? '<button class="pill" data-act="nu-ciredo">Redo This Check-in</button>' : '<button class="pill" data-act="nu-close">Done</button>'}</div>
+    ${!live && nCanRedo(r) ? '<p class="t2">Forgot a meal or typed the wrong weight? You can redo it until midnight. Your targets go back to what they were first.</p>' : ''}`);
+}
+/* ---------- days that repeat every week ---------- */
+function nPatSheet() {
+  const p = nProfile(), tg = nTargets(); if (!p || !tg) return;
+  if (!nut.pat) { nut.pat = JSON.parse(JSON.stringify(nPat())); nut.ptk = new Date().getDay(); }
+  nut.sh = { type: 'pattern' };
+  nSheet('Repeating Days', `<p class="t2">Set a day once and it carries into every week. The other days move so your weekly total stays the same.</p><div id="pt-w">${nPatBars()}</div><div id="pt-p" class="np-panel">${nPatPanel()}</div>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-ptsave">Save</button>${Object.keys(nPat()).length ? '<button class="pill" data-act="nu-ptoff">Turn Off</button>' : ''}</div><p class="t2">Days you’ve already locked or matched this week stay as they are.</p>`);
+}
+const nPatCtx = () => { const tg = nTargets(), base = { kcal: Math.round(tg.kcal), p: tg.p, c: tg.c, f: tg.f }, floor = Math.min(nFloor(nProfile()), base.kcal), w = nPatWeek(base, floor, nut.pat), at = k => Object.assign({ k }, w[k], nSplit(w[k].kcal, nRef(base, w[k].cs), true)); return { base, floor, w, at }; };
+function nPatBars() {
+  const c = nPatCtx(), cd = +(nProfile().checkDay ?? 1), l = Array.from({ length: 7 }, (_, i) => c.at((cd + i) % 7)), max = Math.max(...l.map(x => x.kcal), 1);
+  return `<div class="np-days">${l.map(x => { const h = Math.max(24, 104 * x.kcal / max), s = [['f', x.f * 9, x.f], ['c', x.c * 4, x.c], ['p', x.p * 4, x.p]], tot = s.reduce((a, y) => a + y[1], 0) || 1, pc = Math.round(x.kcal / c.base.kcal * 100); return `<button class="np-day${x.k === nut.ptk ? ' sel' : ''}" data-act="nu-ptday" data-k="${x.k}" aria-pressed="${x.k === nut.ptk}" aria-label="${nDayName(x.k)}: ${pc}% of usual, ${nNum(x.kcal)} kcal"><span class="np-dn">${WEEKDAYS[x.k]}</span><b class="np-kc num">${pc}%</b><span class="np-bar" style="height:104px"><span class="np-stack" style="height:${h.toFixed(1)}px">${s.map(([k, kc, g]) => `<i class="${k}" style="flex:${kc}">${kc / tot * h >= 17 ? g : ''}</i>`).join('')}</span></span><span class="np-ic">${x.set ? NLOCK : ''}</span></button>`; }).join('')}</div>`;
+}
+function nPatLimits(c, k) {   // the other unset days never go under your floor
+  const rest = c.w.filter(x => x.k !== k), free = rest.filter(x => !x.set), lo = Math.ceil(c.floor / c.base.kcal * 100), hi = Math.floor((c.base.kcal * 7 - rest.filter(x => x.set).reduce((a, x) => a + x.kcal, 0) - c.floor * free.length) / c.base.kcal * 100);
+  return { free: free.length, lo, hi: Math.max(lo, Math.min(200, hi)) };
+}
+function nPatPanel() {
+  const c = nPatCtx(), k = nut.ptk, x = c.at(k), L = nPatLimits(c, k), v = Math.round(x.kcal / c.base.kcal * 100), carbs = Math.floor(Math.max(0, x.kcal - x.p * 4) / 4), pc = (a, lo, hi) => Math.max(0, Math.min(100, (a - lo) / ((hi - lo) || 1) * 100)).toFixed(1) + '%';
+  const set = nut.pat[k] && (nut.pat[k].x != null || nut.pat[k].cs != null);
+  if (!L.free) return `<h3>${nDayName(k)}</h3><p class="np-note">Every other day is set, so this one balances the week. Put another day back to usual to change it.</p>`;
+  return `<h3>${nDayName(k)} <small id="pt-t">${nNum(x.kcal)} kcal · P ${x.p} · C ${x.c} · F ${x.f}</small></h3>
+    <div class="np-sl kcal"><label for="pt-x">Calories, % of a usual day</label><div class="np-row"><input type="range" id="pt-x" min="${L.lo}" max="${L.hi}" step="1" value="${v}" style="--p:${pc(v, L.lo, L.hi)}"><b class="np-num pt-v num" id="pt-xv">${v}%</b></div></div>
+    <div class="np-sl c"><label for="pt-c">Carbs (fat makes room, protein stays)</label><div class="np-row"><input type="range" id="pt-c" min="0" max="${carbs}" step="1" value="${Math.min(x.c, carbs)}" style="--p:${pc(x.c, 0, carbs)}"><b class="np-num pt-v num" id="pt-cv">${x.c} g</b></div></div>
+    <p class="np-note" id="pt-m">${nPatNote(c, k, v, L)}</p>${set ? '<button class="lnk np-reset" data-act="nu-ptclear">Put this day back to usual</button>' : ''}`;
+}
+const nPatNote = (c, k, v, L) => v >= L.hi && L.hi < 200 ? `That’s as high as it goes: the other days are at your floor of ${nNum(c.floor)} kcal.` : v <= L.lo ? `That’s your floor of ${nNum(c.floor)} kcal. No day goes under it.` : (l => l.length ? `${l.length === 6 ? 'Every other day gets' : l.map(x => WEEKDAYS[x.k]).join(', ') + ' get' + (l.length === 1 ? 's' : '')} about ${nNum(l[0].kcal)} kcal.` : '')(c.w.filter(x => x.k !== k && !x.set));
+function nPatEdit(id, val) {
+  const k = nut.ptk, q = nut.pat[k] = nut.pat[k] || {}, b0 = nPatCtx(), L = nPatLimits(b0, k);
+  if (id === 'pt-x') q.x = Math.max(L.lo, Math.min(L.hi, Math.round(val))); else { const x = b0.at(k), n = Math.max(1, x.kcal - x.p * 4); q.cs = Math.max(0, Math.min(1, val * 4 / n)); if (q.x == null) q.x = Math.round(x.kcal / b0.base.kcal * 100); }
+  const c = nPatCtx(), x = c.at(k), v = Math.round(x.kcal / c.base.kcal * 100), w = $('#pt-w'); if (w) w.innerHTML = nPatBars();
+  const t = (i, h) => { const e = $(i); if (e) e.textContent = h; }; t('#pt-t', `${nNum(x.kcal)} kcal · P ${x.p} · C ${x.c} · F ${x.f}`); t('#pt-xv', v + '%'); t('#pt-cv', x.c + ' g'); t('#pt-m', nPatNote(c, k, v, nPatLimits(c, k)));
+  const s = $('#pt-c'), mx = Math.floor(Math.max(0, x.kcal - x.p * 4) / 4), px = $('#pt-x'); if (s) { s.max = mx; if (id !== 'pt-c') s.value = x.c; s.style.setProperty('--p', (100 * Math.min(1, x.c / (mx || 1))).toFixed(1) + '%'); } if (px) px.style.setProperty('--p', (100 * (v - px.min) / ((px.max - px.min) || 1)).toFixed(1) + '%');
+}
+function nPatSave(d) { const p = nProfile(), l = {}; for (const k in d) if (d[k] && d[k].x != null) l[k] = d[k]; const pat = Object.keys(l).length ? { d: l } : undefined; nd.set('nprofile/me', Object.assign({}, p, { pat })); nut.pat = null; closeSheet(); nRender(); toast(pat ? 'Saved. It repeats every week.' : 'Every day is the same again'); }
+function nPatCard() {
+  const tg = nTargets(), p = nProfile(); if (!tg || !p || !p.age) return '';
+  const base = { kcal: Math.round(tg.kcal), p: tg.p, c: tg.c, f: tg.f }, w = nPatWeek(base, Math.min(nFloor(p), base.kcal)), cd = +(p.checkDay ?? 1), l = Array.from({ length: 7 }, (_, i) => w[(cd + i) % 7]), set = l.filter(x => x.set), free = l.filter(x => !x.set), pc = x => Math.round(x.kcal / base.kcal * 100) + '%';
+  return `<section class="nu-card"><div class="nu-ch"><h3>Repeating Days</h3><button class="lnk" data-act="nu-pat">${set.length ? 'Edit' : 'Set Up'}</button></div><p>${set.length ? `${set.map(x => `${WEEKDAYS[x.k]} ${pc(x)}`).join(', ')}.${free.length ? ` ${free.length === 1 ? WEEKDAYS[free[0].k] : 'Every other day'} ${pc(free[0])}.` : ''}` : 'Want bigger days for skating and lifting, or a bigger weekend? Set them once and they carry into every week.'}</p></section>`;
+}
+function nResetSheet() {
+  const w = nPlanState(), today = nDate(), past = w.days.some(x => x.past && x.pin && x.pin.how !== 'auto'), ahead = w.days.some(x => !x.past && x.pin); nut.sh = { type: 'reset' };
+  nSheet('Reset Days', `<p>Days go back to your usual plan and unlock, and Hold Protein turns on. What you logged doesn’t change.</p><div class="nu-btns nrs">${ahead ? `<button class="pill pri" data-act="nu-rsgo" data-v="ahead">${w.days[0].past ? 'Reset the Days Ahead' : 'Reset All Days'}</button>` : ''}${past ? `<button class="pill" data-act="nu-rsgo" data-v="all">Reset All Days, Even Matched Ones</button>` : ''}</div>`);
+}
+function nResetGo(v) {
+  const w = nPlanState(), today = nDate(), old = nd.get('nplan/' + w.ws), pl = nPlanDoc(w.ws);
+  if (v === 'all') { pl.pins = {}; pl.open = []; } else for (const d in pl.pins) if (d >= today) delete pl.pins[d];
+  pl.hold = true; nPlanSave(w.ws, pl); nAutoLock(); nut.pdrag = null; nut.undo = { ws: w.ws, old }; closeSheet(); nRender(); toast('Days reset');
 }
 function nSettings() {
   const p = nProfile(); nut.sh = { type: 'settings' };
@@ -11752,7 +11936,7 @@ const NUT_ACTS = {
   'nu-view'(b) { nut.view = b.dataset.v; if (nut.view === 'plan') { nut.pws = nWeekStart(); nut.psel = nDate(); nut.pdrag = null; } nRender(); window.scrollTo(0, 0); },
   'nu-day'(b) { const d = +b.dataset.d; nut.day = d === 0 ? nDate() : nAdd(nut.day, d); nRender(); },
   'nu-setup'() { nut.setup = null; nSetupSheet(); },
-  'nu-set'(b) { nReadSetup(); const s = nut.setup, k = b.dataset.k; let v = b.dataset.v; if (['act', 'rate', 'checkDay'].includes(k)) v = +v; s[k] = v; if (k === 'goal') s.rate = GOALS[v][1][Math.min(1, GOALS[v][1].length - 1)]; const sc = $('#sheet-body') && $('#sheet-body').scrollTop; nSetupSheet(); if (sc != null) $('#sheet-body').scrollTop = sc; },
+  'nu-set'(b) { nReadSetup(); const s = nut.setup, k = b.dataset.k; let v = b.dataset.v; if (['act', 'rate', 'checkDay', 'range'].includes(k)) v = +v; if (k === 'goal' && s.goal !== v) s.goalLb = ''; s[k] = v; if (k === 'goal') s.rate = GOALS[v][1][Math.min(1, GOALS[v][1].length - 1)]; const sc = $('#sheet-body') && $('#sheet-body').scrollTop; nSetupSheet(); if (sc != null) $('#sheet-body').scrollTop = sc; },
   'nu-setupsave'() { nSetupSave(); },
   'nu-add'(b) { nAddSheet(+b.dataset.m); },
   'nu-pageclose'() { nClosePage(); },
@@ -11801,8 +11985,29 @@ const NUT_ACTS = {
   'nu-weight'() { nWeightSheet(); },
   'nu-wsave'() { const w = nVal('#nw'); if (!(w >= 60 && w <= 700)) { toast('Enter your weight in pounds'); return; } nd.set('nweight/' + nut.day, { lb: Math.round(w * 10) / 10 }); nut.sh = null; closeSheet(); nRender(); toast('Weight saved'); },
   'nu-wdel'() { nd.set('nweight/' + nut.day, null); nut.sh = null; closeSheet(); nRender(); },
-  'nu-checkin'() { nCheckinSheet(); },
-  'nu-ciapply'() { nCheckin(true); nut.sh = null; closeSheet(); nRender(); toast('Check-in done'); },
+  'nu-checkin'() { nut.ci = null; nCheckinSheet(); },
+  'nu-cihow'(b) { nReadCi(); nut.ci.how = b.dataset.v; const y = $('#sheet-body').scrollTop; nCheckinSheet(); $('#sheet-body').scrollTop = y; },
+  'nu-ciper'(b) { nReadCi(); nut.ci.per = b.dataset.v; const y = $('#sheet-body').scrollTop; nCheckinSheet(); $('#sheet-body').scrollTop = y; },
+  'nu-ciday2'(b) { nut.ci = null; closeSheet(); nut.day = b.dataset.d; nut.view = 'diary'; nRender(); window.scrollTo(0, 0); },
+  'nu-cigo'() {
+    nReadCi(); const c = nut.ci, n = v => parseFloat(String(v || '').replace(/[,\s]/g, m => m === ',' && /,\d{3}\b/.test(v) ? '' : m === ',' ? '.' : '')) || 0, w = n(c.w); let avg = null;
+    if (c.how === 'other') { const k = c.per === 'week' ? 7 : 1; avg = { kcal: n(c.avg.kcal) / k, p: n(c.avg.p) / k, c: n(c.avg.c) / k, f: n(c.avg.f) / k }; if (!avg.kcal) avg.kcal = avg.p * 4 + avg.c * 4 + avg.f * 9; if (avg.kcal < 500 || avg.kcal > 12000) { toast(`Check your calories: that’s ${nNum(avg.kcal)} a day`); return; } }
+    if (c.w && !(w >= 70 && w <= 600)) { toast('Check your weight'); return; }
+    if (w) nd.set('nweight/' + nDate(), { lb: w }); nut.ciOpts = { how: c.how, avg }; nReport(nCheckin(false, nut.ciOpts), true);
+  },
+  'nu-ciopen'(b) { nReport(Object.assign({ date: b.dataset.d }, nd.get('ncheckin/' + b.dataset.d)), false); },
+  'nu-ciredo'() { nRedo(); },
+  'nu-incl'() { nut.incl = !nut.incl; nRender(); },
+  'nu-tomaint'() { const p = nProfile(), n = nTrend().pop(), tg = nTargets(); nut.setup = Object.assign({}, p, { ft: Math.floor(p.heightIn / 12), inch: Math.round(p.heightIn % 12), manual: { kcal: tg.kcal, p: tg.p, c: tg.c, f: tg.f }, goal: 'maintain', rate: 0, goalLb: n ? Math.round(n.t * 10) / 10 : p.weightLb }); nSetupSheet(); },
+  'nu-pat'() { nut.pat = null; nPatSheet(); },
+  'nu-ptday'(b) { nut.ptk = +b.dataset.k; $('#pt-w').innerHTML = nPatBars(); $('#pt-p').innerHTML = nPatPanel(); },
+  'nu-ptclear'() { delete nut.pat[nut.ptk]; $('#pt-w').innerHTML = nPatBars(); $('#pt-p').innerHTML = nPatPanel(); },
+  'nu-ptsave'() { nPatSave(nut.pat); },
+  'nu-ptoff'() { nPatSave({}); },
+  'nu-reset'() { nResetSheet(); },
+  'nu-rsgo'(b) { nResetGo(b.dataset.v); },
+  'nu-rsundo'() { const u = nut.undo; if (!u) return; nd.set('nplan/' + u.ws, u.old); nut.undo = null; nRender(); toast('Back how it was'); },
+  'nu-ciapply'() { const n = $('#nr-n'); nCheckin(true, Object.assign({}, nut.ciOpts, { note: n ? n.value.trim() : '' })); nut.ci = null; nut.sh = null; closeSheet(); nRender(); toast('Check-in done'); },
   'nu-settings'() { const p = document.getElementById('nu-page'); if (p && !p.hidden) { nClosePage(); setTimeout(nSettings, 340); } else nSettings(); },
   'nu-keysave'() { const k = ((($('#nu-key') || {}).value) || '').trim(); if (!/^[A-Za-z0-9]{20,64}$/.test(k)) { toast('That doesn’t look like a USDA key'); return; } store.set('fdc', k); nCache.clear(); closeSheet(); toast('Food database key saved'); },
   'nu-keydel'() { store.set('fdc', null); closeSheet(); toast('Key removed'); },
