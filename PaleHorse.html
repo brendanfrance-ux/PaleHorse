@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-5">
+<meta name="ph-version" content="2026.12.29-6">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1310,6 +1310,9 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .nu-go{height:44px;font-size:14px;margin:4px 0}
 .nu-go .i{width:17px;height:17px}
 .nsh .nu-row{min-height:54px}
+.nre-r{display:flex;align-items:center;gap:8px;min-height:62px;padding:8px 0;border-bottom:1px solid var(--sep)}.nre-r:last-child{border-bottom:0}.nre-r .nu-rt b{font-size:15.5px;line-height:1.25}.nre-r .nu-rt small{white-space:normal}
+.nre-q{flex:none;display:flex;align-items:center;gap:6px}.nre-q input{width:74px;height:44px;padding:0 6px;border:0;border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;font-size:16px;font-weight:600;text-align:center}.nre-q span{width:44px;font-size:12.5px;line-height:1.15;color:var(--ink2);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.nre-x{flex:none;width:34px;height:44px;margin-right:-6px;display:grid;place-items:center;color:var(--ink2)}.nre-x .i{width:16px;height:16px}.nu-pbody .nre-a,.nu-pbody .nu-edb{flex:none;height:48px}.nre-a{margin:2px 0 6px}.nre-0{margin:0}
 .nu-parts{margin:4px 0 14px}.nu-parts .nu-row{min-height:52px}.nu-parts .nu-row:active{background:none}.nu-parts .nu-row:last-child{border-bottom:0}.nu-as{margin:9px 0 12px}.nu-old{margin:2px 0 14px}
 .nu-cam{position:relative;border-radius:16px;overflow:hidden;background:#111;aspect-ratio:4/3}
 .nu-cam video{width:100%;height:100%;object-fit:cover;display:block}
@@ -11507,7 +11510,7 @@ const nPart = (x, n) => { const e = nTimes(x, n), r = v => Math.round(v * 10) / 
 const nPartsHtml = (items, n) => items.map(x => nPart(x, n)).map(e => `<div class="nu-row"><span class="nu-rt"><b>${esc(e.name)}</b><small>${esc([nQtyText(e), e.brand].filter(Boolean).join(' · '))}</small></span><span class="nu-rk"><b class="num">${nNum(e.kcal)}</b><small class="num">${nRowMac(e)}</small></span></div>`).join('');
 const nAsHtml = sh => { const l = sh.parts, p = sh.as === 'parts', chip = (k, t) => `<button class="chip${sh.as === k ? ' on' : ''}" aria-pressed="${sh.as === k}" data-act="nu-as" data-k="${k}">${t}</button>`; return `<h4>${sh.edit ? 'Keep' : 'Add'} As</h4><div class="chips nu-as">${chip('parts', 'Separate Ingredients')}${chip('one', 'One Item')}</div>${p ? `<div class="nu-parts" id="ns-parts">${nPartsHtml(l, nServN())}</div>` : ''}`; };
 const nServN = () => { const q = $('#ns-qty'); return Math.max(0, q ? +q.value || 0 : +(nut.sh && nut.sh.qty0) || 1); };
-const nLogWord = sh => sh.edit ? 'Save' : sh.parts && sh.as === 'parts' ? `Add ${sh.parts.length} Ingredient${sh.parts.length === 1 ? '' : 's'}` : 'Add Food';
+const nLogWord = sh => nut.recOn ? 'Add to Recipe' : sh.edit ? 'Save' : sh.parts && sh.as === 'parts' ? `Add ${sh.parts.length} Ingredient${sh.parts.length === 1 ? '' : 's'}` : 'Add Food';
 function nSearchLocal(q) {
   q = String(q || '').trim().toLowerCase();
   const all = nMyFoods();
@@ -11734,12 +11737,12 @@ function nPageEl() {
 }
 function nPage(title, body, o = {}) {
   const p = nPageEl();
-  p.innerHTML = `<header class="nu-ph"><button class="nu-pb" data-act="${o.back ? 'nu-pageback' : 'nu-pageclose'}">${o.back ? ic('chevL') + '<span>Back</span>' : '<span>Cancel</span>'}</button><b class="nu-pt">${esc(title)}</b>${o.action ? `<button class="nu-pa" data-act="${o.action[0]}">${esc(o.action[1])}</button>` : '<span class="nu-pa"></span>'}</header><div class="nu-pbody" id="nu-pbody">${body}</div>`;
+  p.innerHTML = `<header class="nu-ph"><button class="nu-pb" data-act="${o.cancel || (o.back ? 'nu-pageback' : 'nu-pageclose')}">${o.back ? ic('chevL') + '<span>Back</span>' : '<span>Cancel</span>'}</button><b class="nu-pt">${esc(title)}</b>${o.action ? `<button class="nu-pa" data-act="${o.action[0]}">${esc(o.action[1])}</button>` : '<span class="nu-pa"></span>'}</header><div class="nu-pbody" id="nu-pbody">${body}</div>`;
   if (p.hidden) { p.hidden = false; document.documentElement.classList.add('nu-lock'); requestAnimationFrame(() => requestAnimationFrame(() => p.classList.add('open'))); }
   nFit();
 }
 function nClosePage() {
-  nStopScan(); nut.sh = null;
+  nStopScan(); nut.sh = null; nut.rec = null; nut.recOn = false;
   const p = document.getElementById('nu-page'); if (!p || p.hidden) return;
   try { const a = document.activeElement; if (a && p.contains(a)) a.blur(); } catch {}
   p.classList.remove('open'); document.documentElement.classList.remove('nu-lock');
@@ -11759,9 +11762,9 @@ function nSheet(title, body) { openSheet(`<div class="sh-h">${esc(title)}</div><
 function nAddSheet(m, keep) {
   if (!keep) { nut.results = null; nut.q = ''; nut.searching = false; nut.tab = nut.tab || 'recent'; }
   nut.sh = { type: 'add', meal: m };
-  nPage('Add to ' + MEALS[m], `<div class="nu-sbar"><label class="sfield nu-sf">${ic('search')}<input id="nf-q" type="search" enterkeyhint="search" placeholder="Search foods" autocomplete="off" autocorrect="off" value="${esc(nut.q)}"><button class="nu-scanb" data-act="nu-scan" aria-label="Scan a barcode">${ic('scan')}</button></label>
+  nPage(nut.recOn ? 'Add Ingredient' : 'Add to ' + MEALS[m], `<div class="nu-sbar"><label class="sfield nu-sf">${ic('search')}<input id="nf-q" type="search" enterkeyhint="search" placeholder="Search foods" autocomplete="off" autocorrect="off" value="${esc(nut.q)}"><button class="nu-scanb" data-act="nu-scan" aria-label="Scan a barcode">${ic('scan')}</button></label>
     <div class="nu-tools"><button class="pill" data-act="nu-type">Type It</button><button class="pill" data-act="nu-quick">Quick Add</button><button class="pill" data-act="nu-create">Create Food</button></div></div>
-    <div id="nf-res">${nAddResults()}</div>`);
+    <div id="nf-res">${nAddResults()}</div>`, nut.recOn ? { cancel: 'nu-repage' } : {});
 }
 function nAddResults() {
   const q = nut.q;
@@ -11825,11 +11828,13 @@ function nServing(food, meal, edit, back, pre) {
   nPage(pre ? 'Adjust Amount' : edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
     <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>
     <div id="ns-mac">${nServMac()}</div>
-    <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
-    ${parts ? `<div id="ns-as">${nAsHtml(Object.assign({}, nut.sh))}</div>` : !pre && !edit && food.src === 'recipe' ? '<p class="t2 nu-old">This recipe was saved before White Horse kept ingredients, so it goes in as one item. To fix that, add its foods to a meal, then save that meal as a recipe with this same name.</p>' : ''}
+    ${nut.recOn ? '' : `<h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>`}
+    ${nut.recOn ? '' : parts ? `<div id="ns-as">${nAsHtml(Object.assign({}, nut.sh))}</div>` : !pre && !edit && food.src === 'recipe' ? '<p class="t2 nu-old">This recipe was saved before White Horse kept ingredients, so it goes in as one item. To fix that, tap Edit Recipe and add its ingredients.</p>' : ''}
     <div class="nu-btns"><button class="pill pri" data-act="nu-log"${pre ? '' : ' id="ns-go"'}>${pre ? 'Use This Amount' : nLogWord(nut.sh)}</button>${food.src !== 'quick' ? `<button class="pill" data-act="nu-fav">${fav ? '★ Favorite' : '☆ Favorite'}</button>` : ''}</div>
     ${edit ? `<button class="pill nu-delb" data-act="nu-delentry">Remove from ${MEALS[edit.m]}</button>` : ''}
-    ${!edit && (food.src === 'custom' || food.src === 'recipe') ? `<button class="pill nu-delb" data-act="nu-delfood">Delete This Food</button>` : ''}`, { back, action: ['nu-log', pre ? 'Done' : edit ? 'Save' : 'Add'] });
+    ${!pre && !nut.recOn && (food.src === 'custom' || food.src === 'recipe') && nd.get(nFoodKey(food.id)) ? `<button class="pill nu-edb" data-act="nu-efood">${food.src === 'recipe' ? 'Edit Recipe' : 'Edit This Food'}</button>` : ''}
+    ${!edit && !nut.recOn && (food.src === 'custom' || food.src === 'recipe') ? `<button class="pill nu-delb" data-act="nu-delfood">Delete This ${food.src === 'recipe' ? 'Recipe' : 'Food'}</button>` : ''}`, { back, action: ['nu-log', pre ? 'Done' : edit ? 'Save' : 'Add'] });
+  $('#ns-mac').innerHTML = nServMac(); const pl = $('#ns-parts'); if (pl) pl.innerHTML = nPartsHtml(nut.sh.parts, nServN());
 }
 function nServMac() {
   const sh = nut.sh; if (!sh || sh.type !== 'serving') return '';
@@ -11844,7 +11849,7 @@ function nLog(qtyIn) {
   if (!(qty > 0)) { toast('Enter an amount'); return; }
   const u = sh.units[ui], m = nMac(sh.food, qty, u), f = sh.food;
   if (sh.typeIdx != null && nut.typed && nut.typed.items[sh.typeIdx]) { const it = nut.typed.items[sh.typeIdx]; Object.assign(it, { qty, ui, mac: m, note: '' }); nut.sh = { type: 'typeit', meal: sh.meal }; nTypePage(); return; }
-  const e = { fid: f.src === 'quick' ? null : f.id, name: f.name, brand: f.brand || '', qty, unit: u.label, kcal: Math.round(m.kcal), p: Math.round(m.p * 10) / 10, c: Math.round(m.c * 10) / 10, f: Math.round(m.f * 10) / 10, food: nSnap(f), src: f.src };
+  const e = nEntry(f, qty, u, m); if (nut.recOn && nut.rec) { nRecAdd([e], [f]); return; }
   const day = nDay(nut.day), split = qtyIn == null && sh.parts && sh.as === 'parts', put = split ? sh.parts.map(x => nPart(x, qty)) : [e]; day.meals = day.meals || [[], [], [], []];
   if (sh.edit) day.meals[sh.edit.m].splice(sh.edit.i, 1);
   day.meals[sh.meal] = day.meals[sh.meal] || [];
@@ -11853,12 +11858,53 @@ function nLog(qtyIn) {
   if (f.src !== 'quick' && f.id) nRemember(f);
   nClosePage(); nRender(); toast(sh.edit ? 'Saved' : split ? `Added ${put.length} food${put.length === 1 ? '' : 's'} to ${MEALS[sh.meal]}` : `Added to ${MEALS[sh.meal]}`);
 }
+/* ---------- editing a recipe or a food you made ----------
+   nut.rec is the draft: amounts for the whole recipe, however many servings it makes. While nut.recOn is set, the add-food
+   pages put what you pick into the draft and not into the diary. */
+const nEntry = (f, qty, u, m) => ({ fid: f.src === 'quick' ? null : f.id, name: f.name, brand: f.brand || '', qty, unit: u.label, kcal: Math.round(m.kcal), p: Math.round(m.p * 10) / 10, c: Math.round(m.c * 10) / 10, f: Math.round(m.f * 10) / 10, food: nSnap(f), src: f.src });
+function nRename(id, name, items) {   // the new name shows wherever it's already logged. Calories and macros there don't change
+  const fix = l => { let hit = false; (l || []).forEach(e => { if (e && e.fid === id && e.name !== name) { e.name = name; hit = true; } }); return hit; };
+  for (const [d, v] of nd.list('nday')) if (((v && v.meals) || []).map(fix).some(Boolean)) nd.set('nday/' + d, v);
+  if (items) for (const [k, f] of nd.list('nfood')) if (f && f.items && fix(f.items)) nd.set('nfood/' + k, f);
+}
+function nEditFood() {
+  const sh = nut.sh, id = sh && sh.food && sh.food.id, doc = id && nd.get(nFoodKey(id)); if (!doc) return; const from = { meal: sh.meal, back: sh.back, at: sh.edit };
+  if (doc.src !== 'recipe') { nCreate({ edit: doc, from }); return; }
+  const sv = nRecSv(doc), w = doc.perServ || {};
+  nut.rec = { id, from, name: doc.name, sv, l: (nItems(doc) || []).map(x => { const e = nTimes(x, sv); return { e, q: e.qty == null ? 1 : +e.qty.toFixed(2) }; }), was: { kcal: (w.kcal || 0) * sv, p: (w.p || 0) * sv, c: (w.c || 0) * sv, f: (w.f || 0) * sv } }; nRecPage();
+}
+function nEditBack(from) { nut.rec = null; nut.recOn = false; if (from.at) { nut.sh = null; NUT_ACTS['nu-edit']({ dataset: from.at }); } else nServing(nd.get(nFoodKey(from.id)), from.meal, null, from.back); }
+function nRecNow(x) {   // an ingredient at the amount typed in
+  const e = x.e, was = e.qty == null ? 1 : e.qty; if (Math.abs(x.q - was) < .006) return e;
+  const u = e.food && nUnits(e.food).find(y => y.label === e.unit), m = u ? nMac(e.food, x.q, u) : nTimes(e, x.q / (was || 1)); return Object.assign({}, e, { qty: x.q, kcal: m.kcal, p: m.p, c: m.c, f: m.f });
+}
+function nRecTot() { const r = nut.rec, l = r.l.map(nRecNow), t = l.length ? l.reduce((a, e) => ({ kcal: a.kcal + e.kcal, p: a.p + e.p, c: a.c + e.c, f: a.f + e.f }), { kcal: 0, p: 0, c: 0, f: 0 }) : r.was, n = Math.max(1, Math.round(r.sv) || 1); return { l, n, per: { kcal: t.kcal / n, p: t.p / n, c: t.c / n, f: t.f / n } }; }
+const nMacHtml = m => `<div class="nu-mac"><div><b class="num">${nNum(m.kcal)}</b><small>kcal</small></div><div class="p"><b class="num">${Math.round(m.p)}</b><small>protein</small></div><div class="c"><b class="num">${Math.round(m.c)}</b><small>carbs</small></div><div class="f"><b class="num">${Math.round(m.f)}</b><small>fat</small></div></div>`;
+const nRecSub = x => { const e = nRecNow(x); return `${nNum(e.kcal)} kcal · ${nRowMac(e)}`; };
+function nRecPage() {
+  const r = nut.rec; if (!r) return; nut.recOn = false; nut.sh = { type: 'recedit', meal: r.from.meal }; const y = $('#nu-pbody') && $('#re-n') ? $('#nu-pbody').scrollTop : 0;
+  nPage('Edit Recipe', `<label class="nu-f">Recipe name<input id="re-n" type="text" autocapitalize="words" value="${esc(r.name)}"></label>
+    <label class="nu-f">Servings it makes<input id="re-s" type="number" inputmode="numeric" min="1" value="${r.sv}"></label>
+    <h4>One Serving</h4><div id="re-mac">${nMacHtml(nRecTot().per)}</div>
+    <h4>Ingredients${r.l.length ? ', for the Whole Recipe' : ''}</h4>
+    ${r.l.length ? `<div class="nre">${r.l.map((x, i) => `<div class="nre-r"><span class="nu-rt"><b>${esc(x.e.name)}</b><small id="re-m${i}">${nRecSub(x)}</small></span><label class="nre-q"><input id="re-q${i}" type="number" inputmode="decimal" step="any" min="0" value="${x.q}" aria-label="Amount of ${esc(x.e.name)}"><span>${esc(x.e.unit === 'quick add' ? '×' : /^\d/.test(x.e.unit || '') ? '× ' + x.e.unit : x.e.unit || '×')}</span></label><button class="nre-x" data-act="nu-redel" data-i="${i}" aria-label="Remove ${esc(x.e.name)}">${ic('close')}</button></div>`).join('')}</div>` : '<p class="t2 nre-0">There are no ingredients on file for this one. Add them here and its calories and macros will come from them.</p>'}
+    <button class="pill nre-a" data-act="nu-readd">${ic('plus')}Add Ingredient</button>
+    <p class="t2">Meals you’ve already logged get the new name but keep their calories and macros.</p>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-resave">Save Recipe</button></div>`, { cancel: 'nu-reback', action: ['nu-resave', 'Save'] });
+  if (y) $('#nu-pbody').scrollTop = y;
+}
+function nRecAdd(list, f) { const r = nut.rec; if (!r) return; nInside(list, 1).forEach(e => r.l.push({ e, q: e.qty == null ? 1 : +e.qty.toFixed(2) })); (f || []).forEach(x => { if (x.src !== 'quick' && x.id) nRemember(x); }); nRecPage(); const b = $('#nu-pbody'), a = $('.nre-a'); if (b && a) b.scrollTop = Math.max(0, a.offsetTop - b.clientHeight + 90); toast(list.length === 1 ? `Added ${list[0].name}` : `Added ${list.length} foods`); }
+function nRecSave() {
+  const r = nut.rec; if (!r) return; const name = r.name.trim(); if (!name) { toast('Name the recipe'); return; } if (!(r.sv >= 1)) { toast('Enter how many servings it makes'); return; } if (r.l.some(x => !(x.q > 0))) { toast('Enter an amount for each ingredient, or remove it'); return; }
+  const t = nRecTot(), doc = nd.get(nFoodKey(r.id)); if (!doc) return; if (!(t.per.kcal > 0)) { toast('Add at least one ingredient'); return; }
+  nd.set(nFoodKey(r.id), Object.assign(doc, { name, brand: t.n > 1 ? `Recipe · ${t.n} servings` : 'Recipe', perServ: t.per, items: t.l.length ? t.l.map(e => nTimes(e, 1 / t.n)) : undefined })); nRename(r.id, name); nRender(); nEditBack(Object.assign({ id: r.id }, r.from)); toast('Recipe saved');
+}
 function nQuick(m) {
   nut.sh = { type: 'quick', meal: m };
   nPage('Quick Add', `<label class="nu-f">Name (optional)<input id="nq-n" type="text" placeholder="Quick add"></label>
     <div class="nu-g4"><label class="nu-f">Calories<input id="nq-k" type="number" inputmode="decimal" placeholder="auto"></label><label class="nu-f">Protein g<input id="nq-p" type="number" inputmode="decimal"></label><label class="nu-f">Carbs g<input id="nq-c" type="number" inputmode="decimal"></label><label class="nu-f">Fat g<input id="nq-f" type="number" inputmode="decimal"></label></div>
     <p class="t2">Leave calories blank and they’re worked out from the macros.</p>
-    <h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === m ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>
+    ${nut.recOn ? '' : `<h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === m ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>`}
     <div class="nu-btns"><button class="pill pri" data-act="nu-quicksave">Add</button></div>`, { back: true, action: ['nu-quicksave', 'Add'] });
 }
 /* ---------- Type It: "170 g chicken breast, 1 cup rice, 2 eggs" ---------- */
@@ -11951,11 +11997,12 @@ function nTypePage() {
   const ready = t.items && !t.busy && t.items.some(it => it.food);
   nPage('Type What You Ate', `<label class="nu-f">One food per line, with how much you had<textarea id="nt-text" rows="5" autocapitalize="none" placeholder="170 g chicken breast&#10;1 cup rice&#10;2 eggs&#10;1 medium banana">${esc(t.text || '')}</textarea></label>
     <div class="nu-btns"><button class="pill${ready ? '' : ' pri'}" data-act="nu-tfind">${t.items ? 'Find Again' : 'Find Foods'}</button></div>
-    <div id="nt-res">${nTypeResults()}</div>`, { back: true, action: ready ? ['nu-tlog', 'Log'] : null });
+    <div id="nt-res">${nTypeResults()}</div>`, { back: true, action: ready ? ['nu-tlog', nut.recOn ? 'Add' : 'Log'] : null });
 }
 function nTypeLog() {
   const t = nut.typed; if (!t || !t.items) return;
   const ok = t.items.filter(it => it.food); if (!ok.length) return;
+  if (nut.recOn && nut.rec) { nut.typed = null; nRecAdd(ok.map(it => { const u = nUnits(it.food)[it.ui]; return nEntry(it.food, it.qty, u, nMac(it.food, it.qty, u)); }), ok.map(it => it.food)); return; }
   const m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
   const day = nDay(nut.day); day.meals = day.meals || [[], [], [], []]; day.meals[m] = day.meals[m] || [];
   ok.forEach(it => {
@@ -11967,14 +12014,15 @@ function nTypeLog() {
   nClosePage(); nRender(); toast(`Logged ${ok.length} food${ok.length === 1 ? '' : 's'} to ${MEALS[m]}`);
 }
 function nCreate(prefill) {
-  nut.sh = { type: 'create', meal: nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), code: prefill && prefill.code };
-  nPage('Create Food', `${prefill && prefill.code ? `<p class="t2">Barcode ${esc(prefill.code)} isn’t in the food databases yet. Copy the label once and it’s saved for next time.</p>` : ''}
-    <label class="nu-f">Name<input id="nc-n" type="text" placeholder="e.g. Protein bar"></label>
-    <label class="nu-f">Brand (optional)<input id="nc-b" type="text"></label>
-    <div class="nu-g2"><label class="nu-f">Serving<input id="nc-s" type="text" placeholder="1 bar"></label><label class="nu-f">Grams per serving<input id="nc-g" type="number" inputmode="decimal" placeholder="optional"></label></div>
-    <div class="nu-g4"><label class="nu-f">Calories<input id="nc-k" type="number" inputmode="decimal" placeholder="auto"></label><label class="nu-f">Protein g<input id="nc-p" type="number" inputmode="decimal"></label><label class="nu-f">Carbs g<input id="nc-c" type="number" inputmode="decimal"></label><label class="nu-f">Fat g<input id="nc-f" type="number" inputmode="decimal"></label></div>
-    <p class="t2">Numbers are for one serving, straight from the label.</p>
-    <div class="nu-btns"><button class="pill pri" data-act="nu-createsave">Save Food</button></div>`, { back: true, action: ['nu-createsave', 'Save'] });
+  const ed = prefill && prefill.edit, w = (ed && ed.perServ) || {}, val = x => x == null || x === '' ? '' : ` value="${esc(typeof x === 'number' ? +x.toFixed(2) : x)}"`, gr = ed && ed.per100 && ed.servs && ed.servs[0] ? ed.servs[0].g : null;
+  nut.sh = { type: 'create', meal: nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), code: prefill && prefill.code, ed: ed ? { id: ed.id, from: prefill.from } : null };
+  nPage(ed ? 'Edit Food' : 'Create Food', `${prefill && prefill.code ? `<p class="t2">Barcode ${esc(prefill.code)} isn’t in the food databases yet. Copy the label once and it’s saved for next time.</p>` : ''}
+    <label class="nu-f">Name<input id="nc-n" type="text" placeholder="e.g. Protein bar"${ed ? val(ed.name) : ''}></label>
+    <label class="nu-f">Brand (optional)<input id="nc-b" type="text"${ed ? val(ed.brand) : ''}></label>
+    <div class="nu-g2"><label class="nu-f">Serving<input id="nc-s" type="text" placeholder="1 bar"${ed ? val(ed.servLabel) : ''}></label><label class="nu-f">Grams per serving<input id="nc-g" type="number" inputmode="decimal" step="any" placeholder="optional"${ed ? val(gr) : ''}></label></div>
+    <div class="nu-g4"><label class="nu-f">Calories<input id="nc-k" type="number" inputmode="decimal" step="any" placeholder="auto"${ed ? val(w.kcal) : ''}></label><label class="nu-f">Protein g<input id="nc-p" type="number" inputmode="decimal" step="any"${ed ? val(w.p) : ''}></label><label class="nu-f">Carbs g<input id="nc-c" type="number" inputmode="decimal" step="any"${ed ? val(w.c) : ''}></label><label class="nu-f">Fat g<input id="nc-f" type="number" inputmode="decimal" step="any"${ed ? val(w.f) : ''}></label></div>
+    <p class="t2">Numbers are for one serving, straight from the label.${ed ? ' Meals you’ve already logged get the new name but keep their calories and macros.' : ''}</p>
+    <div class="nu-btns"><button class="pill pri" data-act="nu-createsave">Save Food</button></div>`, ed ? { cancel: 'nu-reback', action: ['nu-createsave', 'Save'] } : { back: true, action: ['nu-createsave', 'Save'] });
 }
 const nVal = id => { const v = parseFloat(String(($(id) || {}).value || '').replace(',', '.')); return isFinite(v) ? v : null; };
 function nWeightSheet() {
@@ -12248,11 +12296,15 @@ const NUT_ACTS = {
   'nu-flip'() { nFlip(); },
   'nu-sug'(b) { const q = b.dataset.q, i = $('#nf-q'); clearTimeout(nut.qt); if (i) { i.value = q; i.blur(); } haptic(); nDbSearch(q); },
   'nu-search'() { const i = $('#nf-q'); if (i) i.blur(); nDbSearch((i || {}).value || nut.q); },
-  'nu-pickmy'(b) { const f = nd.get(nFoodKey(b.dataset.id)); const inAdd = nut.sh && nut.sh.type === 'add'; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, inAdd); },
+  'nu-pickmy'(b) { const f = nd.get(nFoodKey(b.dataset.id)); if (nut.recOn && nut.rec && f && f.id === nut.rec.id) { toast('That’s the recipe you’re editing'); return; } const inAdd = nut.sh && nut.sh.type === 'add'; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, inAdd); },
   'nu-pickcommon'(b) { const f = (nut.common || [])[+b.dataset.k]; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true); },
   'nu-pickres'(b) { const f = nut.results && nut.results.items[+b.dataset.k]; if (f) nServing(f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true); },
   'nu-smeal'(b) { if (!nut.sh) return; nut.sh.meal = +b.dataset.m; $$('.nu-mc [data-act="nu-smeal"]').forEach(x => x.classList.toggle('on', +x.dataset.m === nut.sh.meal)); const l = $('[data-act="nu-log"]'); if (l && !nut.sh.edit) l.textContent = 'Add'; },
   'nu-log'() { nLog(); },
+  'nu-efood'() { nEditFood(); }, 'nu-resave'() { nRecSave(); }, 'nu-repage'() { nStopScan(); nRecPage(); },
+  'nu-reback'() { const sh = nut.sh || {}, from = nut.rec ? Object.assign({ id: nut.rec.id }, nut.rec.from) : sh.ed ? Object.assign({ id: sh.ed.id }, sh.ed.from) : null; if (from) nEditBack(from); else nClosePage(); },
+  'nu-readd'() { if (!nut.rec) return; nut.recOn = true; nut.typed = null; nAddSheet(nut.rec.from.meal); },
+  'nu-redel'(b) { const r = nut.rec; if (!r) return; r.l.splice(+b.dataset.i, 1); nRecPage(); },
   'nu-as'(b) { const sh = nut.sh, x = $('#ns-as'), g = $('#ns-go'); if (!sh || !sh.parts || !x) return; sh.as = b.dataset.k; if (!sh.edit) store.set('nuas', sh.as === 'one' ? 'one' : null); x.innerHTML = nAsHtml(sh); if (g) g.textContent = nLogWord(sh); },
   'nu-edit'(b) { const m = +b.dataset.m, i = +b.dataset.i, e = ((nDay(nut.day).meals || [])[m] || [])[i]; if (!e) return; const f = Object.assign({ id: e.fid || ('q:' + i), src: e.src || (e.fid ? (e.fid.split(':')[0] === 'c' ? 'custom' : e.fid.split(':')[0]) : 'quick'), name: e.name, brand: e.brand }, e.food || { perServ: { kcal: e.kcal, p: e.p, c: e.c, f: e.f }, servLabel: e.unit }); nServing(f, m, { m, i, e }); },
   'nu-delentry'() { const sh = nut.sh; if (!sh || !sh.edit) return; const day = nDay(nut.day); day.meals[sh.edit.m].splice(sh.edit.i, 1); nSaveDay(nut.day, day); nClosePage(); nRender(); toast('Removed'); },
@@ -12274,6 +12326,8 @@ const NUT_ACTS = {
     const sl = ((($('#nc-s') || {}).value) || '').trim() || '1 serving', g = nVal('#nc-g');
     const food = { id: 'c:' + nUid(), src: 'custom', ref: (nut.sh && nut.sh.code) || '', barcode: (nut.sh && nut.sh.code) || '', name, brand: ((($('#nc-b') || {}).value) || '').trim(), perServ: { kcal: k, p, c, f }, servLabel: sl };
     if (g > 0) { food.per100 = { kcal: k * 100 / g, p: p * 100 / g, c: c * 100 / g, f: f * 100 / g }; food.servs = [{ label: `${sl} (${Math.round(g)} g)`, g }]; }
+    const ed = nut.sh && nut.sh.ed, was = ed && nd.get(nFoodKey(ed.id));
+    if (was) { nd.set(nFoodKey(ed.id), Object.assign(was, { name, brand: food.brand }, nSnap(food))); nRename(ed.id, name, true); nRender(); nEditBack(Object.assign({ id: ed.id }, ed.from)); toast('Food saved'); return; }
     nRemember(food, { barcode: food.barcode });
     const meal = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow();
     toast('Saved ' + name); nServing(nd.get(nFoodKey(food.id)), meal, null, true);
@@ -12327,6 +12381,10 @@ const NUT_ACTS = {
 };
 document.addEventListener('input', e => {
   const t = e.target; if (!t || !t.id) return;
+  if (/^re-/.test(t.id) && nut.rec) {
+    const r = nut.rec, i = /^re-q(\d+)$/.exec(t.id), v = parseFloat(String(t.value).replace(',', '.')) || 0; if (t.id === 're-n') { r.name = t.value; return; } if (t.id === 're-s') r.sv = Math.round(v); else if (i && r.l[+i[1]]) { r.l[+i[1]].q = v; const m = $('#re-m' + i[1]); if (m) m.textContent = nRecSub(r.l[+i[1]]); }
+    const m = $('#re-mac'); if (m) m.innerHTML = nMacHtml(nRecTot().per); return;
+  }
   if (t.id === 'nt-text') { nut.typed = Object.assign(nut.typed || {}, { text: t.value }); return; }
   if (/^np-(kcal|p|c|f)$/.test(t.id)) { nPlanEdit(t.id.slice(3), +t.value, t.id); return; }
   if (t.id === 'nf-q') { nut.q = t.value.trim(); nut.results = null; nut.searching = false; const r = $('#nf-res'); if (r) r.innerHTML = nAddResults(); clearTimeout(nut.qt); if (nKey() && nut.q.length >= 3) { const q = nut.q; nut.qt = setTimeout(() => { if (nut.q === q && !nut.results) nDbSearch(q, true); }, 700); } }
