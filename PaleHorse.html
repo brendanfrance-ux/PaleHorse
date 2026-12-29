@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-1">
+<meta name="ph-version" content="2026.12.29-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -2037,6 +2037,9 @@ a.nr{color:inherit}a.nht-m{display:block;margin-top:0;padding:10px 0 2px;border-
 .mv-sa{color:inherit}.mv-sa b{display:block;font-size:15px;line-height:1.25;color:var(--accent)}
 .mv-sc .sk{height:89px;box-shadow:none;opacity:.6}
 .mv-sc .mv-s0{font-size:15px;color:var(--ink2);display:block}
+.mv-me{display:flex;align-items:center;gap:13px;margin:-6px 0 14px;padding:11px 12px;border-radius:14px;background:var(--surf2)}
+.mv-me .mv-g{flex:none;min-width:52px;font-size:25px;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums;color:var(--accent);text-align:center}
+.mv-me b{display:block;font-size:14.5px;line-height:1.25}.mv-me small{display:block;margin-top:3px;font-size:12.5px;line-height:1.35;color:var(--ink2)}.mv-me a{color:var(--accent)}
 .mv-on{margin:0 0 14px}.mv-on h4{margin:0 0 4px;font-size:15px;font-weight:700}.mv-on .mv-no{margin:0;font-size:15px;color:var(--ink2)}
 .mv-h{display:flex;gap:14px;align-items:flex-start;margin-bottom:12px}
 .mv-h img{width:104px;border-radius:9px;flex:none}
@@ -5856,20 +5859,21 @@ function mvWhere(m, k, x) {   // the services the list already knows show right 
 async function mvOpen(id, k) {
   const m = (k === 'p' ? mlList() : (mv && (k === 's' ? mv.st : mv.th)) || []).find(x => String(x.id) === id); if (!m) return; omFrom = { id, k };
   const a = k === 'p' ? 0 : mvAge(m.d), when = k === 'p' ? `${m.y} · White Horse’s guess: ${m.g}` : k === 's' ? `On ${m.sv[0].n} · ${mvDay(m.d, { month: 'long', day: 'numeric' })}` : (a < 0 ? 'Opens ' : a ? 'Opened ' : 'Opens today, ') + mvDay(m.d, { weekday: 'long', month: 'long', day: 'numeric' });
-  const draw = (x, o, wait) => {
+  let mine = false; const draw = (x, o, wait) => {
     const us = x && (((x.release_dates || {}).results || []).find(r => r.iso_3166_1 === 'US') || {}).release_dates, cert = ((us || []).find(r => r.certification) || {}).certification, v = x && mvSvc(x['watch/providers']);
     const tr = x && ((x.videos || {}).results || []).filter(y => y.site === 'YouTube' && /trailer|teaser/i.test(y.type)).sort((p, q) => (q.type === 'Trailer') - (p.type === 'Trailer') || q.official - p.official)[0];
     const facts = x ? [cert, x.runtime ? `${Math.floor(x.runtime / 60) ? Math.floor(x.runtime / 60) + 'h ' : ''}${x.runtime % 60}m` : ''].filter(Boolean).join(' · ') : '';
     const cast = x ? ((x.credits || {}).cast || []).slice(0, 4).map(c => c.name).join(', ') : '';
-    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}${k === 'p' && m.why ? `<span>Because you gave ${esc(m.why.n)} a ${mlNum(m.why.r)}</span>` : ''}</div></div>${mvScores(x, o, wait)}${mvWhere(m, k, x)}${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${omKey ? '<p class="mv-n">IMDb, Metacritic and Rotten Tomatoes scores come from OMDb.</p>' : ''}${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
+    return `<div class="mv-h"><img src="${TM_IMG}w342${esc(m.p)}" alt=""><div><b>${esc(m.n)}</b><span>${esc(when)}</span>${facts ? `<span>${esc(facts)}</span>` : ''}${k === 'p' && m.why ? `<span>Because you gave ${esc(m.why.n)} ${mlAn(m.why.r)}</span>` : ''}</div></div>${mvScores(x, o, wait)}${mine && x ? mvMine(null) : ''}${mvWhere(m, k, x)}${x ? `<p>${esc(x.overview || 'No description yet.')}</p>${cast ? `<p class="hm-p">With ${esc(cast)}</p>` : ''}<div class="sh-row" style="padding:12px 0">${tr ? `<button class="pill-s" data-act="trailer" data-k="${esc(tr.key)}" data-n="${esc(m.n)}">${ic('play')}Trailer</button>` : ''}<a class="pill-s" href="${esc(v.link || 'https://www.themoviedb.org/movie/' + m.id)}" target="_blank" rel="noopener">${v.link ? 'Where to Watch' : 'More on TMDB'}</a></div>${omKey ? '<p class="mv-n">IMDb, Metacritic and Rotten Tomatoes scores come from OMDb.</p>' : ''}${TM_NOTE}` : '<p class="hm-p">Loading…</p>'}`;
   };
-  const L = mlDoc().l, at = mlHit(L, { id: m.id, n: m.n, y: m.y || +String(m.d).slice(0, 4) }), out = k === 'p' || a >= 0;
+  const L = mlDoc().l, at = mlHit(L, { id: m.id, n: m.n, y: m.y || +String(m.d).slice(0, 4) }), out = k === 'p' || a >= 0; mine = k !== 'p' && at < 0;
   openSheet(`<div class="lfm-b" id="mv-s" data-id="${esc(id)}">${draw(null)}</div>${out ? `<button class="sh-i" data-act="mv-rate" data-id="${m.id}" data-n="${esc(m.n)}" data-y="${m.y || String(m.d).slice(0, 4)}" data-p="${esc(m.p)}">${ic('check')}<span>${at >= 0 ? `You Gave It ${mlNum(L[at].r)}` : 'I’ve Seen It'}</span></button>` : ''}${k === 'p' ? `<button class="sh-i" data-act="ml-no" data-id="${m.id}">${ic('close')}<span>Not for Me</span></button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Done</button>`);
   const here = () => { const b = $('#mv-s'); return b && b.dataset.id === id ? b : null; };
   try {
-    const x = await tm('/movie/' + id, { append_to_response: 'videos,credits,watch/providers,release_dates' }), ask = !!(omKey && x.imdb_id); let b = here(); if (b) b.innerHTML = draw(x, null, ask);
+    const x = await tm('/movie/' + id, { append_to_response: 'videos,credits,watch/providers,release_dates' + (mine ? ',keywords' : '') }), ask = !!(omKey && x.imdb_id); let b = here(); if (b) b.innerHTML = draw(x, null, ask);
+    if (mine) { const pk = mlList().find(y => y.id === m.id); (pk ? Promise.resolve({ g: pk.g, up: true, th: [], like: pk.why, miss: 0 }) : mlGuess(x)).catch(() => ({ off: true })).then(q => { const c = here() && $('#mv-me'); if (c) c.outerHTML = mvMine(q); }); }   // a movie already in your picks keeps the number shown there
     if (ask) { const o = await omGet(x.imdb_id, x.release_date); b = here(); const c = b && b.querySelector('#mv-sc'); if (c) c.outerHTML = mvScores(x, o); }
-  } catch { const b = here(); if (b) { const c = b.querySelector('#mv-sc'); if (c) c.remove(); b.lastElementChild.textContent = 'Couldn’t load the details. Check your connection.'; } }
+  } catch { const b = here(); if (b) { b.querySelectorAll('#mv-sc,#mv-me').forEach(c => c.remove()); b.lastElementChild.textContent = 'Couldn’t load the details. Check your connection.'; } }
 }
 function omSetup() {
   const on = omKey && !omBad; openSheet(`<div class="sh-h">Movie Scores</div><div class="lfm-b"><p>${on ? 'Your OMDb key is on. Tap any movie on Home to see its IMDb, Metacritic and Rotten Tomatoes scores.' : 'See IMDb, Metacritic and Rotten Tomatoes scores when you tap a movie. They come from OMDb, which needs a free key of your own.'}</p>
@@ -6142,6 +6146,49 @@ const mlCard = x => `<button class="mv" data-act="mv" data-id="${x.id}" data-k="
 function mlogHtml() {
   const d = mlDoc(), p = mlList(); if (!mvKey) return '<div id="mlog-h"></div>';
   return `<div id="mlog-h">${d.l.length >= 3 && p.length ? section('Horror Picked for You', `<div class="shelf mvshelf">${p.slice(0, 14).map(mlCard).join('')}</div>`, '#movielog') : `<a class="tour" href="#movielog" style="margin:0 0 26px">${ic('dig')}<span><b>Movie Log</b><small>${d.l.length ? `${d.l.length} rated${mlBusy ? '. Finding movies for you…' : ''}` : 'Rate movies out of 10 and get horror picked for you'}</small></span>${ic('chevR')}</a>`}</div>`;
+}
+/* ---------- your guess for any movie ----------
+   Learned from the story themes TMDB lists for the movies you've rated (ridge regression on shared themes). Every rated movie
+   is also guessed as if you hadn't rated it: that settles how bold the guesses may be, and it's the average miss the pop-up
+   shows. TMDB's public score was tried too, and left out because it made the guesses worse. */
+const ML_DULL = /stinger$|^woman director$|^based on (novel|book|comic|short|play|video)|^(sequel|prequel|remake|reboot|spin[ -]?off|independent film|imax|b[ -]movie|cult film|part of (a )?(trilogy|series))$/i, ML_DULLID = new Set([179430, 179431, 187056, 9663, 9714, 818, 10183]);
+let mlLearning = null, mlFitC = null; const mlAn = r => (/^(8|11|18)/.test(mlNum(r)) ? 'an ' : 'a ') + mlNum(r);
+function mlLearn() {   // the themes of each movie you've rated, asked once per movie and shared with the picks
+  return mlLearning || (mlLearning = (async () => {
+    await mlMatch(); const ask = mlDoc().l.filter(x => x.id && !mlk[x.id]); let got = 0;
+    for (let i = 0; i < ask.length; i += 6) await Promise.all(ask.slice(i, i + 6).map(async x => { try { mlk[x.id] = ((await tm('/movie/' + x.id + '/keywords')).keywords || []).map(k => k.id).slice(0, 40); got++; } catch (e) { if (e && e.status === 404) mlk[x.id] = []; } }));
+    if (got) store.set('mlk', JSON.stringify(mlk));
+  })().finally(() => { mlLearning = null; }));
+}
+function mlInv(A) {   // inverse of a symmetric, positive matrix
+  const n = A.length, M = A.map((r, i) => { const o = new Float64Array(2 * n); r.forEach((v, j) => { o[j] = v; }); o[n + i] = 1; return o; });
+  for (let c = 0; c < n; c++) { let p = c; for (let i = c + 1; i < n; i++) if (Math.abs(M[i][c]) > Math.abs(M[p][c])) p = i; [M[c], M[p]] = [M[p], M[c]]; const d = M[c][c]; for (let j = c; j < 2 * n; j++) M[c][j] /= d; for (let i = 0; i < n; i++) { const f = i !== c && M[i][c]; if (f) for (let j = c; j < 2 * n; j++) M[i][j] -= f * M[c][j]; } }
+  return M.map(r => r.subarray(n));
+}
+function mlFit() {
+  const rows = mlDoc().l.filter(x => x.id && mlk[x.id]).slice().sort((a, b) => b.t - a.t).slice(0, 220).map(x => ({ id: x.id, n: x.n, r: x.r, k: new Set(mlk[x.id].filter(k => !ML_DULLID.has(k))) })), sig = rows.map(x => x.id + ':' + x.r).join(); if (mlFitC && mlFitC.sig === sig) return mlFitC;
+  const N = rows.length, sum = rows.reduce((n, x) => n + x.r, 0), mean = N ? sum / N : 0, seen = new Map(); rows.forEach(x => x.k.forEach(k => seen.set(k, (seen.get(k) || 0) + 1))); const f = { sig, rows, N, mean, seen, w: new Map(), b: mean, miss: 0, base: 0 }; if (N < 5) return mlFitC = f;
+  const K = rows.map(p => rows.map(q => { let n = 0; for (const k of p.k) if (q.k.has(k)) n++; return n; })); let best = null;
+  for (const lam of N < 20 ? [8] : [64, 32, 16, 8, 4, 2, 1]) {
+    const A = mlInv(K.map((r, i) => r.map((v, j) => v + (i === j ? lam : 0)))), u = A.map(r => r.reduce((n, v) => n + v, 0)), U = u.reduce((n, v) => n + v, 0), Ar = A.map(r => r.reduce((n, v, j) => n + v * rows[j].r, 0)), b = Ar.reduce((n, v) => n + v, 0) / U, al = Ar.map((v, i) => v - u[i] * b);
+    const e = al.map((v, i) => { const g = rows[i].r - v / (A[i][i] - u[i] * u[i] / U); return Math.abs(Math.min(10, Math.max(1, g)) - rows[i].r); }), miss = e.reduce((n, v) => n + v, 0) / N; if (!best || miss < best.miss - .004) best = { lam, b, al, miss };
+  }
+  best.al.forEach((v, i) => rows[i].k.forEach(k => f.w.set(k, (f.w.get(k) || 0) + v)));
+  return mlFitC = Object.assign(f, { b: best.b, lam: best.lam }, N < 20 ? {} : { miss: best.miss, base: rows.reduce((n, x) => n + Math.abs((sum - x.r) / (N - 1) - x.r), 0) / N });
+}
+async function mlGuess(x) {   // x: the movie from TMDB, with its keywords
+  await mlLearn(); const f = mlFit(); if (f.N < 5) return mlDoc().l.length < 5 ? { few: true } : { off: true };
+  const t = ((x.keywords || {}).keywords || []).filter(k => k.name && !ML_DULL.test(k.name) && f.seen.has(k.id)); if (t.length < 2) return { thin: true };
+  const g = Math.min(10, Math.max(1, t.reduce((n, k) => n + f.w.get(k.id), f.b))), up = g >= f.mean, on = t.filter(k => up ? f.w.get(k.id) > .05 : f.w.get(k.id) < -.05).sort((p, q) => Math.abs(f.w.get(q.id)) - Math.abs(f.w.get(p.id)));
+  const like = f.rows.map(y => ({ y, v: t.reduce((n, k) => n + (y.k.has(k.id) ? .15 + Math.abs(f.w.get(k.id)) : 0), 0) / Math.sqrt(Math.max(3, y.k.size)) })).filter(z => z.v && (up ? z.y.r > f.mean : z.y.r < f.mean)).sort((p, q) => q.v - p.v || Math.abs(q.y.r - f.mean) - Math.abs(p.y.r - f.mean))[0];
+  return { g: Math.round(g * 4) / 4, up, th: on.slice(0, 2).map(k => k.name), like: like && { n: like.y.n, r: like.y.r }, miss: f.miss, N: f.N, no: f.miss > f.base * .95 };   // shuffled ratings beat 95% about 1 time in 20
+}
+function mvMine(q) {   // q: the guess, or null while it's being worked out
+  const say = t => `<div class="mv-me" id="mv-me"><div><small>${t}</small></div></div>`, box = (n, h, p) => `<div class="mv-me" id="mv-me"${q ? '' : ' aria-busy="true"'}>${n}<div><b>${h}</b>${p}</div></div>`; if (!q) return box('<span class="mv-g">…</span>', 'White Horse’s Guess for You', '<small>Comparing it with your ratings</small>');
+  if (q.few) return say('Rate at least five movies in your <a href="#movielog" data-act="sho-go">Movie Log</a> and White Horse will guess what you’d give this one.');
+  if (q.off) return say('Couldn’t work out your guess just now. Open this movie again in a minute.'); if (q.thin) return say('TMDB doesn’t list enough about this one yet to guess your rating.');
+  const why = [q.th.length ? (q.up ? 'Themes you like: ' : 'Themes you rate lower: ') + q.th.join(', ') : '', q.like ? `Like ${q.like.n}, which you gave ${mlAn(q.like.r)}` : ''].filter(Boolean).map(z => esc(z) + '.').join(' ');
+  return box(`<span class="mv-g">${mlNum(q.g)}</span>`, 'White Horse’s Guess for You', `${why ? `<small>${why}</small>` : ''}${q.miss ? `<small>Tested on your ${q.N} ratings, it’s off by about ${q.miss.toFixed(1)} on average${q.no ? ', no better than guessing your usual score' : ''}.</small>` : ''}`);
 }
 const mlSorts = { new: ['Recent', (a, b) => b.t - a.t], top: ['Highest', (a, b) => b.r - a.r || b.t - a.t], low: ['Lowest', (a, b) => a.r - b.r || b.t - a.t], az: ['A to Z', (a, b) => a.n.localeCompare(b.n)] };
 function mlBody() {
@@ -8292,15 +8339,17 @@ async function viewGenre(g) {
    All Time, on the same page: real Spotify play counts, collected from kworb.net on the dates below. Each song's daily plays
    keep the count moving, so the order stays right for months without looking anything up. */
 const CH_SRC = ['1050179021', '1388965575', '7223922264', '1376669717', '1699193531', '1376572005', '2474259102', '15980962003', '1431770865', '1588605745', '1699332611', '8945005062'];
-const CH_DAYS = 60, CH_HALF = 183, CH_N = 40, CH_POOL = 56, CH_HPOOL = 80, CH_YT = 60, CH_GAP = window.__bnGap == null ? 220 : window.__bnGap, CH_DZ = window.__dzGap == null ? 380 : window.__dzGap;
+const CH_DAYS = 60, CH_HALF = 183, CH_N = 40, CH_POOL = 56, CH_HPOOL = 170, CH_YT = 75, CH_GAP = window.__bnGap == null ? 220 : window.__bnGap, CH_DZ = window.__dzGap == null ? 380 : window.__dzGap;
 const chSkip = /\blive\b|re-?record|remaster|sped up|slowed|\bcover\b|\bkaraoke\b|\bversion\b/i;
 const chNo = /\breact|\bcovers?\b|\bguitar|\bdrum|\bbass\b|play-?\s?through|\bpiano\b|\d\s?hz\b|#|\bshorts?\b|karaoke|tutorial|lesson|interview|review|teaser|trailer|\blive\b|remix|slowed|sped up|nightcore|\b8d\b|instrumental|behind the scenes|making of|breakdown|first listen|full album|\btabs?\b/i;
 const CH_TOP = 'Linkin Park|In the End|3523659961|1384233|24;Linkin Park|Numb|3043440247|1197018|24;Evanescence|Bring Me To Life|2336727848|1714563|24;Metallica|Enter Sandman|2332289475|1069609|23;System Of A Down|Chop Suey!|2218617310|918142|24;Black Sabbath|Paranoid|1803960846|762400|23;Metallica|Nothing Else Matters|1801174613|816355|23;System Of A Down|Toxicity|1712933876|748745|24;Papa Roach|Last Resort|1708979722|710983|24;Linkin Park|What I\'ve Done|1612167502|983554|24;Linkin Park|Faint|1564446797|952562|24;Three Days Grace|I Hate Everything About You|1423821457|835043|24;Metallica|Master Of Puppets|1361893802|585139|24;Linkin Park|One Step Closer|1358026095|575975|24;Rage Against The Machine|Killing In The Name|1350596968|573210|24;Limp Bizkit|Break Stuff|1321324982|709441|24;Linkin Park|Somewhere I Belong|1311121515|982683|24;Slipknot|Duality|1306422858|663389|24;Skillet|Monster|1242712441|593162|24;Three Days Grace|Animal I Have Become|1234758199|854953|24;System Of A Down|Lonely Day|1164867156|651284|24;System Of A Down|Aerials|1101704484|687297|24;Disturbed|Down With The Sickness|1096868363|389786|24;Linkin Park|Crawling|1083479355|564565|24;Disturbed|The Sound Of Silence|1078346469|299522|24;Ozzy Osbourne|Crazy Train|1076272504|430705|24;Limp Bizkit|Rollin\' (Air Raid Vehicle)|1074012331|620793|24;Linkin Park|Bleed It Out|1057283748|546304|24;Linkin Park|The Emptiness Machine|1029396097|808203|24;Ghost|Mary On A Cross|1024224307|387420|24;Slipknot|Psychosocial|972654805|438586|22;Bring Me The Horizon|Can You Feel My Heart|949972610|330071|24;Metallica|One|932749367|461319|24;Rammstein|Sonne|922278739|424812|24;Linkin Park|Papercut|919835194|394743|24;System Of A Down|B.Y.O.B.|915801331|449276|24;Rammstein|Du hast|906712470|375356|24;Korn|Freak On A Leash|898419252|579539|24;Breaking Benjamin|The Diary Of Jane|894764419|355206|24;Deftones|Change (In The House Of Flies)|877857674|495069|24;Avenged Sevenfold|Hail To The King|875957008|330601|24;Metallica|For Whom The Bell Tolls|839404317|386015|24;Drowning Pool|Bodies|829018146|494791|24;Linkin Park|BURN IT DOWN|827922624|683573|24;Slipknot|Before I Forget|825151534|346758|24;Deftones|My Own Summer (Shove It)|794232453|548838|24;Rob Zombie|Dragula|791653234|430228|24;Black Sabbath|Iron Man|790303696|508744|24;Metallica|The Unforgiven|784008003|332991|23;Linkin Park|Breaking The Habit|769373001|365560|24;Limp Bizkit|Take A Look Around|737159868|412949|20;Limp Bizkit|Behind Blue Eyes|737075777|469240|20;Linkin Park|Given Up|723645938|694739|24;Rammstein|Deutschland|721386933|254325|24'.split(';').map(x => { const [a, n, v, d, on] = x.split('|'); return { i: 'top:' + gNorm(a) + ':' + gNorm(n), a, n, s: n, c: '', v0: +v, d1: +d, on: Date.parse(`2026-12-${on}T12:00:00Z`) }; });
 /* Summer and fall 2026 songs from the weekly YouTube metal charts, to start the 6-month chart off. Each one's release date is checked
    like any other song's, so they leave on time, and after May 2027 this list isn't read at all. */
-const CH_SEED = 'Falling In Reverse|Joseph;Slipknot|Arsenal;DragonForce|Hunger of the Beast;Five Finger Death Punch|Legacy;Five Finger Death Punch|Eye Of The Storm;Motionless In White|R.I.P.;Spiritbox|Mourning;STARSET|a n n 1 h 1 l a t 1 0 n;STARSET|t r a n s f u s 1 0 n;Sleep Theory|Gravity;Bring Me The Horizon|Dehumanized;Marilyn Manson|Front Toward Enemy;P.O.D.|Outbreak;Escape The Fate|Last Goodbye;Bilmuri|More Than Hate;Trivium|Crown In The Grave;Skillet|Grave Stomper;Fit For A King|Dirt;Wage War|Silk;Staind|Ghosts;Oceans Ate Alaska|Bring You Back;Heilung|Seidh;Kerry King|My War;Power Trip|Precinct 3;Power Trip|Scavenger;Tony Iommi|Over the Violent Sun;Ministry|Crickets;Mastodon|Snakes For Dinner;Anthrax|The Edge of Perfection;Anthrax|Everybody’s Got a Plan;Suicide Silence|Graceless;The Callous Daoboys|Watching Us Kiss;Imminence|Crestfallen;From Ashes To New|Die For You;Dayseeker|Shapeshift;Letdown.|Do It For The Love;Novelists|Ravage;Bullet For My Valentine|Social Apocalypse;In This Moment|Crawl;Ghost|It’s A Sin;Deafheaven|Sorry Laid the Hearth;Meter|Watch Me Bleed;LØ Spirit|Happy Feels Like'.split(';').map(x => x.split('|'));
+const CH_SEED = 'Falling In Reverse|Joseph;Slipknot|Arsenal;DragonForce|Hunger of the Beast;Five Finger Death Punch|Legacy;Five Finger Death Punch|Eye Of The Storm;Motionless In White|R.I.P.;Spiritbox|Mourning;STARSET|a n n 1 h 1 l a t 1 0 n;STARSET|t r a n s f u s 1 0 n;Sleep Theory|Gravity;Bring Me The Horizon|Dehumanized;Marilyn Manson|Front Toward Enemy;P.O.D.|Outbreak;Escape The Fate|Last Goodbye;Bilmuri|More Than Hate;Trivium|Crown In The Grave;Skillet|Grave Stomper;Fit For A King|Dirt;Wage War|Silk;Staind|Ghosts;Oceans Ate Alaska|Bring You Back;Heilung|Seidh;Kerry King|My War;Power Trip|Precinct 3;Power Trip|Scavenger;Tony Iommi|Over the Violent Sun;Ministry|Crickets;Mastodon|Snakes For Dinner;Anthrax|The Edge of Perfection;Anthrax|Everybody’s Got a Plan;Suicide Silence|Graceless;The Callous Daoboys|Watching Us Kiss;Imminence|Crestfallen;From Ashes To New|Die For You;Dayseeker|Shapeshift;Letdown.|Do It For The Love;Novelists|Ravage;Bullet For My Valentine|Social Apocalypse;In This Moment|Crawl;Ghost|It’s A Sin;Deafheaven|Sorry Laid the Hearth;Meter|Watch Me Bleed;LØ Spirit|Happy Feels Like;Motionless In White|Fight Like Hell;Motionless In White|Decades;Wage War|Sweet Dreams;Wage War|Landfall;Wage War|God Complex;Marilyn Manson|Exit Wound;Marilyn Manson|Unalive;Bring Me The Horizon|PROTOTYPE'.split(';').map(x => x.split('|'));
 let ch = null, chBusy = false, chErr = '', chAgain = null, chOpening = null, chMore = false, chWin = 'half', chBad = {}, chRaw = null;
 const chDay = () => new Date().toLocaleDateString('en-CA', { timeZone: 'America/Los_Angeles' });   // YouTube's daily count starts over at midnight Pacific
+/* bands whose new albums are looked through for the 6-month chart, on top of whoever is already on the charts. The song after ~ tells the band from others with its name. */
+const CH_ACTS = 'Motionless In White|Bring Me The Horizon|Wage War|Marilyn Manson|Slipknot|Metallica|Five Finger Death Punch|Falling In Reverse|Bad Omens|Sleep Token|Spiritbox|Ghost~Square Hammer|Korn|Linkin Park|Evanescence|Avenged Sevenfold|System Of A Down|Rammstein|Disturbed~Down With The Sickness|Breaking Benjamin|Three Days Grace|Shinedown|Papa Roach|Limp Bizkit|Deftones|Iron Maiden|Judas Priest|Megadeth|Slayer~Raining Blood|Anthrax~Madhouse|Pantera|Lamb of God|Mastodon|Gojira|Trivium|Bullet For My Valentine|Parkway Drive|Architects~Animals|A Day To Remember|Beartooth~In Between|I Prevail|Ice Nine Kills|In This Moment|Asking Alexandria|Of Mice & Men|The Devil Wears Prada|August Burns Red|Killswitch Engage|As I Lay Dying|All That Remains|Atreyu~Right Side of the Bed|Bleeding Through|Knocked Loose|Lorna Shore|Whitechapel|Suicide Silence|Chelsea Grin|Carnifex|Distant~Argent Justice|Crown Magnetar|Thy Art Is Murder|Fit For An Autopsy|Shadow Of Intent|Signs of the Swarm|Slaughter To Prevail|Infant Annihilator|PeelingFlesh|Left to Suffer|To The Grave~Red Dot Sight|Paleface Swiss|Thrown~grayout|Kublai Khan TX|Malevolence~On Broken Glass|Code Orange~Forever|Jinjer|Electric Callboy|Imminence~Temptation|Currents~Monsters|ERRA~Snowblood|Polaris~The Remedy|Northlane~Bloodline|Invent Animate|Silent Planet~Panic Room|Fit For A King|The Plot In You|Dayseeker|Catch Your Breath|Sleep Theory|From Ashes to New|Memphis May Fire|Miss May I|We Came As Romans|Crown The Empire|The Ghost Inside|Boundaries~Easily Erased|Loathe~Two-Way Mirror|Thornhill~Nurture|The Ocean Grove|President~Fearless|STARSET|Bilmuri|Poppy~I Disagree|BABYMETAL|HANABIE.|Halestorm|Skillet~Monster|Nickelback|Staind|Godsmack|Volbeat|Sabaton|Powerwolf|Amon Amarth|Arch Enemy|In Flames|Opeth|Behemoth|Cradle Of Filth|Dimmu Borgir|Nightwish|Within Temptation|DragonForce|Ministry~Stigmata|Rob Zombie|DevilDriver|Hatebreed|Testament~Over the Wall|Exodus~Bonded by Blood|Kreator|Cannibal Corpse|Meshuggah|Insomnium|Enslaved~Homebound|Deafheaven|Down~Stone the Crow|Black Label Society|Escape The Fate|Hollywood Undead|P.O.D.|Nonpoint|Sevendust|Mudvayne|Static-X|Fear Factory|Wednesday 13|Butcher Babies|Eva Under Fire|Blind Channel|The Hu|Heilung|Kamelot|Gloryhammer|Winds of Plague|Emmure~Flag of the Beast|Attila~About That Life|Upon A Burning Body|Bodysnatcher~Break the Cycle|Dying Wish|Counterparts~The Disconnect|Kerry King|Tony Iommi|Darkest Hour|Walls Of Jericho|Amira Elfeky|Hollow Front|Coldrain~The Revelation|Future Palace|156/Silence|King 810'.split('|');
 const chLeft = () => { const [d, n] = (store.get('ytn') || '').split('|'); return d === chDay() ? Math.max(0, CH_YT - (+n || 0)) : CH_YT; }, chUsed = n => store.set('ytn', chDay() + '|' + (CH_YT - chLeft() + n));
 const chNum = n => n >= 1e9 ? (n / 1e9).toFixed(1) + 'B' : n >= 1e7 ? Math.round(n / 1e6) + 'M' : n >= 1e6 ? (n / 1e6).toFixed(1).replace('.0', '') + 'M' : n >= 1e4 ? Math.round(n / 1e3) + 'K' : n >= 1e3 ? (n / 1e3).toFixed(1).replace('.0', '') + 'K' : String(n);
 const chTitle = n => String(n || '').replace(/\s*[-–(]\s*(\d{4}\s+)?(digital\s+)?remaster(ed)?(\s+\d{4})?\s*\)?$/i, '') || n;   // "Enter Sandman - Remastered 2021" is just Enter Sandman
@@ -8335,12 +8384,39 @@ async function chLists() {
   const r = await Promise.allSettled([dz('chart/464/tracks?limit=100'), ...CH_SRC.map(i => dz(`playlist/${i}/tracks?limit=300`))]); if (!r.slice(1).some(x => x.status === 'fulfilled' && x.value.length)) throw new Error('deezer');
   chRaw = { t: Date.now(), r }; setTimeout(() => { chRaw = null; }, 6e5); return r;
 }
+/* The best-known songs on each band's releases from the last 6 months. A single that came out ahead of its album counts by the
+   album's date; a song that was already on an older edition of that album doesn't. Each band is checked again every 5 days. */
+const chActs = () => { const m = new Map(); for (const [n, t] of [...CH_ACTS.map(x => x.split('~')), ...chRec('half').l.slice(0, 60).map(t => [t.a, t.s]), ...(ch.ar || []).map(a => [a.n, a.t])]) { const k = simKey(n); if (k && !m.has(k)) m.set(k, [n, t]); } return [...m]; };
+const CH_GEN = new Set([464, 152, 85]);   // Deezer's metal, rock and alternative
+const dzAt = []; async function dzTurn(n) {   // Deezer allows 50 look-ups in any 5 seconds. This keeps to 40, so there's room for the rest of the app.
+  for (const span = CH_DZ * 13.2; ;) { const t = Date.now(); while (dzAt.length && t - dzAt[0] > span) dzAt.shift(); if (dzAt.length + n <= 40) { for (; n--;) dzAt.push(t); return; } await sleep(Math.max(40, span - t + dzAt[0] + 15)); }
+}
+async function chAct([n, song]) {
+  const get = async p => { await dzTurn(1); return dz(p); }; if (!dzMem.id[simKey(n)]) await dzTurn(2); const id = await dzId(n, song); if (!id) return []; const now = Date.now(), at = a => Date.parse(a.release_date || ''), base = a => gNorm(a.title.replace(/\s*[(\[][^)\]]*[)\]]/g, '').replace(/\s*[-–:]?\s*\b(deluxe|expanded|anniversary|bonus)\b.*$/i, '')), all = (await get(`artist/${id}/albums?limit=100`)).filter(a => a && a.id && a.title && at(a) && at(a) <= now), rec = all.filter(a => now - at(a) <= CH_HALF * 864e5 && a.record_type !== 'compile' && (!song || !(a.genre_id > 0) || CH_GEN.has(a.genre_id)) && !/\b(live|remix(es|ed)?|instrumentals?|karaoke|unplugged|acoustic)\b/i.test(a.title));
+  const big = a => a.record_type !== 'single', out = new Map(), y = new Date().getFullYear() % 100, yrs = new Set([y, y + 1, new Date(now - CH_HALF * 864e5).getFullYear() % 100]);
+  for (const a of rec.sort((p, q) => big(q) - big(p) || at(q) - at(p)).slice(0, 7)) {
+    const re = all.some(o => o.id !== a.id && big(o) && now - at(o) > CH_HALF * 864e5 && base(o) === base(a)); if (!big(a) && out.has(gBase(a.title))) continue;
+    for (const x of await get(`album/${a.id}/tracks?limit=60`)) { if (!x || !x.id || !x.title || gNotSong.test(x.title) || chSkip.test(x.title) || x.isrc && !yrs.has(+x.isrc.slice(5, 7)) || x.artist && x.artist.id && x.artist.id !== id) continue; const k = gBase(x.title), q = out.get(k); if (!q) out.set(k, { i: x.id, n: x.title, s: x.title_short || x.title, c: x.isrc || '', r: x.rank || 0, d: a.release_date, b: big(a) && !re && x.isrc ? 1 : 0 }); else if (x.rank > q.r) q.r = x.rank; }
+  }
+  return [...out.values()].sort((p, q) => q.r - p.r).slice(0, 8);
+}
+async function chWalk(on) {   // looks through up to 44 bands at a time, best known first, inside Deezer's limit of 50 look-ups in 5 seconds. True when there are songs the chart hasn't considered yet.
+  const al = ch.al || (ch.al = {}), now = Date.now(), all = chActs(), due = all.filter(([k]) => !al[k]), old = all.filter(([k]) => al[k] && now - al[k].t > 5 * 864e5).sort((p, q) => al[p[0]].t - al[q[0]].t); let bad = 0, did = 0;
+  if (due.length || old.length) {
+    await dzLoad(); const g0 = [...due, ...old].slice(0, 44); for (let i = 0; i < g0.length && on() && bad < 2 && !chMore; i += 4) {
+      const g = g0.slice(i, i + 4), r = await Promise.allSettled(g.map(([, n]) => chAct(n))); let ok = 0;
+      r.forEach((x, j) => { if (x.status !== 'fulfilled') return; ok++; const [k, n] = g[j], was = new Set(((al[k] || {}).l || []).map(t => t.i)); if (x.value.some(t => !was.has(t.i))) ch.an = 1; al[k] = { t: Date.now(), n: n[0], l: x.value }; }); bad = ok ? 0 : bad + 1; did += ok;
+    }
+    const keep = new Set(all.map(x => x[0])); for (const k in al) if (!keep.has(k)) delete al[k]; dzSave(); chSave(); if (did && due.length > did) chMore = true; if (did) await sleep(CH_DZ * 6);
+  }
+  return !!ch.an;
+}
 /* what counts: on one of the lists in the last 60 days (or 6 months), recorded this year, and released in that time */
 async function chPool(k) {
   const now = Date.now(), days = k === 'new' ? CH_DAYS : CH_HALF, want = k === 'new' ? CH_POOL : CH_HPOOL, y = new Date().getFullYear() % 100, yrs = new Set([y, y + 1, new Date(now - days * 864e5).getFullYear() % 100]), all = new Map(), ids = [], bad = x => !x || !x.id || !x.title || !(x.artist || {}).name || gNotSong.test(x.title) || chSkip.test(x.title), key = (a, n) => gNorm(a) + '|' + gBase(n);
   const [cl, ...ls] = await chLists();
   if (k === 'new') chHot((cl.status === 'fulfilled' && cl.value) || [], ls.map(r => (r.status === 'fulfilled' && r.value) || []), x => bad(x) || x.isrc && !yrs.has(+x.isrc.slice(5, 7)), y);
-  else for (const t of [...chRec(k).l, ...ch.l]) if (!all.has(key(t.a, t.n))) all.set(key(t.a, t.n), { ...t, k: 1 });   // everything that has charted stays in the running
+  else for (const t of [...chRec(k).l, ...ch.l]) if (!all.has(key(t.a, t.n))) all.set(key(t.a, t.n), { ...t, k: 1, b: 0 });   // everything that has charted stays in the running
   const add = x => { const q = all.get(key(x.artist.name, x.title)); if (!q) all.set(key(x.artist.name, x.title), { i: String(x.id), n: x.title, s: x.title_short || x.title, a: x.artist.name, c: x.isrc || '', r: x.rank || 0 }); else if (q.k || x.rank > q.r) { q.r = x.rank || 0; delete q.k; if (k === 'new') Object.assign(q, { i: String(x.id), n: x.title, s: x.title_short || x.title, a: x.artist.name, c: x.isrc || '' }); } };
   for (const r of ls) for (const x of (r.status === 'fulfilled' && r.value) || []) { if (bad(x) || now - x.time_add * 1000 > days * 864e5 || x.isrc && !yrs.has(+x.isrc.slice(5, 7))) continue; ids.push(+x.id); add(x); }
   // Deezer numbers songs as they arrive, so only chart songs numbered like the new ones can be new
@@ -8353,15 +8429,16 @@ async function chPool(k) {
     }
     for (const t of CH_SEED) if (sd[id(t)]) add(sd[id(t)]);
   }
-  // most played first; for the 6-month chart, the songs with the most views keep three quarters of the places
-  let l = [...all.values()].sort((p, q) => q.r - p.r); if (k !== 'new') { const vw = t => t.v || t.w || 0, top = l.filter(vw).sort((p, q) => vw(q) - vw(p)).slice(0, want * .75), in1 = new Set(top); l = [...top, ...l.filter(t => !in1.has(t))]; }
-  const ok = [], fresh = t => { const d = ch.rd[t.i]; return d === '' || now - Date.parse(d) <= days * 864e5; };
+  if (k !== 'new') for (const e of Object.values(ch.al || {})) for (const t of e.l) { if (now - Date.parse(t.d) > days * 864e5) continue; const q = key(e.n, t.n); if (!all.has(q)) ch.rd[t.i] = t.d; add({ id: t.i, title: t.n, title_short: t.s, isrc: t.c, rank: t.r, artist: { name: e.n } }); if (t.b) all.get(q).b = 1; }
+  // most played first; for the 6-month chart, the songs with the most views keep 60% of the places
+  let l = [...all.values()].sort((p, q) => q.r - p.r); if (k !== 'new') { const vw = t => t.v || t.w || (ch.y[t.i] || {}).w || 0, top = l.filter(vw).sort((p, q) => vw(q) - vw(p)).slice(0, want * .6), in1 = new Set(top), new1 = t => !ch.y[t.i]; l = [...top, ...l.filter(t => !in1.has(t) && new1(t)), ...l.filter(t => !in1.has(t) && !new1(t))]; }   // then songs nobody has looked up yet, most played on Deezer first
+  const ok = [], fresh = t => { const d = ch.rd[t.i]; return t.b || d === '' || now - Date.parse(d) <= days * 864e5; };
   for (let i = 0; i < l.length && ok.length < want; i += 6) {
     const g = l.slice(i, i + 6), ask = g.filter(t => ch.rd[t.i] == null);
     if (ask.length) { const r = await Promise.allSettled(ask.map(t => jsonp('https://api.deezer.com/track/' + t.i + '?output=jsonp', 8000))); r.forEach((x, j) => { const v = x.status === 'fulfilled' && x.value; if (v && !v.error) { ch.rd[ask[j].i] = /^\d{4}-\d\d-\d\d$/.test(v.release_date || '') ? v.release_date : ''; if (v.isrc) ask[j].c = v.isrc; } }); await sleep(CH_DZ); }
     ok.push(...g.filter(t => ch.rd[t.i] != null && fresh(t)));
   }
-  if (Object.keys(ch.rd).length > 1200) { const keep = {}; for (const t of [...l, ...ch.l, ...chRec('half').l]) if (ch.rd[t.i] != null) keep[t.i] = ch.rd[t.i]; ch.rd = keep; } return ok.slice(0, want).map(({ k: _, ...t }) => t);
+  if (Object.keys(ch.rd).length > 2400) { const keep = {}; for (const t of [...l, ...ch.l, ...chRec('half').l]) if (ch.rd[t.i] != null) keep[t.i] = ch.rd[t.i]; ch.rd = keep; } return ok.slice(0, want).map(({ k: _, ...t }) => t);
 }
 /* a song's official uploads on YouTube. The video ids are kept, so each song costs one search, once. */
 const chOwn = (chn, a) => { const c = simKey(chn), k = simKey(a); return !!k && c.startsWith(k) && /^(|topic|vevo|official|music|band|tv|officiel|hq)$/.test(c.slice(k.length)); };
@@ -8375,16 +8452,17 @@ async function chTube(path) {
   if (!r.ok) { const e = new Error('yt'); e.status = r.status; throw e; } return (await r.json()).items || [];
 }
 async function chViews(l, days) {
-  const now = Date.now(), need = l.filter(t => { const y = ch.y[t.i]; return !y || !y.ids.length && now - y.t > 2 * 864e5; }).slice(0, chLeft());
+  const now = Date.now(), need = l.filter(t => { const y = ch.y[t.i]; return !y || !y.ids.length && now - y.t > (days === CH_DAYS ? 2 : 9) * 864e5; }).sort((p, q) => !!ch.y[p.i] - !!ch.y[q.i]).slice(0, chLeft());
   for (let i = 0; i < need.length; i += 4) {
     const g = need.slice(i, i + 4), r = await Promise.allSettled(g.map(t => chTube('search?part=snippet&type=video&maxResults=15&q=' + encodeURIComponent(t.a.replace(/\s*\([^)]*\)$/, '') + ' ' + t.s)))); chUsed(g.length);
     r.forEach((x, k) => { if (x.status !== 'fulfilled') return; const v = x.value.filter(q => q.id && q.id.videoId && q.snippet && chVideo(q.snippet, g[k])); ch.y[g[k].i] = { t: now, ids: v.map(q => q.id.videoId).slice(0, 4), d: v.map(q => String(q.snippet.publishedAt || '').slice(0, 10)).filter(Boolean).sort()[0] || '' }; });
     const bad = r.find(x => x.status === 'rejected'); if (bad) { if (i === 0 && !l.some(t => ch.y[t.i])) throw bad.reason; break; }
   }
-  const y = {}; for (const t of [...l, ...ch.l, ...chRec('half').l]) if (ch.y[t.i]) y[t.i] = ch.y[t.i]; ch.y = y;
+  const y = {}; for (const t of [...l, ...ch.l, ...chRec('half').l]) if (ch.y[t.i]) y[t.i] = ch.y[t.i]; for (const [i, e] of Object.entries(ch.y)) if (!y[i] && now - e.t < 60 * 864e5) y[i] = e; ch.y = y;   // a song that fell off isn't looked up all over again
   const ids = [...new Set(l.flatMap(t => (ch.y[t.i] || { ids: [] }).ids))], n = {}; for (let i = 0; i < ids.length; i += 50) for (const x of await chTube('videos?part=statistics&id=' + ids.slice(i, i + 50).join(','))) n[x.id] = +((x.statistics || {}).viewCount) || 0;
   // an official upload older than that means the song isn't new after all
-  return l.filter(t => { const d = (ch.y[t.i] || {}).d; return !d || now - Date.parse(d) <= (days + 14) * 864e5; }).map(t => ({ ...t, v: (ch.y[t.i] || { ids: [] }).ids.reduce((p, q) => p + (n[q] || 0), 0) }));
+  for (const t of l) { const e = ch.y[t.i]; if (e && e.ids.some(q => n[q] != null)) e.w = e.ids.reduce((p, q) => p + (n[q] || 0), 0); }
+  return l.filter(t => { const d = (ch.y[t.i] || {}).d; return t.b || !d || now - Date.parse(d) <= (days + 14) * 864e5; }).map(t => ({ ...t, v: (ch.y[t.i] || { ids: [] }).ids.reduce((p, q) => p + (n[q] || 0), 0) }));
 }
 async function chFind(t) {   // the same recording on Spotify, or nothing
   const its = r => (((r || {}).tracks || {}).items || []).filter(x => x && x.uri && x.is_playable !== false), a = t.a.replace(/\s*\([^)]*\)$/, ''), by = x => (x.artists || []).some(y => simKey(y.name) === simKey(a) || simKey(y.name) === simKey(t.a)), nm = x => gBase(x.name) === gBase(t.n);
@@ -8400,7 +8478,7 @@ async function chFresh(k, force) {   // twice a day, ask what's out and how it's
   try {
     let l = await chPool(k), src = 'dz'; if (ytKey) { try { l = await chViews(l, k === 'new' ? CH_DAYS : CH_HALF); src = 'yt'; c.yf = 0; } catch { c.yf = Date.now(); } }
     if (src === 'dz') { l.forEach(t => { if (t.v) t.w = t.v; delete t.v; }); l.sort((p, q) => q.r - p.r); } else l.sort((p, q) => (q.v || 0) - (p.v || 0) || q.r - p.r);
-    if (l.length) { const was = chList(k).l; c.old = was.length > 7 ? was : null; c.l = l; const keep = new Set([...ch.l, ...chRec('half').l, ...CH_TOP].map(t => t.i)); for (const i in ch.m) if (!keep.has(i) || !ch.m[i].x && Date.now() - ch.m[i].t > 2 * 864e5) delete ch.m[i]; c.src = src; c.t = Date.now(); if (chErr !== 'slow') chErr = ''; chSave(); }
+    if (l.length) { const was = chList(k).l; c.old = was.length > 7 ? was : null; c.l = l; const keep = new Set([...ch.l, ...chRec('half').l, ...CH_TOP].map(t => t.i)); for (const i in ch.m) if (!keep.has(i) || !ch.m[i].x && Date.now() - ch.m[i].t > 2 * 864e5) delete ch.m[i]; c.src = src; c.t = Date.now(); if (k === 'half') ch.an = 0; if (chErr !== 'slow') chErr = ''; chSave(); }
     chBad[k] = !l.length && !c.l.length;
   } catch { if (c.l.length) { c.t = Date.now() - 11.5 * 3600e3; if (k === 'new') ch.ar = ch.ar || []; } else chBad[k] = true; }
 }
@@ -8408,8 +8486,9 @@ async function chLoad(force) {
   if (chBusy) { chMore = true; return; } chBusy = true; chMore = false; clearTimeout(chAgain); const on = () => !document.hidden && (/^(music|bestnew|topmetal)$/.test(curHash()) || curHash() === 'search' && !searchQ.trim());
   try {
     await chOpen(); if (chErr && ch.l.length && Date.now() >= rlUntil) chErr = '';   // an old hiccup doesn't hold up a new try
-    const h0 = curHash(); for (const k of h0 === 'topmetal' ? chWin === 'all' ? ['all', 'half'] : ['half'] : h0 === 'search' ? ['new'] : ['new', 'half']) {
-      if (k !== 'all' && on()) await chFresh(k, force); if (chBad[k]) chDraw();
+    const h0 = curHash(); for (const k of h0 === 'topmetal' ? chWin === 'all' ? ['all', 'half'] : ['half'] : h0 === 'search' ? ['new'] : ['new', 'half']) for (let pass = 0; pass < (k === 'half' ? 2 : 1); pass++) {
+      if (pass && (chErr || !on() || !await chWalk(on).catch(() => false))) break;
+      if (k !== 'all' && on()) await chFresh(k, force === true || !!pass); if (chBad[k]) chDraw();
       while (on()) {
         if (curHash() === 'search' && chReady(ch.l).l.length > 9) break;   // Search shows ten; the full chart fills in on Music or its own page
         const src = k === 'all' ? chTop() : chRec(k).l; if (chReady(src).done || !src.length) break; if (Date.now() < rlUntil) { chErr = 'slow'; break; }
@@ -8436,9 +8515,9 @@ function chHtml(k) {
 }
 function chPage(k) {
   const w = k === 'top' ? chWin : 'new', { l, done } = chList(w), id = 'chp-' + k; ctxs.set(id, { uris: l.map(t => t.uri) }); const c = ch && w !== 'all' ? chRec(w) : null, yt = c && c.src === 'yt', wait = w === 'half' && yt ? c.l.filter(t => !ch.y[t.i]).length : 0;
-  const say = w === 'all' ? 'The 40 most-streamed metal songs on Spotify, with total streams' : `${w === 'half' ? 'Metal released in the last 6 months' : 'New metal from the last 60 days'}, ranked by ${yt ? 'YouTube views' : 'plays on Deezer'}`;
+  const say = w === 'all' ? 'The 40 most-streamed metal songs on Spotify, with total streams' : `${w === 'half' ? 'Metal from the last 6 months, with singles counted by their album’s date' : 'New metal from the last 60 days'}, ranked by ${yt ? 'YouTube views' : 'plays on Deezer'}`;
   const foot = w === 'all' ? 'Spotify play counts collected from kworb.net on December 24, 2026, and moved forward by each song’s daily plays. Hard rock and glam bands, like AC/DC and Guns N’ Roses, are left out.'
-    : yt ? `Views on official uploads, checked ${esc(updTime(c.t).replace(/^Updated /, ''))}. The songs come from Deezer’s metal editor and metal chart.${wait ? ` YouTube limits how many songs can be looked up in a day, so ${wait === 1 ? 'one more gets its' : wait + ' more get their'} views tomorrow.` : ''}` : `Spotify doesn’t share play counts with apps like this one, so Deezer’s set the order.${ytKey ? '' : ' <button class="lnk" data-act="yt-setup">Rank by YouTube views</button>'}`;
+    : yt ? `Views on official uploads, checked ${esc(updTime(c.t).replace(/^Updated /, ''))}. The songs come from Deezer’s metal editor and metal chart${w === 'half' ? ', plus new albums by big metal bands' : ''}.${wait ? ` YouTube allows about ${CH_YT} new look-ups a day, so ${wait === 1 ? 'one song is' : wait + ' songs are'} still waiting for views.` : ''}` : `Spotify doesn’t share play counts with apps like this one, so Deezer’s set the order.${ytKey ? '' : ' <button class="lnk" data-act="yt-setup">Rank by YouTube views</button>'}`;
   const sw = k === 'top' ? `<div class="seg ch-sw" role="group" aria-label="How far back">${[['half', '6 Months'], ['all', 'All Time']].map(([x, n]) => `<button class="${x === w ? 'on' : ''}" data-act="ch-win" data-w="${x}" aria-pressed="${x === w}">${n}</button>`).join('')}</div>` : '';
   return `<div id="${id}">${sw}<p class="ch-say">${say}</p>${l.length ? `${playButtons(id)}<div class="tlist ranked">${l.map((t, i) => trackRow(t, i, id, { sub: chSub(t, w) })).join('')}</div>${done ? '' : `<p class="upd">${chErr === 'slow' ? 'Spotify asked White Horse to slow down. The rest will fill in shortly.' : 'Finding the rest…'}</p>`}<p class="upd">${foot}</p>` : chMsg(w) || '<div class="hk-sk"><i></i><i></i><i></i></div>'}</div>`;
 }
