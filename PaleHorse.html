@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.30-1">
+<meta name="ph-version" content="2026.12.30-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1694,7 +1694,7 @@ a.rel-more{width:max-content;text-decoration:none}
 .rc-c{margin:12px 0 0;font-size:15px;line-height:1.45;color:var(--ink2)}
 /* ---------- Lift Mode ---------- */
 #lm{position:fixed;inset:0;z-index:62;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top) + 8px) 18px calc(max(12px,env(safe-area-inset-bottom)) + 2px);background:linear-gradient(to bottom,var(--lmt),transparent 110px),radial-gradient(120% 62% at 50% -6%,color-mix(in srgb,var(--accent-bg) 27%,var(--bg)),var(--bg) 72%) var(--lmt);color:var(--ink);transform:translateY(100%);transition:transform .42s var(--spring);touch-action:pan-y;-webkit-user-select:none;user-select:none;overscroll-behavior:contain}
-#lm.on{transform:none}body.lm-on{overflow:hidden}
+#lm.on{transform:none}body.lm-on{overflow:hidden}html[data-iv] #lm{padding-top:calc(env(safe-area-inset-top) + 82px)}.lm-iv{width:100%;min-height:54px;margin:10px 0 0;border-radius:18px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);font-size:17px;font-weight:600;line-height:1.25;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;flex:none}.lm-iv small{font-size:14px;font-weight:500;color:var(--ink2);font-variant-numeric:tabular-nums}.lm-ivd{height:38px;padding:0 14px;border-radius:999px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);font-size:15px;font-weight:600;flex:none}
 .lm-hd{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;min-height:46px}.lm-hd>span{text-align:center;min-width:0}.lm-hd b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lm-hd small{font-size:14px;color:var(--ink2);font-variant-numeric:tabular-nums}
 .lm-x{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:var(--hover)}.lm-x .i{width:22px;height:22px}.lm-fn{justify-self:end;height:42px;padding:0 4px;font-size:17px;font-weight:600;color:var(--accent)}.lm-fn:disabled{opacity:.35}
 .lm-sg{display:flex;gap:5px;margin:8px 0 0}.lm-sg button{flex:1;height:26px;display:flex;align-items:center;position:relative}.lm-sg button::before{content:"";position:absolute;left:0;right:0;top:11px;height:5px;border-radius:5px;background:var(--ink3);opacity:.5}.lm-sg button.on::before{opacity:1;box-shadow:0 0 0 1.5px var(--ink2)}.lm-sg i{position:absolute;left:0;top:11px;height:5px;border-radius:5px;background:var(--accent-bg);transition:width .35s var(--spring)}
@@ -2782,7 +2782,35 @@ a.big{text-decoration:none}
 .empty .big{max-width:320px}
 .empty .info{margin:2px 0 0}
 .audit .row2{margin-top:2px}
-:host([data-lm]) #rest{display:none!important}
+:host([data-lm]) #rest:not(.iv){display:none!important}
+:host([data-lm]) #rest.iv{top:calc(env(safe-area-inset-top,0px) + 8px);bottom:auto;padding:0 18px}
+.ivf{position:fixed;inset:0;z-index:39;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 8px) 20px calc(max(16px,env(safe-area-inset-bottom,0px)) + 6px);background:radial-gradient(120% 62% at 50% -6%,color-mix(in srgb,var(--accent-bg) 24%,var(--bg)),var(--bg) 72%) var(--bg);color:var(--ink);touch-action:manipulation;overscroll-behavior:contain;-webkit-user-select:none;user-select:none;text-align:center}
+.ivf[hidden]{display:none}.ivf.in{animation:ivin .32s cubic-bezier(.2,.8,.2,1)}@keyframes ivin{from{transform:translateY(8%);opacity:0}}
+.ivf.k-work{background:var(--accent-bg);color:var(--accent-ink)}
+.ivf-h{display:grid;grid-template-columns:76px 1fr 76px;align-items:center;min-height:48px}.ivf-h>span{min-width:0}.ivf-h b{display:block;font-size:16px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ivf-h small{font-size:14px;color:var(--muted)}.k-work .ivf-h small{color:inherit}
+.ivf-h button{height:44px;min-width:44px;font-size:17px;font-weight:600;color:var(--accent);justify-self:start;display:grid;place-items:center}.ivf-h button:last-child{justify-self:end;padding:0 4px}.ivf-h svg{width:26px;height:26px}.k-work .ivf-h button{color:inherit}
+.ivf-m{flex:1;min-height:0;display:flex;flex-direction:column;align-items:center;padding-top:clamp(10px,10.5vh,110px);overflow:hidden}.ivf-m p{margin:0}
+.ivf .ivf-p{font-size:clamp(30px,9.5vw,46px);line-height:1.1;font-weight:700;letter-spacing:-.01em}
+.ivf-c{font-size:min(35vw,27vh,190px);line-height:1.02;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}.held .ivf-c{opacity:.55}
+.ivf-b{width:min(100%,360px);height:8px;border-radius:4px;margin:14px 0 18px;overflow:hidden;background:color-mix(in srgb,currentColor 20%,transparent)}.ivf-b i{display:block;height:100%;border-radius:4px;background:var(--accent-bg)}.k-work .ivf-b i{background:currentColor}
+.ivf .ivf-r{font-size:21px;font-weight:600}.ivf .ivf-n{margin-top:12px;font-size:18px;color:var(--muted)}.k-work .ivf-n{color:inherit!important}
+.ivf-d{display:flex;gap:5px;width:min(100%,360px);margin-top:14px}.ivf-d i{flex:1;height:6px;border-radius:3px;background:color-mix(in srgb,currentColor 20%,transparent)}.ivf-d i.on{background:var(--accent-bg)}.ivf-d i.at{background:color-mix(in srgb,var(--accent-bg) 55%,transparent)}.k-work .ivf-d i.on,.k-work .ivf-d i.at{background:currentColor}
+.ivf .ivf-q{margin-top:16px;max-width:34ch;font-size:15px;line-height:1.4;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.ivf-l{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:8px 0 14px}.ivf-l p{grid-column:1/-1;margin:0;font-size:16px;font-weight:600;min-height:24px}
+.ivf-s{display:flex;align-items:center;justify-content:space-between;background:var(--surface-2);border-radius:16px;padding:5px}.ivf-s:only-of-type{grid-column:1/-1}.ivf-s button{width:44px;height:48px;border-radius:12px;font-size:24px;color:var(--accent)}.ivf-s b{display:block;font-size:21px;line-height:1.1}.ivf-s small{font-size:13px;color:var(--muted)}
+.ivf-g{grid-column:1/-1;height:52px;border-radius:16px;font-size:17px;font-weight:600;background:var(--surface-2);color:var(--accent)}
+.ivf-k{flex:none;display:grid;grid-template-columns:76px 1fr 76px;gap:12px}.k-done .ivf-k{grid-template-columns:1fr 1.6fr}.ivf-k button{height:66px;border-radius:22px;font-size:19px;font-weight:700;background:var(--surface-2);color:var(--ink);display:grid;place-items:center}.ivf-k svg{width:28px;height:28px;fill:currentColor}.ivf-k .pri{background:var(--accent-bg);color:var(--accent-ink)}
+.k-work .ivf-k button{background:color-mix(in srgb,var(--accent-ink) 14%,transparent);color:inherit}.k-work .ivf-k .pri{background:var(--accent-ink);color:var(--accent-bg)}
+@media(max-height:700px){.ivf-c{font-size:min(30vw,22vh)}.ivf .ivf-q{-webkit-line-clamp:2;margin-top:10px}.ivf-k button{height:58px}}
+@media(orientation:landscape) and (max-height:520px){.ivf-m{padding-top:0}.ivf-c{font-size:40vh}.ivf .ivf-p{font-size:26px}.ivf-b{margin:4px 0 8px}.ivf-d,.ivf .ivf-q,.ivf-l{display:none}.ivf .ivf-n{margin-top:4px}.ivf-k button{height:50px}}
+.restin.iv.k-work{background:var(--accent-bg);color:var(--accent-ink)}.restin.iv.k-work button:not(.lbl){color:inherit;background:color-mix(in srgb,var(--accent-ink) 18%,transparent)}.restin.iv.k-work .bar{background:currentColor}.restin.iv.k-work .lbl small{opacity:1}
+.restin.iv button.lbl{background:none;padding:0;height:auto;text-align:left;color:inherit;font-weight:inherit;align-items:flex-start}
+:host([data-np]) .restin.iv.k-work{background:var(--accent-bg);color:var(--accent-ink)}:host([data-np]) .restin.iv.k-work .bar{background:currentColor}:host([data-np]) .restin.iv.k-work button{color:inherit}:host([data-np]) .restin.iv button.lbl{background:none}
+.ivgo{position:sticky;bottom:calc(-20px - env(safe-area-inset-bottom,0px));z-index:2;flex:none;margin:0 -16px calc(-12px - env(safe-area-inset-bottom,0px));padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));background:linear-gradient(to top,var(--bg) 78%,transparent)}.tseg{display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;border-radius:13px;background:var(--surface-2)}.tseg button{height:40px;border-radius:10px;font-size:16px;font-weight:600;color:var(--ink)}.tseg button[aria-selected="true"]{background:var(--accent-bg);color:var(--accent-ink)}
+.ivl{display:flex;flex-direction:column;gap:6px}.ivl>small{font-size:14px;font-weight:600;color:var(--muted)}.ivl button{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:50px;padding:8px 14px;border-radius:14px;background:var(--surface-2);color:var(--ink);text-align:left}.ivl b{font-size:16px;font-weight:600}.ivl span{flex:none;font-size:14px;color:var(--muted);text-align:right}.ivl button.on{box-shadow:inset 0 0 0 2px var(--accent-bg)}
+.ivc{display:flex;gap:8px;margin-top:10px}.ivc .big{flex:1;min-width:0;flex-direction:column;gap:0;min-height:58px}.ivc .big small{font-size:14px;font-weight:500;color:var(--muted)}.ivc-e{flex:none;width:58px;border-radius:14px;background:var(--surface-2);color:var(--accent);display:grid;place-items:center}.ivc-e svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.drl li:has(.ivd) small{grid-column:1}.ivd{grid-column:2;align-self:start;margin:4px 0 0;height:40px;padding:0 13px 0 9px;border-radius:999px;background:var(--surface);color:var(--accent);font-size:15px;font-weight:600;display:inline-flex;align-items:center;gap:5px;box-shadow:inset 0 0 0 1px var(--line)}.ivd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+@media (prefers-reduced-motion:reduce){.ivf.in{animation:none}}
 .hw-btn.lmb{grid-column:1/-1;flex:1 1 100%;width:100%}
 .hw-t h2,.vh,.card h3,.sheet h3{font-family:var(--hf,inherit)}
 :host([data-rt]) .llnav,:host([data-rt]) .sheet,:host([data-rt]) .toast{background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
@@ -3045,11 +3073,12 @@ const S={
   exercises:{}, workouts:[], template:null, ready:{}, settings:Object.assign({},DEF_SET), targets:{}, auditing:{},
   active:LS.get('active'), view:'train', prev:'train', day:todayKey(), open:{}, entry:{},
   editDay:false, liftId:null, workoutId:null, metric:null,
-  filter:'All', query:'', recFilter:'All', sheet:null, rest:LS.get('rest'), sw:LS.get('sw'),
+  filter:'All', query:'', recFilter:'All', sheet:null, rest:LS.get('rest'), sw:LS.get('sw'), iv:LS.get('iv'),
   wake:'off', sync:'loading', toast:null
 };
 if(S.rest&&!(S.rest.end>Date.now()-60000)){S.rest=null;LS.del('rest')}
 if(S.active&&S.active.dayKey) S.day=S.active.dayKey;
+if(S.iv&&(!S.iv.c||S.iv.done||Date.now()-(S.iv.hold||S.iv.at)>(S.iv.hold?4:2)*3600e3)){S.iv=null;LS.del('iv')}
 
 /* ---------- proper lift names ----------
    Your lifts were named on the fly ("1-arm DB row"). They get their full names once, here; any lift you add
@@ -3270,7 +3299,7 @@ function renderWake(){   // a dot on the timer button: green while the screen is
   const t=$('.llt');if(!t) return;
   const w=S.active?(S.wake==='on'?'on':'off'):'';
   if(w) t.dataset.wake=w;else delete t.dataset.wake;
-  t.setAttribute('aria-label','Rest timer'+(w==='on'?'. Screen stays on':w?'. Screen may sleep':''));
+  t.setAttribute('aria-label','Timer'+(w==='on'?'. Screen stays on':w?'. Screen may sleep':''));
 }
 function loadingNote(){
   if(S.loaded&&S.slow) return `<div class="banner warn"><p>Can’t reach your saved workouts yet. Anything you log is kept on this phone and will sync when the connection comes back.</p></div>`;
@@ -3451,7 +3480,7 @@ function goalUndo(){
   const wait=G&&G.wait;if(!wait) tplPut(p);
   write('goals/prev',null);if(G) write('goals/plan',Object.assign({},G,{used:0,step:0,wait:undefined}));S.gw=null;render();toast(wait?'It won’t start':'Your old program is back');
 }
-const stepsHtml=l=>l&&l.length?`<ol class="drl">${l.map(q=>`<li><b>${esc(q[0])}</b>${q[2]?`<span class="num">${esc(q[2])}</span>`:''}${q[1]?`<small>${esc(q[1])}</small>`:''}</li>`).join('')}</ol>`:'';
+const stepsHtml=(l,f)=>l&&l.length?`<ol class="drl">${l.map((q,j)=>`<li><b>${esc(q[0])}</b>${q[2]?`<span class="num">${esc(q[2])}</span>`:''}${q[1]?`<small>${esc(q[1])}</small>`:''}${f?f(j):''}</li>`).join('')}</ol>`:'';
 function progDays(days){
   return DAYS.map(([k,l])=>{const d=(days||[]).find(x=>x.key===k),nm=it=>tidyName(it.name||(S.exercises[it.id]||{}).name||it.id);return `<div class="card gcard"><h3><small>${esc(l)}</small>${esc(d&&d.items&&d.items.length?tcap(d.name):'Rest')}</h3>${d&&d.notes?`<p>${esc(d.notes)}</p>`:''}${d&&d.items&&d.items.length?`<ul class="g-i">${d.items.map(src=>{const {it,alts}=progPick(src);return `<li><b>${esc(nm(it))}</b><span>${esc(it.dose||'')}${it.rest?` · rest ${esc(fmtClock(it.rest))}`:''}</span>${it.cue?`<small>${esc(it.cue)}</small>`:''}${stepsHtml(it.steps)}${alts?`<small>Or: ${esc(alts.map(nm).join(', '))}. Swap it in Train.</small>`:''}</li>`}).join('')}</ul>`:''}</div>`}).join('');
 }
@@ -3619,7 +3648,7 @@ function grpSave(del){
 function heroHtml(d,here){
   const n=d.items.length,when=(FULL[S.day]||'')+(S.day===todayKey()?' · Today':'');
   const left=n?d.items.filter(it=>!(here&&(S.active.entries[it.ex]||[]).length)).length:0;
-  return `<div class="hero-w${here?' on':''}"><div class="hw-t"><h2>${esc(d.name===SHORT[S.day]?(n?FULL[S.day]:'Rest Day'):tcap(d.name))}</h2><span class="hw-s">${esc(when)}</span><span class="hw-m">${here?`In progress · ${n-left} of ${n} done`:n?`${n} lift${n===1?'':'s'}`:'Nothing planned'}</span></div></div>${n?`<div class="hw-b"><button class="hw-btn" data-act="gonext"><svg viewBox="0 0 24 24" class="f" aria-hidden="true"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2a.8.8 0 0 0-1.2.7z"/></svg>${here?'Next Lift':'Start'}</button><button class="hw-btn" data-act="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8"/></svg>Rest</button></div><div class="hw-b"><button class="hw-btn lmb" data-act="liftmode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M8.5 9.5v5M15.5 9.5v5M8.5 12h7"/></svg>Lift Mode</button></div>`:''}`;
+  return `<div class="hero-w${here?' on':''}"><div class="hw-t"><h2>${esc(d.name===SHORT[S.day]?(n?FULL[S.day]:'Rest Day'):tcap(d.name))}</h2><span class="hw-s">${esc(when)}</span><span class="hw-m">${here?`In progress · ${n-left} of ${n} done`:n?`${n} lift${n===1?'':'s'}`:'Nothing planned'}</span></div></div>${n?`<div class="hw-b"><button class="hw-btn" data-act="gonext"><svg viewBox="0 0 24 24" class="f" aria-hidden="true"><path d="M7.5 4.8v14.4a.8.8 0 0 0 1.2.7l12-7.2a.8.8 0 0 0 0-1.4l-12-7.2a.8.8 0 0 0-1.2.7z"/></svg>${here?'Next Lift':'Start'}</button><button class="hw-btn" data-act="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8"/></svg>Timer</button></div><div class="hw-b"><button class="hw-btn lmb" data-act="liftmode"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V5a1 1 0 0 1 1-1h4M15 4h4a1 1 0 0 1 1 1v4M20 15v4a1 1 0 0 1-1 1h-4M9 20H5a1 1 0 0 1-1-1v-4M8.5 9.5v5M15.5 9.5v5M8.5 12h7"/></svg>Lift Mode</button></div>`:''}`;
 }
 function trackFoot(d,items){
   const w=finished().filter(x=>x.dayKey===S.day||x.dayName===d.name).pop();if(!w) return `<p class="trk-f">${items.length} lift${items.length===1?'':'s'}</p>`;
@@ -3644,7 +3673,7 @@ function exCard(it,i,n,open,here){
   if(hold) h+=`<p class="hold">${esc(hold)}</p>`;
   if(note) h+=`<p class="note">${esc(note)}</p>`;
   if(target) h+=`<p class="target num"><b>This week’s target</b>${esc(target)}</p>`;
-  h+=stepsHtml(it.steps);if(!sets.length&&!(S.active&&S.active.dayKey!==S.day)) h+=swapHtml(it);
+  h+=stepsHtml(it.steps,(it.steps||[]).length&&!(S.active&&S.active.dayKey!==S.day)?ivDrill(it):null);if(!sets.length&&!(S.active&&S.active.dayKey!==S.day)) h+=swapHtml(it);
   if(last) h+=`<div class="last num"><b>Last time · ${fmtDate(last.date,{month:'short',day:'numeric'})}</b><span>${last.sets.map(s=>esc(fmtSet(ex,s))).join(' &nbsp;·&nbsp; ')}</span></div>`;
   else h+=`<div class="last"><span class="muted">No history yet for this lift.</span></div>`;
   if(sets.length){
@@ -3662,6 +3691,7 @@ function exCard(it,i,n,open,here){
   }else{
     h+=`<button class="big" data-act="log" data-ex="${esc(ex.id)}">Log set ${sets.length+1}</button>`;
   }
+  h+=ivBtn(it);
   if(it.g&&sets.length<it.g.rounds){const en=here?S.active.entries:{},nx=grpNext(it.g,Object.assign({},en,{[it.ex]:sets.concat([{}])}),it.ex);h+=`<p class="note num gnx">${nx.end?(nx.ex?`Then rest ${nx.rest?fmtClock(nx.rest):'as needed'}, and round ${nx.round}`:'Last one of the last round'):`Then ${esc(getEx(nx.ex).name)}${nx.rest?` after ${fmtClock(nx.rest)}`:', no rest'}`}</p>`}
   return h+'</div></section>';
 }
@@ -4016,7 +4046,12 @@ function chart(pts,m){
 function restNp(){const n=document.getElementById('np');if(LH) LH.toggleAttribute('data-np',!!n&&n.classList.contains('open'))}   // in the player it moves to the top, clear of play and skip
 {const n=document.getElementById('np');if(n) new MutationObserver(restNp).observe(n,{attributes:true,attributeFilter:['class']})}
 function renderRest(){
-  const el=$('#rest');document.documentElement.toggleAttribute('data-rest',!!S.rest);restNp();
+  const el=$('#rest'),v=S.iv;document.documentElement.toggleAttribute('data-rest',!!(S.rest||v));document.documentElement.toggleAttribute('data-iv',!!v);restNp();
+  if(!el) return;el.classList.toggle('iv',!!v);
+  if(v){
+    const p=ivAt(v);el.hidden=false;
+    el.innerHTML=`<div class="restin iv k-${p.done?'done':p.x.k}"><span class="bar" id="ivb-b" style="width:${p.done?100:(100*(p.t-p.x.t)/p.x.s).toFixed(1)}%"></span><button class="lbl" data-act="ivopen" aria-label="Open the interval timer"><small>${p.done?'Intervals':v.hold?'Paused':esc(IV_L[p.x.k])+(p.x.k==='prep'?'':' · '+p.x.r+' of '+v.c.rounds)}</small><span class="clock num" id="ivb-c">${p.done?'Done':fmtClock(p.left)}</span></button>${p.done?'<button data-act="ivclose">Done</button>':`<button data-act="ivpause">${v.hold?'Resume':'Pause'}</button><button data-act="ivskip">Skip</button>`}</div>`;return}
+  if(el.querySelector('.iv')) el.innerHTML='';
   if(!S.rest){el.hidden=true;el.innerHTML='';return}
   el.hidden=false;
   if(!el.firstChild){
@@ -4055,7 +4090,7 @@ function renderSheet(){
     <div class="kv"><span><b>Backups</b><br><small class="muted">${lb?'Last saved '+fmtDate(localDate(new Date(lb)),{month:'short',day:'numeric',year:'numeric'}):'Not saved yet'}</small></span></div>
     <div class="row2"><button class="big ghost" data-act="backup">Save a Backup</button><button class="big ghost" data-act="restorepick">Restore</button></div>
     <p class="info">Your workouts and nutrition are saved on this phone, inside White Horse. Save a backup to Files now and then: removing White Horse from your Home Screen also removes its data.</p>
-    <button class="big ghost" data-act="timer">Rest Timer</button>
+    <button class="big ghost" data-act="timer">Timer</button>
     <button class="big ghost" data-act="wake">Keep Screen On</button>
     <button class="big ghost" data-act="close">Close</button>`;
   }else if(sh.type==='guse'){const gP=gPlan(),gP0=gP&&gP.plan.steps&&gP.plan.steps[0].start||'';
@@ -4064,7 +4099,9 @@ function renderSheet(){
     const st=S.settings;
     const sw=(k,l,sub)=>{const on=k==='wpause'?!!st[k]:st[k]!==false;return `<button class="swrow" data-act="tset" data-k="${k}" role="switch" aria-checked="${on}"><span><b>${l}</b>${sub?`<small>${sub}</small>`:''}</span><i class="tsw${on?' on':''}"></i></button>`};
     const run=S.rest&&S.rest.end>Date.now();
-    b=`<h3>Rest Timer</h3>${run?`<p class="info">${esc(fmtClock((S.rest.end-Date.now())/1000))} left${S.rest.name?' · '+esc(S.rest.name):''}. Starting another replaces it.</p>`:''}
+    const iv=sh.tab==='iv',tabs=`<h3>Timer</h3><div class="tseg" role="tablist"><button role="tab" data-act="ttab" data-t="rest" aria-selected="${!iv}">Rest</button><button role="tab" data-act="ttab" data-t="iv" aria-selected="${iv}">Intervals</button></div>`;
+    if(iv) b=tabs+ivSheet(sh)+'<button class="big ghost" data-act="close">Close</button>';
+    else b=`${tabs}${ivOn()?'<p class="info">Intervals are running. Starting a rest stops them.</p>':''}${run?`<p class="info">${esc(fmtClock((S.rest.end-Date.now())/1000))} left${S.rest.name?' · '+esc(S.rest.name):''}. Starting another replaces it.</p>`:''}
     <div class="tgrid">${[30,60,90,120,180,300].map(s=>`<button class="big ghost" data-act="restgo" data-s="${s}">${fmtClock(s)}</button>`).join('')}</div>
     <div class="tcustom"><input id="rt-min" type="number" inputmode="decimal" step="0.5" min="0" placeholder="Minutes, like 2.5" aria-label="Custom rest in minutes"><button class="big" data-act="restcustom">Start</button></div>
     ${sw('timer','Start after each set','Uses each lift’s rest time')}
@@ -4109,7 +4146,7 @@ function renderSheet(){
   }else if(sh.type==='delw'){
     b=`<h3>Delete workout?</h3><p class="info">This removes the workout and its sets from your history and records. It can’t be undone.</p><div class="row"><button class="big stop" data-act="dodelw" style="flex:1">Delete</button><button class="big ghost" data-act="close" style="flex:1">Cancel</button></div>`;
   }
-  const was=sh.type==='grp'&&$('.sheet'),y=was?was.scrollTop:0;
+  const was=(sh.type==='grp'||sh.type==='timer')&&$('.sheet'),y=was?was.scrollTop:0;
   el.innerHTML=`<div class="scrim" data-act="scrim"><div class="sheet${was?' still':''}" role="dialog" aria-modal="true">${b}</div></div>`;if(was) $('.sheet').scrollTop=y;
 }
 function renderToast(){
@@ -4156,7 +4193,7 @@ function unlockAudio(){
   if(!whOn) aSession('ambient');   // mixes with Spotify instead of stopping it
   try{if(c.state!=='running'){const s=c.createBufferSource();s.buffer=c.createBuffer(1,1,22050);s.connect(c.destination);s.start(0);const p=c.resume&&c.resume();p&&p.catch&&p.catch(()=>{})}}catch(e){}
 }
-function idleAudio(){if(!actx||whOn||(S.rest&&!S.rest.alarmed)) return;try{const p=actx.suspend&&actx.suspend();p&&p.catch&&p.catch(()=>{})}catch(e){}}
+function idleAudio(){if(!actx||whOn||ivOn()||ivNodes.length||(S.rest&&!S.rest.alarmed)) return;try{const p=actx.suspend&&actx.suspend();p&&p.catch&&p.catch(()=>{})}catch(e){}}
 function whistleBuffer(c){
   if(whBuf&&whBuf.sampleRate===c.sampleRate) return whBuf;
   const sr=c.sampleRate,blasts=[[0,.15],[.23,.15],[.47,.72],[1.62,.15],[1.85,.15],[2.09,.85]],n=Math.ceil(sr*3.05);
@@ -4193,6 +4230,172 @@ async function alarm(){
   try{navigator.vibrate&&navigator.vibrate([400,150,400,150,600])}catch(e){}
   const f=$('#flash');if(!f) return;f.classList.remove('go');void f.offsetWidth;f.classList.add('go');
 }
+/* ---------- Interval timer ----------
+   Get Ready, then work and rest until the rounds are done. The clock is worked out from the time it started, so it can't
+   drift, and the beeps are handed to the phone's audio clock a moment early, so they land on the switch. The last round ends
+   with the work: no rest after it. Each day's intervals are read from the plan ("6 × 8 s" and its rest); numbers you change
+   stay with that lift until the plan's own numbers change. Saved in config/settings, so they're in your backups. */
+const IV0={prep:60,work:30,rest:90,rounds:8,reps:1,easy:15,sides:1};
+const ivCfg=()=>Object.assign({prep:60,beep:true,last:null,by:{}},S.settings.iv||{});
+const ivSaveCfg=o=>writeDoc('config/settings',Object.assign({},S.settings,{iv:Object.assign(ivCfg(),o)}));
+const ivOn=()=>!!(S.iv&&!S.iv.done);
+function ivRead(dose,rest,more,untimed){   // a dose in words -> numbers, or null when it isn't intervals
+  const d=String(dose||''),t=d+'. '+(more||''),n=(m,i=1)=>m?+m[i]:0,s60=m=>m?+m[1]*(m[2]==='min'?60:1):0;let c=null;
+  const nest=t.match(/(\d+)\s*[×x]\s*\(\s*(\d+)\s*s\b[^,\/)]*[,\/]\s*(\d+)\s*s\b/i),plain=d.match(/(\d+)\s*[×x]\s*(\d+)\s*(s|sec|min)\b/i),of=d.match(/(\d+)\s+[a-z]+\s+of\s+(\d+)\s*(s|sec|min)\b/i),run=untimed&&d.match(/^\s*(\d+)\s*[×x]\s*\d+\s*(?:yards?|m|meters?|runs?|flights?)\b/i);
+  if(nest){const r=d.match(/(\d+)\s*(?:[×x]|cycles?|rounds?|sets?)/i);c={rounds:n(r)||1,reps:+nest[1],work:+nest[2],easy:+nest[3]}}
+  else if(plain||of){const m=plain||of;c={rounds:+m[1],work:+m[2]*(/^min/i.test(m[3])?60:1)}}
+  else if(run) c={rounds:+run[1],work:10,est:true};
+  if(!c||!c.work||c.work>1800||c.rounds>50) return null;
+  if(plain&&/^\s*,?\s*(?:per|each)\s+(?:side|leg|foot|arm|way)/i.test(d.slice(plain.index+plain[0].length))) c.sides=2;
+  if(c.rounds*(c.reps||1)*(c.sides||1)<2) return null;
+  const q=t.match(/rest\s+(?:\d+\s*[-–]\s*)?(\d+)\s*(s|min)\b/i)||t.match(/(\d+)\s*(s|min)\s+(?:rest|easy between)/i),k=t.match(/(\d+):(\d\d)\s*rest/i);
+  c.rest=+rest||(k?+k[1]*60+ +k[2]:0)||s60(q)||30;
+  const xt=t.match(/(\d+)\s*s\s+extra\s+after\s+[a-z]+\s+([\d,\sand]+)/i);if(xt) c.extra={s:+xt[1],at:(xt[2].match(/\d+/g)||[]).map(Number)};
+  return Object.assign({},IV0,c);
+}
+function ivList(day){   // the day's intervals, in order: lifts, and timed drills inside a lift
+  const g=ivCfg(),out=[],tg=(S.targets[day]||{}).items||{};
+  const add=(k,ex,name,dose,c,cue,drill)=>{if(!c) return;const by=g.by[k],plan=Object.assign(c,{prep:g.prep}),mine=by&&by.q===dose;out.push({k,ex,name,dose,cue,drill,plan,mine,c:mine?Object.assign({},plan,by.c):plan})};
+  for(const it of dayItems(day)){
+    const ex=getEx(it.ex),note=it.note||'',xn=ex.note||'',un=/sprint|drill|shuttle/i.test(ex.name)&&!(ex.fields||[]).length,rs=it.rest!=null?it.rest:ex.rest;if(it.hold||ex.hold) continue;
+    let dose='',c=null;for(const d of [tg[it.ex],note,xn]) if(d&&!c){dose=d;c=ivRead(d,rs,d===xn?'':note+'. '+xn,un)}
+    add(it.ex,it.ex,ex.name,dose,c,tg[it.ex]?note:'',false);
+    (it.steps||[]).forEach((q,j)=>add(it.ex+':'+j,it.ex,q[0],q[2],ivRead(q[2],0,(q[1]||'')+'. '+note),q[1],true));
+  }
+  return out;
+}
+const ivSum=c=>`${c.reps>1?`${c.rounds} rounds of ${c.reps}`:c.rounds} × ${fmtClock(c.work)}${c.sides>1?' each side':''}${c.rounds>1?', rest '+fmtClock(c.rest):''}`;
+let ivMemo={k:''};
+function ivSegs(c){
+  const k=JSON.stringify(c);if(ivMemo.k===k) return ivMemo;
+  const l=[],put=(k,s,o)=>{if(s>0) l.push(Object.assign({k,s},o))};put('prep',c.prep,{r:1});
+  for(let r=1;r<=c.rounds;r++){
+    const n=(c.reps||1)*(c.sides||1);
+    for(let i=1;i<=n;i++){put('work',c.work,{r,i});if(i<n) put(c.sides>1?'swap':'easy',c.sides>1?10:c.easy,{r,i})}
+    if(r<c.rounds) put('rest',c.rest+(c.extra&&c.extra.at.includes(r)?c.extra.s:0),{r});
+  }
+  let t=0;const cue=[{t:0,k:c.prep>0?'tick':'go'}];
+  l.forEach((x,i)=>{x.t=t;t+=x.s;const nx=l[i+1];
+    if(x.k==='work'?x.s>=10:x.s>=5) for(const b of [3,2,1]) cue.push({t:t-b,k:'tick'});          // 3, 2, 1
+    cue.push({t,k:!nx?'done':nx.k==='work'?'go':'stop'})});
+  return ivMemo={k,l,len:t,cue:cue.sort((a,b)=>a.t-b.t)};
+}
+const ivT=v=>Math.max(0,((v.hold||v.done||Date.now())-v.at)/1000);
+function ivAt(v){const g=ivSegs(v.c),t=ivT(v);if(t>=g.len) return {done:true,t,g,n:g.l.length,left:0};let n=g.l.length-1;while(n>0&&g.l[n].t>t) n--;const x=g.l[n];return {t,g,n,x,left:x.t+x.s-t,nx:g.l[n+1]}}
+const ivSave=()=>{if(S.iv) LS.set('iv',S.iv);else LS.del('iv')};
+function ivStart(o,c){
+  ivHush();ivCued=-1;unlockAudio();if(S.rest){S.rest=null;LS.del('rest')}
+  const a=S.active&&S.active.entries||{};
+  S.iv={c:clone(c),k:o.k||'',ex:o.drill?'':o.ex||'',name:o.name||'Intervals',cue:o.cue||'',at:Date.now(),n0:(a[o.ex]||[]).length,full:true};
+  S.sheet=null;ivSave();renderSheet();renderRest();ivDraw();keepAwake();ivTick();
+}
+function ivEnd(){ivHush();S.iv=null;ivSave();if(!S.active) releaseAwake();renderRest();ivDraw();idleAudio()}
+function ivMove(t){const v=S.iv;if(!v) return;ivHush();v.at=(v.hold||Date.now())-t*1000;ivCued=t-.2;ivSave();unlockAudio();ivKey='';ivTick()}   // jump to a point in the workout
+function ivPause(){const v=S.iv;if(!v||v.done) return;ivHush();if(v.hold){v.at+=Date.now()-v.hold;v.hold=0;ivCued=ivT(v)-.05;unlockAudio();keepAwake()}else v.hold=Date.now();ivSave();ivKey='';ivTick()}
+const ivBack=()=>{const p=ivAt(S.iv);ivMove(p.done?p.g.l[p.g.l.length-1].t:p.t-p.x.t<2&&p.n>0?p.g.l[p.n-1].t:p.x.t)},ivSkip=()=>{const p=ivAt(S.iv);if(!p.done) ivMove(p.x.t+p.x.s)};
+/* the beeps: three short ones count you in, up high means work, down low means rest, a rising run means you're done */
+let ivNodes=[],ivCued=-1,ivKey='',ivNudge=0;
+const IV_SND={tick:[[1046,0,.11,.42]],go:[[1568,0,.16,.6],[2093,.17,.55,.6]],stop:[[1046,0,.2,.6],[698,.21,.62,.65]],done:[[1046,0,.15,.55],[1318,.18,.15,.55],[1568,.36,.15,.55],[2093,.54,.85,.6]]};
+function ivBeep(k,at){
+  const c=getCtx();if(!c) return;
+  for(const [f,d,len,vol] of IV_SND[k]) try{
+    const o=c.createOscillator(),g=c.createGain(),t=at+d;o.type='square';o.frequency.value=f;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.setValueAtTime(vol,t+len-.03);g.gain.linearRampToValueAtTime(0,t+len);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+len+.02);ivNodes.push(o);o.onended=()=>{ivNodes=ivNodes.filter(x=>x!==o)};
+  }catch(e){}
+}
+function ivHush(){for(const o of ivNodes) try{o.stop()}catch(e){}ivNodes=[]}
+function ivTestBeeps(){const c=getCtx();if(!c) return;ivHush();const t=c.currentTime+.15;[0,1,2].forEach(i=>ivBeep('tick',t+i*.6));ivBeep('go',t+1.8);ivBeep('stop',t+3.4)}
+function ivTick(){
+  const v=S.iv;if(!v) return;const p=ivAt(v);
+  if(p.done&&!v.done){v.done=v.at+p.g.len*1000;ivSave();if(!S.active) releaseAwake();setTimeout(idleAudio,2500)}
+  if(v.done&&!v.full&&Date.now()-v.done>15000) return ivEnd();
+  if(!v.hold&&document.visibilityState==='visible'&&ivCfg().beep!==false){
+    const c=getCtx(),on=c&&c.state==='running',t=(Date.now()-v.at)/1000;
+    if(c&&!on&&!v.done&&Date.now()-ivNudge>1000){ivNudge=Date.now();try{const r=c.resume&&c.resume();r&&r.catch&&r.catch(()=>{})}catch(e){}}
+    for(const q of p.g.cue){if(q.t<=ivCued||q.t>t+.45) continue;if(!on&&q.t>t-.4) break;ivCued=q.t;if(on&&q.t>=t-.4) ivBeep(q.k,c.currentTime+Math.max(.01,q.t-t))}
+  }
+  const key=[v.at,p.done?'end':p.n,v.hold?1:0,v.full?1:0,!!R].join();
+  if(key!==ivKey){const was=ivKey.split(',');ivKey=key;ivDraw();renderRest();if(!v.full&&was[0]===String(v.at)&&!v.hold&&was[2]==='0'&&was[1]!==String(p.n)){const f=$('#flash');if(f){f.classList.remove('go');void f.offsetWidth;f.classList.add('go')}}return}
+  const T=(id,x)=>{const e=byId(id);if(e&&e.textContent!==x) e.textContent=x},W=(id,x)=>{const e=byId(id);if(e) e.style.width=x};if(p.done) return;
+  const clk=fmtClock(p.left),w=(100*(p.t-p.x.t)/p.x.s).toFixed(1)+'%';T('ivf-c',clk);T('ivb-c',clk);W('ivf-b',w);W('ivb-b',w);T('ivf-t',`${fmtClock(p.g.len-p.t)} to go`);
+}
+setInterval(()=>{if(S.iv) ivTick()},100);
+const IV_L={prep:'Get Ready',work:'Work',rest:'Rest',easy:'Easy',swap:'Switch Sides'};
+const ivWhere=(c,x)=>`Round ${x.r} of ${c.rounds}${x.i&&c.sides>1&&x.k==='work'?` · ${x.i===1?'First':'Second'} side`:x.i&&c.reps>1?` · ${x.k==='work'?x.i:x.i+1} of ${c.reps}`:''}`;
+function ivLog(v,p){   // log the sets you've finished without leaving the timer
+  if(!v.ex||!S.exercises[v.ex]||S.active&&S.active.dayKey!==S.day) return '';const seg=p.g.l,N=(v.c.reps||1)*(v.c.sides||1),at=p.done?1e9:p.n,did=seg.filter((x,i)=>x.k==='work'&&x.i===N&&i<at).length,ex=getEx(v.ex);
+  const have=(S.active&&S.active.entries[v.ex]||[]).length,left=did-Math.max(0,have-v.n0);if(!did) return '';if(left<=0) return `<div class="ivf-l"><p class="num">Set ${have} logged</p></div>`;
+  const e=entryVals(ex,{}),fs=(ex.fields||[]).filter(f=>f!=='sec'),many=p.done&&left>1;
+  return `<div class="ivf-l">${fs.map(f=>`<div class="ivf-s"><button data-act="ivstep" data-f="${f}" data-d="-1" aria-label="Less">−</button><span><b class="num">${esc(e[f])}</b><small>${esc(FIELD[f].label)}</small></span><button data-act="ivstep" data-f="${f}" data-d="1" aria-label="More">+</button></div>`).join('')}<button class="ivf-g num" data-act="ivlog" data-n="${many?left:1}">${many?`Log ${left} Sets`:`Log Set ${have+1}`}</button></div>`;
+}
+function ivDraw(){
+  const el=byId('ivf'),v=S.iv;if(!el) return;if(!v||!v.full){el.hidden=true;el.innerHTML='';el.className='ivf';return}
+  const p=ivAt(v),c=v.c,x=p.x,k=p.done?'done':x.k,isNew=el.hidden;el.hidden=false;el.className=`ivf k-${k}${v.hold?' held':''}${isNew?' in':''}`;
+  const dots=c.rounds>1&&c.rounds<=24?`<div class="ivf-d" aria-hidden="true">${Array.from({length:c.rounds},(_,i)=>`<i class="${p.done||i+1<x.r||i+1===x.r&&x.k==='rest'?'on':i+1===x.r&&x.k!=='prep'?'at':''}"></i>`).join('')}</div>`:'';
+  const nx=p.nx,when=nx?`Next: ${IV_L[nx.k]} ${fmtClock(nx.s)}`:'Last one';
+  el.innerHTML=`<div class="ivf-h"><button data-act="ivmin" aria-label="Shrink the timer">${ICON.down}</button><span><b>${esc(v.name)}</b><small class="num" id="ivf-t">${p.done?'Finished':fmtClock(p.g.len-p.t)+' to go'}</small></span>${p.done?'<i></i>':'<button data-act="ivstop">Stop</button>'}</div>
+  <div class="ivf-m" role="timer"><p class="ivf-p" role="status">${p.done?'Done':v.hold?'Paused':IV_L[k]}</p><b class="ivf-c num" id="ivf-c">${p.done?fmtClock(p.g.len):fmtClock(p.left)}</b><div class="ivf-b"><i id="ivf-b" style="width:${p.done?100:(100*(p.t-x.t)/x.s).toFixed(1)}%"></i></div><p class="ivf-r num">${p.done?c.reps>1?ivSum(c):ivSum(c).replace(/^(\d+) × /,'$1 rounds of '):x.k==='prep'?esc(ivSum(c)):ivWhere(c,x)}</p>${dots}${p.done?'':`<p class="ivf-n num">${when}</p>`}${v.cue&&!p.done&&k!=='work'?`<p class="ivf-q">${esc(v.cue)}</p>`:''}</div>
+  ${k==='rest'||p.done?ivLog(v,p):''}
+  <div class="ivf-k">${p.done?'<button class="ghost" data-act="ivagain">Again</button><button class="pri" data-act="ivclose">Done</button>':`<button data-act="ivback" aria-label="Back to the start of this one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5.5v13L8.5 12zM5 5.5h2.4v13H5z"/></svg></button><button class="pri" data-act="ivpause">${v.hold?'Resume':'Pause'}</button><button data-act="ivskip" aria-label="Skip to the next one"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5.5v13L15.5 12zM16.6 5.5H19v13h-2.4z"/></svg></button>`}</div>`;
+}
+const ivBtn=it=>{   // on a lift's card
+  if(S.sw||it.hold) return '';const l=ivList(S.day).filter(x=>x.ex===it.ex&&!x.drill);if(!l.length) return '';const o=l[0],run=ivOn()&&S.iv.k===o.k;
+  return `<div class="ivc"><button class="big ghost" data-act="${run?'ivopen':'ivgo'}" data-k="${esc(o.k)}"><span>${run?'Intervals Running':'Start Intervals'}</span><small class="num">${run?'Tap to open':esc(ivSum(o.c))}</small></button>${run?'':`<button class="ivc-e" data-act="ivedit" data-k="${esc(o.k)}" aria-label="Change these intervals"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></button>`}</div>`;
+};
+const ivDrill=it=>{const l=ivList(S.day).filter(x=>x.ex===it.ex&&x.drill);return j=>{const o=l.find(x=>x.k===it.ex+':'+j);return o?`<button class="ivd num" data-act="ivgo" data-k="${esc(o.k)}" aria-label="Start intervals, ${esc(o.name)}, ${esc(ivSum(o.c))}">${IV_CLK}Start</button>`:''}};
+const IV_CLK='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8"/></svg>';
+/* the Intervals half of the Timer sheet */
+function ivPick(sh,k){const l=ivList(S.day),o=l.find(x=>x.k===k),g=ivCfg();sh.k=o?k:'';sh.c=o?clone(o.c):Object.assign({},IV0,g.last||{},{prep:g.prep})}
+function ivFirst(){const l=ivList(S.day),e=S.active&&S.active.dayKey===S.day?S.active.entries:{},op=S.open[S.day];return (l.find(x=>x.ex===op)||l.find(x=>!(e[x.ex]||[]).length)||l[0]||{}).k||''}
+function ivSheet(sh){
+  if(!sh.c) ivPick(sh,sh.k!=null?sh.k:ivFirst());const l=ivList(S.day),o=l.find(x=>x.k===sh.k),c=sh.c,g=ivCfg();
+  const step=(k,n,sub,v)=>`<div class="grps"><span><b>${n}</b>${sub?`<small>${sub}</small>`:''}</span><span class="grpc"><button data-act="ivset" data-k="${k}" data-d="-1" aria-label="${n}, less">−</button><b class="num">${v}</b><button data-act="ivset" data-k="${k}" data-d="1" aria-label="${n}, more">+</button></span></div>`;
+  return `${ivOn()?'<p class="info">Intervals are running. Starting new ones replaces them.</p><button class="big ghost" data-act="ivopen">Open the Running Timer</button>':''}
+  ${l.length?`<div class="ivl"><small>${S.day===todayKey()?'Today':esc(FULL[S.day])}</small>${l.map(x=>`<button data-act="ivsel" data-k="${esc(x.k)}" class="${x.k===sh.k?'on':''}" aria-pressed="${x.k===sh.k}"><b>${esc(x.name)}</b><span class="num">${esc(ivSum(x.c))}</span></button>`).join('')}<button data-act="ivsel" data-k="" class="${sh.k?'':'on'}" aria-pressed="${!sh.k}"><b>Your Own</b><span>Set it below</span></button></div>`:''}
+  <div>${step('prep','Get Ready','',c.prep?fmtClock(c.prep):'None')}${step('work','Work',o&&o.plan.est?'Your plan gives a distance, so this is a guess':c.sides>1?'Each side, 10 seconds to switch':'',fmtClock(c.work))}${c.reps>1?step('reps','In a Row','',c.reps)+step('easy','Easy Between','',fmtClock(c.easy)):''}${step('rest','Rest',c.extra?`Plus ${fmtClock(c.extra.s)} after ${c.extra.at.join(' and ')}`:'',fmtClock(c.rest))}${step('rounds','Rounds','',c.rounds)}</div>
+  ${o&&JSON.stringify(c)!==JSON.stringify(o.plan)?'<button class="textbtn" data-act="ivplan">Use the plan’s numbers</button>':''}
+  <div class="ivgo"><button class="big num" data-act="ivstart">Start · ${fmtClock(ivSegs(c).len)}</button></div>
+  <button class="swrow" data-act="ivsound" role="switch" aria-checked="${g.beep!==false}"><span><b>Beeps</b><small>3 short ones count you in. High means work, low means rest</small></span><i class="tsw${g.beep!==false?' on':''}"></i></button>
+  <button class="big ghost" data-act="ivtest">Test Beeps</button>
+  <p class="info">Beeps play over your music while White Horse is on screen, and the screen stays on. iPhone’s Silent mode mutes them. If you switch apps, the clock keeps going, but the beeps stop until you’re back.</p>`;
+}
+function ivBump(k,d){
+  const c=S.sheet.c,v=c[k],down=d<0,st=k==='rounds'||k==='reps'?1:k==='prep'?15:k==='work'&&(v<15||v===15&&down)?1:v<60||v===60&&down?5:v<300||v===300&&down?15:30,lim={prep:[0,600],work:[3,1800],rest:[5,1800],easy:[5,600],rounds:[1,50],reps:[1,20]}[k];
+  c[k]=Math.min(lim[1],Math.max(lim[0],v%st?(down?Math.floor(v/st):Math.ceil(v/st))*st:v+d*st));if(k==='rounds'&&c.rounds*(c.reps||1)*(c.sides||1)<1) c.rounds=1;
+}
+function ivKeep(sh){   // remember what you changed: with the lift, or as your own
+  const g=ivCfg(),c=sh.c,o=ivList(S.day).find(x=>x.k===sh.k);
+  if(!o) return ivSaveCfg({last:Object.assign({},c),prep:c.prep});
+  const by=Object.assign({},g.by),df={};for(const k of ['work','rest','rounds','reps','easy']) if(c[k]!==o.plan[k]) df[k]=c[k];
+  if(Object.keys(df).length) by[o.k]={q:o.dose,c:df};else delete by[o.k];
+  for(const k of Object.keys(by).slice(0,-60)) delete by[k];ivSaveCfg({by,prep:c.prep});
+}
+function ivAct(act,b){
+  const sh=S.sheet,v=S.iv,go=k=>{const o=ivList(S.day).find(x=>x.k===k);if(o) ivStart(o,o.c)};
+  if(v&&!v.done) unlockAudio();
+  switch(act){
+    case 'ttab': sh.tab=b.dataset.t;LS.set('ttab',sh.tab);renderSheet();break;
+    case 'ivgo': go(b.dataset.k);break;
+    case 'ivedit': unlockAudio();S.sheet={type:'timer',tab:'iv',k:b.dataset.k};renderSheet();break;
+    case 'ivsel': ivPick(sh,b.dataset.k);renderSheet();break;
+    case 'ivset': ivBump(b.dataset.k,+b.dataset.d);renderSheet();break;
+    case 'ivplan': {const o=ivList(S.day).find(x=>x.k===sh.k);sh.c=clone(o.plan);renderSheet();break;}
+    case 'ivsound': ivSaveCfg({beep:ivCfg().beep===false});renderSheet();break;
+    case 'ivtest': unlockAudio();ivTestBeeps();break;
+    case 'ivstart': {const o=ivList(S.day).find(x=>x.k===sh.k)||{},c=clone(sh.c);ivKeep(sh);ivStart(o,c);break;}
+    case 'ivopen': S.sheet=null;renderSheet();if(v){v.full=true;ivSave();ivKey='';ivTick()}break;
+    case 'ivmin': if(v){if(v.done) ivEnd();else{v.full=false;ivSave();ivKey='';ivTick()}render()}break;
+    case 'ivpause': ivPause();break;
+    case 'ivback': ivBack();break;
+    case 'ivskip': ivSkip();break;
+    case 'ivstop': {const was=Object.assign({},v,{hold:v.hold||Date.now()});ivEnd();render();toast('Intervals stopped',()=>{S.iv=was;ivSave();ivCued=ivT(was);ivKey='';keepAwake();ivTick()});break;}
+    case 'ivagain': ivStart({k:v.k,ex:v.ex,name:v.name,cue:v.cue,drill:!v.ex},v.c);break;
+    case 'ivclose': ivEnd();render();break;
+    case 'ivstep': lm.step(v.ex,b.dataset.f,+b.dataset.d);ivDraw();break;
+    case 'ivlog': {const ex=getEx(v.ex),x=(ex.fields||[]).includes('sec')?{sec:v.c.work}:{};for(let i=0;i<+b.dataset.n;i++) logSet(v.ex,Object.assign({},entryVals(ex,{}),x));ivDraw();break;}
+  }
+}
 let wl=null;
 async function keepAwake(){
   if(!('wakeLock' in navigator)){S.wake='unsupported';renderWake();return}
@@ -4205,7 +4408,7 @@ function releaseAwake(){try{wl&&wl.release()}catch(e){}wl=null;S.wake='off';rend
 document.addEventListener('visibilitychange',()=>{
   if(document.visibilityState==='visible'){
     if(pending.size) flush();
-    if(S.active) keepAwake();
+    if(S.active||ivOn()) keepAwake();
     if(S.rest&&S.rest.end<=Date.now()&&!S.rest.alarmed) tick();
   }
 });
@@ -4235,7 +4438,7 @@ function logSet(exId,extra){
   const it=dayItems(S.day).find(x=>x.ex===exId)||{};let sec=it.rest!=null?+it.rest:ex.rest!=null?+ex.rest:+S.settings.rest,nm=ex.name,to=exId;
   if(it.g){const nx=grpNext(it.g,a.entries,exId);sec=nx.rest;nm=nx.ex?(nx.end?'Round '+nx.round+' next':getEx(nx.ex).name+' next'):it.g.name+' done';to=nx.ex||nextUp(S.day)||exId}
   S.open[S.day]=to;
-  if(S.settings.timer!==false){if(sec>0){unlockAudio();startRest(sec,nm)}else if(it.g) startRest(0)}
+  if(S.settings.timer!==false&&!S.iv){if(sec>0){unlockAudio();startRest(sec,nm)}else if(it.g) startRest(0)}
   render();if(to!==exId&&!(LH&&LH.hasAttribute('data-lm'))){const c=byId('card-'+to);if(c){const r=c.getBoundingClientRect();if(r.top<60||r.bottom>window.innerHeight-190) window.scrollBy({top:r.top-110,behavior:'smooth'})}}
 }
 function moveTpl(i,d){
@@ -4258,6 +4461,7 @@ const onClick=e=>{
   const b=e.target.closest('[data-act]');if(!b) return;
   const act=b.dataset.act;
   if(act==='ask'){askClaude(b);return}
+  if(act==='ttab'||/^iv/.test(act)){ivAct(act,b);return}
   if(b.tagName==='A'){S.sheet=null;setTimeout(renderSheet,300);return}
   if(act==='scrim'){if(e.target===b){S.sheet=null;renderSheet()}return}
   if(['dayname','daynotes','wdate','lbody','lrest','liftq','addq'].includes(act)) return;
@@ -4276,9 +4480,9 @@ const onClick=e=>{
     case 'undo': if(S.toast&&S.toast.undo){const u=S.toast.undo;S.toast=null;u();renderToast()}break;
     case 'rest': if(S.rest){S.rest.end+=(+b.dataset.d)*1000;if(S.rest.end>Date.now()) S.rest.alarmed=false;S.rest.total=Math.max(S.rest.total,(S.rest.end-Date.now())/1000);LS.set('rest',S.rest);tick()}break;
     case 'restskip': S.rest=null;LS.del('rest');renderRest();idleAudio();break;
-    case 'timer': unlockAudio();S.sheet={type:'timer'};renderSheet();break;
-    case 'restgo': unlockAudio();startRest(+b.dataset.s,'');S.sheet=null;renderSheet();break;
-    case 'restcustom': {const inp=$('#rt-min');const v=parseFloat(inp&&inp.value);if(!(v>0)){inp&&inp.focus();break}unlockAudio();startRest(Math.round(v*60),'');S.sheet=null;renderSheet();break;}
+    case 'timer': unlockAudio();S.sheet={type:'timer',tab:S.iv?'iv':LS.get('ttab')||'rest'};renderSheet();break;
+    case 'restgo': if(S.iv) ivEnd();unlockAudio();startRest(+b.dataset.s,'');S.sheet=null;renderSheet();break;
+    case 'restcustom': {const inp=$('#rt-min');const v=parseFloat(inp&&inp.value);if(!(v>0)){inp&&inp.focus();break}if(S.iv) ivEnd();unlockAudio();startRest(Math.round(v*60),'');S.sheet=null;renderSheet();break;}
     case 'tset': {const k=b.dataset.k;const cur=k==='wpause'?!!S.settings[k]:S.settings[k]!==false;writeDoc('config/settings',Object.assign({},S.settings,{[k]:!cur}));renderSheet();break;}
     case 'gonext': {const d=dayOf(S.day);const id=nextUp(S.day)||(d.items[0]||{}).ex;if(!id) break;S.open[S.day]=id;render();const c=byId('card-'+id);c&&c.scrollIntoView({block:'center',behavior:'smooth'});break;}
     case 'gbuild': goalBuild();break;
@@ -4297,7 +4501,7 @@ const onClick=e=>{
     case 'liftmode': if(S.active&&S.active.dayKey!==S.day) S.day=S.active.dayKey;unlockAudio();lmOpen();break;
     case 'askdiscard': S.sheet.confirmDiscard=true;renderSheet();break;
     case 'nodiscard': S.sheet.confirmDiscard=false;renderSheet();break;
-    case 'discard': S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();S.sheet=null;render();toast('Workout discarded');break;
+    case 'discard': if(S.iv) ivEnd();S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();S.sheet=null;render();toast('Workout discarded');break;
     case 'dofinish': {
       const a=S.active;const date=($('#fdate')&&$('#fdate').value)||a.date;const d=dayOf(a.dayKey);
       const order=dayItems(a.dayKey).map(x=>x.ex).concat(a.extras||[]).concat(Object.keys(a.entries));const seen=new Set();
@@ -4307,7 +4511,7 @@ const onClick=e=>{
       {const gs=groupsOf(a.dayKey).map(g=>({ex:g.ex.filter(x=>(a.entries[x]||[]).length),rounds:g.rounds,rest:g.rest})).filter(g=>g.ex.length>1);if(gs.length) w.groups=gs;LS.del('grp')}
       {const rd=readiness(a.date)||readiness(date);if(rd) w.readiness={level:rd.level,hrv:rd.hrv||null,rhr:rd.rhr||null,sleep:rd.sleep||null,feel:rd.feel||null,flags:rd.flags}}
       writeDoc('workouts/'+a.id,w);
-      const id=a.id;S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();
+      const id=a.id;if(S.iv) ivEnd();S.active=null;S.entry={};S.open={};S.rest=null;LS.del('rest');saveActive();releaseAwake();
       S.sheet=null;S.prev='history';S.workoutId=id;S.view='workout';window.scrollTo(0,0);render();toast('Workout saved');try{window.dispatchEvent(new Event('wh-finished'))}catch(e){}break;}
     case 'close': S.sheet=null;renderSheet();break;
     case 'add': S.sheet={type:'add',q:''};renderSheet();setTimeout(()=>{},0);break;
@@ -4389,13 +4593,13 @@ const NAV=[['train','Train'],['goals','Goals'],['history','History'],['records',
 function mount(host){
   if(!host||host.shadowRoot) return;
   R=host.attachShadow({mode:'open'});
-  R.innerHTML=`<style>${LL_CSS}</style><div class="llbar"><nav class="llnav" aria-label="Workout">${NAV.map(([k,l])=>`<button data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav><span id="wake"></span><button class="llt" data-act="timer" aria-label="Rest timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8M18.4 6.6l1.3-1.3"/></svg></button></div><main id="view"></main>`;
+  R.innerHTML=`<style>${LL_CSS}</style><div class="llbar"><nav class="llnav" aria-label="Workout">${NAV.map(([k,l])=>`<button data-act="tab" data-tab="${k}">${l}</button>`).join('')}</nav><span id="wake"></span><button class="llt" data-act="timer" aria-label="Timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13.5" r="7.3"/><path d="M12 9.6v4.1l2.7 1.7M9.6 3.6h4.8M18.4 6.6l1.3-1.3"/></svg></button></div><main id="view"></main>`;
   for(const [t,f] of Object.entries(HANDLERS)) R.addEventListener(t,f);
   ensureLayer();
   if(false){
     LH=document.createElement('div');LH.id='ll-layer';LH.style.cssText='position:fixed;top:0;left:0;width:0;height:0;z-index:80';
     document.body.appendChild(LH);L=LH.attachShadow({mode:'open'});
-    L.innerHTML=`<style>${LL_CSS}</style><div id="sheet"></div><div id="rest" class="rest" hidden></div><div id="toast"></div><div id="flash" class="flash"></div>`;
+    L.innerHTML=`<style>${LL_CSS}</style><div id="ivf" class="ivf" role="dialog" aria-label="Interval timer" hidden></div><div id="sheet"></div><div id="rest" class="rest" hidden></div><div id="toast"></div><div id="flash" class="flash"></div>`;
     for(const [t,f] of Object.entries(HANDLERS)) L.addEventListener(t,f);
   }
   const rt=document.documentElement.classList.contains('reduce-transparency');host.toggleAttribute('data-rt',rt);LH.toggleAttribute('data-rt',rt);
@@ -4405,8 +4609,9 @@ function ensureLayer(){
   if(L) return;
   LH=document.createElement('div');LH.id='ll-layer';LH.style.cssText='position:fixed;top:0;left:0;width:0;height:0;z-index:80';
   document.body.appendChild(LH);L=LH.attachShadow({mode:'open'});
-  L.innerHTML=`<style>${LL_CSS}</style><div id="sheet"></div><div id="rest" class="rest" hidden></div><div id="toast"></div><div id="flash" class="flash"></div>`;
+  L.innerHTML=`<style>${LL_CSS}</style><div id="ivf" class="ivf" role="dialog" aria-label="Interval timer" hidden></div><div id="sheet"></div><div id="rest" class="rest" hidden></div><div id="toast"></div><div id="flash" class="flash"></div>`;
   for(const [t,f] of Object.entries(HANDLERS)) L.addEventListener(t,f);
+  byId('ivf').addEventListener('touchstart',e=>e.stopPropagation(),{passive:true});   // no page swipes under the timer
 }
 function ensureData(){if(!S.loaded) loadLocal();else progTick()}
 /* what the full-screen Lift Mode needs: the day's lifts in order, how many sets are planned, and which one is the top set */
@@ -4415,10 +4620,10 @@ const lm={
   state(){
     ensureData();if(S.active) S.day=S.active.dayKey;const d=dayOf(S.day),en=S.active?S.active.entries:{},tg=(S.targets[S.day]||{}).items||{},gi=new Map(dayItems(S.day).map(x=>[x.ex,x.g])),ids=[...gi.keys()];
     if(S.active) for(const x of (S.active.extras||[]).concat(Object.keys(en))) if(!ids.includes(x)) ids.push(x);
-    const items=ids.map((id,i)=>{
+    const ivs=ivList(S.day),items=ids.map((id,i)=>{
       const it=d.items.find(x=>x.ex===id)||{},ex=getEx(id),sets=en[id]||[],last=lastTime(id),f=ex.fields||[],note=it.note||ex.note||'',wr=f.includes('w')&&f.includes('r'),W=last?last.sets.map(x=>+x.w||0):[],mx=Math.max(0,...W);
       const g=gi.get(id),n=g?g.rounds:Math.max(lmPlan(tg[id])||lmPlan(note)||(last?last.sets.length:3),1),flat=!W.length||W.every(x=>x===mx),top=wr?(flat?n-1:Math.min(n-1,W.lastIndexOf(mx))):-1,reps=wr&&last?(last.sets[W.lastIndexOf(mx)]||{}).r||0:0;
-      return {id,name:ex.name,g:g?{id:g.id,l:g.l+(g.i+1),name:g.name,t:g.name+' '+g.l,i:g.i}:null,n,top,mx:wr?mx:0,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,steps:it.steps||[],cue:tg[id]&&progOn()?it.note||'':'',target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x)),on:tg[id]&&progOn()?last.sets.map(q=>f.every(k=>k==='sec'&&ex.timer||(+q[k]||0)===(+entryVals(ex,it)[k]||0))):null}:null,
+      return {id,name:ex.name,g:g?{id:g.id,l:g.l+(g.i+1),name:g.name,t:g.name+' '+g.l,i:g.i}:null,n,top,mx:wr?mx:0,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,steps:it.steps||[],iv:ivs.filter(x=>x.ex===id&&!x.drill).map(x=>({k:x.k,t:ivSum(x.c)}))[0]||null,ivd:ivs.filter(x=>x.ex===id&&x.drill).map(x=>x.k),cue:tg[id]&&progOn()?it.note||'':'',target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x)),on:tg[id]&&progOn()?last.sets.map(q=>f.every(k=>k==='sec'&&ex.timer||(+q[k]||0)===(+entryVals(ex,it)[k]||0))):null}:null,
         fields:f.filter(k=>!(ex.timer&&k==='sec')).map(k=>({k,v:entryVals(ex,it)[k],label:k==='w'&&ex.bw?'added lb':k==='w'&&ex.perHand?'lb per hand':FIELD[k].label}))};
     });
     const a=S.active,fl=H().flags.active||{};return {day:tcap(d.name),items,on:!!a,start:a?Date.parse(a.startedAt):0,rest:S.rest,sw:S.sw,sheet:!!S.sheet,prs:a?Object.values(fl).reduce((n,o)=>n+Object.keys(o).length,0):0,vol:a?volume({exercises:Object.entries(en).map(([ex,sets])=>({ex,sets}))}):0};
@@ -4432,6 +4637,7 @@ const lm={
   sw(id){if(S.sw&&S.sw.ex===id){const sec=Math.round((Date.now()-S.sw.start)/100)/10;S.sw=null;LS.del('sw');lm.sync(id);logSet(id,Object.assign({},S.entry[id],{sec}))}else{unlockAudio();S.sw={ex:id,start:Date.now()};LS.set('sw',S.sw);keepAwake();if(S.rest){S.rest=null;LS.del('rest')}render()}},
   rest(d){if(!S.rest) return;S.rest.end+=d*1000;if(S.rest.end>Date.now()) S.rest.alarmed=false;S.rest.total=Math.max(S.rest.total,(S.rest.end-Date.now())/1000);LS.set('rest',S.rest);tick()},
   skip(){S.rest=null;LS.del('rest');renderRest();idleAudio()},
+  iv(k){ensureLayer();const o=ivList(S.day).find(x=>x.k===k);if(!o) return;if(ivOn()&&S.iv.k===k){S.iv.full=true;ivKey='';ivTick()}else ivStart(o,o.c)},
   finish(){ensureLayer();S.sheet={type:'finish'};renderSheet()},
   show(on){ensureLayer();LH.toggleAttribute('data-lm',on);if(on){unlockAudio();keepAwake()}},
 };
@@ -10685,10 +10891,10 @@ function lmDraw() {
   else {
     const L = x.last, sw = st.sw && st.sw.ex === x.id;
     const gm = x.g ? st.items.filter(q => q.g && q.g.id === x.g.id) : [], aft = gm.find(q => q.g.i > x.g.i && !q.hold && q.sets.length <= j && !lmFull(q));
-    mid = `<div class="lm-c${lmS.dir ? ' in-' + lmS.dir : ''}">${x.g ? `<p class="lm-gp"><b>${esc(x.g.t)}</b>${gm.length ? ` ${x.g.i + 1} of ${gm.length}` : ''}${aft ? `, then ${esc(aft.name)}` : ''}</p>` : ''}<h1>${esc(x.name).replace(/[^\s]*-[^\s]*/g, m => `<span style="white-space:nowrap">${m}</span>`)}</h1><p class="lm-s">${lmFull(x) ? `${x.sets.length} of ${x.n} ${x.g ? 'rounds' : 'sets'} done` : `${x.g ? 'Round' : 'Set'} ${j + 1} of ${x.n}`}${top(x) ? badge : ''}</p>${x.hold ? `<p class="lm-h">${esc(x.hold)}</p>` : ''}${x.target ? `<p class="lm-g"><b>Target</b> ${esc(x.target)}</p>` : x.note ? `<p class="lm-g">${esc(x.note)}</p>` : ''}${x.cue ? `<p class="lm-cu">${esc(x.cue)}</p>` : ''}${x.steps.length ? `<ol class="lm-dr">${x.steps.map(q => `<li><b>${esc(q[0])}</b><span>${esc(q[2] || '')}</span></li>`).join('')}</ol>` : ''}
+    mid = `<div class="lm-c${lmS.dir ? ' in-' + lmS.dir : ''}">${x.g ? `<p class="lm-gp"><b>${esc(x.g.t)}</b>${gm.length ? ` ${x.g.i + 1} of ${gm.length}` : ''}${aft ? `, then ${esc(aft.name)}` : ''}</p>` : ''}<h1>${esc(x.name).replace(/[^\s]*-[^\s]*/g, m => `<span style="white-space:nowrap">${m}</span>`)}</h1><p class="lm-s">${lmFull(x) ? `${x.sets.length} of ${x.n} ${x.g ? 'rounds' : 'sets'} done` : `${x.g ? 'Round' : 'Set'} ${j + 1} of ${x.n}`}${top(x) ? badge : ''}</p>${x.hold ? `<p class="lm-h">${esc(x.hold)}</p>` : ''}${x.target ? `<p class="lm-g"><b>Target</b> ${esc(x.target)}</p>` : x.note ? `<p class="lm-g">${esc(x.note)}</p>` : ''}${x.cue ? `<p class="lm-cu">${esc(x.cue)}</p>` : ''}${x.steps.length ? `<ol class="lm-dr">${x.steps.map((q, i) => `<li><b>${esc(q[0])}</b><span>${esc(q[2] || '')}</span>${x.ivd.includes(x.id + ':' + i) ? `<button class="lm-ivd" data-act="lm-iv" data-k="${esc(x.id + ':' + i)}" aria-label="Start intervals, ${esc(q[0])}">Start</button>` : ''}</li>`).join('')}</ol>` : ''}
       ${L ? `<div class="lm-l"><small>Last time, ${esc(L.date)}</small><div>${L.sets.map((q, k) => `<button data-act="lm-fill" data-j="${k}" class="${k === Math.min(j, L.sets.length - 1) && (!L.on || L.on[k]) ? 'on' : ''}" aria-label="Use ${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : ''}
       <div class="lm-f n${x.fields.length}">${x.fields.map(f => `<div><button data-act="lm-step" data-f="${f.k}" data-d="-1" aria-label="Less">−</button><label><input type="text" inputmode="decimal" enterkeyhint="done" data-lmf="${f.k}" value="${f.v}" aria-label="${esc(f.label)}"><span>${esc(f.label)}</span></label><button data-act="lm-step" data-f="${f.k}" data-d="1" aria-label="More">+</button></div>`).join('')}</div>
-      <button class="lm-go${sw ? ' stop' : ''}" data-act="${x.timer ? 'lm-sw' : 'lm-log'}">${x.timer ? (sw ? '<span id="lm-sw">0:00</span> Stop and Log' : 'Start Timer') : `Log Set ${j + 1}`}</button>
+      <button class="lm-go${sw ? ' stop' : ''}" data-act="${x.timer ? 'lm-sw' : 'lm-log'}">${x.timer ? (sw ? '<span id="lm-sw">0:00</span> Stop and Log' : 'Start Timer') : `Log Set ${j + 1}`}</button>${x.iv && !sw ? `<button class="lm-iv" data-act="lm-iv" data-k="${esc(x.iv.k)}">Start Intervals<small>${esc(x.iv.t)}</small></button>` : ''}
       ${j ? `<div class="lm-d">${x.sets.map(q => `<span>${esc(q)}</span>`).join('')}<button data-act="lm-undo">Undo</button></div>` : ''}</div>`;
   }
   el.innerHTML = `<div class="lm-hd"><button class="lm-x" data-act="lm-close" aria-label="Leave Lift Mode">${ic('chevD')}</button><span><b>${esc(st.day)}</b><small id="lm-el">${st.on ? lmClock((Date.now() - st.start) / 1000) : 'Ready when you are'}</small></span><button class="lm-fn" data-act="lm-sum"${total ? '' : ' disabled'}>Finish</button></div>${segs}<div class="lm-mid">${mid}</div><div class="lm-ft"><button class="lm-hv" data-act="lm-heavy" role="switch" aria-checked="${lmHeavyOn()}"><span>Heavy songs on top sets</span><i class="sw${lmHeavyOn() ? ' on' : ''}"></i></button><div id="lm-m">${lmBar()}</div></div>`;
@@ -12917,6 +13123,7 @@ const acts = {
     toast(on ? 'Removed' : `Saved for ${upDate(x.d, { month: 'long', day: 'numeric' })}`); $$(`[data-act="up-save"][data-k="${CSS.escape(k)}"]`).forEach(e => { const c = e.classList.contains('pill') ? 'pill' : e.classList.contains('in') ? 'up-s in' : 'up-s', d = document.createElement('div'); d.innerHTML = upBtn({ k, saved: !on }, c); e.replaceWith(d.firstElementChild); }); const n = $('#up-note'); if (n && x) n.textContent = upNote(!on, x.d); soonDraw(); sumDraw();
   },
   'lm-close'() { lmClose(); }, 'lm-to'(b) { lmGo(+b.dataset.i - lmS.i); }, 'lm-sum'() { lmS.sum = true; lmDraw(); }, 'lm-more'() { lmS.sum = false; lmS.more = true; lmDraw(); }, 'lm-finish'() { LiftLog.lm.finish(); },
+  'lm-iv'(b) { haptic(); LiftLog.lm.iv(b.dataset.k); },
   'lm-step'(b) { const x = LiftLog.lm.state().items[lmS.i], v = LiftLog.lm.step(x.id, b.dataset.f, +b.dataset.d), i = $(`#lm [data-lmf="${b.dataset.f}"]`); if (i) i.value = v; haptic(); },
   'lm-fill'(b) { const x = LiftLog.lm.state().items[lmS.i]; LiftLog.lm.fill(x.id, +b.dataset.j); haptic(); lmDraw(); },
   'lm-log'() { const a = document.activeElement; if (a && a.dataset && a.dataset.lmf) a.blur(); const x = LiftLog.lm.state().items[lmS.i]; haptic(); LiftLog.lm.log(x.id); const st = LiftLog.lm.state(); lmS.on = true; lmSlide(st); },
