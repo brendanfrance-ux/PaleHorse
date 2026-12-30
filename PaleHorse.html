@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.29-8">
+<meta name="ph-version" content="2026.12.30-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1767,7 +1767,7 @@ a.rel-more{width:max-content;text-decoration:none}
 .vshelf{grid-auto-columns:clamp(236px,64vw,300px)}.vd{display:block;min-width:0;text-align:left;transition:transform .3s var(--spring)}.vd:active{transform:scale(.97)}
 .vd-p{position:relative;display:block;aspect-ratio:16/9;border-radius:10px;overflow:hidden;background:var(--bg2);box-shadow:0 0 0 .5px var(--sep)}.vd-p img{width:100%;height:100%;object-fit:cover;display:block}.vd-m{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .25s;pointer-events:none}.pv .vd-m{opacity:1}.vd-p .vd-m img{position:absolute;inset:0;opacity:0;transition:opacity .45s}.vd-p .vd-m img.on{opacity:1}.vd-p>i{transition:opacity .25s;z-index:1}.pv .vd-p>i{opacity:0}
 .vd-p i{position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(10,8,14,.58);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}.vd-p i .i{width:16px;height:16px;margin-left:1px}
-.vd .ct,.vd .cs{display:block}.trl-b .pill{flex:none;height:46px;background:#fff;color:#14101c;padding:0 22px}.trl-v video{position:absolute;inset:0;width:100%;height:100%;background:#000}.sim-src .lnk{font-size:13px}
+.gv-f{opacity:0;transition:opacity .25s}.gv-f.on{opacity:1}.vd-p.gv-p>.i{position:absolute;inset:0;margin:auto;width:34px;height:34px;color:var(--ink3)}.gv-p img{position:relative}.gv-p em{position:absolute;right:8px;bottom:8px;padding:2px 6px;border-radius:6px;background:rgba(10,8,14,.78);color:#fff;font:600 12px/16px var(--font,inherit);font-variant-numeric:tabular-nums}.vd .ct,.vd .cs{display:block}.trl-b .pill{flex:none;height:46px;background:#fff;color:#14101c;padding:0 22px}.trl-v video{position:absolute;inset:0;width:100%;height:100%;background:#000}.sim-src .lnk{font-size:13px}
 .nu-kc[data-act]{cursor:pointer;-webkit-tap-highlight-color:transparent}.nu-fc{transform-origin:50% 60%;backface-visibility:hidden}
 .nu-sugs{display:flex;flex-direction:column}.nu-sug{display:flex;align-items:center;gap:12px;width:100%;min-height:46px;padding:6px 2px;text-align:left;font-size:17px;color:var(--ink2);border-bottom:1px solid var(--sep)}.nu-sug .i{width:17px;height:17px;flex:none;color:var(--ink2)}.nu-sug span{flex:1;min-width:0}.nu-sug span::first-letter{text-transform:uppercase}.nu-sug b{font-weight:600;color:var(--ink)}.nu-sug:active{background:var(--hover)}
 /* ---------- a phone on its side ----------
@@ -5576,8 +5576,43 @@ async function loadStats(who = 'l', force) {
   } catch { hstErr[who] = true; }
   hstBusy[who] = false; drawNhl();
 }
+/* ---------- Game recaps: last night's games as videos ----------
+   The NHL's own five-minute recaps, one per game, from the feed NHL.com is built on. They play in the NHL's embedded player,
+   which shows its own ad first. The row has no scores on it, so nothing is given away. A day off keeps the last game night up, for up to four days. */
+const GV_API = 'https://forge-dapi.d3.nhle.com/v2/content/en-us/videos?context.slug=nhl&tags.slug=game-recap&$limit=34', GV_PLAY = 'https://players.brightcove.net/6415718365001/D3UCGynRWU_default/index.html?playsinline=true&videoId=';
+let gvs = (() => { try { const c = JSON.parse(store.get('nhlgv') || 'null'); return c && Array.isArray(c.l) ? c : null; } catch { return null; } })(), gvBusy = false, gvL = [];
+function gvParse(j) {
+  const m = new Map(), et = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/New_York', year: 'numeric', month: '2-digit', day: '2-digit' });
+  for (const x of (j && j.items) || []) {
+    if (!x) continue; const f = x.fields || {}, v = String(f.brightcoveId || ''), g = (x.tags || []).find(t => t && /^gameid-\d+$/.test(t.slug || '')), when = Date.parse(x.contentDate); if (!/^\d{6,}$/.test(v) || !g || !isFinite(when) || m.has(g.slug)) continue;   // newest first, so a corrected recap wins
+    const q = /(\d\d)\/(\d\d)\/(\d{4})/.exec(g.title || ''), n = plainText(String(f.description || '').split('|')[0]).trim(), t = plainText(String(x.title || '').split('|')[0]).trim(), len = /^(\d+):(\d\d):(\d\d)$/.exec(f.duration || '');
+    m.set(g.slug, { g: g.slug.slice(7), d: q ? `${q[3]}-${q[1]}-${q[2]}` : et.format(new Date(when - 10 * 3600e3)), n: / at /.test(n) && n.length < 60 ? n : t, v, img: safeUrl(((x.thumbnail && x.thumbnail.templateUrl) || '').replace('{formatInstructions}', 't_ratio16_9-size40')), s: len ? `${+len[1] ? +len[1] + ':' + len[2] : +len[2]}:${len[3]}` : '', u: /^[\w-]+$/.test(x.slug || '') ? 'https://www.nhl.com/video/' + x.slug : 'https://www.nhl.com/video' });
+  }
+  return [...m.values()];
+}
+async function gvLoad(force) {
+  if (gvBusy || (gvs && Date.now() - gvs.t < (force ? 45e3 : 10 * 60000))) return; gvBusy = true;
+  try { const l = gvParse(await getJSON(GV_API, 15000)); if (l.length) { gvs = { t: Date.now(), l: l.slice(0, 34) }; store.set('nhlgv', JSON.stringify(gvs)); } } catch {}
+  gvBusy = false; swapIn('#gv', gvHtml());
+}
+const gvDay = d => { const n = dayKey(); return d === n ? 'Today' : d === dAdd(n, -1) ? 'Last Night' : new Date(d + 'T12:00').toLocaleDateString('en-US', { weekday: 'long' }); };
+function gvPick() {   // the last night with games; once today's start coming in, those go first and last night's stay behind them
+  const n = dayKey(), all = ((gvs && gvs.l) || []).filter(x => x.d <= dAdd(n, 1)), top = all.reduce((a, x) => x.d > a ? x.d : a, ''); if (!top || top < dAdd(n, -4)) return [];
+  const my = x => /Mammoth/.test(x.n) ? 0 : 1, l = d => all.filter(x => x.d === d).sort((a, b) => my(a) - my(b));
+  return [...l(top), ...(top === n ? l(dAdd(n, -1)) : [])];
+}
+function gvHtml() {
+  gvL = gvPick(); if (!gvL.length) return '<div id="gv"></div>'; const two = gvL[0].d !== gvL[gvL.length - 1].d;
+  return `<div id="gv">${section(two ? 'Game Recaps' : gvDay(gvL[0].d) + '’s Recaps', `<div class="shelf vshelf">${gvL.map((x, i) => `<button class="vd" data-act="gv" data-i="${i}" aria-label="Play recap, ${esc(x.n)}"><span class="vd-p gv-p">${ic('puck')}${x.img ? `<img src="${esc(x.img)}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ''}<i>${ic('play')}</i>${x.s ? `<em>${esc(x.s)}</em>` : ''}</span><span class="ct">${esc(x.n)}</span>${two ? `<span class="cs">${gvDay(x.d)}</span>` : ''}</button>`).join('')}</div>`)}</div>`;
+}
+function gvOpen(x) {
+  if (trl) trailerClose(true); musicHold(true); const el = document.createElement('div'); el.className = 'trl'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', x.n + ' recap');
+  el.innerHTML = `<div class="trl-t"><b>${esc(x.n)}</b><button data-act="trl-x" aria-label="Close recap">${ic('close')}</button></div><div class="trl-v">${navigator.onLine === false ? '<div class="trl-e"><p>You’re offline. The recap needs a connection.</p></div>' : `<span class="trl-w" role="status">Loading recap…</span><iframe class="gv-f" src="${GV_PLAY + esc(x.v)}" title="${esc(x.n)} recap" allow="autoplay; encrypted-media; fullscreen; picture-in-picture" allowfullscreen></iframe>`}</div><div class="trl-b"><p>${held ? 'Your song picks up when you close this.' : ''}</p><a class="pill-s" data-act="trl-yt" href="${esc(x.u)}" target="_blank" rel="noopener">Open on NHL.com</a></div>`;
+  document.body.append(el); void el.offsetWidth; el.classList.add('on'); const f = el.querySelector('iframe'); if (f) { const on = () => { const w = el.querySelector('.trl-w'); if (w) w.remove(); f.classList.add('on'); }; f.onload = on; setTimeout(on, 4000); }
+  trl = { el, p: { destroy() { if (f) f.src = 'about:blank'; } } };   // stops the sound before the fade
+}
 async function loadHockey(force) {
-  const gm = loadGames(force);
+  const gm = loadGames(force); gvLoad(force);
   if (hockeyLoading) return;
   if (!force && hockey && Date.now() - hockey.t < 5 * 60000) return;
   hockeyLoading = true; const hadNews = hockey && hockey.news && hockey.news.some(n => n.k === 'b') ? hockey.news : null;   // the first time, look further back
@@ -5634,7 +5669,7 @@ function nhlTiles() {   // three tiles that open full pages
   return `<div id="hk-tiles"><div class="shelf nhlshelf"><div class="nht"><a class="nht-a" href="#nhl/scores">${H('puck', 'Scores', sbLabel(d))}</a>${scores}</div><a class="nht" href="#nhl/standings">${H('trophy', 'Standings', u ? DIV_NAME[u.div] : '')}${stand}</a><a class="nht" href="#nhl/stats">${H('chart', 'Stats', '')}${stats}</a></div></div>`;
 }
 function hockeyHtml() {
-  return `<div id="hockey">${section('Utah Mammoth', gamesHtml())}${section('NHL News', newsHtml())}${section('NHL', nhlTiles(), '#nhl/scores')}</div>`;
+  return `<div id="hockey">${section('Utah Mammoth', gamesHtml())}${gvHtml()}${section('NHL News', newsHtml())}${section('NHL', nhlTiles(), '#nhl/scores')}</div>`;
 }
 const NHL_TABS = [['scores', 'Scores'], ['standings', 'Standings'], ['stats', 'Stats']];
 function nhlBody(k) {
@@ -12901,6 +12936,7 @@ const acts = {
   'yt-setup'() { ytSetup(); },
   'yt-save'() { ytSave(); },
   'yt-off'() { ytKey = ''; store.set('ytkey', null); vidMem.clear(); shDone('YouTube'); toast('YouTube key removed'); chLoad(); const x = $('#artist-vid'); if (x) { delete x.dataset.on; vidWatch(x); } },
+  gv(b) { const x = gvL[+b.dataset.i]; if (x) gvOpen(x); },
   'trl-x'() { trailerClose(); },
   'trl-yt'(a) { musicHold(true); if (held) held.out = Date.now(); window.open(a.href, '_blank', 'noopener'); trailerClose(true); },
   'st-bar'(b) { const w = b.closest('.stc'); w.querySelectorAll('.on').forEach(x => x.classList.remove('on')); b.classList.add('on'); w.querySelector('.stc-c').textContent = b.dataset.t; },
