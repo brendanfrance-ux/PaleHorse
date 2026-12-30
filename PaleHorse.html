@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.30-3">
+<meta name="ph-version" content="2026.12.30-4">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -3935,7 +3935,8 @@ function sleepNight(t,now=Date.now()){
   return o;
 }
 function parseHealth(t){
-  t=String(t||'').split(/cal\s*=/i)[0].replace(/[\u00a0\u202f\u2009\u200a]/g,' ');
+  {const f=String(t||''),i=f.search(/cal\s*=/i),at=i<0?-1:f.toLowerCase().lastIndexOf('at='),x=at<0?null:/(?:steps|cals|breath|temp)\s*=[\s\S]*$/i.exec(f.slice(at+3));   // the calendar sits in the middle: extras can come after its dates
+    t=((i<0?f:f.slice(0,i))+(x?' '+x[0]:'')).replace(/[\u00a0\u202f\u2009\u200a]/g,' ')}
   const num=re=>{const m=t.match(re);return m?parseFloat(m[1].replace(',','.')):null};
   const o={hrv:num(/hrv[^0-9]{0,12}([0-9]+(?:[.,][0-9]+)?)/i),rhr:num(/(?:rhr|resting)[^0-9]{0,20}([0-9]+(?:[.,][0-9]+)?)/i),sleep:null};
   let sl=null;try{sl=sleepNight(t)}catch(e){}
@@ -6814,21 +6815,23 @@ function vtTop(l, i, S) {
   return `<div class="vt-d"><button data-act="vt-day" data-n="-1" aria-label="Day before"${first < 0 || i <= first ? ' disabled' : ''}>${ic('chevL')}</button><b>${td ? 'Today' : esc(ryF(d, { weekday: 'long', month: 'short', day: 'numeric' }))}</b><button data-act="vt-day" data-n="1" aria-label="Next day"${td ? ' disabled' : ''}>${ic('chevR')}</button></div><div class="vt-3" role="tablist" aria-label="Scores">${Object.entries(VT_T).map(([k, n]) => { const v = S[k] && S[k].s; return `<button role="tab" data-act="vt-t" data-t="${k}" aria-selected="${ry.t === k}" class="k-${vtK(v)}" aria-label="${n}: ${v == null ? 'no score yet' : v + ', ' + vtW(v)}"><span class="vt-r"><svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="34"/>${v == null ? '' : `<circle cx="40" cy="40" r="34" class="ar" stroke-dasharray="${(C * v / 100).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 40 40)"/>`}</svg><b class="num">${v == null ? '–' : v}</b></span><span class="vt-tn">${n}</span><small>${v == null ? 'No score' : vtW(v)}</small></button>`; }).join('')}</div>`;
 }
 function vtSetup() {
-  const nm = esc(LiftLog.SC_NAME), sm = 'Start Date <b>is in the last 1 day</b>';
+  const nm = esc(LiftLog.SC_NAME);
   openSheet(`<div class="sh-h">More From Apple Health</div><div class="lfm-b">
     <p>Your <b>${nm}</b> shortcut already sends HRV, resting heart rate and sleep. These additions fill in the rest. White Horse can’t read Apple Health itself, so do this once in the Shortcuts app.</p>
     <h3 class="vt-g">1. Sleep Stages</h3><p>Unlocks deep, REM and light sleep, and the chart of your night. It’s one addition.</p>
-    <ol class="steps"><li>Open the shortcut and find the <b>Text</b> box that starts with <b>hrv=</b>.</li><li>Tap at the very end of it, after the last Sleep token. Type <b>&nbsp;stage=</b> and tap <b>Sleep</b>.</li><li>Tap that new Sleep token and choose <b>Value</b>.</li><li>Run it, come back, and tap <b>Paste</b>.</li></ol>
+    <ol class="steps"><li>Open the shortcut and find the <b>Text</b> box that starts with <b>hrv=</b>.</li><li>Tap right after the last blue piece, <b>End Date</b>. Type a space, then <b>stage=</b></li><li>Tap <b>Sleep</b> above the keyboard. Then tap the piece you just added and choose <b>Value</b>. It may still say Sleep, and that’s fine.</li></ol>
     <a class="pill lfm-save" href="shortcuts://open-shortcut?name=${encodeURIComponent(LiftLog.SC_NAME)}">Open the Shortcut</a>
-    <h3 class="vt-g">2. Steps, Calories, Breathing, Temperature</h3><p>Optional. Each one is a <b>Find Health Samples</b> followed by a <b>Set Variable</b>, placed above that Text box.</p>
+    <h3 class="vt-g">2. Steps, Calories, Breathing, Temperature</h3><p>Optional. Everything goes at the very bottom of the shortcut, so there’s nothing to drag. Skip any you don’t have.</p>
     <ol class="steps">
-      <li><b>Steps</b>: ${sm}, Group by <b>Day</b>, Sort by Start Date, Oldest First, Limit <b>1</b>. Name the variable <b>Steps</b>.</li>
-      <li><b>Active Calories</b> (or Active Energy): the same settings. Name it <b>Cals</b>.</li>
-      <li><b>Respiratory Rate</b>: ${sm}, then <b>Calculate Statistics</b>, <b>Average</b>. Name it <b>Breath</b>.</li>
-      <li><b>Wrist Temperature</b>: ${sm}, Sort by Start Date, Latest First, Limit <b>1</b>. Name it <b>Temp</b>.</li>
-      <li>At the end of the Text box, type <b>&nbsp;steps=</b> and tap Steps, <b>&nbsp;cals=</b> and tap Cals, <b>&nbsp;breath=</b> and tap Breath, <b>&nbsp;temp=</b> and tap Temp.</li>
+      <li>Add <b>Find Health Samples</b>. Set Type to <b>Steps</b>, Start Date <b>is in the last 1 day</b>, Group by <b>Day</b>, Sort by <b>Start Date</b>, Order <b>Oldest First</b>, and Limit <b>1</b>.</li>
+      <li>Add <b>Set Variable</b> and name it <b>Steps</b>.</li>
+      <li>Do the same pair for <b>Active Calories</b> (it may be called Active Energy). Name it <b>Cals</b>.</li>
+      <li>Do it again for <b>Respiratory Rate</b>, but with Order <b>Latest First</b>. Name it <b>Breath</b>.</li>
+      <li>And once more for <b>Wrist Temperature</b>, also <b>Latest First</b>. Name it <b>Temp</b>.</li>
+      <li>Add <b>Text</b>. Tap <b>Clipboard</b> above the keyboard, then type <b>&nbsp;steps=</b> and tap Steps, <b>&nbsp;cals=</b> and tap Cals, <b>&nbsp;breath=</b> and tap Breath, <b>&nbsp;temp=</b> and tap Temp.</li>
+      <li>Add <b>Copy to Clipboard</b>. Run it and allow Health access.</li>
     </ol>
-    <p class="hm-p">Skip any your iPhone doesn’t list. Breathing and temperature only show up if you wear a watch or ring to bed that records them. If Find turns into “Filter,” tap the word after it and choose Clear Variable.</p>
+    <p class="hm-p">Breathing and temperature only show up if you wear a watch or ring to bed that records them. If Find turns into “Filter,” tap the word after it and choose Clear Variable.</p>
   </div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
 }
 /* two groups of mornings, kept only when both are big enough and the gap clearly beats the usual swing */
@@ -7110,7 +7113,7 @@ async function bkPick(sha) {
 function bkDo() { if (!bkGot) return; const { docs, set } = bkGot; bkGot = null; for (const k of BK_SET) if (typeof set[k] === 'string') store.set(k, set[k]); LiftLog.restore(docs); applyTheme(); applyFont(); applyTFont(); applyGlass(); closeSheet(); toast('Restored ' + bkCount({ w: Object.keys(docs).filter(k => /^workouts\//.test(k)).length, f: Object.keys(docs).filter(k => /^nday\//.test(k)).length, m: ((docs['movies/log'] || {}).l || []).length, r: ((docs['music/log'] || {}).l || []).length })); if (bk) { bk.err = ''; bk.sha = ''; bkKeep(); } route(); }
 let calD = (() => { try { return JSON.parse(store.get('cal') || 'null'); } catch { return null; } })();
 function calParse(t) {
-  const m = String(t || '').replace(/[\u00a0\u202f\u2009\u200a]/g, ' ').match(/cal\s*=([\s\S]*)at\s*=([\s\S]*)$/i); if (!m) return null;
+  const m = String(t || '').replace(/[\u00a0\u202f\u2009\u200a]/g, ' ').match(/cal\s*=([\s\S]*)at\s*=([\s\S]*)$/i); if (!m) return null; m[2] = m[2].replace(/(?:steps|cals|breath|temp)\s*=[\s\S]*$/i, '');
   const lines = v => v.replace(/^[ \t]*\r?\n|\s+$/g, '').split(/\r?\n/).map(x => x.trim());
   let names = lines(m[1]); const raw = lines(m[2]).filter(Boolean), ev = [];
   if (!raw.length) return { ev };
