@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.30-6">
+<meta name="ph-version" content="2026.12.30-7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -881,6 +881,21 @@ html.np-full{background:var(--np-top)}
 .sh-row{display:flex;gap:10px;justify-content:center;padding:6px 18px 16px;flex-wrap:wrap}
 .toast{position:fixed;left:50%;bottom:calc(150px + env(safe-area-inset-bottom));transform:translate(-50%,16px);color:var(--ink);font-weight:500;padding:11px 18px;border-radius:20px;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:calc(100% - 40px);text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
+.pl-top,.pe-top{position:sticky;top:calc(env(safe-area-inset-top) + 8px);z-index:12;display:flex;align-items:center;justify-content:space-between;pointer-events:none}.pl-top>*{pointer-events:auto}.pl-top{margin:2px 0 6px -2px}.pl-top .back{position:relative;top:0;margin:0}.pl-top>span{display:flex;gap:10px}
+.pl-ib{flex:none;width:44px;height:44px;border-radius:22px;display:grid;place-items:center;color:var(--ink);background:var(--glass);-webkit-backdrop-filter:var(--glass-fx);backdrop-filter:var(--glass-fx);box-shadow:var(--glass-shadow)}.pl-ib .i{width:22px;height:22px}.pl-ib.go{background:var(--accent-bg);color:var(--on-accent);-webkit-backdrop-filter:none;backdrop-filter:none}.pl-ib:disabled{opacity:.45}.reduce-transparency .pl-ib:not(.go){background:var(--solid-bar);-webkit-backdrop-filter:none;backdrop-filter:none}
+.pill.pl-am{height:50px;font-size:17px;gap:8px}.pl-al{margin:18px 0 4px}.cx.pop .cx-bg{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none}.cx.pop .cx-m{box-shadow:0 12px 44px rgba(0,0,0,.42),0 0 0 .5px var(--sep)}.cx-i.red{color:#c3132c}.sw-bg .r.rm{color:#c3132c}.trow.hot .sw-bg .r.rm{color:#c3132c}
+:root:not([data-theme="light"]) :is(.cx-i.red,.sw-bg .r.rm,.trow.hot .sw-bg .r.rm){color:#ff8b95}@media (prefers-color-scheme:light){:root:not([data-theme="dark"]) :is(.cx-i.red,.sw-bg .r.rm,.trow.hot .sw-bg .r.rm){color:#b00f27}}:root[data-theme="light"] :is(.cx-i.red,.sw-bg .r.rm,.trow.hot .sw-bg .r.rm){color:#b00f27}
+.pl-ed .tabs,.pl-ed .mini,.pl-ed .tab-search{display:none!important}.pe-top{margin:2px 0 18px}.pe-top>*{pointer-events:auto}.pe-top b{font-size:17px;font-weight:600}.pe-busy{pointer-events:none}.pe-busy .pe-l,.pe-busy .pe-hd,.pe-busy .pe-am{opacity:.55}.pe-ask{margin-top:30px}.pe-ask p{margin:0 0 16px;color:var(--ink2);font-size:16px;line-height:1.45}
+.pe-hd{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 0 20px}.pe-art{position:relative;width:min(50vw,210px);aspect-ratio:1;border-radius:12px;background:var(--bg2);box-shadow:0 10px 28px rgba(0,0,0,.28);margin-bottom:14px}.pe-art img,.pe-art>.gy-ic{width:100%;height:100%;object-fit:cover;border-radius:12px;display:grid;place-items:center}.pe-art>.gy-ic .i{width:64px;height:64px}.pe-cam{position:absolute;right:-10px;bottom:-10px;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--on-accent);box-shadow:0 0 0 3px var(--bg)}.pe-cam .i{width:23px;height:23px}
+.pe-hd input[type=text]{width:100%;border:0;border-bottom:1px solid var(--sep);border-radius:0;background:transparent;color:var(--ink);font-family:var(--font);text-align:center;-webkit-appearance:none;appearance:none;padding:10px 4px;letter-spacing:0}.pe-hd input:disabled{opacity:1;-webkit-text-fill-color:var(--ink)}.pe-hd .pe-ti{font-size:24px;font-weight:700}.pe-hd .pe-de{font-size:16px}.pe-hd input::placeholder{color:var(--ink2);opacity:1}
+.pe-am{display:flex;align-items:center;gap:14px;width:100%;min-height:56px;color:var(--accent);font-size:17px;font-weight:600;border-top:1px solid var(--sep);border-bottom:1px solid var(--sep)}.pe-am span{width:26px;height:26px;margin-left:-1px;border-radius:50%;display:grid;place-items:center;background:var(--accent-bg);color:var(--on-accent)}.pe-am .i{width:17px;height:17px}.pe-s{margin:12px 2px 4px;font-size:14px;color:var(--ink2)}.pe-m{margin:0 0 10px}.pe-m[hidden]{display:none}
+.pe-l{position:relative}.per{position:relative;display:flex;align-items:center;gap:12px;height:64px;box-sizing:border-box;border-bottom:1px solid var(--sep);-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}.per .lead{flex:none}.per .ttxt{flex:1;min-width:0}
+.per-x{flex:none;width:44px;height:44px;margin:0 -8px 0 -10px;display:grid;place-items:center}.per-x i{width:24px;height:24px;border-radius:50%;background:#e0243a;display:grid;place-items:center;transition:transform .2s var(--spring)}.per-x i::after{content:"";width:12px;height:2.4px;border-radius:2px;background:#fff}.per-x:disabled{opacity:.3}.per.cut .per-x i{transform:rotate(90deg)}
+.per-g{flex:none;width:48px;height:64px;margin-right:-10px;display:grid;place-items:center;color:var(--ink2);touch-action:none;cursor:grab;transition:opacity .15s}.per-g .i{width:24px;height:24px}.per-g:focus-visible{outline:2px solid var(--accent);outline-offset:-6px;border-radius:12px}
+.per-del{position:absolute;right:0;top:10px;height:43px;padding:0 18px;border-radius:12px;background:#d11d34;color:#fff;font-size:16px;font-weight:600;opacity:0;transform:translateX(16px) scale(.92);pointer-events:none;transition:transform .24s var(--spring),opacity .16s}.per.cut .per-del{opacity:1;transform:none;pointer-events:auto}.per.cut .per-g{opacity:0;pointer-events:none}.per.cut .ttxt{padding-right:42px}
+.pe-l.live .per:not(.up){transition:transform .18s cubic-bezier(.2,.8,.2,1)}.per.up{z-index:3;border-radius:14px;border-color:transparent;background:var(--raise);box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 0 1px var(--sep)}.per.out{opacity:0;height:0;border:0;overflow:hidden;transition:height .2s,opacity .16s}
+.ps-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:10px 14px 12px}.ps-top .sh-h{padding:0;font-size:17px}.ps-top .pl-ib{background:var(--hover);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.ps-top .pl-ib.go{background:var(--accent-bg)}.ps-h{margin:14px 0 2px;font-size:14px;font-weight:600;color:var(--ink2)}.ps-l{min-height:46vh}.ps-c{margin:0;padding:12px 18px;border-top:1px solid var(--sep);font-size:15px;font-weight:600;text-align:center;color:var(--ink)}.ps-c[hidden]{display:none}.gy-r.on>.i{color:var(--ink)}#ps-q,.pl-nw .lfm-in{font-family:var(--font);font-size:17px;letter-spacing:0}#ps-q{margin:0}.sg-re{margin:14px 0 8px}
+.sgr{display:flex;align-items:center;border-bottom:1px solid var(--sep)}.sgr .gy-r{flex:1;min-width:0;border:0}.sgr-a{flex:none;width:48px;height:48px;margin-right:-10px;display:grid;place-items:center;color:var(--accent)}.sgr-a .i{width:22px;height:22px}#pl-sg{margin-top:26px}#pl-sg.wait .sgl{opacity:.5}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;width:max-content;padding:6px 8px 6px 18px;text-align:left}.toast button{flex:none;min-height:36px;padding:0 12px;border-radius:14px;color:var(--accent);font-weight:700}
 @media(min-width:900px) and (min-height:500px){.toast{bottom:28px;left:calc(50% + var(--side)/2)}}
 .hk-sk i{display:block;height:14px;border-radius:7px;background:var(--bg2);animation:wh-pulse 1.4s ease-in-out infinite}
@@ -4991,6 +5006,8 @@ const I = {
   more: '<circle cx="5" cy="12" r="1.8"/><circle cx="12" cy="12" r="1.8"/><circle cx="19" cy="12" r="1.8"/>',
   plus: S('<path d="M12 5v14M5 12h14"/>'),
   check: S('<path d="M5 12.5l4.5 4.5L19 7.5"/>'),
+  pencil: S('<path d="M4.6 19.4l.9-4.1L16.1 4.7a1.8 1.8 0 0 1 2.6 0l.6.6a1.8 1.8 0 0 1 0 2.6L8.7 18.5z"/><path d="M14.4 6.5l3.1 3.1"/>'),
+  cam: S('<path d="M4 8.6c0-.9.7-1.6 1.6-1.6h2.1l1.3-2h6l1.3 2h2.1c.9 0 1.6.7 1.6 1.6v8.8c0 .9-.7 1.6-1.6 1.6H5.6c-.9 0-1.6-.7-1.6-1.6z"/><circle cx="12" cy="12.8" r="3.3"/>'),
   grip: S('<path d="M5 8.5h14M5 12h14M5 15.5h14"/>'),
   dig: S('<circle cx="12" cy="12" r="2.2"/><path d="M12 6.6a5.4 5.4 0 0 1 5.4 5.4M12 17.4A5.4 5.4 0 0 1 6.6 12M12 2.6A9.4 9.4 0 0 1 21.4 12M12 21.4A9.4 9.4 0 0 1 2.6 12"/>'),
   spark: S('<path d="M12 3v18M3 12h18M5.8 5.8l12.4 12.4M18.2 5.8 5.8 18.2"/>'),
@@ -5077,7 +5094,7 @@ async function login(more) {
     const state = randStr(16);
     store.set('pkce_verifier', verifier); store.set('pkce_state', state);
     location.href = ACC + '/authorize?' + new URLSearchParams({
-      response_type: 'code', client_id: clientId, scope: SCOPES + (more || plOk() ? ' playlist-modify-private' : ''), redirect_uri: REDIRECT,
+      response_type: 'code', client_id: clientId, scope: SCOPES + (more || plOk() ? ' playlist-modify-private playlist-modify-public ugc-image-upload' : ''), redirect_uri: REDIRECT,
       code_challenge_method: 'S256', code_challenge: challenge, state,
     });
   } catch {
@@ -5205,7 +5222,7 @@ function albumCard(a) {
   return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(sub)}</div></a>`;
 }
 function playlistCard(p) {
-  if (!p || !p.id) return '';
+  if (!p || !p.id) return ''; plMine(p);
   const owner = p.owner && p.owner.display_name;
   return `<a class="card" href="#playlist/${esc(p.id)}"><div class="cover">${art(pic(p.images, 300))}<button class="cplay" data-act="playctx" data-ctx="${esc(p.uri)}" aria-label="Play ${esc(p.name)}">${ic('play')}</button></div><div class="ct">${esc(p.name)}</div><div class="cs">${esc(owner ? 'Playlist · ' + owner : 'Playlist')}</div></a>`;
 }
@@ -6825,9 +6842,9 @@ function vtSetup() {
     <a class="pill lfm-save" href="shortcuts://open-shortcut?name=${encodeURIComponent(LiftLog.SC_NAME)}">Open the Shortcut</a>
     <h3 class="vt-g">2. Steps, Calories, Breathing, Temperature</h3><p>Optional. Everything goes at the very bottom of the shortcut, so there’s nothing to drag. Skip any you don’t have.</p>
     <ol class="steps">
-      <li>Add <b>Find Health Samples</b>. Set Type to <b>Steps</b>, Start Date <b>is in the last 1 day</b>, and Group by <b>Day</b>. Turn <b>Fill Missing</b> off. Leave Sort by on <b>None</b> and <b>Limit</b> off, or the totals come out wrong.</li>
+      <li>Add <b>Find Health Samples</b>. Set Type to <b>Steps</b>, Start Date <b>is in the last 1 day</b>, and Group by <b>Day</b>. Turn <b>Fill Missing</b> off. Leave Sort by on <b>None</b> and <b>Limit</b> off, or the totals come out wrong. With an Apple Watch, also tap <b>Add Filter</b> and set <b>Source</b> <b>is</b> your watch, so your iPhone’s steps aren’t counted twice.</li>
       <li>Add <b>Set Variable</b> and name it <b>Steps</b>.</li>
-      <li>Do the same pair for <b>Active Calories</b> (it may be called Active Energy). Name it <b>Cals</b>.</li>
+      <li>Without the Source filter, do the same pair for <b>Active Calories</b> (it may be called Active Energy). Name it <b>Cals</b>.</li>
       <li>Do it again for <b>Respiratory Rate</b>. Name it <b>Breath</b>.</li>
       <li>And once more for <b>Wrist Temperature</b>, but this one is different: Group by <b>None</b>, Sort by <b>Start Date</b>, Order <b>Latest First</b>, and Limit <b>1</b>. Name it <b>Temp</b>.</li>
       <li>Add <b>Text</b>. Tap <b>Clipboard</b> above the keyboard, then type <b>&nbsp;steps=</b> and tap Steps, <b>&nbsp;cals=</b> and tap Cals, <b>&nbsp;breath=</b> and tap Breath, <b>&nbsp;temp=</b> and tap Temp.</li>
@@ -7863,7 +7880,8 @@ async function viewLib(kind) {
   if (kind === 'playlists') {
     const r = await getPage('/me/playlists', 50);
     const items = (r.items || []).filter(Boolean);
-    if (!items.length) return h + emptyMsg('No playlists yet');
+    h = `<div class="pl-top">${backBtn()}<span><button class="pl-ib" data-act="pl-new" aria-label="New Playlist">${ic('plus')}</button></span></div>` + head(titles[kind]);
+    if (!items.length) return h + emptyMsg('No playlists yet', 'Tap the plus to make one.');
     return h + `<div class="lgrid" id="lm-list">${items.map(playlistCard).join('')}</div>` +
       setPager(r.next, its => its.filter(Boolean).map(playlistCard).join(''), d => ({ items: d.items || [], next: d.next }));
   }
@@ -7919,31 +7937,245 @@ async function viewAlbum(id) {
   const copy = ((a.copyrights || [])[0] || {}).text;
   const foot = [fmtDate(a.release_date, a.release_date_precision), `${tracks.length} ${tracks.length === 1 ? 'song' : 'songs'}, ${durLong(total)}`, copy || a.label].filter(Boolean).map(esc).join('<br>');
   return backBtn() + detailHead({ img: pic(a.images, 640), title: a.name, by: artistLinks(a.artists), meta, cid, save: a.uri, rate: a.uri, url: safeUrl(a.external_urls && a.external_urls.spotify) })
-    + `<div class="tlist num-rows">${rows}</div><div class="foot">${foot}</div>`;
+    + `<div class="tlist num-rows">${rows}</div><div class="pl-al"><button class="pill-s" data-act="pl-add" data-album="${esc(a.id)}" data-name="${esc(a.name)}">Add to a Playlist…</button></div><div class="foot">${foot}</div>`;
 }
 
+/* ---------- your own playlists, the way Apple Music does them ----------
+   The ⋯ button has Edit, Sort By, Add to a Playlist, Share and Delete from Library. Edit is a draft: nothing reaches Spotify
+   until the check mark, and the X throws it away. Spotify can only remove a song by name, which takes every copy of it, so
+   the copies you kept are put straight back. Songs are moved, never deleted and added again, so "date added" survives. */
+const plEdOk = () => { const s = store.get('scopes') || ''; return /playlist-modify-private/.test(s) && /playlist-modify-public/.test(s); };
+const plOwn = new Map(), plMine = p => { if (!p || !p.id || !me) return false; const own = !!(p.owner && p.owner.id === me.id), y = own || !!p.collaborative; if (y) plOwn.set(p.id, { own, n: p.name || '' }); return y; };
+const plFresh = id => { dropCache('/playlists/' + id); dropCache('/me/playlists'); };
+const plSongs = n => `${nNum(n)} song${n === 1 ? '' : 's'}`, plTotal = p => (p.items && p.items.total) ?? (p.tracks && p.tracks.total) ?? 0;
+const plOkHtml = `<p>Spotify needs your OK before White Horse can change your playlists. You’ll see Spotify’s page once, then come right back here.</p><button class="pill lfm-save" data-act="pl-ok">Continue to Spotify</button>`;
+function plNeed(want) {   // Spotify asks for its own OK once before an app can change playlists
+  if (plEdOk()) return true; store.set('plwant', 'pl:' + JSON.stringify({ h: location.hash || '#home', ...want }));
+  openSheet(`<div class="sh-h">Edit Playlists</div><div class="lfm-b">${plOkHtml}</div><button class="sh-i cancel" data-act="close-sheet">Not Now</button>`); return false;
+}
+function plBack(w) {   // back from Spotify's page: pick up where you were
+  if (!plEdOk()) return toast('Spotify didn’t turn on playlist editing. Tap it again to retry.');
+  if (w.do === 'pick') plPick(w.o); else if (w.do === 'new') plNew(w.o); else if (w.do === 'add') psOpen({ id: w.id, n: w.n });
+}
+const plErr = e => { if (e && e.status === 403) { if (/scope/i.test(e.message || '')) store.set('scopes', null); return 'Spotify didn’t allow that change.'; } return whyText(e); };
+let plK = 0;
+const plItem = x => { const t = x && (x.item || x.track), k = ++plK; return t && t.uri ? { k, uri: t.uri, n: t.name || 'Untitled', s: names(t.artists) || (t.show && t.show.name) || '', a: ((t.artists || [])[0] || {}).name || '', p: pic((t.album || t).images, 160), loc: !!t.is_local } : { k, uri: '', n: 'Unavailable song', s: 'Spotify no longer has this one', a: '', p: '', loc: true }; };
+const plPageAt = (id, n) => api(`/playlists/${encodeURIComponent(id)}/items?limit=50&offset=${n}`, { waits: 1 });
+const plUri = l => l.map(t => ({ k: t.k, uri: t.uri }));
+async function plAll(id, each) { const l = []; for (;;) { const r = await plPageAt(id, l.length), its = ((r && r.items) || []).map(plItem); l.push(...its); if (each) each(its, r); if (!its.length || !r.next) return l; } }
+async function plAdd(id, uris, at) { for (let i = 0; i < uris.length; i += 100) await api(`/playlists/${id}/items`, { method: 'POST', body: { uris: uris.slice(i, i + 100), ...(at == null ? {} : { position: at + i }) } }); plFresh(id); }
+/* turn the list Spotify has (srv) into the one on screen (fin) with as few changes as possible. Both are [{k, uri}] */
+async function plMatch(id, srv, fin, tick) {
+  const api1 = (m, body) => api(`/playlists/${id}/items`, { method: m, body, waits: 1 }).then(tick), keep = new Set(fin.map(t => t.k)); let cur = srv.slice();
+  const gone = [...new Set(cur.filter(t => !keep.has(t.k) && t.uri).map(t => t.uri))]; for (let i = 0; i < gone.length; i += 100) { const g = new Set(gone.slice(i, i + 100)); await api1('DELETE', { items: [...g].map(uri => ({ uri })) }); cur = cur.filter(t => !g.has(t.uri)); }
+  const has = new Set(cur.map(t => t.k)), want = fin.filter(t => has.has(t.k)), at = new Map(cur.map((t, i) => [t.k, i])), q = want.map(t => at.get(t.k));   // the longest run already in order stays put; only the rest move
+  const tail = [], prev = []; q.forEach((v, i) => { let lo = 0, hi = tail.length; while (lo < hi) { const m = (lo + hi) >> 1; if (q[tail[m]] < v) lo = m + 1; else hi = m; } prev[i] = lo ? tail[lo - 1] : -1; tail[lo] = i; }); const still = new Set(); for (let i = tail.length ? tail[tail.length - 1] : -1; i >= 0; i = prev[i]) still.add(i);
+  for (let j = 0; j < want.length; j++) { if (still.has(j)) continue; const a = cur.findIndex(t => t.k === want[j].k), b = j ? cur.findIndex(t => t.k === want[j - 1].k) + 1 : 0, to = b > a ? b - 1 : b; if (a === to) continue; await api1('PUT', { range_start: a, insert_before: b, range_length: 1 }); cur.splice(to, 0, cur.splice(a, 1)[0]); }
+  for (let i = 0; i < fin.length;) { if (has.has(fin[i].k)) { i++; continue; } let j = i; while (j < fin.length && !has.has(fin[j].k) && j - i < 100) j++; await api1('POST', { uris: fin.slice(i, j).map(t => t.uri), position: i }); i = j; }
+  plFresh(id);
+}
+
+/* ---- a menu that drops from a button, like the one a long press opens ---- */
+function cxMenu(btn, html) {
+  const box = $('#cx'); box.querySelectorAll('.cx-pv,.cx-m').forEach(x => x.remove()); box.classList.remove('open'); box.classList.add('pop'); const m = document.createElement('div'); m.className = 'cx-m'; m.setAttribute('role', 'menu'); m.innerHTML = html; box.append(m); box.hidden = false;
+  const r = btn.getBoundingClientRect(), mh = m.offsetHeight, mw = m.offsetWidth, dn = r.bottom + 6 + mh < innerHeight - 16 || r.top < innerHeight / 2, right = r.left + r.width / 2 > innerWidth / 2;
+  Object.assign(m.style, { top: (dn ? Math.max(16, Math.min(r.bottom + 6, innerHeight - 16 - mh)) : Math.max(16, r.top - 6 - mh)) + 'px', left: (right ? Math.max(16, Math.min(r.right, innerWidth - 16) - mw) : Math.min(Math.max(16, r.left), innerWidth - 16 - mw)) + 'px', transformOrigin: `${right ? 'right' : 'left'} ${dn ? 'top' : 'bottom'}` });
+  requestAnimationFrame(() => box.classList.add('open')); cxLib(btn.dataset.kind);
+}
+function cxLib(kind) { const lib = $('#cx-lib'); if (!lib) return; api('/me/library/contains?uris=' + encodeURIComponent(lib.dataset.uri)).then(x => { if (!x || !x[0] || !lib.isConnected) return; lib.dataset.saved = '1'; lib.innerHTML = `<span>${kind === 'artist' ? 'Unfollow' : 'Remove from Library'}</span>` + ic(kind === 'artist' ? 'check' : 'heart'); }).catch(() => {}); }
+const cxB = (act, attrs, label, icon, cls) => `<button class="cx-i${cls ? ' ' + cls : ''}" role="menuitem" data-act="${act}"${Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(v ?? '')}"`).join('')}><span>${label}</span>${icon ? ic(icon) : ''}</button>`, cxL = (href, label, icon, ext) => `<a class="cx-i" role="menuitem" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span>${label}</span>${ic(icon)}</a>`;
+function plMenu(id, n, page) {   // what a playlist's ⋯ and long press offer
+  const o = plOwn.get(id), url = 'https://open.spotify.com/playlist/' + id;
+  return (o ? cxL('#pledit/' + id, 'Edit', 'pencil') + (page ? cxB('pl-sorts', { id }, 'Sort By', 'sort') : '') + cxB('pl-add', { list: id, name: n }, 'Add to a Playlist…', 'plist') : `<button class="cx-i" role="menuitem" id="cx-lib" data-act="lib-toggle" data-uri="spotify:playlist:${esc(id)}" data-kind="playlist"><span>Add to Library</span>${ic('heartO')}</button>`)
+    + cxB('share', { url, name: n }, 'Share Playlist…', 'share') + cxL(url, 'Open in Spotify', 'out', 1) + (o ? '<div class="cx-gap"></div>' + cxB('pl-del', { id }, 'Delete from Library', 'trash', 'red') : '');
+}
+
+/* ---- the playlist's own page ---- */
+const PL_SORTS = [['order', 'Playlist Order'], ['title', 'Title'], ['artist', 'Artist'], ['album', 'Album'], ['release', 'Release Date'], ['added', 'Recently Added']];
+const plSorts = () => { try { return JSON.parse(store.get('plsort') || '{}'); } catch { return {}; } }, plSortOf = id => plSorts()[id] || 'order';
+function plSorted(l, k) {
+  const c = (a, b) => String(a).localeCompare(String(b), undefined, { sensitivity: 'base', numeric: true }), ar = x => ((x.t.artists || [])[0] || {}).name || (x.t.show || {}).name || '', al = x => (x.t.album || {}).name || '', no = x => (x.t.disc_number || 1) * 1000 + (x.t.track_number || 0), bare = v => String(v).replace(/^the\s+/i, '');
+  const f = { title: (a, b) => c(a.t.name, b.t.name), artist: (a, b) => c(bare(ar(a)), bare(ar(b))) || c(al(a), al(b)) || no(a) - no(b), album: (a, b) => c(al(a), al(b)) || no(a) - no(b), release: (a, b) => c((b.t.album || {}).release_date || '', (a.t.album || {}).release_date || '') || c(al(a), al(b)) || no(a) - no(b), added: (a, b) => c(b.ad, a.ad) }[k]; return f ? l.slice().sort((a, b) => f(a, b) || a.at - b.at) : l;
+}
+let plv = null, plvQ = Promise.resolve();   // the playlist on screen: its list, and where each song shown really sits in it
 async function viewPlaylist(id) {
-  const p = await get('/playlists/' + encodeURIComponent(id));
+  plv = null; const p = await get('/playlists/' + encodeURIComponent(id)), mine = plMine(p), sort = mine ? plSortOf(p.id) : 'order';
   let page = (p.items && Array.isArray(p.items.items)) ? p.items : (p.tracks && Array.isArray(p.tracks.items)) ? p.tracks : null;
   let loadErr = null;
   if (!page) { try { page = await api('/playlists/' + encodeURIComponent(id) + '/items?limit=50'); } catch (e) { loadErr = e; page = { items: [], next: null }; } }
-  const pick = x => x && (x.item || x.track);
-  const ok = t => t && t.uri && !t.is_local;
-  const tracks = (page.items || []).map(pick).filter(ok);
-  const c = { context_uri: p.uri, uris: tracks.map(t => t.uri) }, cid = regCtx(c);
-  const count = (p.items && p.items.total) ?? (p.tracks && p.tracks.total) ?? page.total ?? tracks.length;
-  const owner = p.owner && p.owner.display_name;
-  let h = backBtn() + detailHead({ img: pic(p.images, 640), title: p.name, by: esc(owner || ''), meta: loadErr && !count ? '' : count + (count === 1 ? ' song' : ' songs'), desc: plain(p.description), cid, url: safeUrl(p.external_urls && p.external_urls.spotify) });
+  const pick = x => x && (x.item || x.track), v = { id: p.id, n: p.name || '', c: null, cid: '', raw: 0, pos: [], sort, srv: null, songs: [] };
+  const take = its => { const l = []; its.forEach((x, i) => { const t = pick(x); if (t && t.uri && !t.is_local) l.push({ t, at: v.raw + i, ad: x.added_at || '' }); }); v.raw += its.length; return l; };
+  let all = take(page.items || []), next = page.next; if (sort !== 'order') { for (let n = 0; next && n < 60; n++) { const r = await api(next, { waits: 1 }); all.push(...take((r && r.items) || [])); next = r && r.next; } all = plSorted(all, sort); }
+  const c = v.c = { ...(sort === 'order' ? { context_uri: p.uri } : {}), uris: all.map(x => x.t.uri) }, cid = v.cid = regCtx(c); v.pos = all.map(x => x.at); v.songs = all.map(x => x.t);
+  const count = plTotal(p) || (page.total ?? all.length), owner = p.owner && p.owner.display_name, meta = loadErr && !count ? '' : count + (count === 1 ? ' song' : ' songs'); v.count = count;
+  let h = `<div class="pl-top">${backBtn()}<span>${mine && !loadErr ? `<button class="pl-ib" data-act="pl-music" data-id="${esc(p.id)}" data-name="${esc(p.name)}" aria-label="Add Music">${ic('plus')}</button>` : ''}<button class="pl-ib" data-act="pl-more" data-id="${esc(p.id)}" data-name="${esc(p.name)}" aria-label="More" aria-haspopup="menu">${ic('more')}</button></span></div>`
+    + detailHead({ img: pic(p.images, 640), title: p.name, by: esc(owner || ''), meta: meta + (sort !== 'order' ? ' · by ' + PL_SORTS.find(x => x[0] === sort)[1] : ''), desc: plain(p.description), cid });
   if (loadErr && loadErr.status === 403 && !(me && p.owner && p.owner.id === me.id)) return h + `<p class="t2 pl-n">Spotify doesn’t show apps like this one the songs in other people’s playlists. Play works, and the full list is in the Spotify app.</p>`;
   if (loadErr) return h + errorBlock(loadErr);
-  if (!tracks.length) return h + emptyMsg('This playlist is empty');
-  h += `<div class="tlist" id="lm-list">${tracks.map((t, i) => trackRow(t, i, cid)).join('')}</div>`;
-  return h + setPager(page.next, its => {
-    const more = its.map(pick).filter(ok);
-    const start = c.uris.length; c.uris.push(...more.map(t => t.uri));
-    return more.map((t, k) => trackRow(t, start + k, cid)).join('');
-  }, d => ({ items: d.items || [], next: d.next }));
+  if (mine) plv = v; const sg = mine ? `<div id="pl-sg" data-id="${esc(p.id)}"></div>` : '';
+  if (!all.length && !next) return h + (mine ? `<button class="pill lfm-save pl-am" data-act="pl-music" data-id="${esc(p.id)}" data-name="${esc(p.name)}">${ic('plus')}Add Music</button>` : emptyMsg('This playlist is empty')) + sg;
+  h += `<div class="tlist" id="lm-list"${mine ? ` data-pl="${esc(p.id)}"` : ''}>${all.map((x, i) => trackRow(x.t, i, cid)).join('')}</div>`;
+  return h + setPager(next, its => { const more = take(its), start = c.uris.length; c.uris.push(...more.map(x => x.t.uri)); v.pos.push(...more.map(x => x.at)); v.songs.push(...more.map(x => x.t)); return more.map((x, k) => trackRow(x.t, start + k, cid)).join(''); }, d => ({ items: d.items || [], next: d.next })) + sg;
 }
+const plWhere = el => { const l = el && el.closest && el.closest('#lm-list[data-pl]'), r = l && el.closest('.trow'), v = plv; if (!l || !r || !v || v.id !== l.dataset.pl) return {}; const at = v.pos[[...l.children].indexOf(r)]; return at == null ? {} : { pl: v.id, at }; };   // which playlist a song's menu was opened from, and its place in it
+function plNum(v, by) {   // after a song leaves or comes back: number the rows again, and keep the count and Load More right
+  const l = $('#lm-list[data-pl]'); if (l) [...l.children].forEach((r, i) => { const b = r.querySelector('.trow-main'); if (b) b.dataset.play = v.cid + ':' + i; }); v.count += by; v.raw += by; const m = $('.dh .meta'); if (m) m.textContent = m.textContent.replace(/^[\d,]+ songs?/, `${v.count} song${v.count === 1 ? '' : 's'}`);
+  if (pager && pager.next) pager.next = pager.next.replace(/([?&]offset=)(\d+)/, (x, a, n) => a + Math.max(0, +n + by));
+}
+async function plDrop(at, name) {   // Remove from Playlist: gone at once, then off Spotify, with Undo
+  const v = plv; if (!v || !plNeed({})) return; const i = v.pos.indexOf(at), l = $('#lm-list[data-pl]'), row = l && l.children[i]; if (i < 0 || !row) return;
+  const uri = v.c.uris[i], t = v.songs[i]; haptic(); [v.pos, v.c.uris, v.songs].forEach(a => a.splice(i, 1)); v.pos = v.pos.map(p => p > at ? p - 1 : p); row.remove(); plNum(v, -1);
+  const run = f => plvQ = plvQ.then(f).catch(e => { toast(plErr(e)); v.srv = null; plFresh(v.id); if (plv === v) route(); });
+  run(async () => { if (!v.srv) v.srv = plUri(await plAll(v.id)); const n = v.srv[at] && v.srv[at].uri === uri ? at : v.srv.findIndex(x => x.uri === uri); if (n < 0) return; const fin = v.srv.filter((x, j) => j !== n); await plMatch(v.id, v.srv, fin, () => {}); v.srv = fin; });
+  toast(`Removed ${name || t.name}`, 'Undo', () => {
+    if (plv === v && l.isConnected) { const j = v.sort === 'order' ? (x => x < 0 ? v.pos.length : x)(v.pos.findIndex(p => p >= at)) : Math.min(i, v.pos.length); v.pos = v.pos.map(p => p >= at ? p + 1 : p); v.pos.splice(j, 0, at); v.c.uris.splice(j, 0, uri); v.songs.splice(j, 0, t); l.insertBefore(row, l.children[j] || null); plNum(v, 1); }
+    run(async () => { await plAdd(v.id, [uri], Math.min(at, v.srv ? v.srv.length : at)); if (v.srv) v.srv.splice(at, 0, { k: ++plK, uri }); });
+  });
+}
+/* Suggested Songs, under the playlist and in Add Music: songs you don't have yet from the bands in it */
+const sgSeen = new Map();
+async function sgFind(songs, n, key) {   // songs: [{name, uri, artist}]
+  const have = new Set(songs.map(s => s.uri)), got = new Set(songs.map(s => simKey(tsBare(s.name)) + simKey(s.artist))), seen = sgSeen.get(key) || sgSeen.set(key, new Set()).get(key), cnt = {}; let src = songs; if (songs.length < 2) { try { muTops = muTops || (await topTracks('short_term')).slice(0, 60); src = [...songs, ...muTops.map(t => ({ artist: (t.artists[0] || {}).name }))]; } catch {} }
+  src.forEach(s => { if (s.artist) cnt[s.artist] = (cnt[s.artist] || 0) + 1; }); const who = Object.keys(cnt).map(a => [Math.random() * Math.sqrt(cnt[a]), a]).sort((a, b) => b[0] - a[0]).slice(0, 5).map(x => x[1]);
+  const R = await Promise.allSettled(who.map(a => get('/search?type=track&limit=10&q=' + encodeURIComponent(`artist:"${a.replace(/"/g, '')}"`), 6 * 3600e3))), pool = R.map((r, i) => (((r.value || {}).tracks || {}).items || []).filter(t => t && t.uri && !have.has(t.uri) && !tsAlt(t.name) && (t.artists || []).some(x => simKey(x.name) === simKey(who[i])) && !got.has(simKey(tsBare(t.name)) + simKey(who[i]))));
+  if (R.length && R.every(r => r.status === 'rejected')) throw R[0].reason; const out = [], dup = new Set(), go = old => { for (let i = 0; i < 10 && out.length < n; i++) for (const l of pool) { const c = l.filter(t => !dup.has(simKey(tsBare(t.name))) && seen.has(t.uri) === old), t = c[Math.floor(Math.random() * c.length)]; if (t && out.length < n) { dup.add(simKey(tsBare(t.name))); out.push(t); } } }; go(false); if (out.length < n) { go(true); }
+  out.forEach(t => seen.add(t.uri)); return out;
+}
+const sgOf = v => v.songs.map(t => ({ name: t.name, uri: t.uri, artist: ((t.artists || [])[0] || {}).name || '' }));
+let sgL = [];
+const sgRow = (t, i) => `<div class="sgr"><button class="gy-r" data-act="playtrack" data-uri="${esc(t.uri)}" aria-label="Play ${esc(t.name)}"><span class="lead">${art(pic((t.album || {}).images, 160))}</span><span class="ttxt"><span class="t1">${esc(t.name)}</span><span class="t2">${esc(names(t.artists))}</span></span></button><button class="sgr-a" data-act="sg-add" data-i="${i}" aria-label="Add ${esc(t.name)}">${ic('plus')}</button></div>`;
+async function sgDraw(again) {
+  const b = $('#pl-sg'), v = plv; if (!b || !v || b.dataset.busy) return; b.dataset.busy = '1'; if (again) b.classList.add('wait'); let l = null; try { l = await sgFind(sgOf(v), 5, v.id); } catch {} if (!b.isConnected || plv !== v) return; delete b.dataset.busy; b.classList.remove('wait'); if (!l || !l.length) { if (!again) b.innerHTML = ''; else toast('No other suggestions right now'); return; }
+  sgL = l; b.innerHTML = section('Suggested Songs', `<div class="sgl">${l.map(sgRow).join('')}</div><button class="pill-s sg-re" data-act="sg-more">Refresh Suggested Songs</button>`);
+}
+function sgWatch() { const b = $('#pl-sg'); if (!b || b.dataset.on) return; b.dataset.on = '1'; if (!('IntersectionObserver' in window)) return void sgDraw(); const io = new IntersectionObserver(e => { if (e.some(x => x.isIntersecting)) { io.disconnect(); sgDraw(); } }, { rootMargin: '300px 0px' }); io.observe(b); }
+
+/* ---- Edit ---- */
+let pe = null, peKeep = null;
+const peRow = x => `<div class="per" data-k="${x.k}"><button class="per-x" data-act="pe-minus" aria-label="Remove ${esc(x.n)}"${x.loc ? ' disabled' : ''}><i></i></button><span class="lead">${x.p ? art(x.p) : `<span class="gy-ic">${ic('note')}</span>`}</span><span class="ttxt"><span class="t1">${esc(x.n)}</span><span class="t2">${esc(x.s)}</span></span><button class="per-g" aria-label="Move ${esc(x.n)}">${ic('grip')}</button><button class="per-del" data-act="pe-cut" tabindex="-1">Delete</button></div>`;
+const peOn = x => pe === x && !!$('#pe-l'), peDirty = x => !!x && !x.gone && (x.name !== x.was.name || x.desc !== x.was.desc || !!x.img || x.l.length !== x.srv.length || x.l.some((t, i) => t.k !== x.srv[i].k));
+function peSt(x, m) { if (!peOn(x)) return; const s = $('#pe-s'); if (s) s.textContent = m || x.err || (x.done ? plSongs(x.l.length) : `Loading ${nNum(x.srv.length)} of ${plSongs(x.total)}…`); const r = $('#pe-m'); if (r) r.hidden = !x.err; const d = $('.pe-top .go'); if (d) d.disabled = !x.done || !!x.err || !!x.busy; const v = $('#view'); if (v) v.classList.toggle('pe-busy', !!x.busy); }
+function peLoad(x) {   // everything, 50 at a time. What's here can be edited while the rest arrives
+  return x.load = (async () => { try { while (!x.done) { const r = await plPageAt(x.id, x.srv.length), its = ((r && r.items) || []).map(plItem); x.srv.push(...plUri(its)); x.l.push(...its); x.total = (r && r.total) ?? x.total; x.done = !its.length || !(r && r.next); if (peOn(x)) $('#pe-l').insertAdjacentHTML('beforeend', its.map(peRow).join('')); peSt(x); } } catch (e) { x.err = whyText(e); peSt(x); } })();
+}
+async function viewPlEdit(id) {
+  const top = `<div class="pe-top"><button class="pl-ib" data-act="pe-x" aria-label="Cancel">${ic('close')}</button><b>Edit Playlist</b><button class="pl-ib go" data-act="pe-done" aria-label="Done" disabled>${ic('check')}</button></div>`;
+  let x = peKeep && peKeep.id === id ? peKeep : null; peKeep = null;
+  if (!x) {
+    dropCache('/playlists/' + id); const p = await get('/playlists/' + encodeURIComponent(id)); if (!plMine(p)) { location.replace('#playlist/' + id); return ''; }
+    if (!plEdOk()) { store.set('plwant', 'pl:' + JSON.stringify({ h: '#pledit/' + id })); pe = null; return top + `<div class="pe-ask">${plOkHtml}</div>`; }
+    await plvQ; const o = { name: p.name || '', desc: plain(p.description) }; x = { id, uri: p.uri, own: p.owner && p.owner.id === me.id, snap: p.snapshot_id, was: { ...o }, ...o, art: pic(p.images, 640), img: '', l: [], srv: [], total: plTotal(p), done: false, err: '', busy: 0 };
+  }
+  pe = x; const a = x.img || x.art;
+  return top + `<div class="pe-hd"><button class="pe-art" data-act="pe-art" aria-label="Change the artwork"${x.own ? '' : ' disabled'}>${a ? `<img src="${esc(a)}" alt="">` : `<span class="gy-ic">${ic('note')}</span>`}${x.own ? `<span class="pe-cam">${ic('cam')}</span>` : ''}</button><input type="file" id="pe-file" accept="image/*" hidden>
+    <input id="pe-n" class="pe-ti" type="text" maxlength="100" enterkeyhint="done" autocomplete="off" placeholder="Playlist Title" aria-label="Playlist title" value="${esc(x.name)}"${x.own ? '' : ' disabled'}><input id="pe-d" class="pe-de" type="text" maxlength="300" enterkeyhint="done" autocomplete="off" placeholder="Add a description" aria-label="Description" value="${esc(x.desc)}"${x.own ? '' : ' disabled'}></div>
+    <button class="pe-am" data-act="pe-add"><span>${ic('plus')}</span>Add Music</button><p class="pe-s" id="pe-s" role="status"></p><button class="pill-s pe-m" id="pe-m" data-act="pe-more" hidden>Try Again</button><div class="pe-l" id="pe-l">${x.l.map(peRow).join('')}</div>`;
+}
+function peAfter() { const x = pe; if (!x || !$('#pe-l')) return; peDrag($('#pe-l')); peSt(x); if (!x.done && !x.load) peLoad(x); }
+function peLeft(h) { const x = pe; if (!x || h === 'pledit/' + x.id) return; pe = null; if (peDirty(x)) toast('Your changes weren’t saved', 'Keep Editing', () => { peKeep = x; location.hash = '#pledit/' + x.id; }); }   // swiped away without the check mark
+document.addEventListener('input', e => { if (!pe) return; if (e.target.id === 'pe-n') pe.name = e.target.value.trim(); if (e.target.id === 'pe-d') pe.desc = e.target.value.trim(); });
+document.addEventListener('keydown', e => { if (e.key === 'Enter' && /^(pe-n|pe-d|pl-n|pl-d)$/.test(e.target.id || '')) { e.preventDefault(); if (e.target.id === 'pl-n' || e.target.id === 'pl-d') acts['pl-make'](); else e.target.blur(); } });
+document.addEventListener('change', async e => { if (e.target.id !== 'pe-file') return; const x = pe, f = e.target.files && e.target.files[0]; e.target.value = ''; if (!x || !f) return; try { x.img = await peSquare(f); const b = $('.pe-art'), i = b && b.querySelector('img,.gy-ic'); if (i) { const n = new Image(); n.alt = ''; n.src = x.img; i.replaceWith(n); } } catch { toast('That picture couldn’t be read. Try another one.'); } });
+async function peSquare(f) {   // a square JPEG under Spotify's 256 KB
+  const u = URL.createObjectURL(f); try { const i = new Image(); await new Promise((y, n) => { i.onload = y; i.onerror = n; i.src = u; }); const s = Math.min(i.naturalWidth, i.naturalHeight), c = document.createElement('canvas'); let z = Math.min(640, s), q = .9, d = ''; if (!s) throw 0; for (let k = 0; k < 12; k++) { c.width = c.height = z; c.getContext('2d').drawImage(i, (i.naturalWidth - s) / 2, (i.naturalHeight - s) / 2, s, s, 0, 0, z, z); d = c.toDataURL('image/jpeg', q); if (d.length < 25e4) return d; if (q > .5) q -= .12; else z = Math.round(z * .8); } return d; } finally { URL.revokeObjectURL(u); }
+}
+async function peArtUp(x) { const r = await fetchT(API + `/playlists/${x.id}/images`, { method: 'PUT', headers: { Authorization: 'Bearer ' + await getToken(), 'Content-Type': 'image/jpeg' }, body: x.img.split(',')[1] }, 30000); if (!r.ok) { const e = await r.json().catch(() => null); throw new ApiError(r.status, e && e.error && e.error.message); } }
+async function peSave(x) {
+  if (x.snap !== undefined) { let s; try { s = (await api('/playlists/' + x.id)).snapshot_id; } catch {} if (s !== x.snap || x.again) {   // changed somewhere else meanwhile, or a save stopped halfway: read it again and keep your version on top of it
+    const pool = new Map(); [...x.srv, ...x.l.filter(t => !x.srv.some(q => q.k === t.k))].forEach(t => { if (!pool.has(t.uri)) pool.set(t.uri, []); pool.get(t.uri).push(t.k); }); const old = new Set(x.srv.map(t => t.k)), all = await plAll(x.id), extra = [];
+    all.forEach(t => { const q = pool.get(t.uri); if (q && q.length) t.k = q.shift(); else extra.push(t); }); const now = new Set(all.map(t => t.k)); x.srv = plUri(all); x.l = x.l.filter(t => now.has(t.k) || !old.has(t.k)); x.l.push(...extra); } }
+  let n = 0; const b = {}; if (x.own && x.name !== x.was.name) b.name = x.name || x.was.name; if (x.own && x.desc !== x.was.desc) b.description = x.desc;
+  if (Object.keys(b).length) { await api('/playlists/' + x.id, { method: 'PUT', body: b }); x.was = { name: b.name || x.was.name, desc: x.desc }; } if (x.img) { await peArtUp(x); x.img = ''; }
+  await plMatch(x.id, x.srv, plUri(x.l), () => { if (++n > 3) peSt(x, `Saving… ${n} changes so far`); }); x.srv = plUri(x.l);
+}
+function peDrag(box) {   // hold the handle and slide; the page scrolls by itself near the top and bottom
+  if (box.dataset.dr) return; box.dataset.dr = '1'; const H = 64; let d = null; const off = (j, t) => d.i < j && j <= t ? `translateY(${-H}px)` : t <= j && j < d.i ? `translateY(${H}px)` : '';
+  const put = () => { const dy = Math.max(-d.i * H, Math.min((d.r.length - 1 - d.i) * H, d.cy + scrollY - d.y)), t = Math.round(d.i + dy / H); d.dy = dy; d.r[d.i].style.transform = `translateY(${dy}px)`; if (t !== d.t) { for (let j = Math.min(t, d.t, d.i); j <= Math.max(t, d.t, d.i); j++) if (j !== d.i) d.r[j].style.transform = off(j, t); d.t = t; haptic(); } };
+  const step = () => { if (!d) return; const up = 130 - d.cy, dn = d.cy - (innerHeight - 110), v = up > 0 ? -Math.min(16, up / 5) : dn > 0 ? Math.min(16, dn / 5) : 0; if (v) { window.scrollBy(0, v); put(); } d.f = requestAnimationFrame(step); };
+  const end = ok => { if (!d) return; const { i, t, dy, r, f } = d; cancelAnimationFrame(f); d = null; box.classList.remove('live'); const row = r[i], go = ok ? t : i; r.forEach(e => { e.style.transform = ''; }); row.classList.remove('up'); if (go !== i) { box.insertBefore(row, go > i ? r[go].nextSibling : r[go]); peMove(i, go); } const left = dy - (go - i) * H; if (Math.abs(left) > 1 && !lyRM.matches) { try { row.animate([{ transform: `translateY(${left}px)` }, { transform: 'none' }], { duration: 180, easing: 'cubic-bezier(.2,.8,.2,1)' }); } catch {} } };
+  box.addEventListener('pointerdown', e => { const g = e.target.closest && e.target.closest('.per-g'); if (!g || e.button > 0 || d) return; const row = g.closest('.per'); if (row.classList.contains('out')) return; e.preventDefault(); if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); peShut(); box.querySelectorAll('.out').forEach(o => o.remove()); const r = [...box.children], i = r.indexOf(row); d = { r, i, t: i, y: e.clientY + scrollY, cy: e.clientY, dy: 0, id: e.pointerId }; row.classList.add('up'); box.classList.add('live'); try { g.setPointerCapture(e.pointerId); } catch {} haptic(); d.f = requestAnimationFrame(step); });
+  box.addEventListener('pointermove', e => { if (!d || e.pointerId !== d.id) return; d.cy = e.clientY; put(); }); box.addEventListener('pointerup', e => { if (d && e.pointerId === d.id) end(true); }); box.addEventListener('pointercancel', e => { if (d && e.pointerId === d.id) end(false); });
+  box.addEventListener('keydown', e => { const g = e.target.closest && e.target.closest('.per-g'), s = e.key === 'ArrowUp' ? -1 : e.key === 'ArrowDown' ? 1 : 0; if (!g || !s) return; e.preventDefault(); const r = [...box.children].filter(c => !c.classList.contains('out')), i = r.indexOf(g.closest('.per')), b = i + s; if (b < 0 || b >= r.length) return; box.insertBefore(r[i], s > 0 ? r[b].nextSibling : r[b]); peMove(i, b); g.focus(); });
+}
+const peMove = (a, b) => { pe.l.splice(b, 0, pe.l.splice(a, 1)[0]); }, peShut = () => $$('#pe-l .per.cut').forEach(r => { r.classList.remove('cut'); r.querySelector('.per-del').tabIndex = -1; });
+document.addEventListener('pointerdown', e => { if ($('#pe-l .per.cut') && !(e.target.closest && e.target.closest('.per.cut'))) peShut(); }, true);
+
+/* ---- Add Music: pick as many as you like, then the check mark ---- */
+let ps1 = null, psT = 0, psN = 0;   // { id, n, edit, sel: Map, l: rows on show }
+const psHave = u => ps1.edit ? pe && pe.l.some(t => t.uri === u) : plv && plv.id === ps1.id && plv.c.uris.includes(u);
+const psRow = t => { const i = ps1.l.push(t) - 1, on = ps1.sel.has(t.uri); return `<button class="gy-r${on ? ' on' : ''}" data-act="ps-put" data-i="${i}" aria-pressed="${on}" aria-label="Add ${esc(t.n)}, ${esc(t.s)}"><span class="lead">${t.p ? art(t.p) : `<span class="gy-ic">${ic('note')}</span>`}</span><span class="ttxt"><span class="t1">${esc(t.n)}</span><span class="t2">${esc(t.s)}</span></span>${ic(on ? 'check' : 'plus')}</button>`; };
+const psSlim = t => ({ uri: t.uri, n: t.name, s: names(t.artists), a: ((t.artists || [])[0] || {}).name || '', p: pic(t.album && t.album.images, 160), t }), psCount = () => { const n = ps1.sel.size, c = $('#ps-c'), d = $('.ps-top .go'); if (c) { c.hidden = !n; c.textContent = `${plSongs(n)} to add${ps1.n ? ' to ' + ps1.n : ''}`; } if (d) d.disabled = !n; };
+function psOpen(o) { if (!plNeed({ do: 'add', id: o.id, n: o.n })) return; ps1 = { ...o, sel: new Map(), l: [], sg: null, lib: null }; openSheet(`<div class="ps-top"><button class="pl-ib" data-act="ps-x" aria-label="Cancel">${ic('close')}</button><div class="sh-h">Add Music</div><button class="pl-ib go" data-act="ps-ok" aria-label="Done" disabled>${ic('check')}</button></div><div class="gy-q"><input id="ps-q" class="lfm-in" type="search" enterkeyhint="search" autocomplete="off" autocorrect="off" placeholder="Artists, Songs, Albums" aria-label="Find songs to add"></div><div class="gy-l ps-l" id="ps-l"></div><p class="ps-c" id="ps-c" role="status" hidden></p>`); psIdle(); }
+function psShow() { const b = $('#ps-l'), o = ps1; if (!b || !o || $('#ps-q').value.trim()) return; o.l = []; const sg = o.sg || [], lib = o.lib || []; b.innerHTML = (sg.length ? `<p class="ps-h">Suggested Songs</p>${sg.map(psRow).join('')}<button class="pill-s sg-re" data-act="ps-re">Refresh Suggested Songs</button>` : '') + (lib.length ? `<p class="ps-h">Recently Added to Your Library</p>${lib.map(psRow).join('')}` : '') + (!sg.length && !lib.length ? `<p class="sh-note">${o.sg && o.lib ? 'Search for a song to add.' : 'Finding songs for you…'}</p>` : ''); }
+function psSg() { const o = ps1, k = o.edit ? pe : plv, l = !k ? [] : o.edit ? k.l.map(t => ({ name: t.n, uri: t.uri, artist: t.a })) : sgOf(k); return sgFind(l, 8, o.id).then(r => { o.sg = r.map(psSlim); }, () => { o.sg = o.sg || []; }).then(() => { if (ps1 === o) psShow(); }); }
+function psIdle() { const o = ps1; ++psN; psShow(); if (!o.sg) psSg(); if (!o.lib) getPage('/me/tracks', 50).then(r => { o.lib = ((r && r.items) || []).map(x => x && x.track).filter(t => t && t.uri && !psHave(t.uri)).slice(0, 15).map(psSlim); }, () => { o.lib = []; }).then(() => { if (ps1 === o) psShow(); }); }
+document.addEventListener('input', e => {
+  if (e.target.id !== 'ps-q' || !ps1) return; clearTimeout(psT); const q = e.target.value.trim(), o = ps1; if (!q) return psIdle(); const n = ++psN;
+  psT = setTimeout(async () => { let m = 'No songs found.', l = []; try { const r = await api('/search?type=track&limit=10&q=' + encodeURIComponent(q), { waits: 1 }); l = (((r || {}).tracks || {}).items || []).filter(t => t && t.uri); } catch (x) { m = esc(whyText(x)); } const b = $('#ps-l'); if (n !== psN || ps1 !== o || !b) return; o.l = []; b.innerHTML = l.length ? l.map(psSlim).map(psRow).join('') : `<p class="sh-note">${m}</p>`; b.scrollTop = 0; }, 350);
+});
+async function psGo(o) {
+  const l = [...o.sel.values()]; if (!l.length) return; if (o.edit) { const x = o.x; if (pe !== x) return; await x.load; const add = l.map(t => ({ k: ++plK, uri: t.uri, n: t.n, s: t.s, a: t.a, p: t.p })); x.l.push(...add); if (peOn(x)) $('#pe-l').insertAdjacentHTML('beforeend', add.map(peRow).join('')); peSt(x); return; }
+  toast('Adding…'); try { await plvQ; await plAdd(o.id, l.map(t => t.uri)); toast(`${plSongs(l.length)} added`); if (curHash() === 'playlist/' + o.id) route(); } catch (e) { toast(plErr(e)); }
+}
+function psLeft() { const o = ps1; ps1 = null; if (o && o.sel.size && !o.ok) toast('Nothing was added', `Add ${plSongs(o.sel.size)}`, () => psGo(o)); }   // the sheet was swiped away
+
+/* ---- Add to a Playlist, from any song, album or playlist. o: { uris, n }, { album, n } or { list, n } ---- */
+let ppL = [], ppO = null, ppM = null, ppBusy = false;
+const ppUsed = () => { try { return JSON.parse(store.get('plused') || '[]'); } catch { return []; } }, ppUse = id => store.set('plused', JSON.stringify([id, ...ppUsed().filter(i => i !== id)].slice(0, 12)));
+async function plPick(o) {
+  if (!plNeed({ do: 'pick', o })) return; ppO = o; ppL = []; let rec = 0; const T = 'Add to a Playlist', row = (x, i) => gyRow('pl-to', x, false, i);
+  const html = m => `<div class="sh-h">${T}</div><div class="gy-l"><button class="gy-r" data-act="pl-newfor"><span class="lead"><span class="gy-ic">${ic('plus')}</span></span><span class="ttxt"><span class="t1">New Playlist…</span></span></button>${rec ? `<p class="ps-h">Recent</p>${ppL.slice(0, rec).map(row).join('')}` : ''}${ppL.length > rec ? `<p class="ps-h">${rec ? 'All Playlists' : 'Playlists'}</p>${ppL.slice(rec).map((x, i) => row(x, i + rec)).join('')}` : ''}${m ? `<p class="sh-note">${m}</p>` : ''}</div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
+  openSheet(html('Loading your playlists…'));
+  try {
+    if (!me) me = await get('/me', 3600000); let r = await getPage('/me/playlists', 50); const all = [...((r && r.items) || [])]; for (let n = 0; r && r.next && n < 9; n++) { r = await get(r.next); all.push(...((r && r.items) || [])); }
+    const u = ppUsed().slice(0, 3), l = all.filter(p => plMine(p) && p.id !== o.list).map(p => ({ id: p.id, n: p.name, p: pic(p.images, 160), c: plTotal(p), s: plSongs(plTotal(p)) })), top = u.map(i => l.find(x => x.id === i)).filter(Boolean); rec = top.length; ppL = [...top, ...l.filter(x => !top.includes(x))];
+    if (ppO === o && shNav.t === T) openSheet(html(ppL.length ? '' : 'You don’t have any playlists yet.'));
+  } catch (e) { if (ppO === o && shNav.t === T) openSheet(html(esc(whyText(e)))); }
+}
+async function ppUris(o) { if (o.uris) return o.uris; if (o.list) return (await plAll(o.list)).filter(t => !t.loc).map(t => t.uri); const a = await get('/albums/' + encodeURIComponent(o.album)), l = ((a.tracks || {}).items || []).slice(); let n = (a.tracks || {}).next; while (n && l.length < 400) { const p = await api(n); l.push(...(p.items || [])); n = p.next; } return l.filter(t => t && t.uri).map(t => t.uri); }
+async function ppGo(x, how) {   // how: 'all' adds copies too, 'new' only what isn't there
+  const o = ppO; if (!o || !x || ppBusy) return; ppBusy = true; toast('Adding…');
+  try {
+    let uris = await ppUris(o); if (!uris.length) throw new ApiError(0, ''); await plvQ;
+    if (how !== 'all' && x.c <= 500) {
+      let have = new Set(); try { have = new Set((await plAll(x.id)).map(t => t.uri)); } catch {} const fresh = uris.filter(u => !have.has(u)), k = uris.length - fresh.length;
+      if (how === 'new') uris = fresh; else if (k) { ppM = x; ppBusy = false; $('#toast').classList.remove('show'); const one = uris.length === 1, q = one ? `“${esc(o.n)}” is already in “${esc(x.n)}.”` : fresh.length ? `${k} of these ${uris.length} songs ${k === 1 ? 'is' : 'are'} already in “${esc(x.n)}.”` : `These songs are already in “${esc(x.n)}.”`; openSheet(`<div class="sh-h">Already in This Playlist</div><div class="lfm-b"><p>${q}</p><button class="pill lfm-save" data-act="pl-sure" data-how="all">Add${one ? '' : ' All'}</button></div>${fresh.length ? `<button class="sh-i cancel" data-act="pl-sure" data-how="new">Add ${plSongs(fresh.length)}</button>` : ''}<button class="sh-i cancel" data-act="close-sheet">Skip</button>`); return; }
+    }
+    await plAdd(x.id, uris); ppUse(x.id); closeSheet(); haptic(); toast(uris.length > 1 ? `${plSongs(uris.length)} added to ${x.n}` : `Added to ${x.n}`);
+  } catch (e) { toast(e && e.status === 0 ? 'There are no songs to add.' : plErr(e)); }
+  ppBusy = false;
+}
+function plNew(o) {   // o: what to put in it, or nothing
+  if (!plNeed({ do: 'new', o })) return; ppO = o || null;
+  openSheet(`<div class="ps-top"><button class="pl-ib" data-act="close-sheet" aria-label="Cancel">${ic('close')}</button><div class="sh-h">New Playlist</div><button class="pl-ib go" data-act="pl-make" aria-label="Create">${ic('check')}</button></div><div class="lfm-b pl-nw"><input id="pl-n" class="lfm-in" type="text" maxlength="100" enterkeyhint="done" autocomplete="off" placeholder="Playlist Title" aria-label="Playlist title"><input id="pl-d" class="lfm-in" type="text" maxlength="300" enterkeyhint="done" autocomplete="off" placeholder="Description (optional)" aria-label="Description"></div>`); const i = $('#pl-n'); if (i) i.focus({ preventScroll: true });
+}
+const plActs = {
+  'pl-more'(b) { cxMenu(b, plMenu(b.dataset.id, b.dataset.name, true)); }, 'pl-music'(b) { psOpen({ id: b.dataset.id, n: b.dataset.name }); },
+  'pl-sorts'(b) { const id = b.dataset.id, now = plSortOf(id); setTimeout(() => { const a = $('.pl-top [data-act="pl-more"]'); if (a) cxMenu(a, PL_SORTS.map(([k, l]) => `<button class="cx-i" role="menuitemradio" aria-checked="${k === now}" data-act="pl-sort" data-id="${esc(id)}" data-k="${k}"><span>${l}</span>${k === now ? ic('check') : ''}</button>`).join('')); }, 260); },
+  'pl-sort'(b) { const s = plSorts(); if (b.dataset.k === 'order') delete s[b.dataset.id]; else s[b.dataset.id] = b.dataset.k; store.set('plsort', JSON.stringify(s)); route(); },
+  'pl-del'(b) { const id = b.dataset.id, o = plOwn.get(id) || {}; openSheet(`<div class="sh-h">Delete from Library?</div><div class="lfm-b"><p>${o.own ? `“${esc(o.n)}” will be deleted from your Spotify library. If you change your mind, Spotify keeps it for 90 days under <b>Recover playlists</b> on your account page.` : `“${esc(o.n)}” will leave your library. It stays up for everyone else.`}</p><button class="pill lfm-save" data-act="pl-delgo" data-id="${esc(id)}">Delete Playlist</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`); },
+  async 'pl-delgo'(b) { const id = b.dataset.id; b.disabled = true; try { await plvQ; await api('/me/library?uris=' + encodeURIComponent('spotify:playlist:' + id), { method: 'DELETE' }); plFresh(id); dropCache('/me/'); plOwn.delete(id); closeSheet(); toast('Playlist deleted'); loadSidePlaylists(); if (/^(playlist|pledit)\//.test(curHash())) location.replace('#library/playlists'); else route(); } catch (e) { b.disabled = false; toast(plErr(e)); } },
+  'pl-add'(b) { const d = b.dataset; plPick(d.list ? { list: d.list, n: d.name } : d.album ? { album: d.album, n: d.name } : { uris: [d.uri], n: d.name }); }, 'pl-drop'(b) { closeSheet(); plDrop(+b.dataset.at, b.dataset.name); },
+  'pl-to'(b) { ppGo(ppL[+b.dataset.i]); }, 'pl-sure'(b) { ppGo(ppM, b.dataset.how); }, 'pl-new'() { plNew(); }, 'pl-newfor'() { plNew(ppO); },
+  async 'pl-make'() {
+    const i = $('#pl-n'), o = ppO; if (!i || ppBusy) return; const name = i.value.trim() || 'Untitled Playlist', d = $('#pl-d').value.trim(); ppBusy = true; toast('Creating…');
+    try { const uris = o ? await ppUris(o) : [], p = await api('/me/playlists', { method: 'POST', body: { name, public: false, ...(d ? { description: d } : {}) } }); plOwn.set(p.id, { own: true, n: name }); if (uris.length) await plAdd(p.id, uris); plFresh(p.id); ppUse(p.id); closeSheet(); loadSidePlaylists(); if (o) toast(`Added to ${name}`); else { $('#toast').classList.remove('show'); location.hash = '#playlist/' + p.id; } } catch (e) { toast(plErr(e)); }
+    ppBusy = false;
+  },
+  'pe-minus'(b) { const r = b.closest('.per'), on = r.classList.contains('cut'); peShut(); if (!on) { r.classList.add('cut'); r.querySelector('.per-del').tabIndex = 0; } },
+  'pe-cut'(b) { const x = pe, r = b.closest('.per'), i = x.l.findIndex(t => String(t.k) === r.dataset.k); if (i < 0) return; x.l.splice(i, 1); haptic(); r.classList.remove('cut'); if (lyRM.matches) r.remove(); else { r.classList.add('out'); setTimeout(() => r.remove(), 230); } peSt(x); },
+  'pe-add'() { const x = pe; if (x) psOpen({ id: x.id, n: '', edit: true, x }); }, 'pe-more'() { const x = pe; if (!x) return; x.err = ''; x.load = null; peSt(x); peLoad(x); }, 'pe-art'() { const f = $('#pe-file'); if (f) f.click(); },
+  'pe-x'(b) { const x = pe; if (!peDirty(x)) return plActs.peBye(); cxMenu(b, cxB('pe-toss', {}, 'Discard Changes', 'trash', 'red') + cxB('pe-stay', {}, 'Keep Editing', 'pencil')); }, 'pe-stay'() {}, 'pe-toss'() { if (pe) pe.gone = true; plActs.peBye(); },
+  peBye() { const id = curHash().split('/')[1]; if (pe) pe.gone = true; if (routeWas === 'playlist/' + id || routeWas === 'library/playlists') acts.back(); else location.replace('#playlist/' + id); },
+  async 'pe-done'() {
+    const x = pe, el = document.activeElement; if (el && el.blur) el.blur(); if (!x || x.busy) return; if (!peDirty(x)) return plActs.peBye(); x.busy = 1; peSt(x, 'Saving…');
+    try { await peSave(x); x.gone = true; x.busy = 0; const v = $('#view'); if (v) v.classList.remove('pe-busy'); loadSidePlaylists(); if (pe === x) plActs.peBye(); else toast(`Saved ${x.name}`); }
+    catch (e) { x.busy = 0; x.again = true; plFresh(x.id); toast(plErr(e) + ' Your changes are still here. Tap the check mark to try again.'); peSt(x); }
+  },
+  'ps-put'(b) { const o = ps1, t = o && o.l[+b.dataset.i]; if (!t) return; const on = !o.sel.has(t.uri); if (on && psHave(t.uri)) toast('Already in this playlist. It’ll be added again.'); if (on) o.sel.set(t.uri, t); else o.sel.delete(t.uri); haptic(); b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.querySelector(':scope>.i').outerHTML = ic(on ? 'check' : 'plus'); psCount(); },
+  'ps-x'() { if (ps1) ps1.ok = true; closeSheet(); }, 'ps-ok'() { const o = ps1; if (!o) return; o.ok = true; closeSheet(); psGo(o); }, 'ps-re'(b) { b.disabled = true; psSg(); },
+  'sg-more'() { sgDraw(true); }, async 'sg-add'(b) { const t = sgL[+b.dataset.i], v = plv; if (!t || !v || b.dataset.on || !plNeed({})) return; b.dataset.on = '1'; b.innerHTML = ic('check'); haptic(); const run = plvQ = plvQ.then(() => plAdd(v.id, [t.uri])); try { await run; if (v.srv) v.srv.push({ k: ++plK, uri: t.uri }); const l = $('#lm-list[data-pl]'); if (l && plv === v && !pager) { v.pos.push(v.raw); v.c.uris.push(t.uri); v.songs.push(t); l.insertAdjacentHTML('beforeend', trackRow(t, v.c.uris.length - 1, v.cid)); plNum(v, 1); } else if (plv === v && !l) route(); else { v.count++; } toast(`Added to ${v.n}`); } catch (e) { plvQ = Promise.resolve(); delete b.dataset.on; b.innerHTML = ic('plus'); toast(plErr(e)); } },
+};
 
 /* ---------- an artist's Top Songs ----------
    Spotify removed its top songs and play counts for personal apps. Deezer still ranks each artist's songs by how much they're
@@ -9224,6 +9456,7 @@ const dvBtn = () => `<button class="dvb" data-act="discovery"><span class="dvb-i
 
 /* ---------- router ---------- */
 const routes = [
+  [/^pledit\/([\w]+)$/, m => viewPlEdit(m[1])],
   [/^home$/, () => viewHome()],
   [/^nhl\/(scores|standings|stats)$/, m => viewNhl(m[1])],
   [/^nhl\/game\/(\d+)$/, m => viewGame(m[1])],
@@ -9333,7 +9566,7 @@ document.addEventListener('transitionend', e => { if (e.target && e.target.class
 async function route() {
   const h = curHash();
   const seq = ++renderSeq;
-  ctxs.clear(); pager = null;
+  ctxs.clear(); pager = null; peLeft(h); document.body.classList.toggle('pl-ed', h.startsWith('pledit/'));
   updateNav(h);
   const view = $('#view');
   const match = routes.map(([re, fn]) => [h.match(re), fn]).find(([m]) => m);
@@ -9363,7 +9596,7 @@ function viewLift() {
 function afterRender() {
   highlightRows(); refreshSaveButtons();
   const lh = $('#ll-host'); if (lh) LiftLog.mount(lh);
-  if ($('#nu-root')) nAfter();
+  if ($('#nu-root')) nAfter(); if ($('#pe-l')) peAfter(); if ($('#pl-sg')) sgWatch();
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax); const at = $('#artist-tour'); if (at) tourLoad(at);
   const sm = $('#artist-sim'); if (sm) simWatch(sm); const vb = $('#artist-vid'); if (vb) vidWatch(vb);
@@ -11061,7 +11294,7 @@ const LP_SEL = '.trow,.scell,.stile,.card,.mini';
 function ctxFor(el) {
   if (el.classList.contains('mini')) return ps && ps.uri ? { kind: 'track', np: true, d: { uri: ps.uri, name: ps.name, album: ps.album && ps.album.id, artist: ((ps.artists || [])[0] || {}).id, url: ps.url } } : null;
   const mb = el.querySelector('[data-act="more"]');
-  if (mb) return { kind: 'track', d: mb.dataset };
+  if (mb) return { kind: 'track', d: { ...mb.dataset, ...plWhere(mb) } };
   if (el.classList.contains('card')) {
     const m = (el.getAttribute('href') || '').match(/^#(album|playlist|artist)\/(.+)$/); if (!m) return null;
     const id = decodeURIComponent(m[2]);
@@ -11074,24 +11307,26 @@ function ctxItems(c) {
   const B = (act, attrs, label, icon, id) => `<button class="cx-i"${id ? ` id="${id}"` : ''} data-act="${act}"${Object.entries(attrs).map(([k, v]) => ` data-${k}="${esc(v || '')}"`).join('')}><span>${label}</span>${ic(icon)}</button>`;
   const L = (href, label, icon, ext) => `<a class="cx-i" href="${esc(href)}"${ext ? ' target="_blank" rel="noopener"' : ''}><span>${label}</span>${ic(icon)}</a>`;
   if (c.kind === 'track') {
-    const d = c.d, url = safeUrl(d.url);
-    return B('queue-add', { uri: d.uri }, 'Add to Queue', 'queue') + B('lib-toggle', { uri: d.uri }, 'Add to Library', 'heartO', 'cx-lib') + (/^spotify:track:/.test(d.uri) ? B('mu-rate', { uri: d.uri }, muWord(d.uri, 'Song'), 'star') : '')
-      + '<div class="cx-gap"></div>'
-      + (d.album ? L('#album/' + d.album, 'Go to Album', 'disc') : '') + (d.artist ? L('#artist/' + d.artist, 'Go to Artist', 'person') : '')
-      + (url ? B('share', { url, name: d.name }, 'Share Song…', 'share') : '')
-      + (c.np ? '<div class="cx-gap"></div>' + B('sleep', {}, sleepT ? 'Sleep Timer · On' : 'Sleep Timer', 'moon') + B('sound', {}, 'Equalizer &amp; Crossfade', 'sliders') : '')
-      + (url ? L(url, 'Open in Spotify', 'out', 1) : '');
+    const d = c.d;
+    const song = /^spotify:track:/.test(d.uri), url = safeUrl(d.url) || (song ? 'https://open.spotify.com/track/' + d.uri.split(':')[2] : ''), G = '<div class="cx-gap"></div>';
+    return B('queue-add', { uri: d.uri }, 'Add to Queue', 'queue') + G
+      + B('lib-toggle', { uri: d.uri }, 'Add to Library', 'heartO', 'cx-lib') + (song ? B('pl-add', { uri: d.uri, name: d.name }, 'Add to a Playlist…', 'plist') : '') + G
+      + (url ? B('share', { url, name: d.name }, 'Share Song…', 'share') : '') + (d.album ? L('#album/' + d.album, 'Go to Album', 'disc') : '') + (d.artist ? L('#artist/' + d.artist, 'Go to Artist', 'person') : '')
+      + (song ? B('mu-rate', { uri: d.uri }, muWord(d.uri, 'Song'), 'star') : '')
+      + (c.np ? G + B('sleep', {}, sleepT ? 'Sleep Timer · On' : 'Sleep Timer', 'moon') + B('sound', {}, 'Equalizer &amp; Crossfade', 'sliders') : '')
+      + (url ? L(url, 'Open in Spotify', 'out', 1) : '') + (d.pl && d.at != null ? G + cxB('pl-drop', { at: d.at, name: d.name }, 'Remove from Playlist', 'trash', 'red') : '');
   }
-  const word = c.kind === 'artist' ? 'Artist' : c.kind === 'album' ? 'Album' : 'Playlist';
+  if (c.kind === 'playlist') return B('playctx', { ctx: c.uri }, 'Play', 'play') + B('ctx-shuffle', { ctx: c.uri }, 'Shuffle', 'shuffle') + '<div class="cx-gap"></div>' + plMenu(c.id, c.name);
+  const word = c.kind === 'artist' ? 'Artist' : 'Album';
   return B('playctx', { ctx: c.uri }, 'Play', 'play') + (c.kind === 'artist' ? '' : B('ctx-shuffle', { ctx: c.uri }, 'Shuffle', 'shuffle'))
     + '<div class="cx-gap"></div>'
-    + B('lib-toggle', { uri: c.uri, kind: c.kind }, c.kind === 'artist' ? 'Follow' : 'Add to Library', c.kind === 'artist' ? 'plus' : 'heartO', 'cx-lib') + (c.kind === 'album' ? B('mu-rate', { uri: c.uri }, muWord(c.uri, 'Album'), 'star') : '')
+    + B('lib-toggle', { uri: c.uri, kind: c.kind }, c.kind === 'artist' ? 'Follow' : 'Add to Library', c.kind === 'artist' ? 'plus' : 'heartO', 'cx-lib') + (c.kind === 'album' ? B('pl-add', { album: c.id, name: c.name }, 'Add to a Playlist…', 'plist') + B('mu-rate', { uri: c.uri }, muWord(c.uri, 'Album'), 'star') : '')
     + (c.kind === 'artist' ? L('#artist/' + c.id, 'Go to Artist', 'person') : '')
     + B('share', { url: c.url, name: c.name }, `Share ${word}…`, 'share') + L(c.url, 'Open in Spotify', 'out', 1);
 }
 function openCtx(el) {
   const c = ctxFor(el); if (!c) return false;
-  const box = $('#cx'); box.querySelectorAll('.cx-pv,.cx-m').forEach(x => x.remove());
+  const box = $('#cx'); box.querySelectorAll('.cx-pv,.cx-m').forEach(x => x.remove()); box.classList.remove('pop');
   const r = el.getBoundingClientRect();
   const pv = el.cloneNode(true); pv.removeAttribute('id'); pv.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
   pv.classList.remove('lp-press'); pv.classList.add('cx-pv'); pv.setAttribute('aria-hidden', 'true');
@@ -11105,11 +11340,7 @@ function openCtx(el) {
   const left = right ? Math.max(16, Math.min(r.right, vw - 16) - mw) : Math.min(Math.max(16, r.left), vw - 16 - mw);
   Object.assign(m.style, { top: top + 'px', left: left + 'px', transformOrigin: `${right ? 'right' : 'left'} ${origin}` });
   requestAnimationFrame(() => box.classList.add('open'));
-  const lib = $('#cx-lib');
-  api('/me/library/contains?uris=' + encodeURIComponent(lib.dataset.uri)).then(x => {
-    if (!x || !x[0] || !lib.isConnected) return;
-    lib.dataset.saved = '1'; lib.innerHTML = `<span>${c.kind === 'artist' ? 'Unfollow' : 'Remove from Library'}</span>` + ic(c.kind === 'artist' ? 'check' : 'heart');
-  }).catch(() => {});
+  cxLib(c.kind);
   return true;
 }
 function closeCtx() {
@@ -11140,14 +11371,14 @@ function closeCtx() {
     if (!sw) return; const t = e.touches[0], dx = t.clientX - sw.x, dy = t.clientY - sw.y;
     if (!sw.on) {
       if (Math.abs(dy) > 9 && Math.abs(dy) > Math.abs(dx)) { sw = null; return; } if (Math.abs(dx) < 12 || Math.abs(dx) < Math.abs(dy) * 1.3) return;
-      cancelLP(); sw.on = true; sw.x += dx > 0 ? 12 : -12; const b = document.createElement('div'); b.className = 'sw-bg'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = `<span class="l">${ic('queue')}<b>Queue</b></span><span class="r"><b>${likedMem.get(sw.el.dataset.uri) ? 'Saved' : 'Save'}</b>${ic('heart')}</span>`; sw.el.prepend(b); sw.el.classList.add('swp'); return;
+      cancelLP(); sw.on = true; sw.x += dx > 0 ? 12 : -12; const b = document.createElement('div'); b.className = 'sw-bg'; b.setAttribute('aria-hidden', 'true'); b.innerHTML = `<span class="l">${ic('queue')}<b>Queue</b></span><span class="r${(sw.pl = plWhere(sw.el)).pl ? ' rm' : ''}"><b>${sw.pl.pl ? 'Remove' : likedMem.get(sw.el.dataset.uri) ? 'Saved' : 'Save'}</b>${ic(sw.pl.pl ? 'trash' : 'heart')}</span>`; sw.el.prepend(b); sw.el.classList.add('swp'); return;
     }
     const d = t.clientX - sw.x, a = Math.abs(d), v = Math.sign(d) * (a > SWP ? SWP + (a - SWP) * .45 : a), hot = a >= SWP; sw.dx = d; sw.el.style.setProperty('--sx', v.toFixed(1) + 'px'); sw.el.classList.toggle('sl', d < 0); if (hot !== sw.hot) { sw.hot = hot; sw.el.classList.toggle('hot', hot); if (hot) haptic(); }
   }, { passive: true });
   const swEnd = ok => {
     const s0 = sw; sw = null; if (!s0 || !s0.on) return; suppressClick = Date.now() + 400; const el = s0.el; el.classList.add('swb'); el.style.setProperty('--sx', '0px');
     setTimeout(() => { el.classList.remove('swp', 'swb', 'hot', 'sl'); el.style.removeProperty('--sx'); const b = el.querySelector('.sw-bg'); if (b) b.remove(); }, 300);
-    if (ok && s0.hot) (s0.dx > 0 ? swQueue : swSave)(el.dataset.uri);
+    if (ok && s0.hot) { if (s0.dx < 0 && s0.pl && s0.pl.pl) setTimeout(() => plDrop(s0.pl.at, ((el.querySelector('.t1') || {}).childNodes || [{}])[0].textContent), 180); else (s0.dx > 0 ? swQueue : swSave)(el.dataset.uri); }
   };
   document.addEventListener('touchend', () => swEnd(true), { passive: true }); document.addEventListener('touchcancel', () => swEnd(false), { passive: true });
   document.addEventListener('contextmenu', e => { const el = e.target.closest && e.target.closest(LP_SEL); if (el && !el.closest('.cx') && openCtx(el)) e.preventDefault(); });
@@ -11288,6 +11519,7 @@ function shBack() {
 const shFresh = () => { if (shNav.on && shNav.t === 'Settings') acts.account(); };
 function shDone(t) { if (shNav.t !== t) return shFresh(); if (shNav.up.length) shBack(); else closeSheet(); }   // saved or turned off: back to the menu if that's where it was opened
 function closeSheet() {
+  if (ps1) psLeft();
   nStopScan(); nut.sh = null; nut.setup = null; shNav = { t: '', up: [], on: false, bk: null };
   const s = $('#sheet'); if (s.hidden) return;
   s.classList.remove('open'); setTimeout(() => { if (!s.classList.contains('open')) s.hidden = true; }, 480);
@@ -11329,6 +11561,7 @@ function openMore(d) {
   const isTrack = (d.uri || '').startsWith('spotify:track');
   openSheet(`<div class="sh-h">${esc(d.name || '')}</div>
     <button class="sh-i" data-act="queue-add" data-uri="${esc(d.uri)}">${ic('queue')}<span>Add to Queue</span></button>
+    ${isTrack ? `<button class="sh-i" data-act="pl-add" data-uri="${esc(d.uri)}" data-name="${esc(d.name || '')}">${ic('plist')}<span>Add to a Playlist…</span></button>` : ''}
     ${isTrack ? `<button class="sh-i" id="sh-lib" data-act="lib-toggle" data-uri="${esc(d.uri)}">${ic('heartO')}<span>Add to Library</span></button><button class="sh-i" data-act="mu-rate" data-uri="${esc(d.uri)}">${ic('star')}<span>${muWord(d.uri, 'Song')}</span></button>` : ''}
     ${d.album ? `<a class="sh-i" href="#album/${esc(d.album)}">${ic('disc')}<span>Go to Album</span></a>` : ''}
     ${d.artist ? `<a class="sh-i" href="#artist/${esc(d.artist)}">${ic('person')}<span>Go to Artist</span></a>` : ''}
@@ -12964,6 +13197,7 @@ nArmMidnight();
 /* ===== end Nutrition ===== */
 
 const acts = {
+  ...plActs,
   ...NUT_ACTS,
   'go-lift'(b) { LiftLog.openLift(b.dataset.id); if (curHash() !== 'workout') location.hash = '#workout'; },
   'go-workout'(b) { LiftLog.openWorkout(b.dataset.id); if (curHash() !== 'workout') location.hash = '#workout'; },
@@ -13123,7 +13357,7 @@ const acts = {
     try { await api('/me/library?uris=' + encodeURIComponent(u), { method: was ? 'DELETE' : 'PUT' }); dropCache('/me/'); toast(was ? 'Removed from Library' : (b.dataset.kind === 'artist' ? 'Following' : 'Added to Library')); }
     catch (e) { setSaveBtn(b, was); toast(e.message); }
   },
-  more(el) { openMore(el.dataset); },
+  more(el) { cxMenu(el, ctxItems({ kind: 'track', d: { ...el.dataset, ...plWhere(el) } })); },
   'np-more'() { if (!ps || !ps.uri) return; openMore({ uri: ps.uri, name: ps.name, album: ps.album && ps.album.id, artist: ((ps.artists || [])[0] || {}).id, url: ps.url, np: '1' }); },
   async 'queue-add'(el) {
     closeSheet();
@@ -13319,7 +13553,7 @@ const acts = {
     if (!pager) return;
     el.disabled = true; el.textContent = 'Loading…';
     try {
-      const d = await api(pager.next);
+      await plvQ; const d = await api(pager.next);
       const { items, next } = pager.extract(d || {});
       $('#lm-list').insertAdjacentHTML('beforeend', pager.render(items));
       pager.next = next;
@@ -13658,7 +13892,7 @@ function bind() {
 async function init() {
   $$('[data-i]').forEach(el => { el.outerHTML = ic(el.dataset.i); });
   bind();
-  try { await handleCallback(); const w = store.get('plwant'); if (w && plOk()) { store.set('plwant', null); const sn = w.startsWith('snd:') && w.slice(4); history.replaceState(null, '', location.pathname + (sn ? '#snd/' + sn : '#ready/' + encodeURIComponent(w))); setTimeout(() => sn ? sndKeep(sn, true) : rdSave(w, true), 2500); } } catch { loginError = 'Couldn’t finish signing in. Check your connection and try again.'; }
+  try { await handleCallback(); const w = store.get('plwant'); if (w && w.startsWith('pl:')) { store.set('plwant', null); let x = {}; try { x = JSON.parse(w.slice(3)); } catch {} if (/^#[\w/%.-]+$/.test(x.h || '')) history.replaceState(null, '', location.pathname + x.h); setTimeout(() => plBack(x), 2500); } else if (w && plOk()) { store.set('plwant', null); const sn = w.startsWith('snd:') && w.slice(4); history.replaceState(null, '', location.pathname + (sn ? '#snd/' + sn : '#ready/' + encodeURIComponent(w))); setTimeout(() => sn ? sndKeep(sn, true) : rdSave(w, true), 2500); } } catch { loginError = 'Couldn’t finish signing in. Check your connection and try again.'; }
   checkUpdate();
   if (!store.get('refresh')) return showLogin();
   showApp();
