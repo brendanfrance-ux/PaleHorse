@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>White Horse</title>
+<!-- White Horse's built-in Spotify player runs in here. This page is not opened by itself.
+     Spotify's player gives the phone song times in milliseconds, and the phone reads them as seconds, so a 3-minute song
+     shows as 56 hours on the lock screen. This page corrects those numbers, then runs Spotify's own player from
+     Spotify's server. Times that are already right are left alone. -->
+<script>
+(function () {
+  var M = window.MediaSession && window.MediaSession.prototype, set = M && M.setPositionState;
+  if (!set) return;
+  var song = function () { try { return +window.parent.whSongMs() || 0; } catch (e) { return 0; } };   // the length of the song playing, in milliseconds
+  M.setPositionState = function (s) {
+    if (!s || !(s.duration > 0) || !isFinite(s.duration)) return set.apply(this, arguments);
+    var ms = song(), k = (ms && Math.abs(s.duration - ms) < 3000) || s.duration > 36000 ? 1000 : 1, d = s.duration / k;
+    return set.call(this, { duration: d, position: Math.max(0, Math.min(d, (s.position || 0) / k)), playbackRate: s.playbackRate || 1 });
+  };
+})();
+</script>
+<script src="https://sdk.scdn.co/embedded/index.js"></script>
+</head>
+<body></body>
+</html>
