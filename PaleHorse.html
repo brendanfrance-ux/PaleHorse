@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.30-7">
+<meta name="ph-version" content="2026.12.30-8">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -896,6 +896,7 @@ html.np-full{background:var(--np-top)}
 .pe-l.live .per:not(.up){transition:transform .18s cubic-bezier(.2,.8,.2,1)}.per.up{z-index:3;border-radius:14px;border-color:transparent;background:var(--raise);box-shadow:0 10px 28px rgba(0,0,0,.38),0 0 0 1px var(--sep)}.per.out{opacity:0;height:0;border:0;overflow:hidden;transition:height .2s,opacity .16s}
 .ps-top{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:8px;padding:10px 14px 12px}.ps-top .sh-h{padding:0;font-size:17px}.ps-top .pl-ib{background:var(--hover);-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none}.ps-top .pl-ib.go{background:var(--accent-bg)}.ps-h{margin:14px 0 2px;font-size:14px;font-weight:600;color:var(--ink2)}.ps-l{min-height:46vh}.ps-c{margin:0;padding:12px 18px;border-top:1px solid var(--sep);font-size:15px;font-weight:600;text-align:center;color:var(--ink)}.ps-c[hidden]{display:none}.gy-r.on>.i{color:var(--ink)}#ps-q,.pl-nw .lfm-in{font-family:var(--font);font-size:17px;letter-spacing:0}#ps-q{margin:0}.sg-re{margin:14px 0 8px}
 .sgr{display:flex;align-items:center;border-bottom:1px solid var(--sep)}.sgr .gy-r{flex:1;min-width:0;border:0}.sgr-a{flex:none;width:48px;height:48px;margin-right:-10px;display:grid;place-items:center;color:var(--accent)}.sgr-a .i{width:22px;height:22px}#pl-sg{margin-top:26px}#pl-sg.wait .sgl{opacity:.5}
+.dev-log{font-size:13px;line-height:1.5;padding-top:4px;-webkit-user-select:text;user-select:text;overflow-wrap:anywhere}.dev-log b{display:block;color:var(--ink)}
 .toast.act{pointer-events:auto;display:flex;align-items:center;gap:14px;width:max-content;padding:6px 8px 6px 18px;text-align:left}.toast button{flex:none;min-height:36px;padding:0 12px;border-radius:14px;color:var(--accent);font-weight:700}
 @media(min-width:900px) and (min-height:500px){.toast{bottom:28px;left:calc(50% + var(--side)/2)}}
 .hk-sk i{display:block;height:14px;border-radius:7px;background:var(--bg2);animation:wh-pulse 1.4s ease-in-out infinite}
@@ -11535,7 +11536,7 @@ async function renderDevices(noActive) {
   let list = [];
   try { list = ((await api('/me/player/devices')) || {}).devices || []; }
   catch (e) { box.innerHTML = `<p class="sh-note">${esc(e.message)}</p><button class="sh-i cancel" data-act="close-sheet">Close</button>`; return; }
-  const live = list.some(d => d.id === sdkId), playing = list.some(d => d.id === sdkId && d.is_active) || sdkActive(); let mine = '';
+  const live = list.some(d => d.id === sdkId); if (live) sdkSeen = sdkId; const playing = list.some(d => d.id === sdkId && d.is_active) || sdkActive(); let mine = '';
   if (mobileUA) {   // White Horse itself, always first
     if (!live && !sdkFailed && !sdkFix && (!sdkId || Date.now() - sdkAt > SDK_NEW)) sdkWake(!!sdkId); list = list.filter(d => d.id !== sdkId && !sdkOld.has(d.id));
     mine = `<button class="sh-i" data-act="pick-dev" data-id="here"${sdkFailed ? ' disabled' : ''}>${ic('horse')}<span class="dev-n">White Horse<small>${playing ? 'Playing here' : sdkFailed ? 'Spotify’s player couldn’t start on this phone' : sdkId ? 'Plays right here, without the Spotify app' : 'Connecting…'}</small></span>${playing ? ic('check') : ''}</button>`;
@@ -11554,7 +11555,7 @@ async function renderDevices(noActive) {
   const wake = mobileUA && !list.some(d => d.type === 'Smartphone') ? `<a class="sh-i wake-go" href="spotify:">${ic('phone')}<span class="dev-n">Spotify on This iPhone<small>Opens the Spotify app for a moment, then plays when you come back</small></span>${ic('play')}</a>` : '';
   box.innerHTML = (noActive && !list.some(d => d.is_active) ? `<p class="sh-note">Nothing is playing right now. Choose where to play.</p>` : '')
     + mine + wake + rows + (list.length || !help ? '' : `<p class="sh-note">${esc(help)}</p>`)
-    + `<div class="sh-row">${openLink}<button class="pill-s" data-act="dev-refresh">Refresh</button></div><button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
+    + `<div class="sh-row">${openLink}<button class="pill-s" data-act="dev-refresh">Refresh</button></div>${sdkBad && sdkLog.length ? `<p class="sh-note dev-log"><b>White Horse’s player couldn’t start. What Spotify answered:</b>${esc(sdkLog.join(' · '))}</p>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
 }
 const muWord = (u, w) => { const e = /^spotify:album:/.test(u) ? mu().by.get(u) : muSong(ps && ps.uri === u ? npTrack() : trk.get(u) || { uri: u }); return e ? `You Rated It ${mlNum(e.r)}` : 'Rate ' + w; };
 function openMore(d) {
@@ -13378,7 +13379,7 @@ const acts = {
       if (here) { activateSdk(); if (b) { await sdkPlay(b); if (sh === true || sh === false) setTimeout(() => api('/me/player/shuffle?state=' + sh, { method: 'PUT' }).catch(() => {}).then(pollSoon), 600); } else await hereResume(); }
       else if (b) await api('/me/player/play?device_id=' + encodeURIComponent(id), { method: 'PUT', body: b });
       else await api('/me/player', { method: 'PUT', body: { device_ids: [id], play: true } });
-    } catch (e) { if (here && e && e.status === 404) toast('White Horse’s player couldn’t connect. Give it a few seconds and try again.'); else handlePlayErr(e, true); }
+    } catch (e) { if (here && e && e.status === 404) hereErr(e, b, sh); else handlePlayErr(e, true); }
     pollSoon();
   },
   'close-sheet'() { closeSheet(); }, 'sh-back'() { shBack(); },
@@ -13640,7 +13641,8 @@ function npMorph(n, r, opening) {
    iPhone freezes the app soon after it goes quiet in the background. Spotify then forgets this player without telling it, and
    every play sent to it fails with "Device not found". So it's checked each time White Horse comes back and whenever the
    Play On list opens, and a fresh one is made when Spotify has lost track. A new one can take a few seconds to be accepted. */
-let sdkMake = null, sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 8000;
+let sdkMake = null, sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 25000;   // a new player can take many seconds to be accepted, so it isn't given up on before this
+let sdkLog = [], sdkT0 = 0, sdkBad = false, sdkSeen = '', sdkHid = 0; const sdkSay = m => { sdkLog.push(((Date.now() - sdkT0) / 1000).toFixed(1) + 's ' + m); if (sdkLog.length > 40) sdkLog.shift(); };   // what Spotify answered, shown in Play On when it won't start
 const hereOn = () => mobileUA && store.get('here') === '1' && !sdkFailed && !(ps && ps.playing && ps.device && ps.device.id !== sdkId);   // you picked White Horse as the player, and nothing else is playing
 function sdkWake(fresh) {   // the player's id, once it's connected, or ''
   if (sdkFix) return sdkFix; if (!fresh && sdkId) return Promise.resolve(sdkId);
@@ -13649,25 +13651,36 @@ function sdkWake(fresh) {   // the player's id, once it's connected, or ''
     await until(() => sdkId || sdkFailed, 10000); return sdkId || '';
   })().finally(() => { sdkFix = null; });
 }
-async function sdkCheck() {   // back on screen: does Spotify still know this player?
-  if (!mobileUA || !sdkPlayer || !sdkId || sdkFailed || sdkFix || dj.building || (dj.on && dj.local) || Date.now() - sdkAt < SDK_NEW) return;
+async function sdkCheck(long) {   // long: away for over a minute. Spotify can go on listing a player that iPhone has frozen for good, so that one is always replaced
+    // back on screen: does Spotify still know this player?
+  if (!mobileUA || !sdkPlayer || !sdkId || sdkFailed || sdkFix || dj.building || (dj.on && dj.local) || (sdkSeen !== sdkId && sdkHid < sdkAt && Date.now() - sdkAt < SDK_NEW)) return;
   let st = null; try { st = await Promise.race([sdkPlayer.getCurrentState(), sleep(1500)]); } catch {} if (st && !st.paused) return;
-  let l; const id = sdkId; try { l = ((await api('/me/player/devices')) || {}).devices || []; } catch { return; } if (id === sdkId && !l.some(d => d.id === id)) sdkWake(true);
+  if (long) return void sdkWake(true); let l; const id = sdkId; try { l = ((await api('/me/player/devices')) || {}).devices || []; } catch { return; } if (id === sdkId && !l.some(d => d.id === id)) sdkWake(true);
 }
-{ let at = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) at = Date.now(); else if (at && Date.now() - at > 15000) setTimeout(sdkCheck, 400); }); addEventListener('online', () => setTimeout(sdkCheck, 1200)); }
+{ let at = 0; document.addEventListener('visibilitychange', () => { if (document.hidden) at = sdkHid = Date.now(); else if (at && Date.now() - at > 15000) setTimeout(() => sdkCheck(Date.now() - at > 60000), 400); }); addEventListener('online', () => setTimeout(sdkCheck, 1200)); }
 function sdkTap() { toast('iPhone needs one more tap to start the music.', 'Play', () => { sdkActivated = false; activateSdk(); try { sdkPlayer.resume(); } catch {} pollSoon(); }); }
+const sdkState = async () => { try { return (await Promise.race([sdkPlayer.getCurrentState(), sleep(1200)])) || null; } catch { return null; } };
+async function sdkListed(id, ms) {   // wait for Spotify to list this player
+  const t = Date.now(); for (let n = 0; ; n++) { let l = null; try { l = ((await api('/me/player/devices', { waits: 1 })) || {}).devices || []; } catch (e) { sdkSay('list ' + (e.status || 'no answer')); } if (l && l.some(d => d.id === id)) { sdkSeen = id; sdkSay('listed'); return true; } if (id !== sdkId || Date.now() - t > ms) { sdkSay(`not listed (${l ? l.length + ' others' : '?'})`); return false; } await sleep(n < 4 ? 700 : 1300); }
+}
 async function sdkPlay(body) {   // play in White Horse itself. No body: carry on with what was playing
-  const say = setTimeout(() => toast('Connecting White Horse’s player…'), 900), tok = ++hereTok; let made = false; if (mobileUA) vSession('playback');
+  const tok = ++hereTok, was = sdkId; sdkLog = []; sdkT0 = Date.now(); sdkBad = false; if (mobileUA) vSession('playback');
+  let say = 0; const w = setTimeout(() => { const f = () => toast('Connecting White Horse’s player…'); f(); say = setInterval(f, 2400); }, 900), q = id => '?device_id=' + encodeURIComponent(id);
+  const ask = async (name, f) => { try { await f(); sdkSay(name + ' ok'); return true; } catch (e) { const c = e && e.status; sdkSay(`${name} ${c || 'no answer'} ${(e && (e.reason || e.message)) || ''}`.trim()); if (c && c !== 404 && c < 500) throw e; return false; } };
+  const play = id => ask('play' + (id ? '' : ' (active)'), () => api('/me/player/play' + (id ? q(id) : ''), { method: 'PUT', body })), move = (id, on) => ask('move' + (on ? '+play' : ''), () => api('/me/player', { method: 'PUT', body: { device_ids: [id], play: on } }));
+  const going = async ms => { const t = Date.now(); do { const a = await sdkState(); if (a) { sdkSay(a.paused ? 'loaded, paused' : 'playing'); return true; } await sleep(350); } while (Date.now() - t < ms); sdkSay('accepted, but nothing loaded'); return false; };   // Spotify can say yes for a player that's frozen
+  const start = async id => { if (!body) return await move(id, true) && await going(4500);
+    const y = await play(id); if (y && await going(4500)) return true; if (y && sdkHid > sdkAt) return false; if (!await move(id, false)) await move(id, true); await sleep(1100); if (await play(id) && await going(4500)) return true; await sleep(900); return await play('') && await going(3500); };
   try {
-    for (let k = 0; ; k++) {
-      const id = sdkId || await sdkWake(); if (!id) throw new ApiError(404, '', 'HERE');
-      try { if (body) await api('/me/player/play?device_id=' + encodeURIComponent(id), { method: 'PUT', body }); else await api('/me/player', { method: 'PUT', body: { device_ids: [id], play: true } }); break; }
-      catch (e) { if (!e || e.status !== 404) throw e; if (k > 7) throw new ApiError(404, '', 'HERE'); if (!made && (k || Date.now() - sdkAt > SDK_NEW)) { made = true; await sdkWake(true); } else await sleep(900); }
+    let done = false; for (let k = 0; k < 2 && !done; k++) {
+      const id = k ? await sdkWake(true) : sdkId || await sdkWake(); if (!id) { sdkSay(sdkFailed ? 'player failed' : 'player never got ready'); continue; } sdkSay(`${id === was ? 'player' : 'new player'} ${id.slice(0, 4)}, ${Math.round((Date.now() - sdkAt) / 1000)}s old`); if (k) activateSdk();
+      const lost = sdkSeen === id || Date.now() - sdkAt > SDK_NEW, there = await sdkListed(id, lost ? 1200 : sdkHid > sdkAt ? 5000 : 15000);   // one Spotify used to list, or that slept in the background, won't come back by waiting
+      done = there || k ? await start(id) : !!body && await play(id) && await going(3000);
     }
-  } finally { clearTimeout(say); }
-  if (body) { hereLast = { ...body }; delete hereLast.position_ms; } if (!mobileUA) return;
-  const st = async () => { try { return await Promise.race([sdkPlayer.getCurrentState(), sleep(1200)]); } catch { return null; } };   // iPhone may need a nudge, or one more tap
-  setTimeout(async () => { if (tok !== hereTok || dj.on) return; const a = await st(); if (a && !a.paused) return; try { sdkPlayer.resume(); } catch {} setTimeout(async () => { if (tok !== hereTok || dj.on || document.hidden) return; const b = await st(); if (!b || b.paused) sdkTap(); }, 2200); }, 2600);
+    if (!done) { sdkBad = true; throw new ApiError(404, '', 'HERE'); }
+  } finally { clearTimeout(w); clearInterval(say); }
+  if (say) $('#toast').classList.remove('show'); if (body) { hereLast = { ...body }; delete hereLast.position_ms; } if (!mobileUA) return;
+  setTimeout(async () => { if (tok !== hereTok || dj.on) return; const a = await sdkState(); if (a && !a.paused) return; try { sdkPlayer.resume(); } catch {} setTimeout(async () => { if (tok !== hereTok || dj.on || document.hidden) return; const b = await sdkState(); if (!b || b.paused) sdkTap(); }, 1800); }, 900);   // iPhone may need a nudge, or one more tap
 }
 const hereKept = () => { try { const x = JSON.parse(store.get('herelast') || 'null'); return x && x.b && Date.now() - x.t < 432e5 ? x : null; } catch { return null; } };   // what White Horse was playing itself, and where it was in the song
 const hereNote = n => { if (hereLast && n && n.uri) store.set('herelast', JSON.stringify({ b: hereLast, u: n.uri, at: Math.round(n.progress || 0), t: Date.now() })); };
@@ -13676,19 +13689,19 @@ async function hereResume() {   // the play button when the player isn't already
   const b = { ...k.b }, fit = k.u && (b.context_uri || (b.uris || []).includes(k.u)); if (fit) { b.offset = { uri: k.u }; b.position_ms = k.at; }
   try { await sdkPlay(b); } catch (e) { if (!fit || !e || e.status === 404 && e.reason === 'HERE') throw e; await sdkPlay(k.b); }
 }
-function hereErr(e, body, shuffle) { if (e && e.status === 404) { openDevices(true, body, shuffle); toast('White Horse’s player couldn’t connect. Try it again, or use the Spotify app.'); } else handlePlayErr(e); }
+function hereErr(e, body, shuffle) { if (e && e.status === 404) { openDevices(true, body, shuffle); $('#toast').classList.remove('show'); } else handlePlayErr(e); }
 function initSdk() {
   if ($('#sdk-script')) return;
   window.onSpotifyWebPlaybackSDKReady = () => { sdkMake = () => {
     const p = new Spotify.Player({ name: PLAYER_NAME, getOAuthToken: cb => { getToken().then(cb).catch(() => {}); }, volume: mobileUA ? 1 : 0.7, enableMediaSession: mobileUA }), on = (n, f) => p.addListener(n, x => { if (sdkPlayer === p) f(x); });
     sdkPlayer = p; sdkActivated = false;
-    on('ready', ({ device_id }) => { sdkId = device_id; sdkAt = Date.now(); sdkAuth = 0; if ($('#dev-list')) renderDevices(false); renderPlayer(); });
-    on('not_ready', () => { sdkId = null; });
-    on('initialization_error', () => { sdkFailed = true; sdkId = null; if ($('#dev-list')) renderDevices(false); });
-    on('authentication_error', () => { if (sdkAuth++ < 2) getToken(true).catch(() => {}).then(() => { sdkFix = null; sdkWake(true); }); else sdkFailed = true; });   // the sign-in ran out while the app was asleep
+    on('ready', ({ device_id }) => { sdkSay('ready ' + String(device_id).slice(0, 4)); sdkId = device_id; sdkAt = Date.now(); sdkAuth = 0; if ($('#dev-list')) renderDevices(false); renderPlayer(); });
+    on('not_ready', () => { sdkSay('not ready'); sdkId = null; });
+    on('initialization_error', x => { sdkSay('init error ' + ((x && x.message) || '')); sdkFailed = true; sdkId = null; if ($('#dev-list')) renderDevices(false); });
+    on('authentication_error', x => { sdkSay('sign-in error ' + ((x && x.message) || '')); if (sdkAuth++ < 2) getToken(true).catch(() => {}).then(() => { sdkFix = null; sdkWake(true); }); else sdkFailed = true; });   // the sign-in ran out while the app was asleep
     on('account_error', () => { sdkFailed = true; if (!mobileUA || dj.building || dj.on) toast('Playing in the browser needs Spotify Premium.'); });
-    on('autoplay_failed', () => { if (dj.on && dj.local && !dj.started) { dj.needTap = true; renderDJ(); } else if (!dj.on) sdkTap(); });
-    on('playback_error', () => { if (dj.on && dj.local && !dj.started) djToApp('Spotify’s player inside White Horse couldn’t start, so the set moved to your Spotify app.'); });
+    on('autoplay_failed', () => { sdkSay('iPhone blocked the sound'); if (dj.on && dj.local && !dj.started) { dj.needTap = true; renderDJ(); } else if (!dj.on) sdkTap(); });
+    on('playback_error', x => { sdkSay('playback error ' + ((x && x.message) || '')); if (dj.on && dj.local && !dj.started) djToApp('Spotify’s player inside White Horse couldn’t start, so the set moved to your Spotify app.'); });
     on('player_state_changed', s => { const n = s && fromSdk(s); if (djSdk(n)) return; if (mobileUA) hereNote(n); if (n) setState(n); else pollSoon(); });
     p.connect();
   }; sdkMake(); };
