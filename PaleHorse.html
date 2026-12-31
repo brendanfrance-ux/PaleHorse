@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.30-9">
+<meta name="ph-version" content="2026.12.30-10">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -13643,21 +13643,59 @@ function npMorph(n, r, opening) {
    Play On list opens, and it starts over when Spotify has lost track. Spotify's script makes one hidden frame each time it's
    loaded. Every player on the page shares that frame, and only the first one is ever accepted: a second says it's ready but
    gets "Device not found" for good. So there's one player per frame, and starting over takes the frame out and loads the
-   script again. A new one can take a few seconds to be accepted. */
-let sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 25000;   // a new player can take many seconds to be accepted, so it isn't given up on before this
+   script again. A new one can take a few seconds to be accepted.
+   Spotify's frame gives the phone song times in milliseconds, which the lock screen reads as seconds (3:24 shows as 56 hours).
+   So on phones the frame is spotify-player.html, next to this page on GitHub: it corrects the times, then runs Spotify's
+   player as usual. If it ever doesn't start or makes no sound, Spotify's own frame is used instead. */
+const OWN_FRAME = 'spotify-player.html', SDK_FRAME = 'https://sdk.scdn.co/embedded/index.html';
+let sdkOwn = false, ownBad = false, ownTry = 0;   // this player runs in White Horse's frame / that frame let us down
+const ownOk = () => store.get('ownok') === '1', ownUse = () => mobileUA && !ownBad && /^https?:$/.test(location.protocol) && Date.now() - (+store.get('plainframe') || 0) > 2592e5;   // try again after three days
+const frameUndo = () => { if (Object.prototype.hasOwnProperty.call(document, 'createElement')) delete document.createElement; };
+function sdkFrame() {   // while Spotify's script sets up, point the frame it makes at White Horse's page. It addresses its messages to its own site, so those are passed on
+  frameUndo(); if (!(sdkOwn = ownUse())) return;
+  const mk = Document.prototype.createElement, win = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentWindow').get;
+  document.createElement = function (n) {
+    const e = mk.apply(document, arguments); if (String(n).toLowerCase() !== 'iframe') return e;
+    Object.defineProperty(e, 'src', { configurable: true, get: () => e.getAttribute('src') || '', set: v => {
+      delete e.src; if (v !== SDK_FRAME) { e.src = v; return; }
+      e.dataset.sdk = '1'; Object.defineProperty(e, 'contentWindow', { configurable: true, get: () => ({ postMessage: m => { const w = win.call(e); if (w) w.postMessage(m, location.origin); } }) });
+      e.sdkWin = () => win.call(e); e.src = OWN_FRAME;
+    } });
+    return e;
+  };
+}
+function ownSwap(why, again) {   // White Horse's frame didn't work: use Spotify's, and pick the song up again
+  if (!sdkOwn || ownBad) return; sdkSay('own frame: ' + why); ownBad = true; if (sdkFix) return;
+  sdkWake(true).then(id => { if (id && again) { activateSdk(); return sdkPlay(again); } }).catch(() => {});
+}
+function ownProof(tok, body) {   // a few seconds in: is sound really moving?
+  if (!mobileUA || ownOk()) return; let n = 0;
+  const look = async () => {
+    if (tok !== hereTok || dj.on || !sdkPlayer) return; const a = await sdkState(); if (tok !== hereTok) return;
+    if (!sdkOwn) { if (ownBad && a && !a.paused && !sdkErr) store.set('plainframe', String(Date.now())); return; }
+    let m = null; try { m = document.querySelector('iframe[data-sdk]').sdkWin().whMedia; } catch {}
+    if (m && !m.paused && m.currentTime > 1) return void store.set('ownok', '1');
+    if (++n < 4) return void setTimeout(look, 2500);
+    if (m && a && !a.paused && !m.currentTime && !document.hidden && navigator.onLine !== false) ownSwap('no sound', body);
+  };
+  setTimeout(look, 3000);
+}
+let hereNow = null, sdkErr = 0, sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 25000;   // a new player can take many seconds to be accepted, so it isn't given up on before this
 let sdkLog = [], sdkT0 = 0, sdkBad = false, sdkSeen = '', sdkHid = 0; const sdkSay = m => { sdkLog.push(((Date.now() - sdkT0) / 1000).toFixed(1) + 's ' + m); if (sdkLog.length > 40) sdkLog.shift(); };   // what Spotify answered, shown in Play On when it won't start
 const hereOn = () => mobileUA && store.get('here') === '1' && !sdkFailed && !(ps && ps.playing && ps.device && ps.device.id !== sdkId);   // you picked White Horse as the player, and nothing else is playing
 function sdkWake(fresh) {   // the player's id, once it's connected, or ''
   if (sdkFix) return sdkFix; if (!fresh && sdkId) return Promise.resolve(sdkId);
   return sdkFix = (async () => {
     if (!fresh && $('#sdk-script') && await until(() => sdkId || sdkFailed, 5000)) return sdkId || '';   // still starting up, or finding its own way back
-    sdkGone(); initSdk();
-    await until(() => sdkId || sdkFailed, 10000); return sdkId || '';
+    for (;;) {
+      sdkGone(); initSdk(); const own = sdkOwn; await until(() => sdkId || sdkFailed || (own && ownBad), own && !ownOk() ? 8000 : 10000);
+      if (!own || (sdkId && !ownBad) || navigator.onLine === false) return sdkId || ''; if (!ownBad) { sdkSay('own frame never got ready'); ownBad = true; }
+    }
   })().finally(() => { sdkFix = null; });
 }
 function sdkGone() {   // take out the player, its frame and Spotify's script, so the next one is the first again
   const o = sdkPlayer; if (sdkId) sdkOld.add(sdkId); sdkId = null; sdkPlayer = null; if (o) { try { o.disconnect(); } catch {} o._messageHandlers = {}; }   // the old one would go on answering the new frame's messages
-  document.querySelectorAll('iframe[src*="sdk.scdn.co"],#sdk-script').forEach(e => e.remove()); try { delete window.Spotify; } catch {}
+  frameUndo(); document.querySelectorAll('iframe[src*="sdk.scdn.co"],iframe[data-sdk],#sdk-script').forEach(e => e.remove()); try { delete window.Spotify; } catch {}
 }
 async function sdkCheck(long) {   // long: away for over a minute. Spotify can go on listing a player that iPhone has frozen for good, so that one is always replaced
     // back on screen: does Spotify still know this player?
@@ -13672,7 +13710,7 @@ async function sdkListed(id, ms) {   // wait for Spotify to list this player
   const t = Date.now(); for (let n = 0; ; n++) { let l = null; try { l = ((await api('/me/player/devices', { waits: 1 })) || {}).devices || []; } catch (e) { sdkSay('list ' + (e.status || 'no answer')); } if (l && id === sdkId && l.some(d => d.id === id)) { sdkSeen = id; sdkSay('listed'); return true; } if (id !== sdkId || Date.now() - t > ms) { sdkSay(`not listed (${l ? l.length ? 'only ' + l.map(d => `${d.name} ${String(d.id || '').slice(0, 4)}`).join(', ') : 'nothing is' : '?'})`); return false; } await sleep(n < 4 ? 700 : 1300); }
 }
 async function sdkPlay(body) {   // play in White Horse itself. No body: carry on with what was playing
-  const tok = ++hereTok, was = sdkId; sdkLog = []; sdkT0 = Date.now(); sdkBad = false; if (mobileUA) vSession('playback');
+  const tok = ++hereTok, was = sdkId; sdkErr = 0; hereNow = body || null; sdkLog = []; sdkT0 = Date.now(); sdkBad = false; if (mobileUA) vSession('playback');
   let say = 0; const w = setTimeout(() => { const f = () => toast('Connecting White Horse’s player…'); f(); say = setInterval(f, 2400); }, 900), q = id => '?device_id=' + encodeURIComponent(id);
   const ask = async (name, f) => { try { await f(); sdkSay(name + ' ok'); return true; } catch (e) { const c = e && e.status; sdkSay(`${name} ${c || 'no answer'} ${(e && (e.reason || e.message)) || ''}`.trim()); if (c && c !== 404 && c < 500) throw e; return false; } };
   const play = id => ask('play' + (id ? '' : ' (active)'), () => api('/me/player/play' + (id ? q(id) : ''), { method: 'PUT', body })), move = (id, on) => ask('move' + (on ? '+play' : ''), () => api('/me/player', { method: 'PUT', body: { device_ids: [id], play: on } }));
@@ -13680,15 +13718,15 @@ async function sdkPlay(body) {   // play in White Horse itself. No body: carry o
   const start = async id => { if (!body) return await move(id, true) && await going(4500);
     const y = await play(id); if (y && await going(4500)) return true; if (y && sdkHid > sdkAt) return false; if (!await move(id, false)) await move(id, true); await sleep(1100); if (await play(id) && await going(4500)) return true; await sleep(900); return await play('') && await going(3500); };
   try {
-    let done = false; const skip = () => { if (tok !== hereTok) throw new ApiError(0, '', 'SKIP'); }; for (let k = 0; k < 2 && !done; k++) {
-      skip();
+    let done = false; const skip = () => { if (tok !== hereTok) throw new ApiError(0, '', 'SKIP'); }; for (let k = 0; (k < 2 || (k === 2 && sdkOwn && !ownOk())) && !done; k++) {
+      skip(); if (k === 2) { sdkSay('trying Spotify’s own frame'); ownBad = true; }
       const id = k ? await sdkWake(true) : sdkId || await sdkWake(); if (!id) { sdkSay(sdkFailed ? 'player failed' : 'player never got ready'); continue; } sdkSay(`${id === was ? 'player' : 'new player'} ${id.slice(0, 4)}, ${Math.round((Date.now() - sdkAt) / 1000)}s old`); if (k) activateSdk();
       const lost = sdkSeen === id || Date.now() - sdkAt > SDK_NEW, there = await sdkListed(id, lost ? 1200 : sdkHid > sdkAt ? 5000 : 15000);   // one Spotify used to list, or that slept in the background, won't come back by waiting
       skip(); done = there || k ? await start(id) : !!body && await play(id) && await going(3000);
     }
-    skip(); if (!done) { sdkBad = true; throw new ApiError(404, '', 'HERE'); }
+    skip(); if (!done) { sdkBad = true; if (sdkOwn) store.set('ownok', null); throw new ApiError(404, '', 'HERE'); }
   } finally { clearTimeout(w); clearInterval(say); }
-  if (say) $('#toast').classList.remove('show'); if (body) { hereLast = { ...body }; delete hereLast.position_ms; } if (!mobileUA) return;
+  if (say) $('#toast').classList.remove('show'); if (body) { hereLast = { ...body }; delete hereLast.position_ms; } if (!mobileUA) return; ownProof(tok, body);
   setTimeout(async () => { if (tok !== hereTok || dj.on) return; const a = await sdkState(); if (a && !a.paused) return; try { sdkPlayer.resume(); } catch {} setTimeout(async () => { if (tok !== hereTok || dj.on || document.hidden) return; const b = await sdkState(); if (!b || b.paused) sdkTap(); }, 1800); }, 900);   // iPhone may need a nudge, or one more tap
 }
 const hereKept = () => { try { const x = JSON.parse(store.get('herelast') || 'null'); return x && x.b && Date.now() - x.t < 432e5 ? x : null; } catch { return null; } };   // what White Horse was playing itself, and where it was in the song
@@ -13702,23 +13740,24 @@ function hereErr(e, body, shuffle) { if (e && e.reason === 'SKIP') return; if (e
 function initSdk() {
   if ($('#sdk-script')) return;
   window.onSpotifyWebPlaybackSDKReady = () => {
-    if (sdkPlayer) return;
+    frameUndo(); if (sdkPlayer) return;
     const p = new Spotify.Player({ name: PLAYER_NAME, getOAuthToken: cb => { getToken().then(cb).catch(() => {}); }, volume: mobileUA ? 1 : 0.7, enableMediaSession: mobileUA }), on = (n, f) => p.addListener(n, x => { if (sdkPlayer === p) f(x); });
     sdkPlayer = p; sdkActivated = false;
     on('ready', ({ device_id }) => { sdkSay('ready ' + String(device_id).slice(0, 4)); sdkId = device_id; sdkAt = Date.now(); sdkAuth = 0; if ($('#dev-list')) renderDevices(false); renderPlayer(); });
     on('not_ready', () => { sdkSay('not ready'); sdkId = null; });
-    on('initialization_error', x => { sdkSay('init error ' + ((x && x.message) || '')); sdkFailed = true; sdkId = null; if ($('#dev-list')) renderDevices(false); });
+    on('initialization_error', x => { sdkSay('init error ' + ((x && x.message) || '')); if (sdkOwn && !ownOk()) { sdkId = null; return void ownSwap('init error'); } sdkFailed = true; sdkId = null; if ($('#dev-list')) renderDevices(false); });
     on('authentication_error', x => { sdkSay('sign-in error ' + ((x && x.message) || '')); if (sdkAuth++ < 2) getToken(true).catch(() => {}).then(() => { sdkFix = null; sdkWake(true); }); else sdkFailed = true; });   // the sign-in ran out while the app was asleep
     on('account_error', () => { sdkFailed = true; if (!mobileUA || dj.building || dj.on) toast('Playing in the browser needs Spotify Premium.'); });
     on('autoplay_failed', () => { sdkSay('iPhone blocked the sound'); if (dj.on && dj.local && !dj.started) { dj.needTap = true; renderDJ(); } else if (!dj.on) sdkTap(); });
-    on('playback_error', x => { sdkSay('playback error ' + ((x && x.message) || '')); if (dj.on && dj.local && !dj.started) djToApp('Spotify’s player inside White Horse couldn’t start, so the set moved to your Spotify app.'); });
+    on('playback_error', x => { sdkSay('playback error ' + ((x && x.message) || '')); sdkErr = Date.now(); if (sdkOwn && !ownOk()) { const t = hereTok; if (dj.on) ownBad = true; else setTimeout(() => { if (t === hereTok && !ownOk()) ownSwap('playback error', hereNow || hereLast); }, 1500); } if (dj.on && dj.local && !dj.started) djToApp('Spotify’s player inside White Horse couldn’t start, so the set moved to your Spotify app.'); });
     on('player_state_changed', s => { const n = s && fromSdk(s); if (djSdk(n)) return; if (mobileUA) hereNote(n); if (n) setState(n); else pollSoon(); });
     p.connect();
   };
-  const s = document.createElement('script');
+  sdkFrame(); const s = Document.prototype.createElement.call(document, 'script');
   s.id = 'sdk-script'; s.src = 'https://sdk.scdn.co/spotify-player.js'; s.async = true;
-  s.onerror = () => { sdkSay('script didn’t load'); s.remove(); };   // no signal: tried again next time
+  s.onerror = () => { sdkSay('script didn’t load'); frameUndo(); s.remove(); };   // no signal: tried again next time
   document.head.appendChild(s);
+  if (sdkOwn) { const at = ++ownTry; setTimeout(() => { if (at === ownTry && sdkOwn && !sdkId && !sdkFix && $('#sdk-script') && !document.hidden && navigator.onLine !== false) ownSwap('never got ready'); }, 9000); }   // started up on its own and got stuck
 }
 
 /* ---------- screens ---------- */
