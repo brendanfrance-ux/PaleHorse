@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2027.01.01-1">
+<meta name="ph-version" content="2027.01.01-2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -1318,6 +1318,7 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .nsh .chips{gap:6px}
 .nsh .chip{height:36px;font-size:14px}
 .nu-sub{margin:-6px 0 0;text-align:center;color:var(--ink2);font-size:13px}
+.nu-last{margin:-4px 0 12px;font-size:14px}
 .nu-amt{display:flex;gap:8px}
 .nu-amt input,.nu-amt select,.nu-f input{height:48px;border:0;border-radius:12px;background:var(--bg2);color:var(--ink);font:inherit;font-size:17px;padding:0 12px;min-width:0}
 .nu-amt input{width:34%;text-align:center;font-weight:600}
@@ -4470,6 +4471,8 @@ function readEntry(exId){
   qa(`#card-${CSS.escape(exId)} input[data-f]`).forEach(i=>{const n=parseFloat(i.value);v[i.dataset.f]=isNaN(n)?0:n});
   S.entry[exId]=v;return v;
 }
+/* the set that finishes the day's plan needs no rest after it. Sets you add on top of the plan get their rest as usual */
+function lastSet(exId){const l=lm.state().items.filter(x=>!x.hold),x=l.find(q=>q.id===exId);return !!x&&x.sets.length<=x.n&&l.every(q=>q.sets.length>=q.n)}
 function logSet(exId,extra){
   const ex=getEx(exId);const v=Object.assign({},readEntry(exId),extra||{});
   const s={};for(const f of ex.fields||[]) s[f]=+v[f]||0;s.t=Date.now();
@@ -4482,7 +4485,7 @@ function logSet(exId,extra){
   const it=dayItems(S.day).find(x=>x.ex===exId)||{};let sec=it.rest!=null?+it.rest:ex.rest!=null?+ex.rest:+S.settings.rest,nm=ex.name,to=exId;
   if(it.g){const nx=grpNext(it.g,a.entries,exId);sec=nx.rest;nm=nx.ex?(nx.end?'Round '+nx.round+' next':getEx(nx.ex).name+' next'):it.g.name+' done';to=nx.ex||nextUp(S.day)||exId}
   S.open[S.day]=to;
-  if(S.settings.timer!==false&&!S.iv){if(sec>0){unlockAudio();startRest(sec,nm)}else if(it.g) startRest(0)}
+  if(S.settings.timer!==false&&!S.iv){if(lastSet(exId)){if(S.rest) idleAudio();startRest(0)}else if(sec>0){unlockAudio();startRest(sec,nm)}else if(it.g) startRest(0)}
   render();if(to!==exId&&!(LH&&LH.hasAttribute('data-lm'))){const c=byId('card-'+to);if(c){const r=c.getBoundingClientRect();if(r.top<60||r.bottom>window.innerHeight-190) window.scrollBy({top:r.top-110,behavior:'smooth'})}}
 }
 function moveTpl(i,d){
@@ -4667,7 +4670,7 @@ const lm={
     if(S.active) for(const x of (S.active.extras||[]).concat(Object.keys(en))) if(!ids.includes(x)) ids.push(x);
     const ivs=ivList(S.day),items=ids.map((id,i)=>{
       const it=d.items.find(x=>x.ex===id)||{},ex=getEx(id),sets=en[id]||[],last=lastTime(id),f=ex.fields||[],note=it.note||ex.note||'',wr=f.includes('w')&&f.includes('r'),W=last?last.sets.map(x=>+x.w||0):[],mx=Math.max(0,...W);
-      const g=gi.get(id),n=g?g.rounds:Math.max(lmPlan(tg[id])||lmPlan(note)||(last?last.sets.length:3),1),flat=!W.length||W.every(x=>x===mx),top=wr?(flat?n-1:Math.min(n-1,W.lastIndexOf(mx))):-1,reps=wr&&last?(last.sets[W.lastIndexOf(mx)]||{}).r||0:0;
+      const g=gi.get(id),n=g?g.rounds:Math.max(lmPlan(tg[id])||lmPlan(note)||(last?last.sets.length:f.includes('min')?1:3),1),flat=!W.length||W.every(x=>x===mx),top=wr?(flat?n-1:Math.min(n-1,W.lastIndexOf(mx))):-1,reps=wr&&last?(last.sets[W.lastIndexOf(mx)]||{}).r||0:0;
       return {id,name:ex.name,g:g?{id:g.id,l:g.l+(g.i+1),name:g.name,t:g.name+' '+g.l,i:g.i}:null,n,top,mx:wr?mx:0,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,steps:it.steps||[],iv:ivs.filter(x=>x.ex===id&&!x.drill).map(x=>({k:x.k,t:ivSum(x.c)}))[0]||null,ivd:ivs.filter(x=>x.ex===id&&x.drill).map(x=>x.k),cue:tg[id]&&progOn()?it.note||'':'',target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x)),on:tg[id]&&progOn()?last.sets.map(q=>f.every(k=>k==='sec'&&ex.timer||(+q[k]||0)===(+entryVals(ex,it)[k]||0))):null}:null,
         fields:f.filter(k=>!(ex.timer&&k==='sec')).map(k=>({k,v:entryVals(ex,it)[k],label:k==='w'&&ex.bw?'added lb':k==='w'&&ex.perHand?'lb per hand':FIELD[k].label}))};
     });
@@ -12292,6 +12295,23 @@ async function offProduct(code) {
 }
 const nMyFoods = () => nd.list('nfood').map(([, f]) => f).filter(f => f && f.id).sort((a, b) => (b.fav ? 1 : 0) - (a.fav ? 1 : 0) || (b.used || 0) - (a.used || 0));
 const nFoodKey = id => 'nfood/' + id.replace(/[^\w.:-]/g, '_').slice(0, 80);
+/* The amount you logged last, which is where the food starts next time. It's kept with the food; for foods logged before
+   White Horse kept it, it's the newest one in the diary. */
+let nLastC = null;
+const nLastSet = (f, qty, u) => ({ last: { q: qty, u: u.label, g: u.g || undefined, d: nut.day } });
+function nLastMap() {
+  if (nLastC) return nLastC; nLastC = new Map();
+  for (const [, v] of nd.list('nday').sort((a, b) => a[0] < b[0] ? 1 : -1)) for (const m of ((v && v.meals) || []).slice().reverse()) for (const e of (m || []).slice().reverse())
+    if (e && e.fid && e.qty > 0 && !nLastC.has(e.fid)) nLastC.set(e.fid, { q: e.qty, u: e.unit, g: e.food ? (nUnits(e.food).find(x => x.label === e.unit) || {}).g : undefined });
+  return nLastC;
+}
+function nLastOf(f) {
+  if (!f || !f.id || f.src === 'quick') return null; const l = (nd.get(nFoodKey(f.id)) || {}).last || nLastMap().get(f.id); if (!l || !(l.q > 0)) return null;
+  const us = nUnits(f); let qty = +l.q, ui = us.findIndex(u => u.label === l.u);
+  if (ui < 0 && l.g > 0) { ui = us.findIndex(u => u.g === l.g); if (ui < 0 && (ui = us.findIndex(u => u.label === 'g')) >= 0) qty = Math.round(qty * l.g * 10) / 10; }   // its serving was renamed or is gone: the same weight
+  if (ui < 0 && !l.g && us.length === 1) ui = 0;
+  return ui < 0 ? null : { qty, ui, t: nQtyText({ qty, unit: us[ui].label }) };
+}
 function nRemember(f, extra) {
   const old = nd.get(nFoodKey(f.id)) || {};
   nd.set(nFoodKey(f.id), Object.assign({}, old, { id: f.id, src: f.src, ref: f.ref || '', name: f.name, brand: f.brand || '' }, nSnap(f), { used: Date.now(), n: (old.n || 0) + 1 }, extra || {}));
@@ -12515,8 +12535,8 @@ function nPlanEdit(field, v, src) {
   nPlanPaint(src);
 }
 function nFoodRow(f, act, extra) {
-  const u = nUnits(f)[0], per = u.g === 1 ? 100 : 1, m = nMac(f, per, u);
-  return `<button class="nu-row" data-act="${act}" ${extra}><span class="nu-rt"><b>${f.fav ? '<span class="nu-star">★</span> ' : ''}${esc(f.name)}</b><small>${esc([f.brand, per === 100 ? '100 g' : u.label].filter(Boolean).join(' · '))}</small></span><span class="nu-rk"><b class="num">${nNum(m.kcal)}</b><small class="num">${nRowMac(m)}</small></span></button>`;
+  const l = nLastOf(f), u = nUnits(f)[l ? l.ui : 0], per = l ? l.qty : u.g === 1 ? 100 : 1, m = nMac(f, per, u);
+  return `<button class="nu-row" data-act="${act}" ${extra}><span class="nu-rt"><b>${f.fav ? '<span class="nu-star">★</span> ' : ''}${esc(f.name)}</b><small>${esc([f.brand, l ? l.t : per === 100 ? '100 g' : u.label].filter(Boolean).join(' · '))}</small></span><span class="nu-rk"><b class="num">${nNum(m.kcal)}</b><small class="num">${nRowMac(m)}</small></span></button>`;
 }
 function nFoodsHtml() {
   const list = nSearchLocal(nut.fq || '');
@@ -12625,16 +12645,17 @@ async function nDbSearch(q, quick) {   // quick = while typing (USDA only); a fu
 }
 function nServing(food, meal, edit, back, pre) {
   const units = nUnits(food);
-  let qty, ui = 0;
+  let qty, ui = 0; const last = pre || edit ? null : nLastOf(food);
   if (pre) { qty = pre.qty; ui = pre.ui || 0; }
   else if (edit) { qty = edit.e.qty; ui = Math.max(0, units.findIndex(u => u.label === edit.e.unit)); }
+  else if (last) { qty = last.qty; ui = last.ui; }
   else if (food.per100 && units[0].g === 1) { qty = 100; } else qty = 1;
   const parts = pre ? null : nItems(food.src === 'recipe' && food.id ? nd.get(nFoodKey(food.id)) : null);
   nut.sh = { type: 'serving', food, meal, edit: edit ? { m: edit.m, i: edit.i } : null, units, back: !!back, typeIdx: pre ? pre.i : null, parts, as: parts && !edit && store.get('nuas') !== 'one' ? 'parts' : 'one', qty0: qty };
   const fav = (nd.get(nFoodKey(food.id || '')) || {}).fav;
   const src = { common: 'USDA standard values', fdc: 'USDA FoodData Central', off: 'Open Food Facts', custom: 'Your food', recipe: 'Your recipe', quick: 'Quick add' }[food.src] || '';
   nPage(pre ? 'Adjust Amount' : edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
-    <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>
+    <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>${last ? `<p class="t2 nu-last">Last time: ${esc(last.t)}</p>` : ''}
     <div id="ns-mac">${nServMac()}</div>
     ${food.src === 'quick' ? '' : `<details class="nu-mic" id="ns-mic"${nut.micO ? ' open' : ''}><summary>Micronutrients</summary><div id="ns-micb"></div></details>`}
     ${nut.recOn ? '' : `<h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>`}
@@ -12653,7 +12674,7 @@ function nServMac() {
   const m = nMac(sh.food, qty, sh.units[ui]);
   return `<div class="nu-mac"><div><b class="num">${nNum(m.kcal)}</b><small>kcal</small></div><div class="p"><b class="num">${Math.round(m.p)}</b><small>protein</small></div><div class="c"><b class="num">${Math.round(m.c)}</b><small>carbs</small></div><div class="f"><b class="num">${Math.round(m.f)}</b><small>fat</small></div></div>`;
 }
-function nSaveDay(d, day) { nd.set('nday/' + d, day); }
+function nSaveDay(d, day) { nLastC = null; nd.set('nday/' + d, day); }
 function nLog(qtyIn) {
   const sh = nut.sh; if (!sh || !sh.food) return;
   const qty = qtyIn != null ? qtyIn : +($('#ns-qty') || {}).value, ui = qtyIn != null ? 0 : (+($('#ns-unit') || {}).value || 0);
@@ -12666,7 +12687,7 @@ function nLog(qtyIn) {
   day.meals[sh.meal] = day.meals[sh.meal] || [];
   if (sh.edit && sh.edit.m === sh.meal) day.meals[sh.meal].splice(sh.edit.i, 0, ...put); else day.meals[sh.meal].push(...put);
   nSaveDay(nut.day, day);
-  if (f.src !== 'quick' && f.id) nRemember(f);
+  if (f.src !== 'quick' && f.id) { const was = sh.edit && (nd.get(nFoodKey(f.id)) || {}).last; nRemember(f, was && was.d > nut.day ? undefined : nLastSet(f, qty, u)); }   // fixing an old day doesn't change what you had since
   nClosePage(); nRender(); toast(sh.edit ? 'Saved' : split ? `Added ${put.length} food${put.length === 1 ? '' : 's'} to ${MEALS[sh.meal]}` : `Added to ${MEALS[sh.meal]}`);
 }
 /* ---------- editing a recipe or a food you made ----------
@@ -12731,7 +12752,7 @@ function nParseLine(raw) {
   let size = ''; const sz = name.match(/\b(extra large|small|medium|large|jumbo)\b/); if (sz) { size = sz[1]; name = name.replace(sz[0], ' '); }
   name = name.replace(/\b(of|a|an|some)\b/g, ' ').replace(/\s+/g, ' ').trim();
   if (!name) return null;
-  const it = { text: String(raw).trim(), name, n, size };
+  const it = { text: String(raw).trim(), name, n, size, any: !m && !size && !/^(a|an|one|some)\s/.test(s) };   // any: no amount was typed
   if (/^(kg|kilo)/.test(u)) it.grams = n * 1000; else if (/^(g|gr|gram)/.test(u)) it.grams = n; else if (/^(oz|ounce)/.test(u)) { it.grams = n * 28.3495; it.oz = n; }
   else if (/^(lb|pound)/.test(u)) it.grams = n * 453.592; else if (/^(ml|milli)/.test(u)) it.grams = n;
   else if (/^cup/.test(u)) it.vol = 'cup'; else if (/^(tbsp|tbs|tablespoon)/.test(u)) it.vol = 'tbsp'; else if (/^(tsp|teaspoon)/.test(u)) it.vol = 'tsp';
@@ -12757,9 +12778,11 @@ function nResolve(it) {   // turn "how much" into the food's own units
     if (i >= 0) { ui = i; qty = it.n; }
     else if (gi >= 0) { ui = gi; qty = 100 * it.n; note = 'No serving size on file, so this is 100 g. Tap to set the weight.'; }
   }
+  const last = it.any ? nLastOf(f) : null; if (last) { ui = last.ui; qty = last.qty; note = ''; }
   const words = nWords(it.name), all = nWords(f.name + ' ' + (f.brand || ''));
   it.guess = !words.every(w => all.includes(w));
   if (it.guess && !note) note = `Closest match for “${it.name}”. Check it, or search for a better one.`;
+  if (last && !note) note = 'Same amount as last time. Tap to change it.';
   it.ui = ui; it.qty = qty; it.note = note; it.mac = nMac(f, qty, units[ui]);
 }
 function nCandidates(q) {
@@ -12819,7 +12842,7 @@ function nTypeLog() {
   ok.forEach(it => {
     const f = it.food, u = nUnits(f)[it.ui], mac = nMac(f, it.qty, u);
     day.meals[m].push({ fid: f.id, name: f.name, brand: f.brand || '', qty: it.qty, unit: u.label, kcal: Math.round(mac.kcal), p: Math.round(mac.p * 10) / 10, c: Math.round(mac.c * 10) / 10, f: Math.round(mac.f * 10) / 10, food: nSnap(f), src: f.src });
-    if (f.id) nRemember(f);
+    if (f.id) nRemember(f, nLastSet(f, it.qty, u));
   });
   nSaveDay(nut.day, day); nut.typed = null;
   nClosePage(); nRender(); toast(`Logged ${ok.length} food${ok.length === 1 ? '' : 's'} to ${MEALS[m]}`);
