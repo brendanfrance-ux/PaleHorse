@@ -17,7 +17,7 @@
       return set.call(this, { duration: d, position: Math.max(0, Math.min(d, (s.position || 0) / 1000)), playbackRate: s.playbackRate || 1 });
     };
     var H = window.HTMLMediaElement && window.HTMLMediaElement.prototype, play = H && H.play;
-    if (play) H.play = function () { window.whMedia = this; return play.apply(this, arguments); };   // lets White Horse check that sound is really moving
+    if (play) { window.whAll = new Set(); H.play = function () { window.whMedia = this; window.whAll.add(this); return play.apply(this, arguments); }; }   // lets White Horse check that sound is really moving
   } catch (e) {}
 })();
 </script>
