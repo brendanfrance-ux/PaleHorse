@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2026.12.30-10">
+<meta name="ph-version" content="2027.01.01-1">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -5218,7 +5218,7 @@ function avatar() {
 }
 
 function albumCard(a) {
-  if (!a || !a.id) return '';
+  if (!a || !a.id) return ''; albNote(a);
   const sub = a.album_type === 'single' ? 'Single · ' + names(a.artists) : names(a.artists);
   return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(sub)}</div></a>`;
 }
@@ -7428,6 +7428,14 @@ async function viewHome() {
   for (const k of L.o) if (!L.h.includes(k)) { const b = HOME[k][1](); if (b) h += `<div class="hb" data-b="${k}">${b}</div>`; }
   return h + `<div class="hb-e"><button class="pill-s" data-act="home-edit">${ic('sliders')}Edit Home</button></div>`;
 }
+/* Recently Added: in the order you added things. An album you add or take out here shows at once, before Spotify's own list catches up */
+const albMem = new Map(), raOwn = new Map(), albNote = a => { if (a && a.uri && a.id) { if (albMem.size > 800) albMem.clear(); albMem.set(a.uri, { id: a.id, uri: a.uri, name: a.name, album_type: a.album_type, artists: a.artists, images: a.images, release_date: a.release_date }); } };
+const raTap = (u, on) => { if (/^spotify:album:/.test(u)) { raOwn.delete(u); raOwn.set(u, { on, t: Date.now() }); } };
+function raList(items) {
+  let l = (items || []).map(x => x && x.album).filter(a => a && a.id); for (const [u, x] of raOwn) { if (Date.now() - x.t > 6e5) { raOwn.delete(u); continue; } const has = l.some(a => a.uri === u); if (!x.on) l = l.filter(a => a.uri !== u); else if (!has && albMem.has(u)) l.unshift(albMem.get(u)); } return l;
+}
+const raHtml = items => { const l = raList(items); return `<div id="ra">${l.length ? section('Recently Added', shelf(l.map(albumCard)), '#library/added') : ''}</div>`; };
+async function raLoad(now) { if (now) dropCache('/me/albums'); const c = [...cache].find(([k]) => k.startsWith('/me/albums?limit=')); if (c && Date.now() - c[1].t > 5e4) cache.delete(c[0]); try { const r = await getPage('/me/albums', 20); if ($('#ra')) swapIn('#ra', raHtml(r.items)); } catch {} }
 async function viewMusic() {
   const res = await Promise.allSettled([
     get('/me/player/recently-played?limit=40', 30000),
@@ -7447,8 +7455,7 @@ async function viewMusic() {
   if (recent.length) h += section('Recently Played', shelf(recent.map(albumCard)));
   const artists = ((ok(1) || {}).items || []).filter(Boolean);
   if (artists.length) h += section('Your Favorite Artists', shelf(artists.map(artistCard)));
-  const saved = ((ok(2) || {}).items || []).map(x => x && x.album).filter(Boolean);
-  if (saved.length) h += section('Recently Added', shelf(saved.map(albumCard)), '#library/albums');
+  h += raHtml((ok(2) || {}).items); drawn.delete('#ra');
   const pls = ((ok(3) || {}).items || []).filter(Boolean);
   if (pls.length) h += section('Your Playlists', shelf(pls.map(playlistCard)), '#library/playlists');
   return h;
@@ -7873,10 +7880,11 @@ document.addEventListener('pointerdown', e => {
 });
 // library album card: album name, artist, and year
 function releaseCardFull(a) {
+  albNote(a);
   return `<a class="card" href="#album/${esc(a.id)}"><div class="cover">${art(pic(a.images, 300))}<button class="cplay" data-act="playctx" data-ctx="${esc(a.uri)}" aria-label="Play ${esc(a.name)}">${ic('play')}</button></div><div class="ct">${esc(a.name)}</div><div class="cs">${esc(names(a.artists))}${a.release_date ? ' · ' + esc(String(a.release_date).slice(0, 4)) : ''}</div></a>`;
 }
 async function viewLib(kind) {
-  const titles = { playlists: 'Playlists', artists: 'Artists', albums: 'Albums', songs: 'Songs' };
+  const titles = { playlists: 'Playlists', artists: 'Artists', albums: 'Albums', songs: 'Songs', added: 'Recently Added' };
   let h = backBtn() + head(titles[kind]);
   if (kind === 'playlists') {
     const r = await getPage('/me/playlists', 50);
@@ -7885,6 +7893,10 @@ async function viewLib(kind) {
     if (!items.length) return h + emptyMsg('No playlists yet', 'Tap the plus to make one.');
     return h + `<div class="lgrid" id="lm-list">${items.map(playlistCard).join('')}</div>` +
       setPager(r.next, its => its.filter(Boolean).map(playlistCard).join(''), d => ({ items: d.items || [], next: d.next }));
+  }
+  if (kind === 'added') {
+    const r = await getPage('/me/albums', 50), l = raList(r.items); if (!l.length) return h + emptyMsg('Nothing here yet', 'Albums you add show up here, newest first.');
+    return h + `<div class="lgrid" id="lm-list">${l.map(albumCard).join('')}</div>` + setPager(r.next, its => its.map(x => x && x.album).filter(Boolean).map(albumCard).join(''), d => ({ items: d.items || [], next: d.next }));
   }
   if (kind === 'albums') {
     // load every saved album (up to 500) so they can be sorted by release date
@@ -7921,7 +7933,7 @@ async function viewLib(kind) {
 }
 
 async function viewAlbum(id) {
-  const a = await get('/albums/' + encodeURIComponent(id));
+  const a = await get('/albums/' + encodeURIComponent(id)); albNote(a);
   let tracks = ((a.tracks || {}).items || []).filter(Boolean);
   let next = (a.tracks || {}).next;
   while (next && tracks.length < 400) { const p = await api(next); tracks = tracks.concat((p.items || []).filter(Boolean)); next = p.next; }
@@ -9486,7 +9498,7 @@ const routes = [
   [/^stats(?:\/(short|medium|long))?$/, m => viewStats(m[1] || 'short')],
   [/^genre\/(.+)$/, m => viewGenre(m[1])],
   [/^library$/, () => { location.replace('#music'); return ''; }],
-  [/^library\/(playlists|artists|albums|songs)$/, m => viewLib(m[1])],
+  [/^library\/(playlists|artists|albums|songs|added)$/, m => viewLib(m[1])],
   [/^album\/([A-Za-z0-9]+)$/, m => viewAlbum(m[1])],
   [/^playlist\/([A-Za-z0-9]+)$/, m => viewPlaylist(m[1])],
   [/^artist\/([A-Za-z0-9]+)$/, m => viewArtist(m[1])],
@@ -9964,7 +9976,7 @@ function jumpTo(t, x = {}) {   // show this song now; Spotify's own report follo
   nq = { for: rest.length ? t.uri : '', list: rest };
   setState({ uri: t.uri, id: t.id, name: t.name, artists: t.artists || [], album: t.album || {}, duration: t.duration_ms || 0, progress: 0, ts: Date.now() + 250, playing: true, shuffle: !!(ps && ps.shuffle), repeat: (ps && ps.repeat) || 'off', device: ps && ps.device, url: safeUrl(t.external_urls && t.external_urls.spotify) });
 }
-const sdkActive = () => !!(sdkPlayer && sdkId && ps && ps.device && ps.device.id === sdkId);
+const sdkActive = () => !!(sdkPlayer && sdkId && ps && ((ps.device && ps.device.id === sdkId) || sdkLoud()));
 function setState(n) {
   const old = ps, prev = ps && ps.uri;
   if (n && n.uri && n.uri === prev) keepTime(old, n);
@@ -9981,9 +9993,15 @@ function setState(n) {
   renderPlayer();
 }
 let pollT = null, polling = false;
+/* After the phone has been locked a while, Spotify can lose touch with White Horse's player while its song plays on. Spotify
+   then says nothing is playing, or that the Spotify app is. What the player itself says wins for as long as it's making sound. */
+async function sdkPoll() {
+  if (!sdkLoud() || dj.on) return false; const a = await sdkState(); if (!a || a.paused) { sdkPlays = false; return false; }
+  const n = fromSdk(a), x = n && settle(n); if (x) setState(x); return !!n;
+}
 async function poll() {
   if (polling || !store.get('refresh') || (dj.on && dj.local)) return;   // the built-in player reports for itself
-  polling = true;
+  polling = true; try { if (await sdkPoll()) { polling = false; return; } } catch {}
   try { const t0 = Date.now(), n = fromApi(await api('/me/player?additional_types=episode')); if (n && n.playing) n.ts -= Math.min(600, (Date.now() - t0) / 2); if (!(dj.on && dj.local)) { const x = settle(n); if (x !== false) setState(x); } } catch {}
   polling = false;
 }
@@ -10300,11 +10318,21 @@ async function cmd(fn) { try { await fn(); } catch (e) { unask(); handlePlayErr(
 function activateSdk() {
   if (sdkPlayer && !sdkActivated) { sdkActivated = true; try { const p = sdkPlayer.activateElement(); if (p && p.catch) p.catch(() => {}); } catch {} }
 }
+let sureTok = 0;
+async function playSure(body, was) {   // Spotify sometimes says yes and the app plays on. Ask once more, straight to that device, then say so
+  const tok = ++sureTok, mine = () => tok === sureTok && !dj.on && !dj.building && !sdkLoud(), o = body.offset || {}, to = o.uri || (body.uris || [])[o.position || 0] || ''; if (!was || !was.playing || !was.uri || to === was.uri) return;
+  for (let k = 0; k < 2; k++) {
+    await sleep(3600); if (!mine() || document.hidden) return; let d = null; try { d = await api('/me/player?additional_types=episode'); } catch { return; }
+    if (!mine() || !d || !d.is_playing || !d.item || !d.device || d.item.uri !== was.uri || (d.progress_ms || 0) < was.p + (Date.now() - was.t) - 2500) return;
+    if (k) return toast('Spotify is still on the last song. Open the Spotify app once, then try again.');
+    if (want.uri) want.uri.until = Date.now() + 4000; try { await api('/me/player/play?device_id=' + encodeURIComponent(d.device.id), { method: 'PUT', body }); } catch { return; } pollSoon();
+  }
+}
 async function playCtx(body, shuffle) {
-  activateSdk();
+  activateSdk(); sureTok++;
   if (hereOn() && !dj.on && !dj.building) {
     const f = trk.get((body.offset && body.offset.uri) || (body.uris && body.uris[(body.offset && body.offset.position) || 0])), was = ps; if (f && ps && ps.device) jumpTo(f, { ms: 6000, any: true });
-    try { await sdkPlay(body); } catch (e) { unask(); if (f && ps && ps.uri === f.uri) { trail.skip = true; setState(was); } return hereErr(e, body, shuffle); }
+    try { await sdkPlay(body); } catch (e) { if (e && e.reason === 'SKIP') return; unask(); if (f && ps && ps.uri === f.uri) { trail.skip = true; setState(was); } return hereErr(e, body, shuffle); }
     if (shuffle !== undefined) setTimeout(() => api('/me/player/shuffle?state=' + shuffle, { method: 'PUT' }).catch(() => {}).then(pollSoon), 600);
     return pollSoon();
   }
@@ -10318,8 +10346,9 @@ async function playCtx(body, shuffle) {
     dev = '?device_id=' + encodeURIComponent(id);
   }
   const first = !dj.on && !dj.building && trk.get((body.offset && body.offset.uri) || (body.uris && body.uris[(body.offset && body.offset.position) || 0])), before = ps;
+  const was = ps && ps.uri ? { uri: ps.uri, playing: ps.playing, p: curProgress(), t: Date.now() } : null;
   if (first && ps && ps.device) jumpTo(first, { ms: 6000, any: true });
-  try { await api('/me/player/play' + dev, { method: 'PUT', body }); }
+  try { await api('/me/player/play' + dev, { method: 'PUT', body }); playSure(body, was); }
   catch (e) { unask(); if (first && ps && ps.uri === first.uri) { trail.skip = true; setState(before); } if (e.status === 404) return openDevices(true, body, shuffle); return handlePlayErr(e); }
   if (shuffle !== undefined) setTimeout(() => api('/me/player/shuffle?state=' + shuffle, { method: 'PUT' }).catch(() => {}).then(pollSoon), 600);
   pollSoon();
@@ -11403,6 +11432,7 @@ function autoFresh() {
   if (h === 'home') { nhlLoad(); loadReleases(); loadWx(); loadMovies(); }
   else if (h === 'search' && !searchQ.trim()) { loadNews(); chLoad(); }
   else if ((h === 'music' || h === 'explore') && $('.tile[data-g]:not([data-ar])')) loadGenreArt();
+  if (h === 'music') raLoad();
   if (h === 'music' || h === 'bestnew' || h === 'topmetal') chLoad();
   if (h === 'music' || h.startsWith('snd')) { sndLoad(); if (h.startsWith('snd/') && !sndMk && sndG(h.slice(4))) sndMake(h.slice(4)); }
 }
@@ -13306,7 +13336,7 @@ const acts = {
   'dj-every'(b) { djSet.every = +b.dataset.n; djSave(); $$('[data-act="dj-every"]').forEach(x => x.classList.toggle('on', x === b)); renderDJ(); if (dj.on) djFill(); },
   toggle() {
     if (dj.on && dj.local && dj.talking && vEl && !vLoop) { if (vEl.paused) vEl.play().catch(() => {}); else vEl.pause(); return; }
-    hereTok++; if (hereOn() && !sdkActive()) { activateSdk(); return hereResume().then(pollSoon, e => hereErr(e, pendingPlay)); }
+    hereTok++; sureTok++; if (hereOn() && !sdkActive()) { activateSdk(); return hereResume().then(pollSoon, e => hereErr(e, pendingPlay)); }
     if (!ps || !ps.device) {
       if (sdkId && !mobileUA) return cmd(() => api('/me/player', { method: 'PUT', body: { device_ids: [sdkId], play: true } }));
       return openDevices(true);
@@ -13355,7 +13385,7 @@ const acts = {
   async save(b) {
     const u = b.dataset.save, was = b.dataset.saved === '1';
     setSaveBtn(b, !was);
-    try { await api('/me/library?uris=' + encodeURIComponent(u), { method: was ? 'DELETE' : 'PUT' }); dropCache('/me/'); toast(was ? 'Removed from Library' : (b.dataset.kind === 'artist' ? 'Following' : 'Added to Library')); }
+    try { await api('/me/library?uris=' + encodeURIComponent(u), { method: was ? 'DELETE' : 'PUT' }); dropCache('/me/'); raTap(u, !was); toast(was ? 'Removed from Library' : (b.dataset.kind === 'artist' ? 'Following' : 'Added to Library')); }
     catch (e) { setSaveBtn(b, was); toast(e.message); }
   },
   more(el) { cxMenu(el, ctxItems({ kind: 'track', d: { ...el.dataset, ...plWhere(el) } })); },
@@ -13368,7 +13398,7 @@ const acts = {
   async 'lib-toggle'(el) {
     const u = el.dataset.uri, was = el.dataset.saved === '1';
     closeSheet();
-    try { await api('/me/library?uris=' + encodeURIComponent(u), { method: was ? 'DELETE' : 'PUT' }); dropCache('/me/'); toast(was ? 'Removed from Library' : 'Added to Library'); if (ps && ps.uri === u) { liked = !was; renderHeart(); } }
+    try { await api('/me/library?uris=' + encodeURIComponent(u), { method: was ? 'DELETE' : 'PUT' }); dropCache('/me/'); raTap(u, !was); if (curHash() === 'music') raLoad(); toast(was ? 'Removed from Library' : 'Added to Library'); if (ps && ps.uri === u) { liked = !was; renderHeart(); } }
     catch (e) { toast(e.message); }
   },
   devices() { openDevices(false); },
@@ -13651,7 +13681,9 @@ const OWN_FRAME = 'spotify-player.html', SDK_FRAME = 'https://sdk.scdn.co/embedd
 let sdkOwn = false, ownBad = false, ownTry = 0;   // this player runs in White Horse's frame / that frame let us down
 const ownOk = () => store.get('ownok') === '1', ownUse = () => mobileUA && !ownBad && /^https?:$/.test(location.protocol) && Date.now() - (+store.get('plainframe') || 0) > 2592e5;   // try again after three days
 const frameUndo = () => { if (Object.prototype.hasOwnProperty.call(document, 'createElement')) delete document.createElement; };
-function sdkFrame() {   // while Spotify's script sets up, point the frame it makes at White Horse's page. It addresses its messages to its own site, so those are passed on
+function sdkFrame() {
+  try { localStorage.removeItem('_spharmony_device_id'); } catch {}   // Spotify's script keeps its player's number here. A fresh start needs a fresh number, or Spotify may go on talking to the old one
+    // while Spotify's script sets up, point the frame it makes at White Horse's page. It addresses its messages to its own site, so those are passed on
   frameUndo(); if (!(sdkOwn = ownUse())) return;
   const mk = Document.prototype.createElement, win = Object.getOwnPropertyDescriptor(HTMLIFrameElement.prototype, 'contentWindow').get;
   document.createElement = function (n) {
@@ -13665,24 +13697,25 @@ function sdkFrame() {   // while Spotify's script sets up, point the frame it ma
   };
 }
 function ownSwap(why, again) {   // White Horse's frame didn't work: use Spotify's, and pick the song up again
-  if (!sdkOwn || ownBad) return; sdkSay('own frame: ' + why); ownBad = true; if (sdkFix) return;
-  sdkWake(true).then(id => { if (id && again) { activateSdk(); return sdkPlay(again); } }).catch(() => {});
+  if (!sdkOwn || ownBad) return; sdkSay('own frame: ' + why); ownBad = true; if (sdkFix) return; const t = hereTok;
+  sdkWake(true).then(id => { if (id && again && t === hereTok) { activateSdk(); return sdkPlay(again); } }).catch(() => {});
 }
 function ownProof(tok, body) {   // a few seconds in: is sound really moving?
   if (!mobileUA || ownOk()) return; let n = 0;
   const look = async () => {
     if (tok !== hereTok || dj.on || !sdkPlayer) return; const a = await sdkState(); if (tok !== hereTok) return;
     if (!sdkOwn) { if (ownBad && a && !a.paused && !sdkErr) store.set('plainframe', String(Date.now())); return; }
-    let m = null; try { m = document.querySelector('iframe[data-sdk]').sdkWin().whMedia; } catch {}
-    if (m && !m.paused && m.currentTime > 1) return void store.set('ownok', '1');
+    const m = sdkSound(); if (m && m.moving) return void store.set('ownok', '1');
     if (++n < 4) return void setTimeout(look, 2500);
-    if (m && a && !a.paused && !m.currentTime && !document.hidden && navigator.onLine !== false) ownSwap('no sound', body);
+    if (m && m.none && a && !a.paused && !document.hidden && navigator.onLine !== false) ownSwap('no sound', body);
   };
   setTimeout(look, 3000);
 }
-let hereNow = null, sdkErr = 0, sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 25000;   // a new player can take many seconds to be accepted, so it isn't given up on before this
+let sdkPlays = false, hereNow = null, sdkErr = 0, sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 25000;   // a new player can take many seconds to be accepted, so it isn't given up on before this
 let sdkLog = [], sdkT0 = 0, sdkBad = false, sdkSeen = '', sdkHid = 0; const sdkSay = m => { sdkLog.push(((Date.now() - sdkT0) / 1000).toFixed(1) + 's ' + m); if (sdkLog.length > 40) sdkLog.shift(); };   // what Spotify answered, shown in Play On when it won't start
-const hereOn = () => mobileUA && store.get('here') === '1' && !sdkFailed && !(ps && ps.playing && ps.device && ps.device.id !== sdkId);   // you picked White Horse as the player, and nothing else is playing
+const sdkSound = () => { try { const w = document.querySelector('iframe[data-sdk]').sdkWin(), l = w.whAll ? [...w.whAll] : w.whMedia ? [w.whMedia] : []; return l.length ? { on: l.some(m => !m.paused), moving: l.some(m => !m.paused && m.currentTime > 1), none: l.every(m => !m.currentTime) } : null; } catch { return null; } };   // the real sound in White Horse's frame, when it can be seen
+const sdkLoud = () => { if (!mobileUA || !sdkPlays || !sdkPlayer || !sdkId) return false; const m = sdkSound(); return !m || m.on; };   // White Horse itself is the one making sound
+const hereOn = () => mobileUA && store.get('here') === '1' && !sdkFailed && (sdkLoud() || !(ps && ps.playing && ps.device && ps.device.id !== sdkId));   // you picked White Horse as the player, and nothing else is playing
 function sdkWake(fresh) {   // the player's id, once it's connected, or ''
   if (sdkFix) return sdkFix; if (!fresh && sdkId) return Promise.resolve(sdkId);
   return sdkFix = (async () => {
@@ -13694,7 +13727,7 @@ function sdkWake(fresh) {   // the player's id, once it's connected, or ''
   })().finally(() => { sdkFix = null; });
 }
 function sdkGone() {   // take out the player, its frame and Spotify's script, so the next one is the first again
-  const o = sdkPlayer; if (sdkId) sdkOld.add(sdkId); sdkId = null; sdkPlayer = null; if (o) { try { o.disconnect(); } catch {} o._messageHandlers = {}; }   // the old one would go on answering the new frame's messages
+  const o = sdkPlayer; if (sdkId) sdkOld.add(sdkId); sdkId = null; sdkPlayer = null; sdkPlays = false; if (o) { try { o.disconnect(); } catch {} o._messageHandlers = {}; }   // the old one would go on answering the new frame's messages
   frameUndo(); document.querySelectorAll('iframe[src*="sdk.scdn.co"],iframe[data-sdk],#sdk-script').forEach(e => e.remove()); try { delete window.Spotify; } catch {}
 }
 async function sdkCheck(long) {   // long: away for over a minute. Spotify can go on listing a player that iPhone has frozen for good, so that one is always replaced
@@ -13709,19 +13742,28 @@ const sdkState = async () => { try { return (await Promise.race([sdkPlayer.getCu
 async function sdkListed(id, ms) {   // wait for Spotify to list this player
   const t = Date.now(); for (let n = 0; ; n++) { let l = null; try { l = ((await api('/me/player/devices', { waits: 1 })) || {}).devices || []; } catch (e) { sdkSay('list ' + (e.status || 'no answer')); } if (l && id === sdkId && l.some(d => d.id === id)) { sdkSeen = id; sdkSay('listed'); return true; } if (id !== sdkId || Date.now() - t > ms) { sdkSay(`not listed (${l ? l.length ? 'only ' + l.map(d => `${d.name} ${String(d.id || '').slice(0, 4)}`).join(', ') : 'nothing is' : '?'})`); return false; } await sleep(n < 4 ? 700 : 1300); }
 }
+/* Spotify can say yes to a song and never tell the player, so the old one plays on. "Something is loaded" isn't enough: the song
+   has to have changed, or started over, since you tapped. */
+const sdkSnap = a => { const c = a && a.track_window && a.track_window.current_track; return c ? { u: c.uri, f: (c.linked_from && c.linked_from.uri) || '', x: (a.context && a.context.uri) || '', p: a.position || 0, on: !a.paused, t: Date.now() } : null; };
+function sdkMoved(a, b, body) {   // a: now, b: just before you tapped
+  const n = sdkSnap(a); if (!n || !b) return true; if (n.u !== b.u || !body) return true;
+  const o = body.offset || {}, to = o.uri || (body.uris || [])[o.position || 0] || '', same = to ? to === n.u || to === n.f : !!body.context_uri && body.context_uri === b.x, was = b.p + (b.on ? Date.now() - b.t : 0);
+  if (to && !same) return false;   // still the old song
+  return same && ((!b.on && (to || n.on)) || b.p < 6000) || n.p < was - 1200;   // the same song again: it was paused, or it has to be back at the start
+}
 async function sdkPlay(body) {   // play in White Horse itself. No body: carry on with what was playing
   const tok = ++hereTok, was = sdkId; sdkErr = 0; hereNow = body || null; sdkLog = []; sdkT0 = Date.now(); sdkBad = false; if (mobileUA) vSession('playback');
-  let say = 0; const w = setTimeout(() => { const f = () => toast('Connecting White Horse’s player…'); f(); say = setInterval(f, 2400); }, 900), q = id => '?device_id=' + encodeURIComponent(id);
-  const ask = async (name, f) => { try { await f(); sdkSay(name + ' ok'); return true; } catch (e) { const c = e && e.status; sdkSay(`${name} ${c || 'no answer'} ${(e && (e.reason || e.message)) || ''}`.trim()); if (c && c !== 404 && c < 500) throw e; return false; } };
+  let say = 0; const w = setTimeout(() => { const f = () => toast('Connecting White Horse’s player…'); f(); say = setInterval(f, 2400); }, sdkPlays ? 2600 : 900), q = id => '?device_id=' + encodeURIComponent(id);
+  let snap = null, stuck = false; const ask = async (name, f) => { if (tok !== hereTok) throw new ApiError(0, '', 'SKIP'); try { await f(); sdkSay(name + ' ok'); return true; } catch (e) { const c = e && e.status; sdkSay(`${name} ${c || 'no answer'} ${(e && (e.reason || e.message)) || ''}`.trim()); if (c && c !== 404 && c < 500) throw e; return false; } };
   const play = id => ask('play' + (id ? '' : ' (active)'), () => api('/me/player/play' + (id ? q(id) : ''), { method: 'PUT', body })), move = (id, on) => ask('move' + (on ? '+play' : ''), () => api('/me/player', { method: 'PUT', body: { device_ids: [id], play: on } }));
-  const going = async ms => { const t = Date.now(); do { const a = await sdkState(); if (a) { sdkSay(a.paused ? 'loaded, paused' : 'playing'); return true; } await sleep(350); } while (Date.now() - t < ms); sdkSay('accepted, but nothing loaded'); return false; };   // Spotify can say yes for a player that's frozen
+  const going = async ms => { const t = Date.now(); let old = false; do { const a = await sdkState(); if (tok !== hereTok) throw new ApiError(0, '', 'SKIP'); if (a && sdkMoved(a, snap, body)) { sdkSay(a.paused ? 'loaded, paused' : 'playing'); return true; } old = !!a; await sleep(350); } while (Date.now() - t < ms); stuck = old; sdkSay(old ? 'accepted, but the last song played on' : 'accepted, but nothing loaded'); return false; };   // Spotify can say yes for a player that's frozen
   const start = async id => { if (!body) return await move(id, true) && await going(4500);
-    const y = await play(id); if (y && await going(4500)) return true; if (y && sdkHid > sdkAt) return false; if (!await move(id, false)) await move(id, true); await sleep(1100); if (await play(id) && await going(4500)) return true; await sleep(900); return await play('') && await going(3500); };
+    const y = await play(id); if (y && await going(snap ? 4000 : 4500)) return true; if (stuck || (y && sdkHid > sdkAt)) return false; if (!await move(id, false)) await move(id, true); await sleep(1100); if (await play(id) && await going(4500)) return true; await sleep(900); return await play('') && await going(3500); };
   try {
     let done = false; const skip = () => { if (tok !== hereTok) throw new ApiError(0, '', 'SKIP'); }; for (let k = 0; (k < 2 || (k === 2 && sdkOwn && !ownOk())) && !done; k++) {
       skip(); if (k === 2) { sdkSay('trying Spotify’s own frame'); ownBad = true; }
       const id = k ? await sdkWake(true) : sdkId || await sdkWake(); if (!id) { sdkSay(sdkFailed ? 'player failed' : 'player never got ready'); continue; } sdkSay(`${id === was ? 'player' : 'new player'} ${id.slice(0, 4)}, ${Math.round((Date.now() - sdkAt) / 1000)}s old`); if (k) activateSdk();
-      const lost = sdkSeen === id || Date.now() - sdkAt > SDK_NEW, there = await sdkListed(id, lost ? 1200 : sdkHid > sdkAt ? 5000 : 15000);   // one Spotify used to list, or that slept in the background, won't come back by waiting
+      const lost = sdkSeen === id || Date.now() - sdkAt > SDK_NEW; const [there, now] = await Promise.all([sdkListed(id, lost ? 1200 : sdkHid > sdkAt ? 5000 : 15000), k ? null : sdkState()]); snap = sdkSnap(now); if (k) { stuck = false; if (want.uri) want.uri.until = Date.now() + 9000; }   // one Spotify used to list, or that slept in the background, won't come back by waiting
       skip(); done = there || k ? await start(id) : !!body && await play(id) && await going(3000);
     }
     skip(); if (!done) { sdkBad = true; if (sdkOwn) store.set('ownok', null); throw new ApiError(404, '', 'HERE'); }
@@ -13750,7 +13792,7 @@ function initSdk() {
     on('account_error', () => { sdkFailed = true; if (!mobileUA || dj.building || dj.on) toast('Playing in the browser needs Spotify Premium.'); });
     on('autoplay_failed', () => { sdkSay('iPhone blocked the sound'); if (dj.on && dj.local && !dj.started) { dj.needTap = true; renderDJ(); } else if (!dj.on) sdkTap(); });
     on('playback_error', x => { sdkSay('playback error ' + ((x && x.message) || '')); sdkErr = Date.now(); if (sdkOwn && !ownOk()) { const t = hereTok; if (dj.on) ownBad = true; else setTimeout(() => { if (t === hereTok && !ownOk()) ownSwap('playback error', hereNow || hereLast); }, 1500); } if (dj.on && dj.local && !dj.started) djToApp('Spotify’s player inside White Horse couldn’t start, so the set moved to your Spotify app.'); });
-    on('player_state_changed', s => { const n = s && fromSdk(s); if (djSdk(n)) return; if (mobileUA) hereNote(n); if (n) setState(n); else pollSoon(); });
+    on('player_state_changed', s => { sdkPlays = !!s && !s.paused; const n = s && fromSdk(s); if (djSdk(n)) return; if (mobileUA) hereNote(n); if (n) setState(n); else pollSoon(); });
     p.connect();
   };
   sdkFrame(); const s = Document.prototype.createElement.call(document, 'script');
