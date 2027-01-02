@@ -1,0 +1,20 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Feed check</title><pre id="o">running</pre><script>
+const U={
+nhlLanding:'https://api-web.nhle.com/v1/player/8478402/landing',
+nhlLeaders:'https://api-web.nhle.com/v1/skater-stats-leaders/current?categories=points&limit=25',
+nhlRest:'https://api.nhle.com/stats/rest/en/skater/bios?limit=2&cayenneExp=seasonId=20262027',
+nhlRecords:'https://records.nhl.com/site/api/player/8478402',
+nhlRecDraft:'https://records.nhl.com/site/api/draft?cayenneExp=playerId=8478402',
+nhlSearch:'https://search.d3.nhle.com/api/v1/search/player?culture=en-us&limit=3&q=mcdavid',
+forge:'https://forge-dapi.d3.nhle.com/v2/content/en-us/players?$limit=2',
+espnLead25:'https://site.api.espn.com/apis/site/v3/sports/hockey/nhl/leaders?limit=25',
+espnAth:'https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/3895074',
+espnStats:'https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/3895074/stats',
+espnBio:'https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/3895074/bio',
+espnOver:'https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/3895074/overview',
+espnCore:'https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/3895074',
+espnCore3:'https://sports.core.api.espn.com/v3/sports/hockey/nhl/athletes/3895074',
+wiki:'https://en.wikipedia.org/w/api.php?action=parse&page=Connor_McDavid&prop=text&format=json&origin=*',
+wikidata:'https://www.wikidata.org/w/api.php?action=query&list=search&srsearch=haswbstatement:P3522=8478402&format=json&origin=*'};
+(async()=>{const o=document.getElementById('o');let s='';for(const k in U){try{const r=await fetch(U[k],{credentials:'omit'}),t=await r.text();s+=k+' OK '+r.status+' '+t.length+' '+t.slice(0,160).replace(/\s+/g,' ')+'\n'}catch(e){s+=k+' BLOCKED '+e.message+'\n'}o.textContent=s}o.textContent=s+'DONE'})();
+</script>
