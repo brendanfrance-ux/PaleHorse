@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#0c0d0f" media="(prefers-color-scheme: dark)">
 <meta name="description" content="A metal-focused music player for your Spotify library.">
 <meta name="apple-mobile-web-app-title" content="White Horse">
-<meta name="ph-version" content="2027.01.01-2">
+<meta name="ph-version" content="2027.01.01-3">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="application-name" content="White Horse">
@@ -381,8 +381,9 @@ button.qrow{width:100%;text-align:left;color:inherit}
   .np.ly .np-artw{display:flex}
   .np.ly .np-main{flex:0 1 440px}
 }
-@keyframes venter{from{opacity:0;transform:translateY(8px)}}
-.view.enter{animation:venter 450ms var(--spring) backwards}
+@keyframes venter{from{opacity:0;transform:translateY(8px)}}@keyframes venter2{from{opacity:0;transform:translateY(8px)}}
+.view.enter{animation:venter 450ms var(--spring) backwards}.view.enter2{animation:venter2 450ms var(--spring) backwards}
+#artist-top[data-wait]{min-height:747px}.top-sk{display:flex;flex-direction:column;gap:15px;padding-top:33px}.top-sk i{height:48px;border-radius:12px;background:var(--bg2);animation:wh-pulse 1.4s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
@@ -1383,6 +1384,12 @@ body:has(#sheet:not([hidden])) #ll-layer{z-index:60!important}
 .hm-n{font-size:16px;line-height:1.27;font-weight:600;color:var(--ink);overflow-wrap:anywhere}
 .hm-g{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
 .hm-m{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ck-b{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.ck-b button{height:46px;border-radius:13px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.ck-b button.on{box-shadow:inset 0 0 0 2.5px currentColor}
+.hm-ck{display:flex;flex-direction:column;gap:9px;margin-top:2px;padding-top:13px;border-top:.5px solid var(--sep)}.hm-ck>div:first-child{display:flex;align-items:center;gap:10px}.hm-ck .hm-k{font-size:15px;font-weight:600;color:var(--ink)}.hm-ck small{font-size:13px;color:var(--ink2);margin-left:auto}.hm-ck .lnk{margin-left:auto;min-height:32px;font-size:15px}.hm-ck p{margin:0;font-size:14px;line-height:1.4;color:var(--ink2)}.ck-b button{background:color-mix(in srgb,var(--rc) 15%,transparent);color:var(--rc)}.ck-ask{gap:12px;margin-bottom:12px}.ck-ask p{margin:0;font-size:15px;line-height:1.42}
+.ck-svg{display:block;width:100%;height:auto;margin-top:8px;touch-action:pan-y;-webkit-user-select:none;user-select:none}.ck-svg text{font-size:11px;fill:var(--ink2);font-family:var(--font);font-variant-numeric:tabular-nums}.ck-svg .gl{stroke:var(--sep);stroke-width:1}.ck-svg .bd{fill:var(--rc);opacity:.09}.ck-svg .ln{fill:none;stroke:var(--ink2);stroke-width:1.6;stroke-linejoin:round}.ck-svg .dt{fill:var(--rc);stroke:var(--bg2);stroke-width:1}.ck-svg .sk{fill:var(--accent-bg)}.ck-svg .ad{fill:color-mix(in oklab,var(--accent-bg) 45%,var(--ink2))}.ck-svg .cx{stroke:var(--ink2);stroke-width:1;stroke-dasharray:3 3}
+.ry-k .ck-k1::before{background:var(--rg)}.ry-k .ck-k2::before{background:var(--accent-bg)}.ry-k .ck-k3::before{border-radius:2px;background:color-mix(in oklab,var(--accent-bg) 45%,var(--ink2))}.ck-f .w b{color:var(--rr)}
+.nu-left{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 0 4px}.nu-left span{display:flex;flex-direction:column;align-items:center;padding:10px 4px;border-radius:14px;background:var(--bg2)}.nu-left b{font-size:20px;font-weight:700}.nu-left small{font-size:12.5px;color:var(--ink2)}#nf-res .nu-af{color:var(--accent)}.nu-fitc>span{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left}.nu-fitc b{font-size:16px;font-weight:600;color:var(--ink)}.nu-fitc small{font-size:13px;color:var(--ink2)}.nu-fitc .i:last-child{width:16px;height:16px;color:var(--ink3)}
+.eq-in{grid-template-columns:1fr 1fr!important}.eq-mt{margin:6px 6px 4px;font-size:13px;line-height:1.4;color:var(--ink2)}.pl-pre{margin:14px 0 0;padding:12px;max-height:46vh;overflow:auto;border-radius:14px;background:var(--bg2);color:var(--ink);font:12px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere;-webkit-user-select:text;user-select:text}
 .hm-k{font-size:12px;color:var(--ink2);white-space:nowrap}
 .hm-v{font-size:26px;line-height:1.1;font-weight:700;letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .hm-v small{font-size:13px;font-weight:500;letter-spacing:0;color:var(--ink2);margin-left:2px}
@@ -1729,6 +1736,9 @@ a.rel-more{width:max-content;text-decoration:none}
 .lm-c{margin:auto 0;width:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 0}.lm-c.in-r{animation:lmr .32s var(--spring)}.lm-c.in-l{animation:lml .32s var(--spring)}@keyframes lmr{from{opacity:0;transform:translateX(46px)}}@keyframes lml{from{opacity:0;transform:translateX(-46px)}}
 .lm-c h1{margin:0;font-family:var(--mark);font-weight:var(--mark-w,400);font-style:var(--mark-st,normal);letter-spacing:var(--mark-ls,.01em);font-size:29px;line-height:1.12;text-wrap:balance}html[data-tfont="barlowc"] .lm-c h1{font-size:40px;line-height:1;text-transform:uppercase}html[data-tfont="wave"] .lm-c h1,html[data-tfont="dela"] .lm-c h1,html[data-tfont="alfa"] .lm-c h1{font-size:24px}
 .lm-s{margin:8px 0 0;font-size:19px;font-weight:600;color:var(--ink2);display:flex;align-items:center;justify-content:center;gap:9px}.lm-top{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:var(--accent-bg);color:var(--on-accent);font-size:14px;font-weight:700}
+.lm-go{position:sticky;bottom:2px;z-index:2}.lm-c:has(.lm-w) .lm-l{margin-top:10px}.lm-c:has(.lm-w) .lm-f{gap:8px;margin-top:12px}.lm-w{width:100%;margin:10px 0 0}#lm-wu,#lm-pl{width:100%}.lm-wt{min-height:26px;padding:0 10px;font-size:14px;color:var(--ink2)}.lm-w>div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:2px}.lm-w>div button{display:inline-flex;align-items:center;gap:5px;min-height:38px;padding:0 13px;border-radius:999px;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}.lm-w .on{box-shadow:inset 0 0 0 2px var(--accent)!important}.lm-w .dn{color:var(--ink2)}.lm-w .i{width:15px;height:15px;color:var(--accent)}
+.lm-pl{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 11px;width:100%;min-height:48px;margin:10px 0 -8px;color:var(--ink)}.lm-pl small{font-size:14px;color:var(--ink2)}.lm-pl span{display:flex;align-items:center;justify-content:center;gap:4px;min-height:30px}.lm-pl em{font-style:normal;font-size:17px;font-weight:600}.lm-pl i{display:grid;place-items:center;min-width:30px;height:var(--h);padding:0 5px;border-radius:6px;font-style:normal;font-size:14px;font-weight:700;font-variant-numeric:tabular-nums;background:var(--accent-bg);color:var(--on-accent)}.lm-pl .p2,.lm-pl .p3,.lm-pl .p4{background:var(--raise);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--accent)}.lm-pl .p3,.lm-pl .p4{box-shadow:inset 0 0 0 1.5px var(--ink2)}.lm-nx .lm-np{font-size:15px}
+.lm-ps{padding:0 18px 8px}.lm-ps h4{margin:16px 0 8px;font-size:15px;font-weight:600}.lm-ps .lm-hv{margin-top:14px;color:var(--ink)}.lm-ps .t2{margin:4px 4px 0}
 .lm-gp{margin:0 0 8px;font-size:15px;line-height:1.3;color:var(--ink2);text-wrap:balance}.lm-gp b{color:var(--accent)}.lm-sg .j{margin-left:-4px}.lm-g{margin:10px 0 0;font-size:16px;line-height:1.4;color:var(--ink);text-wrap:balance}.lm-g b{color:var(--accent)}.lm-cu{margin:6px 0 0;font-size:14px;line-height:1.4;color:var(--ink2);text-wrap:balance}.lm-dr{margin:14px 0 0;width:100%;padding:0;list-style:none;text-align:left}.lm-dr li{display:flex;justify-content:space-between;gap:14px;padding:7px 0;font-size:15px;line-height:1.3;color:var(--ink);border-top:.5px solid var(--sep)}.lm-dr li:first-child{border-top:0}.lm-dr b{font-weight:500}.lm-dr span{flex:0 0 auto;color:var(--ink2)}.lm-h{margin:10px 0 0;color:var(--rr);font-size:15px}
 .lm-l{margin:14px 0 0;width:100%}.lm-l small{font-size:14px;color:var(--ink2)}.lm-l div{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin-top:7px}.lm-l button{height:36px;padding:0 13px;border-radius:999px;background:var(--hover);font-size:15px;font-weight:500;font-variant-numeric:tabular-nums;color:var(--ink)}.lm-l button.on{box-shadow:inset 0 0 0 1.5px var(--accent)}
 .lm-f{width:100%;display:flex;flex-direction:column;gap:12px;margin:18px 0 0}.lm-f>div{display:grid;grid-template-columns:62px 1fr 62px;align-items:center}.lm-f>div>button{width:62px;height:62px;border-radius:50%;background:var(--raise);box-shadow:inset 0 0 0 1px var(--sep);font-size:32px;line-height:1;color:var(--accent)}.lm-f>div>button:active{transform:scale(.92)}
@@ -3000,6 +3010,9 @@ a.big{text-decoration:none}
 .gcard ul.g-c{padding:4px 12px;margin-bottom:12px}.g-c li{padding:9px 0;font-size:15px;line-height:1.4;border-top:1px solid var(--line)}.g-c li:first-child{border-top:0}
 .pg-kh{display:flex;align-items:center;justify-content:space-between;gap:12px}.pg-dots{display:flex;gap:5px}.pg-dots i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 1px var(--muted)}.pg-dots i[class^="r-"]{background:currentColor;box-shadow:none}.pg-dots i.r-yellow{border-radius:2px}.pg-dots i.r-red{border-radius:0;transform:rotate(45deg) scale(.86)}
 .pg-b{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:8px}.pg-b button{height:48px;border-radius:14px;font-size:17px;font-weight:700}
+.ck-b{display:grid;grid-template-columns:repeat(6,1fr);gap:7px}.ck-b button{height:46px;border-radius:13px;font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}.ck-b button.on{box-shadow:inset 0 0 0 2.5px currentColor}
+.ck-l{display:flex;gap:18px}.ck-l .textbtn{min-height:44px;margin:-8px 0;font-size:15px}.ck-r{gap:8px}.ck-r .info{margin:0}
+.bpc{padding:16px 16px 12px;margin:0 0 6px}.bp-h h3{margin:0 0 12px;font-size:19px}.bpc .seg{margin:0 0 10px}.bp-r{display:grid;grid-template-columns:96px 1fr 92px;align-items:center;gap:10px;width:100%;min-height:40px;text-align:left;color:var(--ink);font-size:15px}.bp-n{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.bp-b{position:relative;height:12px}.bp-b i{position:absolute;left:0;top:0;bottom:0;border-radius:4px}.bp-b .g{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--line)}.bp-b .d{background:var(--accent-bg)}.bp-v{display:flex;align-items:baseline;justify-content:flex-end;gap:5px;white-space:nowrap}.bp-v b{font-size:16px}.bp-v small{font-size:13px;color:var(--muted)}.bp-k{display:flex;gap:16px;margin:8px 0 0;font-size:13px;color:var(--muted)}.bp-k span{display:inline-flex;align-items:center;gap:6px}.bp-k span::before{content:"";width:14px;height:8px;border-radius:3px;background:var(--accent-bg)}.bp-k .k2::before{background:var(--surface-2);box-shadow:inset 0 0 0 1px var(--muted)}.bp-s{margin:10px 0 2px;font-size:15px;line-height:1.4}
 .pg-k .rpill{margin:0 6px 0 0;vertical-align:middle}.pgc>.textbtn,.pg-k>.textbtn{align-self:flex-start;min-height:44px;margin:-8px 0;font-size:15px}
 .pg-w{margin:2px 0 4px}.pg-l{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 10px 10px 16px}.pg-l b{font-size:15px;font-weight:600;line-height:1.3}.pg-l button{flex:0 0 auto;min-height:44px;padding:0 16px;border-radius:999px;background:var(--accent-bg);color:var(--accent-ink);font-size:15px;font-weight:700}.gcard .big+.g-c,.gcard .big+p.g-c{margin-top:14px}.gcard ul.g-c{margin-bottom:0}
 .swp{display:flex;flex-wrap:wrap;gap:8px}.swp p{flex:1 0 100%;margin:0;font-size:13px;line-height:1.4;color:var(--muted)}.swp button{min-height:44px;padding:0 15px;border-radius:999px;background:var(--surface-2);color:var(--accent);font-size:15px;font-weight:600;text-align:left}
@@ -3457,11 +3470,29 @@ function progStep(j){
 function progHold(){
   const n=progNow();if(!n) return;write('goals/plan',Object.assign({},n.G,{next:nextMon(localDate())}));render();toast(`Repeating Week ${n.i+1}. It asks again next Monday.`);
 }
-const chkLog=()=>(LS.get('doc:goals/check')||{}).d||{};
-function chkSave(v){
-  const d=chkLog(),t=localDate();if(v==null) delete d[t];else d[t]=v;
-  for(const k of Object.keys(d).sort().slice(0,-120)) delete d[k];write('goals/check',{d});render();
+/* ----- the program's daily check -----
+   A program can bring one question to answer each day from 0 to 10, about the spot it's built around. It's asked in the morning
+   check-in, on Home and on Train, and one answer fills in all three. Days from before the 0 to 10 scale only know a range. The
+   question is kept with the answers, so it carries on after the program ends. */
+const CHK_PART=[[/groin|adductor/i,'Adductors'],[/shoulder|cuff/i,'Shoulders'],[/back|spine/i,'Back'],[/hip|knee|quad|ham|calf|ankle|achilles|shin/i,'Legs'],[/wrist|elbow|forearm/i,'Grip']];
+const chkRaw=()=>LS.get('doc:goals/check')||{};
+function chkDef(){const G=gPlan(),c=(G&&G.used&&G.plan&&G.plan.check)||chkRaw().c;return c&&(c.levels||[]).length?c:null}
+const chkPart=c=>((CHK_PART.find(([re])=>re.test(c&&c.title||''))||[])[1])||'';
+const chkRange=l=>{const m=String(l||'').match(/(\d+)(?:\s*[-–]\s*(\d+))?/);return m?[+m[1],+(m[2]||m[1])]:null};
+const chkLevel=(c,n)=>c.levels.findIndex(x=>{const r=chkRange(x.l);return r&&n>=r[0]&&n<=r[1]});
+function chkOf(o,c,d){
+  if(o.n&&o.n[d]!=null) return {n:o.n[d],t:String(o.n[d]),lv:c.levels[chkLevel(c,o.n[d])]||null};
+  const lv=o.d&&c.levels[o.d[d]],r=lv&&chkRange(lv.l);return r?{n:(r[0]+r[1])/2,t:lv.l,lv,near:r[0]!==r[1]}:null;
 }
+const chkDay=d=>{const c=chkDef();return c?chkOf(chkRaw(),c,d):null};
+function chkAll(){const c=chkDef(),o=chkRaw(),out={};if(c) for(const d of new Set([...Object.keys(o.d||{}),...Object.keys(o.n||{})])){const v=chkOf(o,c,d);if(v) out[d]=v}return out}
+function chkSave(v,quiet){
+  const c=chkDef();if(!c) return;const o=chkRaw(),d=o.d||{},n=o.n||{},t=localDate();delete d[t];delete n[t];
+  if(v!=null&&v>=0&&v<=10){n[t]=v;const i=chkLevel(c,v);if(i>=0) d[t]=i}
+  for(const m of [d,n]) for(const k of Object.keys(m).sort().slice(0,-200)) delete m[k];write('goals/check',{d,n,c});if(!quiet){render();homeTiles()}
+}
+const chkNow=()=>{const v=chkDay(localDate());return v&&!v.near?v.n:null};
+const chkKeys=(c,v,act)=>`<div class="ck-b" role="group" aria-label="${esc(c.title)}, 0 to 10">${[...Array(11)].map((_,i)=>`<button class="r-${esc((c.levels[chkLevel(c,i)]||{}).tone||'green')}${v===i?' on':''}" data-act="${act}" data-v="${i}" aria-pressed="${v===i}">${i}</button>`).join('')}</div>`;
 function progCard(){
   const n=progNow();if(!n) return '';const p=n.G.plan,t=localDate(),left=p.game?dayGap(t,p.game):null,c=p.check;
   if(n.over) return `<section class="card pgc"><div class="pg-h"><b>${esc(p.title)}</b></div><p>That’s the whole program. Keep this last week, load a new program in Goals, or go back to your old one.</p>${LS.get('doc:goals/prev')?'<button class="big ghost" data-act="gundo">Bring Back My Old Program</button>':''}</section>`;
@@ -3470,9 +3501,9 @@ function progCard(){
   if(n.due>=0){const w=n.P[n.due];
     h+=`<div class="pg-d"><h4>${w.fixed?`Week ${n.due+1}: ${esc(w.name)}`:`Ready for Week ${n.due+1}, ${esc(w.name)}?`}</h4>${(w.test||[]).length?`<p>${esc(w.fixed?(w.testName||'Before you play:'):'Only if all of this is true:')}</p><ul>${w.test.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}<button class="big" data-act="pstep" data-j="${n.due}">${w.fixed?`Start Week ${n.due+1}`:`Yes, Start Week ${n.due+1}`}</button>${w.fixed?'':`<button class="big ghost" data-act="phold">Not Yet, Repeat Week ${n.i+1}</button>`}</div>`}
   if(n.due<0&&n.w.fixed&&(n.w.test||[]).length) h+=`<div class="pg-d"><h4>${esc(n.w.testName||'Before you play:')}</h4><ul>${n.w.test.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-  if(c&&(c.levels||[]).length){const d=chkLog(),v=d[t],lv=v!=null&&c.levels[v];
-    const dots=[6,5,4,3,2,1,0].map(k=>{const x=parseDate(t);x.setDate(x.getDate()-k);const q=c.levels[d[localDate(x)]];return `<i class="${q?'r-'+esc(q.tone):''}"></i>`}).join('');
-    h+=`<div class="pg-k"><div class="pg-kh"><h4>${esc(c.title)}</h4><span class="pg-dots" role="img" aria-label="Last 7 days: ${Object.keys(d).filter(k=>dayGap(k,t)<7).length} checks">${dots}</span></div>${lv?`<p><span class="rpill r-${esc(lv.tone)}"><i></i>${esc(lv.l)}</span> ${esc(lv.do)}</p><button class="textbtn" data-act="pchk" data-v="">Change</button>`:`<p>${esc(c.how)}</p><div class="pg-b" role="group" aria-label="${esc(c.title)}">${c.levels.map((x,i)=>`<button class="r-${esc(x.tone)}" data-act="pchk" data-v="${i}">${esc(x.l)}</button>`).join('')}</div>`}</div>`}
+  if(c&&(c.levels||[]).length){const d=chkAll(),v=d[t],lv=v&&v.lv;
+    const dots=[6,5,4,3,2,1,0].map(k=>{const x=parseDate(t);x.setDate(x.getDate()-k);const q=(d[localDate(x)]||{}).lv;return `<i class="${q?'r-'+esc(q.tone):''}"></i>`}).join('');
+    h+=`<div class="pg-k"><div class="pg-kh"><h4>${esc(c.title)}</h4><span class="pg-dots" role="img" aria-label="Last 7 days: ${Object.keys(d).filter(k=>dayGap(k,t)<7).length} checks">${dots}</span></div>${lv?`<p><span class="rpill r-${esc(lv.tone)}"><i></i>${esc(v.t)} of 10</span> ${esc(lv.do)}</p><span class="ck-l"><button class="textbtn" data-act="pchk" data-v="">Change</button><button class="textbtn" data-act="rtrends">Trends</button></span>`:`<p>${esc(c.how)}</p>${chkKeys(c,null,'pchk')}`}</div>`}
   return h+'<button class="textbtn" data-act="pgo">See the whole program</button></section>';
 }
 /* a program saved as a file, like one Claude made in a chat. Loading it changes nothing in Train until you choose to use it */
@@ -3548,7 +3579,7 @@ function wAskPrompt(date,note){
     `About me: ${S.settings.about||'(not given)'} Bodyweight about ${S.settings.bw} lb.`];
   const r=readiness(date);
   if(r) L.push(`Readiness this morning: ${r.level}${r.hrv?`, HRV ${Math.round(r.hrv)} ms`:''}${r.rhr?`, resting HR ${Math.round(r.rhr)}`:''}${r.sleep?`, sleep ${r.sleep} h`:''}${r.flags&&r.flags.length?` (${r.flags.join('; ')})`:''}.`);
-  {const n=progOn();if(n){const c=n.G.plan.check,v=c&&c.levels[chkLog()[date]];L.push(`Program: ${n.G.plan.title}, week ${n.i+1} of ${n.P.length}, ${n.w.name}. ${n.w.goal}${n.G.plan.game?` The game is ${n.G.plan.game}.`:''}${v?` ${c.title} today: ${v.l} out of 10.`:''}`)}}
+  {const n=progOn();if(n){const c=n.G.plan.check,v=c&&chkDay(date);L.push(`Program: ${n.G.plan.title}, week ${n.i+1} of ${n.P.length}, ${n.w.name}. ${n.w.goal}${n.G.plan.game?` The game is ${n.G.plan.game}.`:''}${v?` ${c.title} that day: ${v.t} out of 10.`:''}`)}}
   L.push(`Today’s plan (${d.name}):`);
   for(const it of d.items){const e=getEx(it.ex);L.push(`- ${e.name}${it.note?': '+it.note:''}${ti[it.ex]?` [target: ${ti[it.ex]}]`:''}`)}
   if(a){const done=Object.keys(a.entries||{}).filter(k=>(a.entries[k]||[]).length);if(done.length){L.push('Sets logged so far:');for(const k of done){const e=getEx(k);L.push(`- ${e.name}: ${a.entries[k].map(s=>fmtSet(e,s)).join(', ')}`)}}}
@@ -3736,12 +3767,32 @@ function entryVals(ex,it){
 }
 
 /* ----- History ----- */
+/* ----- sets by body part ----- */
+function partSets(a,b){
+  const o={},add=(id,n)=>{const p=getEx(id).bodyPart||'Other';if(n>0) o[p]=(o[p]||0)+n};
+  for(const w of finished()) if(w.date>=a&&w.date<=b) for(const e of w.exercises||[]) add(e.ex,(e.sets||[]).length);
+  if(S.active&&S.active.date>=a&&S.active.date<=b) for(const [id,s] of Object.entries(S.active.entries||{})) add(id,s.length);
+  return o;
+}
+const wkOf=(d,off)=>{const x=parseDate(d);x.setDate(x.getDate()-(x.getDay()+6)%7+off*7);const y=new Date(x);y.setDate(y.getDate()+6);return [localDate(x),localDate(y)]};
+function partPlan(){   // what your week holds, from the plan on the Train tab
+  const o={};for(const [k] of DAYS){const tg=(S.targets[k]||{}).items||{};for(const it of dayItems(k,true)){const ex=getEx(it.ex),l=lastTime(it.ex),n=it.g?it.g.rounds:lmPlan(tg[it.ex])||lmPlan(it.note||ex.note)||(l?l.sets.length:(ex.fields||[]).includes('min')?1:3),p=ex.bodyPart||'Other';if(!it.hold&&!ex.hold) o[p]=(o[p]||0)+n}}
+  return o;
+}
+function partCard(){
+  const t=localDate(),last=S.pw===1,now=partSets(...wkOf(t,last?-1:0)),past=[];for(let i=last?2:1;i<=(last?5:4);i++){const x=partSets(...wkOf(t,-i));if(Object.keys(x).length) past.push(x)}
+  const plan=last?{}:partPlan(),use=p=>past.length?past.reduce((s,x)=>s+(x[p]||0),0)/past.length:0,rows=BODY.filter(p=>now[p]||plan[p]||use(p)>=1).map(p=>({p,n:now[p]||0,g:plan[p]||0,u:use(p)}));if(!rows.length) return '';
+  const top=Math.max(...rows.map(r=>Math.max(r.n,r.g,last?r.u:0))),pc=v=>(100*v/top).toFixed(1),day=(parseDate(t).getDay()+6)%7,and=l=>l.length>1?l.slice(0,-1).join(', ')+' and '+l[l.length-1]:l[0];
+  const miss=rows.filter(r=>!r.n&&(last?r.u>=2:r.g||r.u>=2)&&!/Other|Conditioning/.test(r.p)).map(r=>r.p),big=last&&past.length>1?rows.filter(r=>r.u>=3&&r.n>r.u*1.5):[],low=last&&past.length>1?rows.filter(r=>r.n&&r.u>=4&&r.n<r.u*.6):[];
+  const say=[miss.length?(last?`Nothing for ${and(miss)}.`:day>=2?`Nothing yet for ${and(miss)}.`:''):'',big.length?`More than usual: ${and(big.map(r=>r.p))}.`:'',low.length?`Less than usual: ${and(low.map(r=>r.p))}.`:''].filter(Boolean).join(' ');
+  return `<section class="card bpc"><div class="bp-h"><h3>Sets by Body Part</h3></div><div class="seg">${[['This Week',0],['Last Week',1]].map(([l,k])=>`<button class="${(S.pw||0)===k?'on':''}" data-act="pw" data-k="${k}">${l}</button>`).join('')}</div>${rows.map(r=>{const o=last?Math.round(r.u):r.g,w=last?(past.length?`usually ${o}`:''):r.g?`of ${r.g}`:'';return `<button class="bp-r" data-act="bpgo" data-v="${esc(r.p)}" aria-label="${esc(r.p)}: ${r.n} ${r.n===1?'set':'sets'}${w?', '+w+(last?'':' planned'):''}"><span class="bp-n">${esc(r.p)}</span><span class="bp-b"><i class="g" style="width:${pc(last?r.u:r.g)}%"></i><i class="d" style="width:${pc(r.n)}%"></i></span><span class="bp-v num"><b>${r.n}</b>${w?`<small>${w}</small>`:''}</span></button>`}).join('')}<p class="bp-k"><span class="k1">Done</span><span class="k2">${last?'Usual':'Planned'}</span></p>${say?`<p class="bp-s">${esc(say)}</p>`:''}</section>`;
+}
 function renderHistory(){
   const ws=finished().reverse();const fl=H().flags;
   let h=`<div class="section"><h2 class="vh">History</h2>${loadingNote()}`;
   if(!ws.length) return h+`<div class="card empty"><h3>No workouts yet</h3><p>Finish a workout on the Train tab and it shows up here, dated by the day you lifted.</p></div></div>`;
   let month='';
-  h+='<div class="list">';
+  h+=partCard()+'<div class="list">';
   for(const w of ws){
     const mm=fmtDate(w.date,{month:'long',year:'numeric'});
     if(mm!==month){month=mm;h+=`<h3 class="lh">${mm}</h3>`}
@@ -3889,6 +3940,7 @@ function readiness(date){
     const worst=QS.find(([k])=>+q[k]===1);
     if(worst&&a>2){pts+=1;flags.push(worst[1]+': '+worst[2][0].toLowerCase())}
   }
+  {const c=chkDef(),v=c&&chkDay(date);if(v&&v.lv&&v.lv.tone!=='green') flags.push(`${c.title}: ${v.t} of 10. ${String(v.lv.do||'').replace(/\.$/,'')}`)}   // says what to leave out today, the training call stays the same
   out.level=pts>=4?'red':pts>=2?'yellow':'green';out.pts=pts;out.flags=flags;
   return out;
 }
@@ -4057,7 +4109,7 @@ function renderLift(){
     h+=`<div class="card chartbox">${chart(pts,m)}</div>`;
   }
   h+=sessions.length?'<div class="list">'+sessions.slice().reverse().map(({w,e})=>`<div class="card session"><div class="hd"><b>${fmtDate(w.date)}</b><span class="muted" style="font-size:12.5px">${esc(tcap(w.dayName))}</span></div><div class="pills">${e.sets.map((s,j)=>`<span class="pill num">${esc(fmtSet(ex,s))}${prBadges(((fl[w.id]||{})[ex.id]||{})[j])}</span>`).join('')}</div></div>`).join('')+'</div>':`<div class="card empty"><p>No sessions logged for this lift yet.</p></div>`;
-  h+=`<div class="card" style="padding:4px 14px"><div class="kv"><span>Body part</span><select id="lbody" data-act="lbody" style="border:0;background:transparent;font-weight:600">${BODY.map(b=>`<option ${b===(ex.bodyPart||'Other')?'selected':''}>${b}</option>`).join('')}</select></div><div class="kv"><span>Rest after each set</span><span><input id="lrest" type="number" inputmode="numeric" value="${ex.rest==null?S.settings.rest:ex.rest}" data-act="lrest" style="width:64px;border:0;background:transparent;font-weight:600;text-align:right"> s</span></div></div></div>`;
+  h+=`<div class="card" style="padding:4px 14px"><div class="kv"><span>Body part</span><select id="lbody" data-act="lbody" style="border:0;background:transparent;font-weight:600">${BODY.map(b=>`<option ${b===(ex.bodyPart||'Other')?'selected':''}>${b}</option>`).join('')}</select></div><div class="kv"><span>Rest after each set</span><span><input id="lrest" type="number" inputmode="numeric" value="${ex.rest==null?S.settings.rest:ex.rest}" data-act="lrest" style="width:64px;border:0;background:transparent;font-weight:600;text-align:right"> s</span></div>${(ex.fields||[]).includes('w')&&(ex.fields||[]).includes('r')&&!ex.bw&&!ex.perHand?(()=>{const q=barOf(ex),v=q?q.w+'/'+q.s:'0/0';return `<div class="kv"><span>Plates in Lift Mode</span><select id="lbar" data-act="lbar" style="border:0;background:transparent;font-weight:600">${BARS.concat(BARS.some(x=>x[0]===v)?[]:[[v,q.w+' lb bar']]).map(([k,l])=>`<option value="${k}"${k===v?' selected':''}>${l}</option>`).join('')}</select></div>`})():''}</div></div>`;
   return h;
 }
 function niceTicks(lo,hi,n){
@@ -4170,6 +4222,7 @@ function renderSheet(){
     <p class="info">${sh.msg?esc(sh.msg):'Get from Health runs your Health shortcut, which copies last night’s numbers. Come back and tap Paste. Or type them in.'} <button class="textbtn inl" data-act="hsetup">Set up the shortcut</button></p>
     <div class="trio">${fld('ck-hrv','HRV','ms',r.hrv,'1')}${fld('ck-rhr','Resting HR','bpm',r.rhr,'1')}${fld('ck-sleep','Sleep','hours',r.sleep,'0.1')}</div>
     ${QS.map(([k,l,opts])=>`<div class="rate"><span class="lbl">${l}</span><div class="opts">${opts.map((o,i)=>`<button class="${+q[k]===i+1?'on':''}" data-act="rate" data-k="${k}" data-v="${i+1}" aria-pressed="${+q[k]===i+1}">${o}</button>`).join('')}</div></div>`).join('')}
+    ${(()=>{const c=chkDef();return c?`<div class="rate ck-r"><span class="lbl">${esc(c.title)}</span><p class="info">${esc(c.how)}</p>${chkKeys(c,sh.ck,'ckn')}</div>`:''})()}
     <button class="big" data-act="savecheckin">Save</button><button class="big ghost" data-act="close">Cancel</button>`;
   }else if(sh.type==='hsetup'){
     b=`<h3>Apple Health Shortcut</h3>
@@ -4511,7 +4564,7 @@ const onClick=e=>{
   if(act==='ttab'||/^iv/.test(act)){ivAct(act,b);return}
   if(b.tagName==='A'){S.sheet=null;setTimeout(renderSheet,300);return}
   if(act==='scrim'){if(e.target===b){S.sheet=null;renderSheet()}return}
-  if(['dayname','daynotes','wdate','lbody','lrest','liftq','addq'].includes(act)) return;
+  if(['dayname','daynotes','wdate','lbody','lrest','lbar','liftq','addq'].includes(act)) return;
   // iPhone keeps a tapped number field focused; drop focus so the screen always redraws after a button press
   {const ae=activeEl();if(ae&&(ae.tagName==='INPUT'||ae.tagName==='SELECT')){if(ae.dataset&&ae.dataset.f&&ae.dataset.ex){const n=parseFloat(ae.value);(S.entry[ae.dataset.ex]=S.entry[ae.dataset.ex]||{})[ae.dataset.f]=isNaN(n)?0:n}deferred=false;ae.blur()}}
   if(S.active&&S.wake!=='on'&&S.wake!=='unsupported') keepAwake();
@@ -4541,6 +4594,9 @@ const onClick=e=>{
     case 'phold': progHold();break;
     case 'pswap': progSwap(b.dataset.sw,b.dataset.k);break;
     case 'pchk': chkSave(b.dataset.v===''?null:+b.dataset.v);break;
+    case 'ckn': if(S.sheet){const v=+b.dataset.v;S.sheet.ck=S.sheet.ck===v?null:v;qa('.ck-r .ck-b button').forEach(x=>{const on=+x.dataset.v===S.sheet.ck;x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)})}break;
+    case 'pw': S.pw=+b.dataset.k;render();break;
+    case 'bpgo': S.filter=b.dataset.v;S.query='';go('lifts');window.scrollTo(0,0);break;
     case 'pweek': S.gw=+b.dataset.j;render();break;
     case 'pgo': S.gw=null;go('goals');break;
     case 'testwhistle': unlockAudio();setTimeout(()=>{alarm()},120);break;
@@ -4596,7 +4652,7 @@ const onClick=e=>{
     case 'dopaste': {const err=applyAudit(S.sheet.id,(byId('reply')||{}).value);if(err){const v=(byId('reply')||{}).value;S.sheet.err=err;renderSheet();const t=byId('reply');if(t) t.value=v;break}S.sheet=null;render();toast('Next week’s targets set');break;}
     case 'backup': saveBackup();break;
     case 'rtrends': window.location.hash='#readiness';break;
-    case 'checkin': {const cur=S.ready[localDate()]||{};const keep=S.sheet&&S.sheet.type==='hsetup'&&S.sheet.back?{v:S.sheet.back.v,q:S.sheet.back.q}:null;S.sheet={type:'checkin',v:keep?keep.v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:keep?keep.q:Object.assign({},cur.q||{})};renderSheet();break;}
+    case 'checkin': {const cur=S.ready[localDate()]||{};const keep=S.sheet&&S.sheet.type==='hsetup'&&S.sheet.back?{v:S.sheet.back.v,q:S.sheet.back.q}:null;S.sheet={type:'checkin',v:keep?keep.v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:keep?keep.q:Object.assign({},cur.q||{}),ck:keep?S.sheet.back.ck:chkNow()};renderSheet();break;}
     case 'hsetup': {const v={hrv:(byId('ck-hrv')||{}).value,rhr:(byId('ck-rhr')||{}).value,sleep:(byId('ck-sleep')||{}).value};const q=S.sheet&&S.sheet.q;S.sheet={type:'hsetup',back:{v,q}};renderSheet();const sc=$('.sheet');sc&&(sc.scrollTop=0);break;}
     case 'rate': {const sh=S.sheet;if(!sh) break;sh.q=sh.q||{};const k=b.dataset.k,v=+b.dataset.v;sh.q[k]=sh.q[k]===v?0:v;qa(`[data-act="rate"][data-k="${k}"]`).forEach(x=>{const on=+x.dataset.v===sh.q[k];x.classList.toggle('on',on);x.setAttribute('aria-pressed',on)});break;}
     case 'pastehealth': {
@@ -4606,7 +4662,8 @@ const onClick=e=>{
     case 'savecheckin': {
       const val=(id,lo,hi)=>{const n=parseFloat(((byId(id)||{}).value||'').replace(',','.'));return isFinite(n)&&n>=lo&&n<=hi?n:null};
       const doc={hrv:val('ck-hrv',5,300),rhr:val('ck-rhr',25,150),sleep:val('ck-sleep',0,16),q:Object.fromEntries(Object.entries((S.sheet&&S.sheet.q)||{}).filter(([,v])=>v>=1&&v<=5)),at:new Date().toISOString()};
-      if(doc.hrv==null&&doc.rhr==null&&doc.sleep==null&&!Object.keys(doc.q).length){toast('Add at least one number or rating');break}
+      const ck=S.sheet&&S.sheet.ck,ckd=ck!=null&&ck!==chkNow(),none=doc.hrv==null&&doc.rhr==null&&doc.sleep==null&&!Object.keys(doc.q).length;if(none&&!ckd){toast('Add at least one number or rating');break}
+      if(ckd) chkSave(ck,true);if(none){S.sheet=null;render();if(R) window.scrollTo(0,0);homeTiles();toast('Saved');break}
       {const old=S.ready[localDate()]||{},x=(S.sheet&&S.sheet.x)||{};for(const k of ['s','steps','cals','breath','temp']){const v=x[k]!=null?x[k]:old[k];if(v!=null&&!(k==='s'&&Math.abs(v.h-(doc.sleep||0))>.25)) doc[k]=v}}   // hours typed by hand replace the pasted night
       writeDoc('readiness/'+localDate(),doc);S.sheet=null;render();if(R) window.scrollTo(0,0);homeTiles();
       const rd=readiness(localDate());toast(rd?LEVEL[rd.level][0]:'Saved');break;}
@@ -4633,6 +4690,7 @@ const onChange=e=>{
   if(act==='dayname'){tplDayMut(day=>{day.name=t.value.trim()||SHORT[S.day]})}
   if(act==='daynotes'){tplDayMut(day=>{day.notes=t.value.trim()})}
   if(act==='wdate'&&t.value){const w=S.workouts.find(x=>x.id===S.workoutId);if(w){const n=Object.assign({},w,{date:t.value});delete n.id;writeDoc('workouts/'+w.id,n);render();toast('Date changed')}}
+  if(act==='lbar'){const [w,s]=t.value.split('/').map(Number);lm.setBar(S.liftId,w,s);toast('Saved')}
   if(act==='lbody'||act==='lrest'){const ex=Object.assign({},getEx(S.liftId));delete ex.id;if(act==='lbody') ex.bodyPart=t.value;else ex.rest=+t.value||0;writeDoc('exercises/'+S.liftId,ex);toast('Saved')}
 };
 
@@ -4663,19 +4721,54 @@ function ensureLayer(){
 }
 function ensureData(){if(!S.loaded) loadLocal();else progTick()}
 /* what the full-screen Lift Mode needs: the day's lifts in order, how many sets are planned, and which one is the top set */
+/* ----- plates and warm-up sets -----
+   Which lifts load plates: bars and trap bars on both ends, landmines and T-bars on one. A lift can say otherwise on its own page.
+   The plates for a weight are the fewest that add up, from the ones you have. */
+const BARS=[['45/2','45 lb bar'],['35/2','35 lb bar'],['55/2','55 lb bar'],['60/2','60 lb bar'],['0/1','Plates on one end'],['0/0','Off']];
+const PL_ALL=[100,55,45,35,25,10,5,2.5,1.25],PL_DEF=[45,35,25,10,5,2.5];
+function barOf(ex){
+  const f=ex.fields||[];if(!f.includes('w')||!f.includes('r')||ex.bw||ex.perHand) return null;if(ex.bar) return ex.bar.s?ex.bar:null;const n=String(ex.name||'').toLowerCase();
+  if(/\bdb\b|dumbbell|cable|machine|band|pulldown|kettlebell|\bkb\b|smith|throw|tib ?bar/.test(n)) return null;if(/landmine|t-?bar row|tbar/.test(n)) return {w:0,s:1};
+  return /trap bar|hex bar|barbell|\bbb\b|\brdl\b|romanian|deadlift|bench|squat|overhead press|\bohp\b|hip thrust|good morning|clean\b/.test(n)&&!/split|goblet|cossack|1-arm|one-arm|single|1-leg|lunge|step/.test(n)?{w:45,s:2}:null;
+}
+const plHave=()=>{const p=(S.settings.plates||[]).filter(x=>PL_ALL.includes(x));return p.length?p:PL_DEF};
+/* fewest plates for one end that reach the weight, or the nearest lighter load that can be made */
+function plates(w,bar){
+  const have=plHave().slice().sort((a,b)=>b-a),want=Math.floor(Math.max(0,(w-bar.w)/bar.s)*4+1e-6),N=Math.min(want,2400),q=have.map(x=>x*4),best=new Array(N+1).fill(0),from=new Array(N+1).fill(-1);
+  for(let i=1;i<=N;i++){best[i]=Infinity;for(let j=0;j<q.length;j++) if(q[j]<=i&&best[i-q[j]]+1<best[i]){best[i]=best[i-q[j]]+1;from[i]=j}}
+  let i=N;while(i>0&&!isFinite(best[i])) i--;const per=[],got=bar.w+i/4*bar.s;while(i>0){per.push(have[from[i]]);i-=q[from[i]]}
+  return {per:per.sort((a,b)=>b-a),got:Math.round(got*100)/100,ok:Math.abs(got-w)<.01,bar:bar.w,s:bar.s,light:w<bar.w};
+}
+/* a few lighter sets on the way up: fewer reps as they get heavier. Once an earlier lift has warmed up the same area, only the last two */
+function warmUp(ex,w,r,done){
+  const f=ex.fields||[],part=ex.bodyPart||'';if(!f.includes('w')||!f.includes('r')||ex.timer||!(w>0)||r>12||!/Chest|Back|Shoulders|Legs/.test(part)) return [];
+  const bar=barOf(ex),n=String(ex.name||'').toLowerCase(),db=ex.perHand||/\bdb\b|dumbbell/.test(n);let P=null,lo=0,rd=5;
+  if(bar&&bar.s===2){if(w<bar.w+50) return [];lo=bar.w;rd=10;P=w<225?[[0,8],[.55,5],[.78,3]]:w>=315&&r<=5?[[0,8],[.45,5],[.65,3],[.8,2],[.91,1]]:[[0,8],[.45,5],[.65,3],[.83,2]]}
+  else if(bar){if(w<70) return [];P=[[.5,6],[.75,3]]}
+  else if(ex.bw){if(w<35) return [];P=[[0,5],[.55,3]]}
+  else if(db){if(w<50) return [];P=[[.5,6],[.75,3]]}
+  if(!P) return [];if(done) P=P.slice(-2);const out=[];
+  for(const [k,c] of P){let v=k?Math.round(w*k/rd)*rd:lo;if(bar&&v>lo) v=plates(v,bar).got;if(v<lo||v>w-Math.max(5,w*.04)||out.length&&v<out[out.length-1].w+10) continue;out.push({w:v,r:c})}
+  return out;
+}
 const lmPlan=t=>{const m=String(t||'').match(/(\d+)(?:\s*[-–]\s*(\d+))?\s*(?:sets?\s*(?:of\s*)?)?[×x]\s*\d/i);return m?Math.max(1,Math.min(12,+(m[2]||m[1]))):0};
 const lm={
   state(){
     ensureData();if(S.active) S.day=S.active.dayKey;const d=dayOf(S.day),en=S.active?S.active.entries:{},tg=(S.targets[S.day]||{}).items||{},gi=new Map(dayItems(S.day).map(x=>[x.ex,x.g])),ids=[...gi.keys()];
     if(S.active) for(const x of (S.active.extras||[]).concat(Object.keys(en))) if(!ids.includes(x)) ids.push(x);
+    const warmed=p=>ids.some(x=>(en[x]||[]).length&&(getEx(x).bodyPart||'')===p&&/Chest|Back|Shoulders|Legs/.test(p)&&warmUp(getEx(x),Math.max(...en[x].map(q=>+q.w||0)),5).length);
     const ivs=ivList(S.day),items=ids.map((id,i)=>{
       const it=d.items.find(x=>x.ex===id)||{},ex=getEx(id),sets=en[id]||[],last=lastTime(id),f=ex.fields||[],note=it.note||ex.note||'',wr=f.includes('w')&&f.includes('r'),W=last?last.sets.map(x=>+x.w||0):[],mx=Math.max(0,...W);
       const g=gi.get(id),n=g?g.rounds:Math.max(lmPlan(tg[id])||lmPlan(note)||(last?last.sets.length:f.includes('min')?1:3),1),flat=!W.length||W.every(x=>x===mx),top=wr?(flat?n-1:Math.min(n-1,W.lastIndexOf(mx))):-1,reps=wr&&last?(last.sets[W.lastIndexOf(mx)]||{}).r||0:0;
-      return {id,name:ex.name,g:g?{id:g.id,l:g.l+(g.i+1),name:g.name,t:g.name+' '+g.l,i:g.i}:null,n,top,mx:wr?mx:0,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,steps:it.steps||[],iv:ivs.filter(x=>x.ex===id&&!x.drill).map(x=>({k:x.k,t:ivSum(x.c)}))[0]||null,ivd:ivs.filter(x=>x.ex===id&&x.drill).map(x=>x.k),cue:tg[id]&&progOn()?it.note||'':'',target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x)),on:tg[id]&&progOn()?last.sets.map(q=>f.every(k=>k==='sec'&&ex.timer||(+q[k]||0)===(+entryVals(ex,it)[k]||0))):null}:null,
+      const ev=entryVals(ex,it),warm=sets.length||/warm-?up/i.test(note+' '+ex.name)?[]:warmUp(ex,+ev.w||0,+ev.r||0,warmed(ex.bodyPart||''));
+      return {id,name:ex.name,bar:barOf(ex),warm,w:+ev.w||0,g:g?{id:g.id,l:g.l+(g.i+1),name:g.name,t:g.name+' '+g.l,i:g.i}:null,n,top,mx:wr?mx:0,big:wr&&mx>0&&reps>0&&reps<=8&&!/warm-?up/i.test(note),hold:it.hold||ex.hold||'',note,steps:it.steps||[],iv:ivs.filter(x=>x.ex===id&&!x.drill).map(x=>({k:x.k,t:ivSum(x.c)}))[0]||null,ivd:ivs.filter(x=>x.ex===id&&x.drill).map(x=>x.k),cue:tg[id]&&progOn()?it.note||'':'',target:tg[id]||'',timer:!!ex.timer,sets:sets.map(x=>fmtSet(ex,x)),last:last?{date:fmtDate(last.date,{month:'short',day:'numeric'}),sets:last.sets.map(x=>fmtSet(ex,x)),on:tg[id]&&progOn()?last.sets.map(q=>f.every(k=>k==='sec'&&ex.timer||(+q[k]||0)===(+entryVals(ex,it)[k]||0))):null}:null,
         fields:f.filter(k=>!(ex.timer&&k==='sec')).map(k=>({k,v:entryVals(ex,it)[k],label:k==='w'&&ex.bw?'added lb':k==='w'&&ex.perHand?'lb per hand':FIELD[k].label}))};
     });
     const a=S.active,fl=H().flags.active||{};return {day:tcap(d.name),items,on:!!a,start:a?Date.parse(a.startedAt):0,rest:S.rest,sw:S.sw,sheet:!!S.sheet,prs:a?Object.values(fl).reduce((n,o)=>n+Object.keys(o).length,0):0,vol:a?volume({exercises:Object.entries(en).map(([ex,sets])=>({ex,sets}))}):0};
   },
+  plates,barOf:id=>barOf(getEx(id)),have:plHave,all:PL_ALL,
+  setBar(id,w,s){const ex=Object.assign({},getEx(id));delete ex.id;ex.bar={w,s};writeDoc('exercises/'+id,ex)},
+  setHave(l){const st=Object.assign({},S.settings,{plates:PL_ALL.filter(x=>l.includes(x))});writeDoc('config/settings',st)},
   sync(id){qa(`#card-${CSS.escape(id)} input[data-f]`).forEach(i=>{if(S.entry[id]&&S.entry[id][i.dataset.f]!=null) i.value=S.entry[id][i.dataset.f]})},
   set(id,f,v){const ex=getEx(id);const e=entryVals(ex,{});e[f]=Math.max(FIELD[f].min,isFinite(v)?+v:0);lm.sync(id);return e[f]},
   step(id,f,dir){const ex=getEx(id),e=entryVals(ex,{}),st=ex.step&&ex.step[f]||FIELD[f].step;return lm.set(id,f,Math.round(((+e[f]||0)+dir*st)*100)/100)},
@@ -4713,11 +4806,17 @@ function restorePick(){ensureLayer();let inp=byId('restore-file');if(!inp){inp=d
 function leave(){R=null;if(S.sheet){S.sheet=null;renderSheet()}}
 function openSettings(){S.sheet={type:'settings'};renderSheet()}
 function busy(){const a=activeEl();return !!(a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))||!!S.sheet}
+/* what loads the spot the daily check is about: time on skates, and sets for that body part */
+const SKATED=/\bskat(e|es|ing)\b|\bice (practice|hockey|time)\b|hockey game|marsblades/i;
+function chkLoad(list){
+  const part=chkPart(chkDef());let sk=false,ad=0;for(const e of list||[]){if(!(e.sets||[]).length) continue;const ex=getEx(e.ex);if(SKATED.test(ex.name)&&!/stance|balance|band/i.test(ex.name)) sk=true;if(part&&ex.bodyPart===part&&!/\btest\b/i.test(ex.name)) ad+=e.sets.length}
+  return {sk,ad};
+}
 /* every check-in with its call, and every workout, for the Ready to Train page */
 function readyAll(){
   ensureData();const fl=H().flags,from=localDate(new Date(Date.now()-190*864e5));
   return {ready:Object.keys(S.ready).filter(d=>d>=from).sort().map(d=>{const r=readiness(d);return {d,hrv:+r.hrv||null,rhr:+r.rhr||null,sleep:+r.sleep||null,feel:r.feel||null,q:S.ready[d].q||{},level:r.level,flags:r.flags,s:S.ready[d].s||null,steps:+S.ready[d].steps||null,cals:+S.ready[d].cals||null,breath:+S.ready[d].breath||null,temp:+S.ready[d].temp||null}}),
-    work:finished().filter(w=>w.date>=from).map(w=>({d:w.date,name:tcap(w.dayName||'Workout'),sets:(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).length,0),vol:volume(w),prs:Object.values(fl[w.id]||{}).reduce((n,o)=>n+Object.keys(o).length,0)}))};
+    work:finished().filter(w=>w.date>=from).map(w=>({...chkLoad(w.exercises),d:w.date,name:tcap(w.dayName||'Workout'),sets:(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).length,0),vol:volume(w),prs:Object.values(fl[w.id]||{}).reduce((n,o)=>n+Object.keys(o).length,0)}))};
 }
 /* Home's Ready to Train tile */
 function readyNow(){ensureData();const rd=readiness(localDate());return rd?Object.assign({},rd,{title:LEVEL[rd.level][0],advice:LEVEL[rd.level][1]}):null}
@@ -4729,7 +4828,7 @@ function saveHealth(o){
   if(!n) return 0;
   doc.at=new Date().toISOString();writeDoc('readiness/'+localDate(),doc);render();return n;
 }
-function openCheckin(){ensureData();ensureLayer();const cur=S.ready[localDate()]||{};S.sheet={type:'checkin',v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:Object.assign({},cur.q||{})};renderSheet()}
+function openCheckin(){ensureData();ensureLayer();const cur=S.ready[localDate()]||{};S.sheet={type:'checkin',v:{hrv:cur.hrv,rhr:cur.rhr,sleep:cur.sleep},q:Object.assign({},cur.q||{}),ck:chkNow()};renderSheet()}
 function sleepEnd(t){const m=healthParts(String(t||'').split(/cal\s*=/i)[0]).end;const d=m?healthDates(m.replace(/[\u00a0\u202f\u2009\u200a]/g,' '),Date.now()):[];return d.length?Math.max(...d):null}
 /* a stretch of days for the weekly recap; dates are YYYY-MM-DD, both ends included */
 function week(a,b){
@@ -4738,7 +4837,7 @@ function week(a,b){
   const sets=w=>w.totalSets||(w.exercises||[]).reduce((n,e)=>n+(e.sets||[]).length,0);
   return {n:ws.length,sets:ws.reduce((n,w)=>n+sets(w),0),vol:ws.reduce((n,w)=>n+volume(w),0),prs,days:ws.map(w=>({d:w.date,n:tcap(w.dayName||'Workout'),s:sets(w)}))};
 }
-return {lm,week,docs:backupDocs,restore:doRestore,sleepEnd,readyNow,readyAll,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
+return {lm,week,chk:{def:chkDef,day:chkDay,all:chkAll,save:chkSave,keys:(v,act)=>{const c=chkDef();return c?chkKeys(c,v,act):''},part:()=>chkPart(chkDef()),today:()=>S.active&&S.active.date===localDate()?chkLoad(Object.entries(S.active.entries||{}).map(([ex,sets])=>({ex,sets}))):null},docs:backupDocs,restore:doRestore,sleepEnd,readyNow,readyAll,saveHealth,openCheckin,parseHealth,healthDates,SC_NAME,mount,leave,openSettings,busy,today,search,openLift,openWorkout,backupNow,restorePick,askContext:d=>wAskPrompt(d,noteText(d)),refresh:()=>render()};
 })();
 /* ===== end Lift Log ===== */
 
@@ -5189,7 +5288,7 @@ async function get(path, ttl = 120000) {
   cache.set(path, { t: Date.now(), v });
   return v;
 }
-function dropCache(prefix) { for (const k of [...cache.keys()]) if (k.startsWith(prefix)) cache.delete(k); }
+function dropCache(prefix) { seenDrop(prefix); for (const k of [...cache.keys()]) if (k.startsWith(prefix)) cache.delete(k); }
 async function getPage(path, limit) {
   const sep = path.includes('?') ? '&' : '?';
   try { return await get(path + sep + 'limit=' + limit); }
@@ -6748,7 +6847,7 @@ const ryAvg = a => a.length ? a.reduce((x, y) => x + y, 0) / a.length : null, ry
 const ryF = (d, o) => new Date(d + 'T12:00').toLocaleDateString('en-US', o || { weekday: 'short', month: 'short', day: 'numeric' }), ryNum = (m, v) => v == null ? '–' : m === 'steps' ? nNum(v) : m === 'hrv' || m === 'rhr' || m === 'load' || RY_S.has(m) || m === 'deep' || m === 'rem' || m === 'awake' ? String(Math.round(v)) : String(Math.round(v * 10) / 10);
 const ryVal = (x, m) => m === 'load' ? x.sets : m === 'deep' ? (x.s && x.s.d) || null : m === 'rem' ? (x.s && x.s.r) || null : m === 'awake' ? (x.s && x.s.aw) || null : x[m] > 0 ? x[m] : null;
 /* every day from the first check-in (or workout) through today, holes included */
-function ryDays() { let o = { ready: [], work: [] }; try { o = LiftLog.readyAll(); } catch {} const by = new Map(o.ready.map(x => [x.d, x])), wk = new Map(); for (const w of o.work) { const q = wk.get(w.d) || { sets: 0, vol: 0, prs: 0, names: [] }; q.sets += w.sets; q.vol += w.vol; q.prs += w.prs; q.names.push(w.name); wk.set(w.d, q); } const t = dayKey(), l = []; for (let i = 119; i >= 0; i--) { const d = dAdd(t, -i), r = by.get(d), w = wk.get(d); l.push({ d, ...(r || {}), has: !!r, sets: w ? w.sets : 0, vol: w ? w.vol : 0, prs: w ? w.prs : 0, did: w ? w.names.join(', ') : '' }); } l.forEach((x, i) => { const r = vtReady(l, i), s = vtSleep(l, i), a = vtAct(l, i); x.rs = r && r.s; x.ss = s && s.s; x.as = a && a.s; }); return l; }
+function ryDays() { let o = { ready: [], work: [] }; try { o = LiftLog.readyAll(); } catch {} const by = new Map(o.ready.map(x => [x.d, x])), wk = new Map(); for (const w of o.work) { const q = wk.get(w.d) || { sets: 0, vol: 0, prs: 0, names: [], ad: 0 }; q.sk = q.sk || w.sk; q.ad += w.ad || 0; q.sets += w.sets; q.vol += w.vol; q.prs += w.prs; q.names.push(w.name); wk.set(w.d, q); } const t = dayKey(), l = []; let K = {}, now = null; try { K = LiftLog.chk.all(); now = LiftLog.chk.today(); } catch {} for (let i = 119; i >= 0; i--) { const d = dAdd(t, -i), r = by.get(d), w = wk.get(d); l.push({ d, ...(r || {}), has: !!r, sets: w ? w.sets : 0, vol: w ? w.vol : 0, prs: w ? w.prs : 0, did: w ? w.names.join(', ') : '', ck: K[d] || null, sk: !!(w && w.sk), ad: w ? w.ad : 0 }); } if (now) { const x = l[l.length - 1]; x.sk = x.sk || now.sk; x.ad += now.ad; } l.forEach((x, i) => { const r = vtReady(l, i), s = vtSleep(l, i), a = vtAct(l, i); x.rs = r && r.s; x.ss = s && s.s; x.as = a && a.s; }); return l; }
 /* your normal for a number: the 60 days before that morning. HRV is averaged on a log scale, the way it's usually read. */
 function ryBase(l, m, d) { const a = l.filter(x => x.d < d && ryGap(x.d, d) <= 60).map(x => ryVal(x, m)).filter(v => v > 0); if (m === 'load') { const w = l.filter(x => { const g = ryGap(x.d, d); return g > 7 && g <= 35; }); return w.some(x => x.sets) ? { n: w.filter(x => x.sets).length, m: w.reduce((s, x) => s + x.sets, 0) / 4 } : null; } if (a.length < (m === 'hrv' ? 10 : 7)) return null; if (m === 'hrv') { const g = a.map(Math.log), c = ryAvg(g), s = rySd(g) / 2; return { n: a.length, m: Math.exp(c), lo: Math.exp(c - s), hi: Math.exp(c + s) }; } const c = ryAvg(a), s = rySd(a) / 2; return { n: a.length, m: c, lo: c - s, hi: c + s }; }
 function ryWeek(l, m, d) { const a = l.filter(x => x.d <= d && ryGap(x.d, d) < 7).map(x => ryVal(x, m)).filter(v => v > 0); return a.length < 3 ? null : m === 'hrv' ? Math.exp(ryAvg(a.map(Math.log))) : ryAvg(a); }
@@ -6902,14 +7001,65 @@ function ryCal(l) {   // five weeks, Sunday to Saturday, ending with this one
   return `<div class="ry-cal">${h}</div><p class="ry-k"><span class="k-g">Ready</span><span class="k-y">Go easier</span><span class="k-r">Recovery</span><span class="k-u">Trained</span></p>${say}`;
 }
 const RY_HOW = [['The scores', 'Readiness, Sleep and Activity run from 0 to 100. 85 and up is Optimal, 70 to 84 Good, 60 to 69 Fair, and under 60 means pay attention. Tap any contributor to see what it compares. Ring and watch companies keep their formulas private, so these are White Horse’s own and won’t match theirs point for point.'], ['Left out', 'Overnight heart rate curves, time in recovery, nighttime breathing and hour-by-hour movement need all-night or all-day sensor data that your shortcut can’t send in one paste. Nothing is guessed: a contributor with no reading doesn’t count.'], ['Today’s call', 'Ready, Go a Bit Easier or Recovery Day is decided by the four checks below, and your Readiness score always lands in the matching range: 70 and up, the 60s, or under 60.'], ['HRV', 'Your last 7 mornings are averaged and compared with the 60 days before. Within half of your usual swing counts as normal, and below that counts double.'], ['Resting heart rate', '5 beats or more above your own normal counts once.'], ['Sleep', '6 hours or less counts once, and under 5 counts double. For adults, the CDC suggests 7 or more.'], ['How you feel', 'Below par counts once, and run down counts double. In studies of athletes, ratings like these often follow training stress more closely than the sensors do.'], ['Adding up', '0 or 1 is Ready, 2 or 3 is Go a Bit Easier, and 4 or more is a Recovery Day. Your Sleep and Activity scores don’t change the call.']];
+/* ---------- the program's daily check ----------
+   One 0 to 10 answer a day about the spot the training program is built around. Here it's drawn against what loads it: skating
+   and sets for that body part, which are shown on the day you did them. */
+let ckAsk = false, ckSel = '';
+function ckHome() {
+  let c = null, v = null; try { c = LiftLog.chk.def(); v = c && LiftLog.chk.day(dayKey()); } catch {} if (!c) return '';
+  if (v && !ckAsk) return `<div class="hm-ck"><div><span class="hm-k">${esc(c.title)}</span><span class="tpill r-${esc((v.lv || {}).tone || 'green')}"><i></i>${esc(v.t)} of 10</span><button class="lnk" data-act="ck-ask">Change</button></div>${v.lv && v.lv.do && (v.lv.tone === 'green' || !nd.get('readiness/' + dayKey())) ? `<p>${esc(v.lv.do)}</p>` : ''}</div>`;
+  return `<div class="hm-ck"><div><span class="hm-k">${esc(c.title)}</span><small>0 is no pain, 10 is the worst</small></div>${LiftLog.chk.keys(v && !v.near ? v.n : null, 'ck-set')}</div>`;
+}
+const ckCap = s => String(s).replace(/(^|\s)[a-z]/g, x => x.toUpperCase());
+const ckAvg = a => a.length ? a.reduce((s, x) => s + x.ck.n, 0) / a.length : null, ck1 = v => String(Math.round(v * 10) / 10);
+function ckFinds(l, c, part) {
+  if (!l[l.length - 1].ck) l = l.slice(0, -1); const out = [], has = l.filter(x => x.ck), a = l.slice(-3).filter(x => x.ck), b = l.slice(-17, -3).filter(x => x.ck), A = ckAvg(a), B = ckAvg(b), pw = part ? part.replace(/s$/, '').toLowerCase() : '';
+  if (a.length > 1 && b.length > 2 && A - B >= 1) out.push(['r', 'It’s been climbing', `${ck1(A)} on average over the last 3 mornings, up from ${ck1(B)} over the two weeks before. Worth backing off before it gets worse.`]);
+  else if (a.length > 1 && b.length > 2 && B - A >= 1) out.push(['g', 'It’s settling down', `${ck1(A)} on average over the last 3 mornings, down from ${ck1(B)} over the two weeks before.`]);
+  const D = (f, w) => { const y = [], n = []; l.forEach((x, i) => { if (i && x.ck) (f(l[i - 1]) ? y : n).push(x); }); if (y.length < 4 || n.length < 4) return null; const Y = ckAvg(y), N = ckAvg(n), d = Y - N; return { d, t: [d >= .5 ? 'y' : 'n', d >= .5 ? `Higher the morning after ${w}` : d <= -.5 ? `Lower the morning after ${w}` : `No real change after ${w}`, `${ck1(Y)} on average after ${w}, ${ck1(N)} after other days (${y.length} and ${n.length} mornings).`] }; };
+  const s = D(x => x.sk, 'skating'), h = pw && D(x => x.ad >= 3, `${pw} work`); if (s) out.push(s.t); if (h) out.push(h.t);
+  if (s && h && s.d >= .5 && h.d >= .5) { const both = l.filter(x => x.sk && x.ad >= 3).length, one = l.filter(x => !!x.sk !== x.ad >= 3).length; if (both > one) out.push(['n', 'These two go together', `You usually skate and do ${pw} work on the same day, so this can’t tell you which one it is.`]); }
+  if (!out.length) out.push(['n', '', has.length < 8 ? `Patterns show up after about two weeks of answers. You have ${has.length} so far.` : 'Nothing stands out. It’s moving within its usual range.']);
+  return out;
+}
+function ckChart(l, c, part) {
+  const W = 340, L = 30, R = 8, T = 10, H0 = 128, n = l.length, sl = (W - L - R) / n, X = i => L + (i + .5) * sl, Y = v => T + (1 - v / 10) * (H0 - T), f = v => v.toFixed(1), mx = Math.max(4, ...l.map(x => x.ad)), yS = H0 + 20, yB = yS + 46, rng = c.levels.map(x => { const m = String(x.l).match(/(\d+)(?:\s*[-–]\s*(\d+))?/); return m && [+m[1], +(m[2] || m[1]), x.tone]; }).filter(Boolean);
+  let s = `<svg viewBox="0 0 ${W} ${yB + 24}" class="ck-svg" role="img" aria-label="${esc(c.title)}, last ${n} days: ${l.filter(x => x.ck).length} answers, ${l.filter(x => x.sk).length} days skated.">`;
+  rng.forEach(([a, b, t]) => { const y1 = Y(Math.min(10, b + .5)), y0 = Y(Math.max(0, a - .5)); s += `<rect x="${L}" width="${W - L - R}" y="${f(y1)}" height="${f(y0 - y1)}" class="bd r-${esc(t)}"/>`; });
+  [0, 5, 10].forEach(v => { s += `<line x1="${L}" x2="${W - R}" y1="${f(Y(v))}" y2="${f(Y(v))}" class="gl"/><text x="${L - 7}" y="${f(Y(v) + 4)}" text-anchor="end">${v}</text>`; });
+  let d = '', run = false; l.forEach((x, i) => { if (!x.ck) { if (i && !l[i - 1].ck) run = false; return; } d += (run ? 'L' : 'M') + f(X(i)) + ' ' + f(Y(x.ck.n)); run = true; }); s += `<path d="${d}" class="ln"/>`;
+  l.forEach((x, i) => { if (x.ck) s += `<circle cx="${f(X(i))}" cy="${f(Y(x.ck.n))}" r="${n > 45 ? 2.4 : 4}" class="dt r-${esc((x.ck.lv || {}).tone || 'green')}"/>`; if (x.sk) s += `<path d="M${f(X(i) - Math.min(4, sl / 2.4))} ${yS}a${f(Math.min(4, sl / 2.4))} ${f(Math.min(4, sl / 2.4))} 0 1 0 ${f(Math.min(8, sl / 1.2))} 0a${f(Math.min(4, sl / 2.4))} ${f(Math.min(4, sl / 2.4))} 0 1 0 ${f(-Math.min(8, sl / 1.2))} 0" class="sk"/>`; if (part && x.ad) { const h = Math.max(3, 26 * x.ad / mx), w = Math.min(14, sl * .7); s += `<rect x="${f(X(i) - w / 2)}" y="${f(yB - h)}" width="${f(w)}" height="${f(h)}" rx="${f(Math.min(2, w / 3))}" class="ad"/>`; } });
+  s += `<line x1="${L}" x2="${W - R}" y1="${yB}" y2="${yB}" class="gl"/><line class="cx" y1="${T}" y2="${yB}" ${(k => k < 0 ? 'x1="0" x2="0" hidden' : `x1="${f(X(k))}" x2="${f(X(k))}"`)(l.findIndex(x => x.d === ckSel))}/>`;
+  [0, n - 1].forEach((i, k) => { s += `<text x="${k ? W - R : L}" y="${yB + 17}" text-anchor="${k ? 'end' : 'start'}">${k ? 'Today' : esc(ryF(l[i].d, { month: 'short', day: 'numeric' }))}</text>`; });
+  return s + '</svg>';
+}
+function ckRead(l, d, part) {
+  const i = l.findIndex(x => x.d === d), x = l[i] || [...l].reverse().find(y => y.ck) || l[l.length - 1], p = [x.sk ? 'skated' : '', part && x.ad ? `${x.ad} ${part.replace(/s$/, '').toLowerCase()} ${x.ad === 1 ? 'set' : 'sets'}` : ''].filter(Boolean).join(', ');
+  return `<b class="num">${x.ck ? esc(x.ck.t) : '–'}<small> of 10</small></b><span>${esc(x.d === dayKey() ? 'Today' : ryF(x.d))}${p ? ' · ' + esc(p) : ''}</span>`;
+}
+let ckL = null;
+function ckSection(all) {
+  let c = null, part = ''; try { c = LiftLog.chk.def(); part = LiftLog.chk.part(); } catch {} if (!c) return ''; const l = all.slice(-ry.n), any = all.some(x => x.ck), wk = all.slice(-7), pw = part.replace(/s$/, ''); ckL = { l, part };
+  const ask = all[all.length - 1].ck ? '' : `<div class="hm ck-ask"><p>${esc(c.how)}</p>${LiftLog.chk.keys(null, 'ck-set')}</div>`;
+  if (!any) return section(esc(ckCap(c.title)), ask + '<p class="t2 ry-t">Answer it each morning and a chart builds here, next to your skating and training.</p>');
+  const A = ckAvg(wk.filter(x => x.ck)), tiles = `<div class="vt-tl">${[[A == null ? '–' : ck1(A), 'Average, 7 days'], [wk.filter(x => x.sk).length, 'Days skated, 7 days'], ...(part ? [[wk.reduce((s, x) => s + x.ad, 0), `${pw} sets, 7 days`]] : [])].map(([v, k]) => vtTile(v, k)).join('')}</div>`;
+  const F = ckFinds(all.slice(-90), c, part).map(([k, h, t]) => `<div${k === 'r' ? ' class="w"' : ''}>${h ? `<b>${esc(h)}</b>` : ''}<p>${esc(t)}</p></div>`).join('');
+  return section(esc(ckCap(c.title)), `${ask}<div class="ry-card"><div class="ry-rd" id="ck-rd">${ckRead(l, ckSel, part)}</div>${ckChart(l, c, part)}<p class="ry-k"><span class="ck-k1">Each morning</span><span class="ck-k2">Skated</span>${part ? `<span class="ck-k3">${pw} sets</span>` : ''}</p></div>${tiles}<div class="ry-f ck-f">${F}</div>`);
+}
+function ckTouch(e) {
+  const s = e.target.closest && e.target.closest('.ck-svg'); if (!s || !ckL) return; const b = s.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; if (!p) return; const n = ckL.l.length, sl = 302 / n, i = Math.max(0, Math.min(n - 1, Math.floor(((p.clientX - b.left) / b.width * 340 - 30) / sl)));
+  ckSel = ckL.l[i].d; const x = 30 + (i + .5) * sl, c = s.querySelector('.cx'), r = $('#ck-rd'); c.removeAttribute('hidden'); c.setAttribute('x1', x); c.setAttribute('x2', x); if (r) r.innerHTML = ckRead(ckL.l, ckSel, ckL.part);
+}
+for (const k of ['touchstart', 'touchmove', 'pointermove', 'pointerdown']) document.addEventListener(k, e => { if (k[0] === 'p' && e.pointerType === 'touch') return; ckTouch(e); }, { passive: true });
+
 function rdyHtml() {
   const l = ryDays(), vi = ry.v ? l.findIndex(x => x.d === ry.v) : -1, i = vi < 0 ? l.length - 1 : vi, n = l.filter(x => x.has).length, F = ryFinds(l), S = { r: vtReady(l, i), s: vtSleep(l, i), a: vtAct(l, i) }, ch = RY_T[ry.t].filter((k, j) => !j || l.some(x => ryVal(x, k) > 0)); if (!ch.includes(ry.m)) ry.m = ch[0]; ryC = ryChart(l);
   const chart = `<div class="chips ry-ch"${ch.length < 2 ? ' hidden' : ''} role="tablist" aria-label="Number to chart">${ch.map(k => `<button role="tab" class="chip${k === ry.m ? ' on' : ''}" data-act="ry-m" data-m="${k}" aria-selected="${k === ry.m}">${RY[k][0]}</button>`).join('')}</div><div class="ry-card"><div class="ry-rd" id="ry-rd">${ryRead()}</div><div id="ry-c">${ryC.h}</div>${ryC.pts.length ? ryKey(ry.m) : ''}</div><div class="seg ry-sg" role="tablist" aria-label="Time range">${RY_N.map(([k, v]) => `<button role="tab" data-act="ry-n" data-n="${k}" class="${k === ry.n ? 'on' : ''}" aria-selected="${k === ry.n}">${v}</button>`).join('')}</div>`;
   const find = F.length ? `<div class="ry-f">${F.map(x => `<div><b>${esc(x.h)}</b><p>${esc(x.t)}</p></div>`).join('')}</div>` : `<p class="t2 ry-t">${n < 14 ? `Patterns need about two weeks of mornings. You have ${n} so far.` : 'Nothing stands out right now. Your numbers are moving within their usual swing.'}</p>`;
-  return `${vtTop(l, i, S)}<div class="vt-p" role="tabpanel" aria-label="${VT_T[ry.t]}">${vtPanel(l, i, S)}</div><div id="ry-tr">${section(VT_T[ry.t] + ' Trends', chart)}</div>${section('Your Mornings', ryCal(l))}${section('Patterns in Your Log', find)}${section('How It Works', `<div class="ry-h">${RY_HOW.map(([a, b]) => `<p><b>${a}.</b> ${b}</p>`).join('')}</div><p class="upd">A training guide built from your own numbers, not medical advice. If something feels off for days, check with a doctor.</p>`)}`;
+  return `${vtTop(l, i, S)}<div class="vt-p" role="tabpanel" aria-label="${VT_T[ry.t]}">${vtPanel(l, i, S)}</div><div id="ry-tr">${section(VT_T[ry.t] + ' Trends', chart)}</div><div id="ck">${ckSection(l)}</div>${section('Your Mornings', ryCal(l))}${section('Patterns in Your Log', find)}${section('How It Works', `<div class="ry-h">${RY_HOW.map(([a, b]) => `<p><b>${a}.</b> ${b}</p>`).join('')}</div><p class="upd">A training guide built from your own numbers, not medical advice. If something feels off for days, check with a doctor.</p>`)}`;
 }
 const rdyDraw = () => { const b = $('#rdy'); if (b) { const s = $('.ry-ch'), x = s ? s.scrollLeft : 0; b.innerHTML = rdyHtml(); const q = $('.ry-ch'); if (q) q.scrollLeft = x; } };
-async function viewRdy() { Object.assign(ry, { d: '', v: '', x: '', t: 'r', m: ry.ms.r }); return backBtn() + head('Ready to Train') + `<div id="rdy">${rdyHtml()}</div>`; }
+async function viewRdy() { ckSel = ''; Object.assign(ry, { d: '', v: '', x: '', t: 'r', m: ry.ms.r }); return backBtn() + head('Ready to Train') + `<div id="rdy">${rdyHtml()}</div>`; }
 /* slide a finger along the chart to read any day */
 function ryTouch(e) {
   const s = e.target.closest && e.target.closest('.ry-svg'); if (!s || !ryC || !ryC.pts.length) return; const b = s.getBoundingClientRect(), p = e.touches ? e.touches[0] : e; if (!p) return; const x = (p.clientX - b.left) / b.width * ryC.W, P = ryC.pts.filter(q => q.v > 0 || ry.m === 'load'); if (!P.length) return; const q = P.reduce((a, c) => Math.abs(c.X - x) < Math.abs(a.X - x) ? c : a);
@@ -7075,7 +7225,7 @@ try { if (navigator.storage && navigator.storage.persist) navigator.storage.pers
 /* ---------- automatic backups ----------
    Your logs, ratings and settings, saved as one file in the same private GitHub repo your schedule uses. Every save is kept
    as a version you can go back to. Keys and sign-ins are never part of it. */
-const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nmic|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'musort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast', 'gym'];
+const BK_PATH = 'backup/white-horse-backup.json', BK_RE = /^(exercises|workouts|config|targets|readiness|nprofile|ntargets|nday|nfood|nmic|nweight|ncheckin|nplan|wnote|nnote|wchat|nchat|goals|movies|music|shows|upsave)\/[^/]{1,80}$/, BK_SET = ['pal', 'mode', 'font', 'tfont', 'glass', 'rt', 'lyoff', 'homelay', 'newscat', 'mlsort', 'musort', 'showmi', 'eq', 'dvno', 'lmheavy', 'fx', 'nuflip', 'nupast', 'gym', 'eqin', 'lmwarm'];
 let bk = (() => { try { return JSON.parse(store.get('bk') || 'null'); } catch { return null; } })(), bkBusy = false, bkTried = 0; const bkKeep = () => store.set('bk', bk ? JSON.stringify(bk) : null);
 const bkAt = (path, o = {}, raw) => fetchT('https://api.github.com/repos/' + encodeURIComponent(ghC.o) + '/' + GH_REPO + path, { cache: 'no-store', ...o, headers: { Authorization: 'Bearer ' + ghC.k, Accept: raw ? 'application/vnd.github.raw+json' : 'application/vnd.github+json', ...(o.body ? { 'Content-Type': 'application/json' } : {}) } }, 45000);
 const b64u = t => { const b = new TextEncoder().encode(t); let r = ''; for (let i = 0; i < b.length; i += 32768) r += String.fromCharCode.apply(null, b.subarray(i, i + 32768)); return btoa(r); };
@@ -7320,7 +7470,7 @@ function readyHtml() {
     }${cell('Feel', x.feel || null, '/5', r && !x.feel ? '<button class="lnk" data-act="home-check">Rate it</button>' : '', x.feel < 2.75)}</div>`;
   const foot = r ? `<p class="hm-p">${r.flags.length ? esc(r.flags.join('. ')) + '.' : 'Nothing is flagging you today.'}${r.hrvBuild != null ? ` Still learning your normal HRV: ${r.hrvBuild} of 10 mornings.` : ''}</p>`
     : `<p class="hm-p">No numbers yet today.</p><div class="hm-b"><button class="pill pri" data-act="home-paste">${ic('paste')}Paste</button><button class="pill" data-act="home-check">Check In</button></div>`;
-  return `<section class="hm" id="hm-ready" aria-label="Ready to train" data-act="ready-open"><div class="hm-h"><h2 class="tc-e"><a href="#readiness" aria-label="Ready to Train: details and trends">${ic('pulse')}Ready to Train${ic('chevR')}</a></h2>${r ? `<span class="tpill r-${esc(r.level)}"><i></i>${esc(r.level === 'green' ? 'Ready' : r.title)}</span>` : ''}</div>${grid}${foot}</section>`;
+  return `<section class="hm" id="hm-ready" aria-label="Ready to train" data-act="ready-open"><div class="hm-h"><h2 class="tc-e"><a href="#readiness" aria-label="Ready to Train: details and trends">${ic('pulse')}Ready to Train${ic('chevR')}</a></h2>${r ? `<span class="tpill r-${esc(r.level)}"><i></i>${esc(r.level === 'green' ? 'Ready' : r.title)}</span>` : ''}</div>${grid}${foot}${ckHome()}</section>`;
 }
 function homeTiles() { if (calSeen !== dayKey()) { calSeen = dayKey(); calDay = null; } const c = $('#hm-cal'), r = $('#hm-ready'); if (c) c.outerHTML = schedHtml(); if (r) r.outerHTML = readyHtml(); rdyDraw(); }
 document.addEventListener('visibilitychange', () => { if (!document.hidden) homeTiles(); });   // a new day clears yesterday's
@@ -7438,29 +7588,67 @@ function raList(items) {
   let l = (items || []).map(x => x && x.album).filter(a => a && a.id); for (const [u, x] of raOwn) { if (Date.now() - x.t > 6e5) { raOwn.delete(u); continue; } const has = l.some(a => a.uri === u); if (!x.on) l = l.filter(a => a.uri !== u); else if (!has && albMem.has(u)) l.unshift(albMem.get(u)); } return l;
 }
 const raHtml = items => { const l = raList(items); return `<div id="ra">${l.length ? section('Recently Added', shelf(l.map(albumCard)), '#library/added') : ''}</div>`; };
-async function raLoad(now) { if (now) dropCache('/me/albums'); const c = [...cache].find(([k]) => k.startsWith('/me/albums?limit=')); if (c && Date.now() - c[1].t > 5e4) cache.delete(c[0]); try { const r = await getPage('/me/albums', 20); if ($('#ra')) swapIn('#ra', raHtml(r.items)); } catch {} }
+async function raLoad(now) { if (now) for (const k of [...cache.keys()]) if (k.startsWith('/me/albums')) cache.delete(k); const c = [...cache].find(([k]) => k.startsWith('/me/albums?limit=')); if (c && Date.now() - c[1].t > 5e4) cache.delete(c[0]); try { const r = await getPage('/me/albums', 20); if ($('#ra')) swapIn('#ra', raHtml(r.items)); } catch {} }
+/* ---------- opens at once ----------
+   Music and the Library pages used to wait for Spotify every time. Now they draw from what Spotify said last time, kept on this
+   phone, and only the parts that turn out different are drawn again. Adding, removing or editing anything here throws that copy
+   away, so a page never shows an old answer to something you just did. */
+const seenM = new Map(); let seenV = 0;
+const seenSlim = (k, v) => /^(available_markets|external_ids|copyrights|preview_url|href|label|popularity|video_thumbnail)$/.test(k) ? undefined : (k === 'tracks' || k === 'items') && v && typeof v === 'object' && !Array.isArray(v) ? { total: v.total } : v;
+async function seenGet(k) {   // { v, at }, or null. at is 0 for a copy from an earlier visit
+  if (!me || !me.id) return null; const m = seenM.get(k); if (m) return m.id === me.id ? m : null; const ver = seenV; let r = null;
+  try { r = await Promise.race([idb('readonly', st => st.get('seen:' + k)), sleep(400)]); } catch {} if (!r || r.id !== me.id || ver !== seenV) return null;
+  try { const o = { id: r.id, v: JSON.parse(r.s), at: 0 }; seenM.set(k, o); return o; } catch { return null; }
+}
+function seenPut(k, v) { if (!me || !me.id || !v) return; let s; try { s = JSON.stringify(v, seenSlim); } catch { return; } seenM.set(k, { id: me.id, v, at: Date.now() }); idb('readwrite', st => st.put({ id: me.id, s }, 'seen:' + k)).catch(() => {}); }
+function seenDrop(prefix) {   // called with the same starts of addresses as dropCache
+  const ks = ['playlists', 'albums', 'added', 'artists', 'songs', 'music'].filter(k => prefix === '/me/' ? k !== 'music' : prefix.startsWith('/me/playlists') ? k === 'playlists' || k === 'music' : prefix.startsWith('/me/albums') ? k === 'albums' || k === 'added' : false); if (!ks.length) return;
+  seenV++; ks.forEach(k => seenM.delete(k)); idb('readwrite', st => { let r; ks.forEach(k => { r = st.delete('seen:' + k); }); return r; }).catch(() => {});
+}
+const seenSig = v => JSON.stringify((Array.isArray(v) ? v : (v && v.items) || []).map(x => { const a = x && (x.album || x.track || x); return a ? [a.id, a.name, (a.images || []).length] : 0; })) + !!(v && v.next);
+async function seenPage(k, load) {   // what to draw now; if the fresh answer differs, the page is drawn again where you are
+  const o = await seenGet(k), ver = seenV, keep = v => { if (ver === seenV && !(v && v.cut)) seenPut(k, v); };
+  if (!o) { const v = await load(); keep(v); return v; }
+  if (Date.now() - o.at > 12e4) { const seq = renderSeq; load().then(v => { const same = seenSig(v) === seenSig(o.v); if (ver !== seenV) return; keep(v); if (!same && !v.cut && seq === renderSeq) seenRedraw(seq); }).catch(() => {}); }
+  return o.v;
+}
+async function seenRedraw(seq) {
+  const h = curHash(), l = $('#lm-list'), view = $('#view'); if (l && pager && l.children.length > 50) return;   // you've loaded more since: the new copy is there next time
+  const m = routes.map(([re, fn]) => [h.match(re), fn]).find(([x]) => x); if (!m) return; ctxs.clear(); let html; try { html = await m[1](m[0]); } catch { return; } if (seq !== renderSeq) return;
+  const y = window.scrollY; view.innerHTML = html; afterRender(); progScroll = Date.now() + 400; window.scrollTo(0, y);
+}
+async function libAll(kind) {   // every saved album (up to 500) or everyone you follow (up to 1,000), so they can be sorted
+  if (kind === 'albums') {
+    const r = await getPage('/me/albums', 50), ok = x => x && x.album, one = (r.items || []).length, all = [(r.items || []).filter(ok)], tot = Math.min(500, +r.total || 0);
+    if (one && r.next && tot > one) { const off = []; for (let o = one; o < tot && off.length < 30; o += one) off.push(o);
+      for (let i = 0; i < off.length; i += 4) { const g = await Promise.allSettled(off.slice(i, i + 4).map(o => api(`/me/albums?limit=${one}&offset=${o}`, { waits: 1 }))); const bad = g.findIndex(x => x.status !== 'fulfilled'); for (const x of bad < 0 ? g : g.slice(0, bad)) all.push(((x.value || {}).items || []).filter(ok)); if (bad >= 0) return { items: all.flat().map(x => x.album), cut: true }; } }
+    return { items: all.flat().map(x => x.album) };
+  }
+  let r = ((await get('/me/following?type=artist&limit=50')) || {}).artists || {}, all = (r.items || []).filter(x => x && x.id), cut = false;
+  for (let n = 0; r.next && all.length < 1000 && n < 25; n++) { try { r = ((await api(r.next)) || {}).artists || {}; all = all.concat((r.items || []).filter(x => x && x.id)); } catch { cut = true; break; } }
+  const seen = new Set(); all = all.filter(x => !seen.has(x.id) && seen.add(x.id)); return { items: all, cut };
+}
+/* the Music page, in parts that can be swapped one at a time */
+let mhOn = null;
+const mhAsk = async () => (await Promise.allSettled([get('/me/player/recently-played?limit=40', 30000), getPage('/me/top/artists?time_range=medium_term', 20), getPage('/me/albums', 20), getPage('/me/playlists', 20)])).map(r => r.status === 'fulfilled' ? r.value : null);
+function mhParts(res) {
+  const heavy = heavyGenres((res[1] || {}).items), recent = dedupeAlbums(((res[0] || {}).items || []).map(x => x && x.track)), artists = ((res[1] || {}).items || []).filter(Boolean), pls = ((res[3] || {}).items || []).filter(Boolean);
+  return { tl: section('Explore Metal', `<div class="shelf tshelf">${tilesHtml(heavy.all, heavy.mine)}</div>`, '#explore'), rp: recent.length ? section('Recently Played', shelf(recent.map(albumCard))) : '', fa: artists.length ? section('Your Favorite Artists', shelf(artists.map(artistCard))) : '', ra: raHtml((res[2] || {}).items), pl: pls.length ? section('Your Playlists', shelf(pls.map(playlistCard)), '#library/playlists') : '' };
+}
+async function mhFresh(seq, was) {
+  const ver = seenV, got = await mhAsk(); if (!got.some(Boolean)) return; const res = got.map((v, i) => v || was[i]); if (ver === seenV) seenPut('music', res); if (seq !== renderSeq || !mhOn || !$('#mh-rp')) return;
+  const P = mhParts(res); for (const k of ['tl', 'rp', 'fa', 'pl']) if (P[k] !== mhOn[k]) { const b = $('#mh-' + k), x = [...b.querySelectorAll('.shelf')].map(e => e.scrollLeft); b.innerHTML = P[k]; b.querySelectorAll('.shelf').forEach((e, i) => { if (x[i]) e.scrollLeft = x[i]; }); if (k === 'tl') loadGenreArt(); }
+  if (P.ra !== mhOn.ra) swapIn('#ra', P.ra); mhOn = P;
+}
 async function viewMusic() {
-  const res = await Promise.allSettled([
-    get('/me/player/recently-played?limit=40', 30000),
-    getPage('/me/top/artists?time_range=medium_term', 20),
-    getPage('/me/albums', 20),
-    getPage('/me/playlists', 20),
-  ]);
-  const ok = i => res[i].status === 'fulfilled' ? res[i].value : null;
+  const old = await seenGet('music'), ver = seenV, res = old ? old.v : await mhAsk(); if (!old && res.some(Boolean) && ver === seenV) seenPut('music', res);
   let h = head('Music', `<span class="hbtns"><a class="hbtn" href="#stats" aria-label="Your Stats">${ic('chart')}</a><button data-act="account" aria-label="Account">${avatar()}</button></span>`);
   h += dvBtn() + djCard(false);
   const links = [['playlists', 'Playlists', 'plist'], ['artists', 'Artists', 'person'], ['albums', 'Albums', 'disc'], ['songs', 'Songs', 'note']];
   h += `<nav class="libnav">${links.map(([k, label, icon]) => `<a href="#library/${k}">${ic(icon)}<span>${label}</span>${ic('chevR')}</a>`).join('')}<a href="#dj">${ic('horse')}<span>DJ Sets &amp; Voice</span>${ic('chevR')}</a><a href="#stats">${ic('chart')}<span>Your Stats</span>${ic('chevR')}</a><a href="#musiclog">${ic('star')}<span>Music Log</span>${ic('chevR')}</a></nav>`;
-  const heavy = heavyGenres((ok(1) || {}).items);
-  await Promise.all([chOpen(), sndOpen()]); h += chHtml('new') + chHtml('top') + sndShelf(); setTimeout(() => { sndLoad(); sndArt(); }, 0);
-  h += section('Explore Metal', `<div class="shelf tshelf">${tilesHtml(heavy.all, heavy.mine)}</div>`, '#explore');
-  const recent = dedupeAlbums(((ok(0) || {}).items || []).map(x => x && x.track));
-  if (recent.length) h += section('Recently Played', shelf(recent.map(albumCard)));
-  const artists = ((ok(1) || {}).items || []).filter(Boolean);
-  if (artists.length) h += section('Your Favorite Artists', shelf(artists.map(artistCard)));
-  h += raHtml((ok(2) || {}).items); drawn.delete('#ra');
-  const pls = ((ok(3) || {}).items || []).filter(Boolean);
-  if (pls.length) h += section('Your Playlists', shelf(pls.map(playlistCard)), '#library/playlists');
+  const P = mhParts(res), box = (k, x) => `<div id="mh-${k}">${x}</div>`; await Promise.all([chOpen(), sndOpen()]); h += chHtml('new') + chHtml('top') + sndShelf(); setTimeout(() => { sndLoad(); sndArt(); }, 0);
+  h += box('tl', P.tl) + box('rp', P.rp) + box('fa', P.fa) + P.ra + box('pl', P.pl); drawn.delete('#ra'); mhOn = P;
+  if (old && Date.now() - old.at > 3e4) { const seq = renderSeq; setTimeout(() => mhFresh(seq, res), 0); }
   return h;
 }
 
@@ -7890,7 +8078,7 @@ async function viewLib(kind) {
   const titles = { playlists: 'Playlists', artists: 'Artists', albums: 'Albums', songs: 'Songs', added: 'Recently Added' };
   let h = backBtn() + head(titles[kind]);
   if (kind === 'playlists') {
-    const r = await getPage('/me/playlists', 50);
+    const r = await seenPage('playlists', () => getPage('/me/playlists', 50));
     const items = (r.items || []).filter(Boolean);
     h = `<div class="pl-top">${backBtn()}<span><button class="pl-ib" data-act="pl-new" aria-label="New Playlist">${ic('plus')}</button></span></div>` + head(titles[kind]);
     if (!items.length) return h + emptyMsg('No playlists yet', 'Tap the plus to make one.');
@@ -7898,24 +8086,19 @@ async function viewLib(kind) {
       setPager(r.next, its => its.filter(Boolean).map(playlistCard).join(''), d => ({ items: d.items || [], next: d.next }));
   }
   if (kind === 'added') {
-    const r = await getPage('/me/albums', 50), l = raList(r.items); if (!l.length) return h + emptyMsg('Nothing here yet', 'Albums you add show up here, newest first.');
+    const r = await seenPage('added', () => getPage('/me/albums', 50)), l = raList(r.items); if (!l.length) return h + emptyMsg('Nothing here yet', 'Albums you add show up here, newest first.');
     return h + `<div class="lgrid" id="lm-list">${l.map(albumCard).join('')}</div>` + setPager(r.next, its => its.map(x => x && x.album).filter(Boolean).map(albumCard).join(''), d => ({ items: d.items || [], next: d.next }));
   }
   if (kind === 'albums') {
-    // load every saved album (up to 500) so they can be sorted by release date
-    let r = await getPage('/me/albums', 50), all = (r.items || []).filter(x => x && x.album);
-    for (let n = 0; r && r.next && all.length < 500 && n < 30; n++) { try { r = await api(r.next); all = all.concat((r.items || []).filter(x => x && x.album)); } catch { break; } }
+    const all = (await seenPage('albums', () => libAll('albums'))).items;
     if (!all.length) return h + emptyMsg('No saved albums yet');
-    libData.albums = all.map(x => x.album);   // Spotify's own order is most recently added first
+    libData.albums = all;   // Spotify's own order is most recently added first
     const sv = Object.entries(upSaved()).filter(([, x]) => !x.done).map(([k, x]) => ({ ...x, ...(up.l[k] || {}), k, saved: true }));
     if (sv.length) h += section('Saved for Release Day', shelf(sv.sort((a, b) => a.d < b.d ? -1 : 1).map(upCard)));
     return h + libPage('albums');
   }
   if (kind === 'artists') {
-    // load everyone you follow (up to 1,000): Spotify sends them in no useful order, so A–Z needs the full list
-    let r = ((await get('/me/following?type=artist&limit=50')) || {}).artists || {}, all = (r.items || []).filter(x => x && x.id), cut = false;
-    for (let n = 0; r.next && all.length < 1000 && n < 25; n++) { try { r = ((await api(r.next)) || {}).artists || {}; all = all.concat((r.items || []).filter(x => x && x.id)); } catch { cut = true; break; } }
-    const seen = new Set(); all = all.filter(x => !seen.has(x.id) && seen.add(x.id));
+    const { items: all, cut } = await seenPage('artists', () => libAll('artists'));   // Spotify sends them in no useful order, so A–Z needs the full list
     if (!all.length) return h + emptyMsg('No followed artists yet', 'Follow artists on Spotify and they’ll appear here.');
     libData.artists = all;
     if (libSort.artists === 'played') { try { await libPlayed(); } catch { libSort.artists = 'az'; } }
@@ -7923,7 +8106,7 @@ async function viewLib(kind) {
     return h + libPage('artists');
   }
   // songs
-  const r = await getPage('/me/tracks', 50);
+  const r = await seenPage('songs', () => getPage('/me/tracks', 50));
   const ts = (r.items || []).map(x => x && x.track).filter(t => t && t.uri);
   if (!ts.length) return h + emptyMsg('No saved songs yet', 'Songs you like on Spotify appear here.');
   const c = { uris: ts.map(t => t.uri) }, cid = regCtx(c);
@@ -7936,10 +8119,10 @@ async function viewLib(kind) {
 }
 
 async function viewAlbum(id) {
-  const a = await get('/albums/' + encodeURIComponent(id)); albNote(a);
+  const a = await get('/albums/' + encodeURIComponent(id), 18e5); albNote(a);
   let tracks = ((a.tracks || {}).items || []).filter(Boolean);
   let next = (a.tracks || {}).next;
-  while (next && tracks.length < 400) { const p = await api(next); tracks = tracks.concat((p.items || []).filter(Boolean)); next = p.next; }
+  while (next && tracks.length < 400) { const p = await get(next, 18e5); tracks = tracks.concat((p.items || []).filter(Boolean)); next = p.next; }
   const cid = regCtx({ context_uri: a.uri, uris: tracks.map(t => t.uri) });
   const total = tracks.reduce((s, t) => s + (t.duration_ms || 0), 0);
   const kind = a.album_type === 'single' ? (tracks.length > 3 ? 'EP' : 'Single') : a.album_type === 'compilation' ? 'Compilation' : 'Album';
@@ -8234,8 +8417,9 @@ async function tsRank(a, ask, pool) {   // [Spotify songs in Deezer's order], or
   const l = []; for (const w of want) if (w.t && l.length < 10 && !l.some(x => x.uri === w.t.uri)) l.push(slimTrack(w.t)); if (l.length < Math.min(3, keys.size)) return null;   // hardly any of them are this artist's: that was another band
   tsSave(a.id, { t: Date.now() - (bad || Date.now() < rlUntil ? TS_DAY - 30 * 60000 : 0), dz: best.id, l, n: want.length }); return l;   // cut short: try again in half an hour
 }
-async function viewArtist(id) {
-  const a = await get('/artists/' + encodeURIComponent(id));
+/* an artist's ten top songs. Working out the order takes a few lookups, so the page opens first and these fill in */
+const topWait = new Map();
+async function artistTop(a, id) {
   const old = (await tsLoad())[id], fresh = old && Date.now() - old.t < TS_DAY && old.l.length > 4, ask = fresh ? null : tsAsk(a.name, old && old.dz); if (ask) ask.catch(() => {});
   // Spotify's search puts an artist's best-known songs first; a second page and a plain name search fill any gaps. It stands in if Deezer has no answer.
   const byArtist = 'artist:"' + a.name + '"';
@@ -8261,20 +8445,32 @@ async function viewArtist(id) {
   else for (let off = 20; tracks.length < 10 && off <= 40; off += 10) {   // dig deeper for artists with lots of versions
     try { const r = await get('/search?type=track&limit=10&offset=' + off + '&q=' + encodeURIComponent(byArtist), 600000); const items = ((r || {}).tracks || {}).items || []; take(items); if (items.length < 10) break; } catch { break; }
   }
+  return { tracks, ranked };
+}
+function artistTopHtml(id, { tracks, ranked }) {
+  const more = ranked && ranked.length > 9 && ((tsMem[id] || {}).n || 11) > 10; if (!tracks.length) return ''; const tc = regCtx({ uris: tracks.map(x => x.uri) });
+  return section('Top Songs', `<p class="t2 trend-n">${ranked ? 'What Deezer listeners play most right now.' : 'In Spotify’s search order.'}</p><div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, tc)).join('')}</div>${more ? `<a class="rel-more" href="#topsongs/${esc(id)}">More Top Songs</a>` : ''}`, more ? '#topsongs/' + esc(id) : '');
+}
+const topNames = T => JSON.stringify(T.tracks.slice(0, 3).map(t => t.name.replace(/\s*[-(\[].*$/, '').trim()).filter(Boolean));
+async function topFill(box) {
+  const id = box.dataset.id, w = topWait.get(id), T = w ? await w : { tracks: [] }; if (!box.isConnected || !box.dataset.wait) return; delete box.dataset.wait; box.innerHTML = artistTopHtml(id, T); highlightRows(); refreshSaveButtons();
+}
+async function viewArtist(id) {
+  const a = await get('/artists/' + encodeURIComponent(id), 18e5), had = (await tsLoad())[id], quick = had && Date.now() - had.t < TS_DAY && had.l.length > 4, top = quick ? await artistTop(a, id) : null;
+  if (!quick) topWait.set(id, artistTop(a, id).catch(() => ({ tracks: [], ranked: null }))); else topWait.delete(id);
   const cid = regCtx({ context_uri: a.uri, uris: [] });
   const big = pic(a.images, 1000), small = pic(a.images, 160);
   const photo = big ? `<img class="hero-blur" src="${esc(big)}" alt="" aria-hidden="true"><img class="hero-img" src="${esc(big)}" alt="" decoding="async">` : art('');
   const gl = (a.genres || []).slice(0, 3).join(' · ');
   let h = backBtn(true) + `<div class="ahead"${small ? ` data-tint="${esc(small)}"` : ''}><div class="hero">${photo}<div class="hero-scrim"></div><div class="hero-in"><div class="hero-tx"><button class="hero-c" id="artist-con" data-act="tour-go" hidden></button><h1>${esc(a.name)}</h1>${gl ? `<p class="hero-g">${esc(gl)}</p>` : ''}</div><div class="hero-b"><button class="pill-s" data-act="save" data-save="${esc(a.uri)}" data-kind="artist">Follow</button><button class="hero-play" data-act="playall" data-c="${cid}" aria-label="Play ${esc(a.name)}">${ic('play')}</button><button class="hero-ic" data-act="share" data-url="${esc('https://open.spotify.com/artist/' + a.id)}" data-name="${esc(a.name)}" aria-label="Share ${esc(a.name)}">${ic('share')}</button></div></div></div><div class="hero-tail"></div></div>`;
   h += `<div id="artist-new">${newHtml(id, true)}</div>`;
-  const more = ranked && ranked.length > 9 && ((tsMem[id] || {}).n || 11) > 10;
-  if (tracks.length) { const tc = regCtx({ uris: tracks.map(x => x.uri) }); h += section('Top Songs', `<p class="t2 trend-n">${ranked ? 'What Deezer listeners play most right now.' : 'In Spotify’s search order.'}</p><div class="tlist ranked">${tracks.map((t, i) => trackRow(t, i, tc)).join('')}</div>${more ? `<a class="rel-more" href="#topsongs/${esc(id)}">More Top Songs</a>` : ''}`, more ? '#topsongs/' + esc(id) : ''); }
+  h += `<div id="artist-top" data-id="${esc(id)}"${quick ? '' : ' data-wait="1"'}>${quick ? artistTopHtml(id, top) : section('Top Songs', `<div class="top-sk" role="status" aria-label="Loading">${'<i></i>'.repeat(10)}</div>`)}</div>`;
   const dc = discCached(id);
   h += `<div id="artist-rel" data-id="${esc(id)}" data-name="${esc(a.name)}" data-f="all"${dc ? ' data-done="1"' : ''}>${dc ? discHtml(id, 'all', false) : discSkel()}</div>`;
   h += `<div id="artist-vid" data-id="${esc(id)}" data-name="${esc(a.name)}"></div>`;
   h += `<div id="artist-tour" data-id="${esc(id)}" data-name="${esc(a.name)}"></div>`;
   h += `<div id="artist-extra" data-name="${esc(a.name)}"></div>`;
-  h += `<div id="artist-sim" data-id="${esc(id)}" data-name="${esc(a.name)}" data-g="${esc((a.genres || [])[0] || '')}" data-t="${esc(JSON.stringify(tracks.slice(0, 3).map(t => t.name.replace(/\s*[-(\[].*$/, '').trim()).filter(Boolean)))}"></div>`;
+  h += `<div id="artist-sim" data-id="${esc(id)}" data-name="${esc(a.name)}" data-g="${esc((a.genres || [])[0] || '')}" data-t="${quick ? esc(topNames(top)) : ''}"></div>`;
   const url = safeUrl(a.external_urls && a.external_urls.spotify);
   if (url) h += `<div class="foot"><a href="${esc(url)}" target="_blank" rel="noopener">Open ${esc(a.name)} in Spotify</a></div>`;
   return h;
@@ -8549,7 +8745,7 @@ function simWatch(box) {
   if (box.dataset.on) return; box.dataset.on = '1';
   const id = box.dataset.id, go = async () => {
     let r = simMem.get(id);
-    if (!r) { let songs = []; try { songs = JSON.parse(box.dataset.t || '[]'); } catch {} r = await simLoad(box.dataset.name, songs, box.dataset.g, id); if (r.list.length > 1) simMem.set(id, r); }
+    if (!r) { let songs = []; const w = !box.dataset.t && topWait.get(id); try { songs = JSON.parse(w ? topNames(await w) : box.dataset.t || '[]'); } catch {} r = await simLoad(box.dataset.name, songs, box.dataset.g, id); if (r.list.length > 1) simMem.set(id, r); }
     if (box.isConnected) box.innerHTML = simHtml(r, box.dataset.g);
   };
   if (simMem.has(id) || !('IntersectionObserver' in window)) { go(); return; }
@@ -8718,12 +8914,15 @@ function openClaude() {
   </div><button class="sh-i cancel" data-act="close-sheet">${on ? 'Done' : 'Cancel'}</button>`);
 }
 /* ---------- Equalizer & Crossfade ----------
-   White Horse plays through the Spotify app, and Spotify doesn't let other apps change its sound, so these are
-   settings to dial into Spotify's own 6-band equalizer (60 Hz, 150 Hz, 400 Hz, 1 kHz, 2.4 kHz, 15 kHz).
+   Spotify doesn't let other apps change its sound, so these are settings to dial in elsewhere: Spotify's own 6-band
+   equalizer, which only works on music playing in the Spotify app, or the 5-band one in Sennheiser's app, which works in the
+   earbuds and so covers White Horse's own player too. The Sennheiser numbers come from the same presets, lighter on the bass
+   because the Momentum True Wireless 4 already lean that way.
    They follow where each part of a metal mix lives: kick and bass weight around 50-80 Hz, low-mid mud at
    200-500 Hz (what mix engineers cut most), guitar grind around 1 kHz, kick-beater click and pick attack at
    2-5 kHz, cymbals and air up top. Small moves and more cuts than boosts: big boosts distort on earbuds. */
-const EQ_HZ = ['60', '150', '400', '1K', '2.4K', '15K'];
+const EQ_HZ = ['60', '150', '400', '1K', '2.4K', '15K'], EQ_SE = ['63', '250', '1K', '4K', '8K'], eqIn = () => store.get('eqin') === 'se' ? 'se' : 'sp';
+const eqVals = p => { const v = p.v; if (eqIn() !== 'se' || !v.some(x => x)) return eqIn() === 'se' ? [0, 0, 0, 0, 0] : v; const r = x => Math.max(-6, Math.min(6, Math.round(x * 2) / 2)); return [r(v[0] - 1), r((v[1] + v[2]) / 2 - 1.5), r(v[3]), r(v[4]), r(v[5] / 2)]; };
 const EQP = [
   { k: 'deathcore', n: 'Deathcore', v: [4, 2, -3, 0, 2, 2], why: 'Sub weight for breakdowns and drops, low-mid mud pulled out, a little bite for the kick and the vocals.', re: /deathcore|slam|brutal death/ },
   { k: 'metalcore', n: 'Metalcore', v: [3, 1, -2, 1, 2, 3], why: 'Punchy kick, clear clean choruses, and air for synths and cymbals.', re: /metalcore|post-hardcore|melodic hardcore|screamo|easycore/ },
@@ -8738,28 +8937,30 @@ const EQP = [
 let eqSug = null;   // {artist, genre, k} for what's playing
 const eqFor = genres => { for (const p of EQP) if (p.re && (genres || []).some(g => p.re.test(g))) return p.k; return null; };
 function eqSpark(v) {
-  const pts = v.map((x, i) => `${4 + i * 10},${17 - x * 2.4}`).join(' L');
+  const pts = v.map((x, i) => `${4 + i * 50 / (v.length - 1)},${17 - x * 2.4}`).join(' L');
   return `<svg class="eq-sp" viewBox="0 0 58 34" aria-hidden="true"><line x1="0" y1="17" x2="58" y2="17"/><path d="M${pts}"/></svg>`;
 }
 function eqDetail(p) {
-  const W = 320, H = 150, x = i => 26 + i * 53.6, y = v => 70 - v * 8;
-  const pts = p.v.map((v, i) => [x(i), y(v)]);
+  const V = eqVals(p), HZ = eqIn() === 'se' ? EQ_SE : EQ_HZ, N = V.length - 1, W = 320, H = 150, x = i => 26 + i * 268 / N, y = v => 70 - v * 8;
+  const pts = V.map((v, i) => [x(i), y(v)]);
   let d = `M${pts[0][0]},${pts[0][1]}`;
   for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], cx = (x0 + x1) / 2; d += ` C${cx},${y0} ${cx},${y1} ${x1},${y1}`; }
-  return `<div class="eq-det"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.n)}: ${p.v.map((v, i) => EQ_HZ[i] + ' ' + (v > 0 ? '+' : '') + v + ' dB').join(', ')}">
-    <line class="zero" x1="8" y1="70" x2="${W - 8}" y2="70"/><path class="fill" d="${d} L${pts[5][0]},70 L${pts[0][0]},70 Z"/><path class="crv" d="${d}"/>
-    ${pts.map(([cx, cy], i) => `<circle cx="${cx}" cy="${cy}" r="6"/><text class="db" x="${cx}" y="${p.v[i] >= 0 ? cy - 13 : cy + 24}">${p.v[i] > 0 ? '+' : ''}${p.v[i]}</text><text class="hz" x="${cx}" y="${H - 8}">${EQ_HZ[i]}</text>`).join('')}
-  </svg></div>`;
+  return `<div class="eq-det"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(p.n)}: ${V.map((v, i) => HZ[i] + ' ' + (v > 0 ? '+' : '') + v + ' dB').join(', ')}">
+    <line class="zero" x1="8" y1="70" x2="${W - 8}" y2="70"/><path class="fill" d="${d} L${pts[N][0]},70 L${pts[0][0]},70 Z"/><path class="crv" d="${d}"/>
+    ${pts.map(([cx, cy], i) => `<circle cx="${cx}" cy="${cy}" r="6"/><text class="db" x="${cx}" y="${V[i] >= 0 ? cy - 13 : cy + 24}">${V[i] > 0 ? '+' : ''}${V[i]}</text><text class="hz" x="${cx}" y="${H - 8}">${HZ[i]}</text>`).join('')}
+  </svg>${eqIn() === 'sp' && p.v.some(x => x) ? '<p class="eq-mt">On Momentum True Wireless 4, set 150 Hz about 2 lower. They already push the bass.</p>' : ''}</div>`;
 }
 function soundSheet() {
   const sel = store.get('eq') || '';
   const sug = eqSug && eqSug.k;
   let h = `<div class="sh-h">Equalizer &amp; Crossfade</div>
-    <p class="sh-note">White Horse plays through the Spotify app, and Spotify doesn’t let other apps change its sound. Set these in Spotify: tap your profile picture, then <b>Settings and privacy</b> → <b>Playback</b>.</p>`;
+    <div class="seg eq-in"><button class="${eqIn() === 'sp' ? 'on' : ''}" data-act="eq-in" data-v="sp" aria-pressed="${eqIn() === 'sp'}">Spotify App</button><button class="${eqIn() === 'se' ? 'on' : ''}" data-act="eq-in" data-v="se" aria-pressed="${eqIn() === 'se'}">Sennheiser App</button></div>
+    <p class="sh-note">${eqIn() === 'se' ? 'These change the sound in your earbuds, so they work on everything, White Horse’s own player included. Open <b>Smart Control Plus</b>, pick your earbuds, then the equalizer. Made for <b>Momentum True Wireless 4</b>.' : 'These only change music playing in the <b>Spotify app</b>, not in White Horse’s own player. In Spotify, tap your profile picture, then <b>Settings and privacy</b> → <b>Playback</b> → <b>Equalizer</b>.'} Use one equalizer at a time, or they add up.</p>`;
   if (eqSug) h += `<div class="eq-sug">${eqSug.k ? `Now playing <b>${esc(eqSug.artist)}</b> (${esc(gTitle(eqSug.genre))}): try <b>${esc(EQP.find(p => p.k === eqSug.k).n)}</b>.` : `Spotify doesn’t list a genre for <b>${esc(eqSug.artist)}</b>. Pick the style that fits.`}</div>`;
-  h += `<div class="sh-h2" style="padding-top:4px">Equalizer presets</div><div class="eq-list">${EQP.map(p => `<button class="eq-row${p.k === sel ? ' on' : ''}" data-act="eq-pick" data-k="${p.k}" aria-expanded="${p.k === sel}"><span class="eq-tx"><b>${esc(p.n)}${p.k === sug ? '<em>Suggested</em>' : ''}</b><small>${esc(p.why)}</small></span>${eqSpark(p.v)}</button>${p.k === sel ? eqDetail(p) : ''}`).join('')}</div>
-    <p class="sh-note" style="padding-top:10px">In Spotify’s Equalizer, drag each dot to the number above it (60 Hz on the left). These are starting points from where each instrument sits in a metal mix, not lab-tested settings: trust your ears and your earbuds. Keep boosts small, since big ones distort. If moving the dots changes nothing, it’s a known Spotify bug on recent iOS versions, not your settings.</p>
+  h += `<div class="sh-h2" style="padding-top:4px">Equalizer presets</div><div class="eq-list">${EQP.map(p => `<button class="eq-row${p.k === sel ? ' on' : ''}" data-act="eq-pick" data-k="${p.k}" aria-expanded="${p.k === sel}"><span class="eq-tx"><b>${esc(p.n)}${p.k === sug ? '<em>Suggested</em>' : ''}</b><small>${esc(p.why)}</small></span>${eqSpark(eqVals(p))}</button>${p.k === sel ? eqDetail(p) : ''}`).join('')}</div>
+    <p class="sh-note" style="padding-top:10px">${eqIn() === 'se' ? 'Set each slider to the number above it, 63 Hz first. Leave Bass Boost off.' : 'In Spotify’s Equalizer, drag each dot to the number above it (60 Hz on the left).'} These are starting points from where each instrument sits in a metal mix, not lab-tested settings: trust your ears and your earbuds. Keep boosts small, since big ones distort.${eqIn() === 'sp' ? ' If moving the dots changes nothing, it’s a known Spotify bug on recent iOS versions, not your settings.' : ''}</p>
     <div class="sh-h2">Crossfade and transitions</div>
+    <p class="sh-note">For music playing in the Spotify app, under <b>Settings and privacy</b> → <b>Playback</b>.</p>
     <ul class="eq-how">
       <li><b>Albums: Crossfade off, Gapless on</b><small>Songs that run into each other stay seamless, and breakdowns land where the band put them.</small></li>
       <li><b>Shuffle and playlists: 3–5 seconds</b><small>Smooth handoffs without eating the next song’s intro.</small></li>
@@ -9598,7 +9799,7 @@ async function route() {
     const html = await match[1](match[0]);
     if (seq !== renderSeq) return;
     view.innerHTML = html;
-    view.classList.remove('enter'); void view.offsetWidth; view.classList.add('enter');
+    const again = view.classList.contains('enter'); view.classList.toggle('enter', !again); view.classList.toggle('enter2', again);
     afterRender();
     if (restoreY) { const go = () => { progScroll = Date.now() + 400; window.scrollTo(0, restoreY); }; requestAnimationFrame(go); setTimeout(() => { if (Math.abs(window.scrollY - restoreY) > 4 && seq === renderSeq) go(); }, 450); }
   } catch (e) {
@@ -9615,7 +9816,7 @@ function afterRender() {
   if ($('#nu-root')) nAfter(); if ($('#pe-l')) peAfter(); if ($('#pl-sg')) sgWatch();
   const ah = $('.ahead[data-tint]'); if (ah) heroTint(ah.dataset.tint, ah);
   const ax = $('#artist-extra'); if (ax) loadArtistExtra(ax); const at = $('#artist-tour'); if (at) tourLoad(at);
-  const sm = $('#artist-sim'); if (sm) simWatch(sm); const vb = $('#artist-vid'); if (vb) vidWatch(vb);
+  const tp = $('#artist-top'); if (tp && tp.dataset.wait) topFill(tp); const sm = $('#artist-sim'); if (sm) simWatch(sm); const vb = $('#artist-vid'); if (vb) vidWatch(vb);
   const ad = $('#artist-rel'); if (ad && !ad.dataset.done) loadDisc(ad);
   if ($('#rel')) loadReleases(); if ($('#soon')) setTimeout(loadUp, 2500); if ($('#shows')) loadShows(); if ($('#mlog-h')) setTimeout(mlPicks, 3500);
   if ($('#wx')) loadWx();
@@ -9981,7 +10182,7 @@ function jumpTo(t, x = {}) {   // show this song now; Spotify's own report follo
 }
 const sdkActive = () => !!(sdkPlayer && sdkId && ps && ((ps.device && ps.device.id === sdkId) || sdkLoud()));
 function setState(n) {
-  const old = ps, prev = ps && ps.uri;
+  const old = ps, prev = ps && ps.uri; if (n && n.uri && (n.uri !== prev || !old || old.playing !== n.playing)) plNote(`${n.uri !== prev ? 'song changed' : n.playing ? 'playing' : 'paused'}, ${plWho(n.device)}`);
   if (n && n.uri && n.uri === prev) keepTime(old, n);
   ps = n;
   if (dj.on && ps && ps.uri) { if (ps.uri !== prev) { djOnTrack(old); renderDJ(); } else dj.seen = Date.now(); }
@@ -10327,15 +10528,15 @@ async function playSure(body, was) {   // Spotify sometimes says yes and the app
   for (let k = 0; k < 2; k++) {
     await sleep(3600); if (!mine() || document.hidden) return; let d = null; try { d = await api('/me/player?additional_types=episode'); } catch { return; }
     if (!mine() || !d || !d.is_playing || !d.item || !d.device || d.item.uri !== was.uri || (d.progress_ms || 0) < was.p + (Date.now() - was.t) - 2500) return;
-    if (k) return toast('Spotify is still on the last song. Open the Spotify app once, then try again.');
+    plNote('still on the last song' + (k ? ', told you' : ', asked again')); if (k) return toast('Spotify is still on the last song. Open the Spotify app once, then try again.');
     if (want.uri) want.uri.until = Date.now() + 4000; try { await api('/me/player/play?device_id=' + encodeURIComponent(d.device.id), { method: 'PUT', body }); } catch { return; } pollSoon();
   }
 }
 async function playCtx(body, shuffle) {
-  activateSdk(); sureTok++;
+  activateSdk(); sureTok++; plNote(`tap: ${plBody(body)} → ${hereOn() && !dj.on && !dj.building ? 'White Horse' : ps && ps.device ? plWho(ps.device) : 'first device found'}${dj.on ? ' (DJ)' : ''}`);
   if (hereOn() && !dj.on && !dj.building) {
     const f = trk.get((body.offset && body.offset.uri) || (body.uris && body.uris[(body.offset && body.offset.position) || 0])), was = ps; if (f && ps && ps.device) jumpTo(f, { ms: 6000, any: true });
-    try { await sdkPlay(body); } catch (e) { if (e && e.reason === 'SKIP') return; unask(); if (f && ps && ps.uri === f.uri) { trail.skip = true; setState(was); } return hereErr(e, body, shuffle); }
+    try { await sdkPlay(body); plNote('started'); } catch (e) { plNote(e && e.reason === 'SKIP' ? 'replaced by a newer tap' : 'gave up: ' + ((e && (e.reason || e.message)) || '?')); if (e && e.reason === 'SKIP') return; unask(); if (f && ps && ps.uri === f.uri) { trail.skip = true; setState(was); } return hereErr(e, body, shuffle); }
     if (shuffle !== undefined) setTimeout(() => api('/me/player/shuffle?state=' + shuffle, { method: 'PUT' }).catch(() => {}).then(pollSoon), 600);
     return pollSoon();
   }
@@ -10351,8 +10552,8 @@ async function playCtx(body, shuffle) {
   const first = !dj.on && !dj.building && trk.get((body.offset && body.offset.uri) || (body.uris && body.uris[(body.offset && body.offset.position) || 0])), before = ps;
   const was = ps && ps.uri ? { uri: ps.uri, playing: ps.playing, p: curProgress(), t: Date.now() } : null;
   if (first && ps && ps.device) jumpTo(first, { ms: 6000, any: true });
-  try { await api('/me/player/play' + dev, { method: 'PUT', body }); playSure(body, was); }
-  catch (e) { unask(); if (first && ps && ps.uri === first.uri) { trail.skip = true; setState(before); } if (e.status === 404) return openDevices(true, body, shuffle); return handlePlayErr(e); }
+  try { await api('/me/player/play' + dev, { method: 'PUT', body }); plNote('Spotify said yes'); playSure(body, was); }
+  catch (e) { plNote(`Spotify said no: ${e.status || 'no answer'} ${e.reason || ''}`); unask(); if (first && ps && ps.uri === first.uri) { trail.skip = true; setState(before); } if (e.status === 404) return openDevices(true, body, shuffle); return handlePlayErr(e); }
   if (shuffle !== undefined) setTimeout(() => api('/me/player/shuffle?state=' + shuffle, { method: 'PUT' }).catch(() => {}).then(pollSoon), 600);
   pollSoon();
 }
@@ -11266,13 +11467,32 @@ function lmOpen() {
   const el = document.createElement('div'); el.id = 'lm'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Lift Mode'); document.body.append(el); document.body.classList.add('lm-on'); LiftLog.lm.show(true); lmDraw(); void el.offsetWidth; el.classList.add('on');
   let x0 = 0, y0 = 0; el.addEventListener('touchstart', e => { x0 = e.touches[0].clientX; y0 = e.touches[0].clientY; if (e.target === document.activeElement && e.target.tagName === 'INPUT') x0 = -1; }, { passive: true });
   el.addEventListener('touchend', e => { const t = e.changedTouches[0], dx = t.clientX - x0, dy = t.clientY - y0; if (x0 >= 0 && Math.abs(dx) > 70 && Math.abs(dx) > Math.abs(dy) * 1.8) { suppressClick = Date.now() + 350; lmGo(dx < 0 ? 1 : -1); } }, { passive: true });
-  el.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.lmf; if (!f) return; const v = LiftLog.lm.set(LiftLog.lm.state().items[lmS.i].id, f, parseFloat(String(e.target.value).replace(',', '.'))); e.target.value = v; });
+  el.addEventListener('change', e => { const f = e.target.dataset && e.target.dataset.lmf; if (!f) return; const v = LiftLog.lm.set(LiftLog.lm.state().items[lmS.i].id, f, parseFloat(String(e.target.value).replace(',', '.'))); e.target.value = v; lmPlDraw(); });
   el.addEventListener('focusin', e => { if (e.target.select) setTimeout(() => { try { e.target.select(); } catch {} }, 30); });
   clearInterval(lmT); lmT = setInterval(lmTick, 250); lmMix(); if (gy.at !== 'set') gymGo(false);
 }
 function lmClose() { const el = $('#lm'); clearInterval(lmT); lmS = null; document.body.classList.remove('lm-on'); LiftLog.lm.show(false); LiftLog.refresh(); if (el) { el.classList.remove('on'); setTimeout(() => el.remove(), 320); } }
 function lmGo(d) { const n = LiftLog.lm.state().items.length, i = lmS.i + d; if (i < 0 || i >= n) return; if (document.activeElement && document.activeElement.blur) document.activeElement.blur(); lmS.i = i; lmS.dir = d > 0 ? 'r' : 'l'; lmS.sum = false; haptic(); lmDraw(); lmS.dir = ''; }
 const lmNextUp = st => { const c = st.items[lmS.i]; if (c && c.g) { const m = st.items.map((x, i) => [x, i]).filter(([x]) => x.g && x.g.id === c.g.id && !x.hold && !lmFull(x)), lo = Math.min(...m.map(([x]) => x.sets.length)); if (m.length) return m.find(([x]) => x.sets.length === lo)[1]; } else if (c && !lmFull(c)) return lmS.i; for (let k = 1; k <= st.items.length; k++) { const j = (lmS.i + k) % st.items.length, x = st.items[j]; if (!x.hold && !lmFull(x)) return j; } return -1; };
+/* warm-up sets are ticked off, never logged. lmWu remembers how many you've done for each lift today */
+const lmWu = new Map(), lmWk = x => dayKey() + '|' + x.id, lmWarmOn = () => store.get('lmwarm') !== '0', lmWarms = x => lmWarmOn() && !x.sets.length ? x.warm || [] : [];
+const lmPlText = p => p.light ? 'Lighter than the bar' : !p.per.length ? 'Just the bar' : [...new Set(p.per)].map(v => { const n = p.per.filter(q => q === v).length; return n > 1 ? `${n} × ${v}` : String(v); }).join(' + ');
+function lmPlates(x) {
+  if (!x.bar || !(x.w > 0)) return ''; const L = lmWarms(x), n = lmWu.get(lmWk(x)) || 0, u = L[n], w = u ? u.w : x.w, p = LiftLog.lm.plates(w, x.bar), side = p.s === 2 ? 'Each side' : 'On the end', bar = p.bar ? `${p.bar} lb bar` : 'bar not counted';
+  const pills = p.per.map(v => `<i style="--h:${Math.round(20 + Math.min(45, v) * .55)}px" class="p${v >= 45 ? 1 : v >= 25 ? 2 : v >= 10 ? 3 : 4}">${v}</i>`).join('');
+  return `<button class="lm-pl" data-act="lm-plset" aria-label="${u ? 'Warm-up, ' : ''}${w} pounds. ${side}: ${esc(lmPlText(p))}. ${bar}. Change"><small>${u ? 'Warm-up' : side}</small><span>${pills || `<em>${esc(lmPlText(p))}</em>`}</span><small>${p.ok || p.light || !p.per.length ? (u && p.per.length ? side.toLowerCase() : bar) : `closest: ${p.got} lb`}</small></button>`;
+}
+function lmWarm(x) {
+  const L = lmWarms(x), n = lmWu.get(lmWk(x)) || 0; if (!L.length) return '';
+  return `<div class="lm-w"><button class="lm-wt" data-act="lm-plset">${n >= L.length ? 'Warmed up' : 'Warm-up, not logged'}</button><div>${L.map((q, i) => `<button data-act="lm-warm" data-i="${i}" class="${i < n ? 'dn' : i === n ? 'on' : ''}" aria-pressed="${i < n}" aria-label="Warm-up ${q.w ? q.w + ' pounds' : 'bodyweight'}, ${q.r} reps${i < n ? ', done' : ''}">${i < n ? ic('check') : ''}${q.w ? (x.bar && q.w === x.bar.w ? 'Bar' : q.w) : 'Bodyweight'} × ${q.r}</button>`).join('')}</div></div>`;
+}
+const lmPlDraw = () => { const x = LiftLog.lm.state().items[lmS.i], e = $('#lm-pl'), w = $('#lm-wu'); if (!x) return; if (e) e.innerHTML = lmPlates(x); if (w) w.innerHTML = lmWarm(x); };
+function lmPlSheet() {
+  const x = lmS && LiftLog.lm.state().items[lmS.i]; if (!x) return; const b = LiftLog.lm.barOf(x.id), have = LiftLog.lm.have(), k = b ? b.w + '/' + b.s : '0/0', can = x.fields.some(f => f.k === 'w') && x.fields.some(f => f.k === 'r'), opts = [['45/2', '45 lb bar'], ['35/2', '35 lb bar'], ['55/2', '55 lb bar'], ['60/2', '60 lb bar'], ['0/1', 'Plates on one end'], ['0/0', 'Off']]; if (!opts.some(o => o[0] === k)) opts.unshift([k, b.w + ' lb bar']);
+  openSheet(`<div class="sh-h">Plates and Warm-ups</div><div class="lm-ps">${can ? `<h4>${esc(x.name)}</h4><div class="chips">${opts.map(([v, l]) => `<button class="chip${v === k ? ' on' : ''}" data-act="lm-bar" data-v="${v}" aria-pressed="${v === k}">${l}</button>`).join('')}</div>` : ''}
+    <h4>Plates at Your Gym</h4><div class="chips">${LiftLog.lm.all.map(v => `<button class="chip${have.includes(v) ? ' on' : ''}" data-act="lm-have" data-v="${v}" aria-pressed="${have.includes(v)}">${v}</button>`).join('')}</div>
+    <button class="lm-hv" data-act="lm-warmon" role="switch" aria-checked="${lmWarmOn()}"><span>Show warm-up sets</span><i class="sw${lmWarmOn() ? ' on' : ''}"></i></button><p class="t2">Warm-ups are worked out from today’s weight. Tap one when it’s done. They don’t go in your log.</p></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
 function lmBar() {
   const has = ps && ps.uri, im = has && ps.album ? pic(ps.album.images, 120) : '';
   return `<div class="lm-m"><span class="lm-ma">${im ? `<img src="${esc(im)}" alt="">` : ic('note')}</span>${has ? `<span class="lm-mt"><b>${esc(ps.name)}</b><small>${esc(names(ps.artists))}</small></span>` : `<button class="lm-mt" data-act="${gy.uri ? 'gym-go' : 'gym-set'}"><b>${esc(gy.uri ? gy.n : 'Not Playing')}</b><small>${gy.uri ? 'Tap to start your gym playlist' : 'Pick a gym playlist'}</small></button>`}<button data-act="${!has && gy.uri ? 'gym-go' : 'toggle'}" aria-label="${has && ps.playing ? 'Pause' : 'Play'}">${ic(has && ps.playing ? 'pause' : 'play')}</button><button data-act="next" aria-label="Next">${ic('next')}</button></div>`;
@@ -11283,13 +11503,13 @@ function lmDraw() {
   const top = i => i.big && i.top >= 0 && i.sets.length === i.top && !lmFull(i), badge = '<span class="lm-top">Top Set</span>';
   let mid;
   if (lmS.sum || (all && !rest && nx < 0 && !lmS.more)) mid = `<div class="lm-c lm-sum"><h1>${all ? 'That’s Everything' : 'So Far'}</h1><div class="lm-st"><div><b>${total}</b><span>sets</span></div><div><b>${nNum(Math.round(st.vol))}</b><span>lb moved</span></div><div><b id="lm-e2">${lmClock((Date.now() - st.start) / 1000)}</b><span>time</span></div>${st.prs ? `<div><b>${st.prs}</b><span>PR${st.prs === 1 ? '' : 's'}</span></div>` : ''}</div><button class="lm-go" data-act="lm-finish">Finish Workout</button><button class="lm-t" data-act="lm-more">${all ? 'Add More Sets' : 'Keep Going'}</button></div>`;
-  else if (rest) { const left = (st.rest.end - Date.now()) / 1000; mid = `<div class="lm-c lm-rest"><div class="lm-ring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle id="lm-arc" cx="130" cy="130" r="120" pathLength="1" style="stroke-dashoffset:${(1 - left / st.rest.total).toFixed(3)}"/></svg><div><b id="lm-clk">${lmClock(Math.ceil(left))}</b><span>Rest</span></div></div><div class="lm-rb"><button data-act="lm-rest" data-d="-15">−15</button><button data-act="lm-skip" class="sk">Skip</button><button data-act="lm-rest" data-d="15">+15</button></div><div class="lm-nx">${N ? `<small>Next${N.g ? ' · ' + esc(N.g.l) : ''}</small><b>${esc(N.name)}</b><span>${N.g ? 'Round' : 'Set'} ${N.sets.length + 1} of ${N.n}${N.fields.length ? ' · ' + esc(lmVals(N)) : ''}</span>${top(N) ? badge : ''}` : '<small>Last one done</small><b>That’s everything on today’s plan</b>'}</div></div>`; }
+  else if (rest) { const left = (st.rest.end - Date.now()) / 1000; mid = `<div class="lm-c lm-rest"><div class="lm-ring"><svg viewBox="0 0 260 260" aria-hidden="true"><circle cx="130" cy="130" r="120"/><circle id="lm-arc" cx="130" cy="130" r="120" pathLength="1" style="stroke-dashoffset:${(1 - left / st.rest.total).toFixed(3)}"/></svg><div><b id="lm-clk">${lmClock(Math.ceil(left))}</b><span>Rest</span></div></div><div class="lm-rb"><button data-act="lm-rest" data-d="-15">−15</button><button data-act="lm-skip" class="sk">Skip</button><button data-act="lm-rest" data-d="15">+15</button></div><div class="lm-nx">${N ? `<small>Next${N.g ? ' · ' + esc(N.g.l) : ''}</small><b>${esc(N.name)}</b><span>${N.g ? 'Round' : 'Set'} ${N.sets.length + 1} of ${N.n}${N.fields.length ? ' · ' + esc(lmVals(N)) : ''}</span>${N.bar && N.w > 0 ? (p => `<span class="lm-np">${p.s === 2 ? 'Each side' : 'On the end'}: ${esc(lmPlText(p))}</span>`)(LiftLog.lm.plates(N.w, N.bar)) : ''}${lmWarms(N).length > (lmWu.get(lmWk(N)) || 0) ? '<span class="lm-np">Warm-up sets first</span>' : ''}${top(N) ? badge : ''}` : '<small>Last one done</small><b>That’s everything on today’s plan</b>'}</div></div>`; }
   else {
     const L = x.last, sw = st.sw && st.sw.ex === x.id;
     const gm = x.g ? st.items.filter(q => q.g && q.g.id === x.g.id) : [], aft = gm.find(q => q.g.i > x.g.i && !q.hold && q.sets.length <= j && !lmFull(q));
     mid = `<div class="lm-c${lmS.dir ? ' in-' + lmS.dir : ''}">${x.g ? `<p class="lm-gp"><b>${esc(x.g.t)}</b>${gm.length ? ` ${x.g.i + 1} of ${gm.length}` : ''}${aft ? `, then ${esc(aft.name)}` : ''}</p>` : ''}<h1>${esc(x.name).replace(/[^\s]*-[^\s]*/g, m => `<span style="white-space:nowrap">${m}</span>`)}</h1><p class="lm-s">${lmFull(x) ? `${x.sets.length} of ${x.n} ${x.g ? 'rounds' : 'sets'} done` : `${x.g ? 'Round' : 'Set'} ${j + 1} of ${x.n}`}${top(x) ? badge : ''}</p>${x.hold ? `<p class="lm-h">${esc(x.hold)}</p>` : ''}${x.target ? `<p class="lm-g"><b>Target</b> ${esc(x.target)}</p>` : x.note ? `<p class="lm-g">${esc(x.note)}</p>` : ''}${x.cue ? `<p class="lm-cu">${esc(x.cue)}</p>` : ''}${x.steps.length ? `<ol class="lm-dr">${x.steps.map((q, i) => `<li><b>${esc(q[0])}</b><span>${esc(q[2] || '')}</span>${x.ivd.includes(x.id + ':' + i) ? `<button class="lm-ivd" data-act="lm-iv" data-k="${esc(x.id + ':' + i)}" aria-label="Start intervals, ${esc(q[0])}">Start</button>` : ''}</li>`).join('')}</ol>` : ''}
-      ${L ? `<div class="lm-l"><small>Last time, ${esc(L.date)}</small><div>${L.sets.map((q, k) => `<button data-act="lm-fill" data-j="${k}" class="${k === Math.min(j, L.sets.length - 1) && (!L.on || L.on[k]) ? 'on' : ''}" aria-label="Use ${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : ''}
-      <div class="lm-f n${x.fields.length}">${x.fields.map(f => `<div><button data-act="lm-step" data-f="${f.k}" data-d="-1" aria-label="Less">−</button><label><input type="text" inputmode="decimal" enterkeyhint="done" data-lmf="${f.k}" value="${f.v}" aria-label="${esc(f.label)}"><span>${esc(f.label)}</span></label><button data-act="lm-step" data-f="${f.k}" data-d="1" aria-label="More">+</button></div>`).join('')}</div>
+      <div id="lm-wu">${lmWarm(x)}</div>${L ? `<div class="lm-l"><small>Last time, ${esc(L.date)}</small><div>${L.sets.map((q, k) => `<button data-act="lm-fill" data-j="${k}" class="${k === Math.min(j, L.sets.length - 1) && (!L.on || L.on[k]) ? 'on' : ''}" aria-label="Use ${esc(q)}">${esc(q)}</button>`).join('')}</div></div>` : ''}
+      <div class="lm-f n${x.fields.length}">${x.fields.map(f => `<div><button data-act="lm-step" data-f="${f.k}" data-d="-1" aria-label="Less">−</button><label><input type="text" inputmode="decimal" enterkeyhint="done" data-lmf="${f.k}" value="${f.v}" aria-label="${esc(f.label)}"><span>${esc(f.label)}</span></label><button data-act="lm-step" data-f="${f.k}" data-d="1" aria-label="More">+</button></div>`).join('')}</div><div id="lm-pl">${lmPlates(x)}</div>
       <button class="lm-go${sw ? ' stop' : ''}" data-act="${x.timer ? 'lm-sw' : 'lm-log'}">${x.timer ? (sw ? '<span id="lm-sw">0:00</span> Stop and Log' : 'Start Timer') : `Log Set ${j + 1}`}</button>${x.iv && !sw ? `<button class="lm-iv" data-act="lm-iv" data-k="${esc(x.iv.k)}">Start Intervals<small>${esc(x.iv.t)}</small></button>` : ''}
       ${j ? `<div class="lm-d">${x.sets.map(q => `<span>${esc(q)}</span>`).join('')}<button data-act="lm-undo">Undo</button></div>` : ''}</div>`;
   }
@@ -11588,7 +11808,7 @@ async function renderDevices(noActive) {
   const wake = mobileUA && !list.some(d => d.type === 'Smartphone') ? `<a class="sh-i wake-go" href="spotify:">${ic('phone')}<span class="dev-n">Spotify on This iPhone<small>Opens the Spotify app for a moment, then plays when you come back</small></span>${ic('play')}</a>` : '';
   box.innerHTML = (noActive && !list.some(d => d.is_active) ? `<p class="sh-note">Nothing is playing right now. Choose where to play.</p>` : '')
     + mine + wake + rows + (list.length || !help ? '' : `<p class="sh-note">${esc(help)}</p>`)
-    + `<div class="sh-row">${openLink}<button class="pill-s" data-act="dev-refresh">Refresh</button></div>${sdkBad && sdkLog.length ? `<p class="sh-note dev-log"><b>White Horse’s player couldn’t start. What Spotify answered:</b>${esc(sdkLog.join(' · '))}</p>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
+    + `<div class="sh-row">${openLink}<button class="pill-s" data-act="dev-refresh">Refresh</button></div><button class="sh-i" data-act="pl-report">${ic('note')}<span class="dev-n">Player Report<small>If a song sticks or won’t start, copy this for Claude</small></span></button>${sdkBad && sdkLog.length ? `<p class="sh-note dev-log"><b>White Horse’s player couldn’t start. What Spotify answered:</b>${esc(sdkLog.join(' · '))}</p>` : ''}<button class="sh-i cancel" data-act="close-sheet">Cancel</button>`;
 }
 const muWord = (u, w) => { const e = /^spotify:album:/.test(u) ? mu().by.get(u) : muSong(ps && ps.uri === u ? npTrack() : trk.get(u) || { uri: u }); return e ? `You Rated It ${mlNum(e.r)}` : 'Rate ' + w; };
 function openMore(d) {
@@ -11664,9 +11884,10 @@ const nd = {
   set(p, v) { try { v == null ? localStorage.removeItem(NDOC + p) : localStorage.setItem(NDOC + p, JSON.stringify(v)); } catch {} },
   list(c) {
     const out = [];
-    try { for (let i = 0; i < localStorage.length; i++) { const k = localStorage.key(i); if (k && k.startsWith(NDOC + c + '/')) { let v; try { v = JSON.parse(localStorage.getItem(k)); } catch { continue; } if (v != null) out.push([k.slice(NDOC.length + c.length + 1), v]); } } } catch {}
+    for (const d of nd.keys(c)) { let v; try { v = JSON.parse(localStorage.getItem(NDOC + c + '/' + d)); } catch { continue; } if (v != null) out.push([d, v]); }
     return out;
   },
+  keys(c) { const p = NDOC + c + '/', out = []; try { for (let i = 0, n = localStorage.length; i < n; i++) { const k = localStorage.key(i); if (k && k.startsWith(p)) out.push(k.slice(p.length)); } } catch {} return out; },
 };
 const nDate = (d = new Date()) => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
 const nParse = s => { const [y, m, d] = String(s).split('-').map(Number); return new Date(y, (m || 1) - 1, d || 1); };
@@ -11724,8 +11945,8 @@ function nTrend() {   // exponentially smoothed weight (10% a day), so one salty
 const nTrendAt = (s, d) => { let v = null; for (const x of s) { if (x.d <= d) v = x.t; else break; } return v; };
 /* Check-ins land on your weigh-in day, at least 5 days after the last one, and stay ready until you do them. They count
    from your last real check-in, or the first day you tracked, so saving your goal never pushes one back. */
-const nRealCheckins = () => nd.list('ncheckin').map(x => x[0]).filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
-const nLastCheckin = () => nRealCheckins().pop() || [(nProfile() || {}).since, (nTargets() || {}).since].concat(nd.list('nday').filter(([, v]) => ((v && v.meals) || []).some(m => m && m.length)).map(x => x[0])).filter(Boolean).sort()[0] || nDate();
+const nRealCheckins = () => nd.keys('ncheckin').filter(d => /^\d{4}-\d{2}-\d{2}$/.test(d)).sort();
+const nLastCheckin = () => nRealCheckins().pop() || [(nProfile() || {}).since, (nTargets() || {}).since].concat(nd.keys('nday').sort().find(d => ((nd.get('nday/' + d) || {}).meals || []).some(m => m && m.length))).filter(Boolean).sort()[0] || nDate();
 const nWindow = from => { let d = nAdd(from, 5); while (nWeekStart(d) !== d) d = nAdd(d, 1); return d; };   // the first weigh-in day 5 or more days on
 function nNextCheckin() {
   const p = nProfile(); if (!p || !nTargets() || p.mode === 'manual') return null;
@@ -12374,7 +12595,7 @@ function nDiaryHtml() {
   if (tg && nCheckinDue() && d === today) h += `<button class="nu-card nu-due" data-act="nu-view" data-v="coach"><b>Your weekly check-in is ready</b><span>See how your week went and update your targets.</span>${ic('chevR')}</button>`;
   const t = nTotals(d);
   if (tg) h += `<section class="nu-card nu-sum-c">${nSummary(t, tg)}</section>`;
-  h += `<button class="nu-card nu-typebox" data-act="nu-type">${ic('plus')}<span>Type what you ate, like “170 g chicken, 1 cup rice”</span></button>`;
+  h += `<button class="nu-card nu-typebox" data-act="nu-type">${ic('plus')}<span>Type what you ate, like “170 g chicken, 1 cup rice”</span></button>` + nFitCard(d);
   const w = nd.get('nweight/' + d), tr = nTrendAt(nTrend(), d);
   h += `<button class="nu-card nu-wt" data-act="nu-weight"><span><b>Weight</b><small>${w ? `${w.lb} lb${tr ? ` · trend ${tr.toFixed(1)}` : ''}` : 'Weigh in first thing in the morning'}</small></span><span class="nu-wb">${w ? 'Edit' : 'Log'}</span></button>` + micCard(d);
   const day = nDay(d);
@@ -12594,15 +12815,58 @@ function nAddSheet(m, keep) {
     <div class="nu-tools"><button class="pill" data-act="nu-type">Type It</button><button class="pill" data-act="nu-quick">Quick Add</button><button class="pill" data-act="nu-create">Create Food</button></div></div>
     <div id="nf-res">${nAddResults()}</div>`, nut.recOn ? { cancel: 'nu-repage' } : {});
 }
+/* ---------- What Fits ----------
+   What's left of the day's targets, and the foods, recipes and whole meals from your own diary that fit in it. Protein counts the
+   most, then calories. Foods start at the amount you usually have, and drop to a smaller neat amount when that's too much. */
+function nLeft(d) { const g = nDayTargets(d); if (!g) return null; const t = nTotals(d); return { kcal: g.kcal - t.kcal, p: g.p - t.p, c: g.c - t.c, f: g.f - t.f, g, n: t.n }; }
+const nFitOk = (m, r) => m.kcal <= r.kcal + Math.max(40, r.g.kcal * .03) && m.c <= Math.max(0, r.c) + 12 && m.f <= Math.max(0, r.f) + 4;
+function nFitScore(m, r) { const u = (v, a) => a > 1 ? Math.min(1, v / a) : 0, wp = r.p > 8 ? .55 : .05, w = (1 - wp) / 2; return wp * u(m.p, r.p) + w * u(m.kcal, r.kcal) + w / 2 * (u(m.c, r.c) + u(m.f, r.f)); }
+const nNeat = (v, u) => { const s = u.label === 'g' ? (v < 20 ? 1 : 5) : u.label === 'oz' ? .5 : /\b(large|medium|small|slice|egg|bar|piece|can|bottle|packet|bagel|bun|tortilla)\b/i.test(u.label) ? 1 : .5; return Math.floor(v / s + 1e-6) * s; };
+function nFitFoods(r) {
+  const out = []; for (const f of nMyFoods()) {
+    if (f.src === 'quick' || !(f.used || f.fav || f.src === 'custom' || f.src === 'recipe')) continue; const us = nUnits(f), l = nLastOf(f), ui = l ? l.ui : 0, u = us[ui], q0 = l ? l.qty : u.g === 1 ? 100 : 1; let hit = null;
+    for (const k of [1, .75, .5]) { const q = k === 1 ? q0 : nNeat(q0 * k, u); if (!(q > 0) || k < 1 && q >= q0) continue; const m = nMac(f, q, u); if (m.kcal < 20) break; if (nFitOk(m, r)) { hit = { f, ui, qty: q, m, less: q < q0, usual: nQtyText({ qty: q0, unit: u.label }) }; break; } }
+    if (hit) { hit.s = nFitScore(hit.m, r) + Math.min(.12, .03 * Math.log2(1 + (f.n || 0))) + (f.fav ? .04 : 0); out.push(hit); }
+  }
+  return out.sort((a, b) => b.s - a.s).slice(0, 12);
+}
+function nFitMeals(r, slot) {
+  const seen = new Map(), from = nAdd(nut.day, -75); for (const [d, v] of nd.list('nday')) { if (d >= nut.day || d < from) continue; ((v && v.meals) || []).forEach((l, m) => {
+    l = (l || []).filter(e => e && e.kcal > 0); if (l.length < 2 || l.some(e => e.src === 'quick')) return; const k = l.map(e => e.fid || e.name).sort().join('|'), o = seen.get(k), s = l.reduce((a, e) => ({ kcal: a.kcal + e.kcal, p: a.p + (+e.p || 0), c: a.c + (+e.c || 0), f: a.f + (+e.f || 0) }), { kcal: 0, p: 0, c: 0, f: 0 });
+    if (!o || d > o.d) seen.set(k, { d, l, m: s, slot: m, n: (o ? o.n : 0) + 1 }); else o.n++; }); }
+  return [...seen.values()].filter(x => x.m.kcal > 120 && nFitOk(x.m, r)).map(x => ({ ...x, s: nFitScore(x.m, r) + Math.min(.12, .04 * (x.n - 1)) + (x.slot === slot ? .08 : 0) })).sort((a, b) => b.s - a.s).slice(0, 4);
+}
+const nFitAfter = (m, r) => { const k = Math.round(r.kcal - m.kcal), p = Math.round(r.p - m.p); return `${k >= 0 ? `Leaves ${nNum(k)} kcal` : `${nNum(-k)} kcal over`}${r.p <= 8 ? '' : p <= 3 ? ', hits your protein' : `, ${p}\u00a0g protein to go`}`; };
+function nFitsHtml(slot) {
+  const r = nLeft(nut.day); if (!r) return '<p class="t2 nu-pad">Set your targets on the Plan page first, and this shows what fits in them.</p>'; nut.fits = { foods: [], meals: [] };
+  const say = v => nNum(Math.max(0, v)), head = `<div class="nu-left"><span><b class="num">${say(r.kcal)}</b><small>kcal left</small></span><span><b class="num">${say(r.p)}</b><small>protein</small></span><span><b class="num">${say(r.c)}</b><small>carbs</small></span><span><b class="num">${say(r.f)}</b><small>fat</small></span></div>`;
+  const row = (f, i, m, t, s) => `<button class="nu-row" data-act="nu-fitfood" data-i="${i}"><span class="nu-rt"><b>${esc(f.name)}</b><small>${esc(t)}</small><small class="nu-af">${esc(s)}</small></span><span class="nu-rk"><b class="num">${nNum(m.kcal)}</b><small class="num">${nRowMac(m)}</small></span></button>`;
+  if (r.kcal < 40) {
+    if (r.p <= 8) return head + '<p class="t2 nu-pad">You’ve reached your calories and protein for this day.</p>';
+    nut.fits.foods = nMyFoods().filter(f => f.used && f.src !== 'quick').map(f => { const l = nLastOf(f), us = nUnits(f), ui = l ? l.ui : 0, qty = l ? l.qty : us[0].g === 1 ? 100 : 1; return { f, ui, qty, m: nMac(f, qty, us[ui]), u: us[ui].label }; }).filter(x => x.m.p >= 10 && x.m.kcal > 0 && x.m.p * 4 / x.m.kcal > .5).sort((a, b) => b.m.p / b.m.kcal - a.m.p / a.m.kcal).slice(0, 5);
+    return head + `<p class="t2 nu-pad">You’ve used your calories for this day, and you’re ${Math.round(r.p)}\u00a0g short on protein.${nut.fits.foods.length ? ' These are the leanest foods you log:' : ''}</p>` + nut.fits.foods.map((x, i) => row(x.f, i, x.m, nQtyText({ qty: x.qty, unit: x.u }), nFitAfter(x.m, r))).join('');
+  }
+  const M = nFitMeals(r, slot), F = nFitFoods(r); nut.fits = { foods: F, meals: M }; if (!M.length && !F.length) return head + '<p class="t2 nu-pad">Nothing in your foods fits what’s left. Foods you log, create or save as recipes show up here when they fit.</p>';
+  return head + (M.length ? `<h4>Meals You’ve Had</h4>` + M.map((x, i) => `<button class="nu-row" data-act="nu-fitmeal" data-i="${i}"><span class="nu-rt"><b>${esc(x.l.map(e => e.name.split(',')[0]).join(', '))}</b><small>${esc(`${x.l.length} foods · ${x.d === nAdd(nut.day, -1) ? 'yesterday' : nFmt(x.d, { month: 'short', day: 'numeric' })}`)}</small><small class="nu-af">${esc(nFitAfter(x.m, r))}</small></span><span class="nu-rk"><b class="num">${nNum(x.m.kcal)}</b><small class="num">${nRowMac(x.m)}</small></span></button>`).join('') : '')
+    + (F.length ? `<h4>Foods &amp; Recipes</h4>` + F.map((x, i) => row(x.f, i, x.m, nQtyText({ qty: x.qty, unit: nUnits(x.f)[x.ui].label }) + (x.less ? `, usually ${x.usual}` : ''), nFitAfter(x.m, r))).join('') : '');
+}
+function nFitMealPage(i) {
+  const x = nut.fits && nut.fits.meals[i], m = nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(); if (!x) return; nut.sh = { type: 'fitmeal', meal: m, back: true, list: x.l };
+  nPage('Add Meal', `<p class="t2 nu-pad">From ${esc(nFmt(x.d, { weekday: 'long', month: 'short', day: 'numeric' }))}. ${esc(nFitAfter(x.m, nLeft(nut.day)))}.</p>${x.l.map(e => `<div class="nu-row"><span class="nu-rt"><b>${esc(e.name)}</b><small>${esc([nQtyText(e), e.brand].filter(Boolean).join(' · '))}</small></span><span class="nu-rk"><b class="num">${nNum(e.kcal)}</b><small class="num">${nRowMac(e)}</small></span></div>`).join('')}<div class="nu-btns"><button class="pill pri" data-act="nu-fitadd">Add ${x.l.length} Foods to ${MEALS[m]}</button></div>`, { back: true });
+}
+function nFitCard(d) {
+  const r = d >= nDate() ? nLeft(d) : null; if (!r || !nd.keys('nfood').length) return ''; const k = Math.round(r.kcal), p = Math.round(r.p);
+  return `<button class="nu-card nu-typebox nu-fitc" data-act="nu-fits">${ic('spark')}<span><b>What Fits</b><small>${k >= 40 ? `${nNum(k)} kcal${p > 3 ? `, ${p} g protein` : ''} left` : p > 8 ? `${p}\u00a0g protein to go` : 'You’re there for today'}</small></span>${ic('chevR')}</button>`;
+}
 function nAddResults() {
   const q = nut.q;
   if (!q) {
     const all = nMyFoods(), tab = nut.tab || 'recent';
     const lists = { recent: all.filter(f => f.used).sort((a, b) => (b.used || 0) - (a.used || 0)).slice(0, 30), fav: all.filter(f => f.fav), mine: all.filter(f => f.src === 'custom' || f.src === 'recipe') };
-    const tabs = [['recent', 'Recent'], ['fav', 'Favorites'], ['mine', 'My Foods & Recipes']];
-    const list = lists[tab];
+    const tabs = [['recent', 'Recent'], ...(nut.recOn ? [] : [['fits', 'What Fits']]), ['fav', 'Favorites'], ['mine', 'My Foods & Recipes']];
+    const list = lists[tab] || [];
     return `<div class="chips nu-tabs">${tabs.map(([k, l]) => `<button class="chip${k === tab ? ' on' : ''}" data-act="nu-tab" data-k="${k}">${l}</button>`).join('')}</div>` +
-      (list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">${tab === 'recent' ? 'Foods you log show up here, so the next time is one tap.' : tab === 'fav' ? 'Tap Favorite on any food to keep it here.' : 'Foods you create and meals you save as recipes show up here.'}</p>`);
+      (tab === 'fits' && !nut.recOn ? nFitsHtml(nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow()) : list.length ? list.map(f => nFoodRow(f, 'nu-pickmy', `data-id="${esc(f.id)}"`)).join('') : `<p class="t2 nu-pad">${tab === 'recent' ? 'Foods you log show up here, so the next time is one tap.' : tab === 'fav' ? 'Tap Favorite on any food to keep it here.' : 'Foods you create and meals you save as recipes show up here.'}</p>`);
   }
   const my = nSearchLocal(q).slice(0, nut.results || nut.searching ? 6 : 3), common = nCommonSearch(q);
   nut.common = common;
@@ -12645,7 +12909,7 @@ async function nDbSearch(q, quick) {   // quick = while typing (USDA only); a fu
 }
 function nServing(food, meal, edit, back, pre) {
   const units = nUnits(food);
-  let qty, ui = 0; const last = pre || edit ? null : nLastOf(food);
+  let qty, ui = 0; const last = pre || edit ? null : nut.fitA && nut.fitA.id === food.id ? nut.fitA : nLastOf(food);
   if (pre) { qty = pre.qty; ui = pre.ui || 0; }
   else if (edit) { qty = edit.e.qty; ui = Math.max(0, units.findIndex(u => u.label === edit.e.unit)); }
   else if (last) { qty = last.qty; ui = last.ui; }
@@ -12655,7 +12919,7 @@ function nServing(food, meal, edit, back, pre) {
   const fav = (nd.get(nFoodKey(food.id || '')) || {}).fav;
   const src = { common: 'USDA standard values', fdc: 'USDA FoodData Central', off: 'Open Food Facts', custom: 'Your food', recipe: 'Your recipe', quick: 'Quick add' }[food.src] || '';
   nPage(pre ? 'Adjust Amount' : edit ? 'Edit Food' : 'Add Food', `<h2 class="nu-fn">${esc(food.name)}</h2><p class="nu-sub">${esc([food.brand, src].filter(Boolean).join(' · '))}</p>
-    <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>${last ? `<p class="t2 nu-last">Last time: ${esc(last.t)}</p>` : ''}
+    <div class="nu-amt"><input id="ns-qty" type="number" inputmode="decimal" step="any" min="0" value="${+(+qty).toFixed(2)}" aria-label="Amount"><select id="ns-unit" aria-label="Serving">${units.map((u, i) => `<option value="${i}"${i === ui ? ' selected' : ''}>${esc(u.label)}</option>`).join('')}</select></div>${last && (last.t || last.say) ? `<p class="t2 nu-last">${esc(last.t ? 'Last time: ' + last.t : last.say)}</p>` : ''}
     <div id="ns-mac">${nServMac()}</div>
     ${food.src === 'quick' ? '' : `<details class="nu-mic" id="ns-mic"${nut.micO ? ' open' : ''}><summary>Micronutrients</summary><div id="ns-micb"></div></details>`}
     ${nut.recOn ? '' : `<h4>Meal</h4><div class="chips nu-mc">${MEALS.map((n, i) => `<button class="chip${i === meal ? ' on' : ''}" data-act="nu-smeal" data-m="${i}">${n}</button>`).join('')}</div>`}
@@ -13116,7 +13380,10 @@ const NUT_ACTS = {
   'nu-setup'() { nut.setup = null; nSetupSheet(); },
   'nu-set'(b) { nReadSetup(); const s = nut.setup, k = b.dataset.k; let v = b.dataset.v; if (['act', 'rate', 'checkDay', 'range'].includes(k)) v = +v; if (k === 'goal' && s.goal !== v) s.goalLb = ''; s[k] = v; if (k === 'goal') s.rate = GOALS[v][1][Math.min(1, GOALS[v][1].length - 1)]; const sc = $('#sheet-body') && $('#sheet-body').scrollTop; nSetupSheet(); if (sc != null) $('#sheet-body').scrollTop = sc; },
   'nu-setupsave'() { nSetupSave(); },
-  'nu-add'(b) { nAddSheet(+b.dataset.m); },
+  'nu-add'(b) { if (nut.tab === 'fits') nut.tab = 'recent'; nAddSheet(+b.dataset.m); },
+  'nu-fits'() { nut.tab = 'fits'; nAddSheet(nMealNow()); }, 'nu-fitmeal'(b) { nFitMealPage(+b.dataset.i); },
+  'nu-fitfood'(b) { const x = nut.fits && nut.fits.foods[+b.dataset.i]; if (!x) return; nut.fitA = { id: x.f.id, qty: x.qty, ui: x.ui, say: x.less ? 'Usually ' + x.usual : '' }; nServing(x.f, nut.sh && nut.sh.meal != null ? nut.sh.meal : nMealNow(), null, true); nut.fitA = null; },
+  'nu-fitadd'() { const sh = nut.sh; if (!sh || !sh.list) return; const day = nDay(nut.day), m = sh.meal, n = sh.list.length; day.meals[m] = (day.meals[m] || []).concat(JSON.parse(JSON.stringify(sh.list))); nSaveDay(nut.day, day); nClosePage(); nRender(); toast(`${n} foods added to ${MEALS[m]}`); },
   'nu-pageclose'() { nClosePage(); },
   'nu-type'() { if (!nut.sh || nut.sh.meal == null) nut.sh = { meal: nMealNow() }; if (!nut.typed) nut.typed = { text: '' }; nTypePage(); setTimeout(() => { const t = $('#nt-text'); if (t && !t.value) t.focus(); }, 60); },
   'nu-tfind'() { const t = $('#nt-text'); if (t) t.blur(); nTypeFind(); },
@@ -13308,7 +13575,7 @@ const acts = {
   'wx-on'() { wxLocate(); },
   wx() { openSheet(`<div class="sh-h">Weather</div><div class="lfm-b" id="wx-b">${wxBody()}</div><button class="sh-i" data-act="wx-loc">${ic('sync')}<span>Update My Location</span></button><button class="sh-i cancel" data-act="close-sheet">Done</button>`); loadWx(!wxFresh()); },
   'wx-loc'() { closeSheet(); wxLocate(); },
-  'home-check'() { LiftLog.openCheckin(); },
+  'home-check'() { LiftLog.openCheckin(); }, 'ck-ask'() { ckAsk = true; homeTiles(); }, 'ck-set'(b) { ckAsk = false; haptic(); LiftLog.chk.save(+b.dataset.v); },
   'logs-hide'() { store.set('lognote', '1'); const b = $('#hm-logs'); if (b) b.remove(); },
   async update() { closeSheet(); toast('Checking…'); const r = await checkUpdate(true); if (r !== 'new') toast(r === 'same' ? 'You have the newest version' : r === 'wait' ? 'A new version is on its way. Try again in a few minutes.' : 'Couldn’t check right now. Try again in a minute.'); },
   'sim-open'(b) { simOpen(b); },
@@ -13425,7 +13692,7 @@ const acts = {
     catch (e) { toast(e.message); }
   },
   devices() { openDevices(false); },
-  'dev-refresh'() { renderDevices(false); },
+  'dev-refresh'() { renderDevices(false); }, 'pl-report'() { plSheet(); }, async 'pl-copy'() { const t = plText(); try { await navigator.clipboard.writeText(t); toast('Copied. Paste it to Claude.'); } catch { toast('iPhone didn’t allow the copy. Press and hold the text to copy it.'); } },
   async 'pick-dev'(el) {
     const id = el.dataset.id, here = id === 'here' || id === sdkId, b = pendingPlay, sh = pendingShuffle; pendingPlay = null; closeSheet(); if (mobileUA) store.set('here', here ? '1' : null);   // next time it plays there without asking
     try {
@@ -13550,7 +13817,11 @@ const acts = {
   },
   'lm-close'() { lmClose(); }, 'lm-to'(b) { lmGo(+b.dataset.i - lmS.i); }, 'lm-sum'() { lmS.sum = true; lmDraw(); }, 'lm-more'() { lmS.sum = false; lmS.more = true; lmDraw(); }, 'lm-finish'() { LiftLog.lm.finish(); },
   'lm-iv'(b) { haptic(); LiftLog.lm.iv(b.dataset.k); },
-  'lm-step'(b) { const x = LiftLog.lm.state().items[lmS.i], v = LiftLog.lm.step(x.id, b.dataset.f, +b.dataset.d), i = $(`#lm [data-lmf="${b.dataset.f}"]`); if (i) i.value = v; haptic(); },
+  'lm-step'(b) { const x = LiftLog.lm.state().items[lmS.i], v = LiftLog.lm.step(x.id, b.dataset.f, +b.dataset.d), i = $(`#lm [data-lmf="${b.dataset.f}"]`); if (i) i.value = v; haptic(); lmPlDraw(); },
+  'lm-plset'() { lmPlSheet(); }, 'lm-warm'(b) { const x = LiftLog.lm.state().items[lmS.i], i = +b.dataset.i, n = lmWu.get(lmWk(x)) || 0; lmWu.set(lmWk(x), i < n ? i : i + 1); haptic(); lmPlDraw(); },
+  'lm-bar'(b) { const [w, k] = b.dataset.v.split('/').map(Number); LiftLog.lm.setBar(LiftLog.lm.state().items[lmS.i].id, w, k); lmDraw(); lmPlSheet(); },
+  'lm-have'(b) { const v = +b.dataset.v, h = LiftLog.lm.have(); LiftLog.lm.setHave(h.includes(v) ? h.filter(x => x !== v) : [...h, v]); lmDraw(); lmPlSheet(); },
+  'lm-warmon'() { store.set('lmwarm', lmWarmOn() ? '0' : null); lmDraw(); lmPlSheet(); },
   'lm-fill'(b) { const x = LiftLog.lm.state().items[lmS.i]; LiftLog.lm.fill(x.id, +b.dataset.j); haptic(); lmDraw(); },
   'lm-log'() { const a = document.activeElement; if (a && a.dataset && a.dataset.lmf) a.blur(); const x = LiftLog.lm.state().items[lmS.i]; haptic(); LiftLog.lm.log(x.id); const st = LiftLog.lm.state(); lmS.on = true; lmSlide(st); },
   'lm-sw'() { const x = LiftLog.lm.state().items[lmS.i]; haptic(); LiftLog.lm.sw(x.id); const st = LiftLog.lm.state(); if (st.on && !st.sw) { lmS.on = true; lmSlide(st); } else lmDraw(); },
@@ -13592,7 +13863,7 @@ const acts = {
     const on = !(fxS.motion && tl.ok), ok = on ? await tlAsk() : (tl.ok = false); fxS.motion = on && ok ? 1 : 0; store.set('fx', JSON.stringify(fxS)); tlHear(true); haptic(); b.setAttribute('aria-checked', !!ok); b.lastElementChild.classList.toggle('on', !!ok); flRun();
     if (on && !ok) toast('No motion access. Close White Horse fully, open it, and try again');
   },
-  sound() { openSheet(soundSheet()); loadEqSug(); },
+  sound() { openSheet(soundSheet()); loadEqSug(); }, 'eq-in'(b) { store.set('eqin', b.dataset.v); reSheet(soundSheet()); },
   'eq-pick'(b) { const k = b.dataset.k; store.set('eq', store.get('eq') === k ? null : k); reSheet(soundSheet()); },
   'toggle-rt'(b) {
     const on = !document.documentElement.classList.contains('reduce-transparency');
@@ -13735,7 +14006,25 @@ function ownProof(tok, body) {   // a few seconds in: is sound really moving?
   setTimeout(look, 3000);
 }
 let sdkPlays = false, hereNow = null, sdkErr = 0, sdkFix = null, sdkAt = 0, sdkAuth = 0, hereTok = 0, hereLast = null; const sdkOld = new Set(), SDK_NEW = 25000;   // a new player can take many seconds to be accepted, so it isn't given up on before this
-let sdkLog = [], sdkT0 = 0, sdkBad = false, sdkSeen = '', sdkHid = 0; const sdkSay = m => { sdkLog.push(((Date.now() - sdkT0) / 1000).toFixed(1) + 's ' + m); if (sdkLog.length > 40) sdkLog.shift(); };   // what Spotify answered, shown in Play On when it won't start
+/* ---------- player report ----------
+   The last things the player did, to copy when something goes wrong: taps, what Spotify answered, when the phone was away. No song,
+   playlist, device or account names go in, and long codes are cut to four characters. It stays on this phone and out of backups. */
+let plLog = [], plT = 0, plHid = 0, plDev = ''; try { plLog = JSON.parse(store.get('plog') || '[]').filter(x => Array.isArray(x)); } catch {}
+const plClean = s => String(s).replace(/\(only (.*)$/, (m, l) => `(only ${l.split(', ').length} other)`).replace(/https?:\S+/g, 'link').replace(/spotify:(\w+):\w+/g, '$1').replace(/\b[\w-]{16,}\b/g, x => x.slice(0, 4) + '…').slice(0, 160);
+function plNote(m) { plLog.push([Date.now(), plClean(m)]); if (plLog.length > 160) plLog.splice(0, plLog.length - 160); clearTimeout(plT); plT = setTimeout(() => store.set('plog', JSON.stringify(plLog)), 1200); }
+const plWho = d => !d ? 'nothing' : d.id === sdkId ? 'White Horse' : d.type === 'Smartphone' ? 'a phone’s Spotify app' : d.type ? 'a ' + String(d.type).toLowerCase() : 'another device';
+const plBody = b => !b ? 'resume' : b.context_uri ? `${(String(b.context_uri).split(':')[1] || 'list')}${b.offset ? ', from a song' : ''}` : `${(b.uris || []).length} song list`;
+function plText() {
+  const ua = navigator.userAgent, v = (/OS (\d+)[_.](\d+)/.exec(ua) || /Version\/(\d+)\.(\d+)/.exec(ua) || []).slice(1).join('.'), t = x => new Date(x).toLocaleTimeString('en-US', { hour12: false }), day = x => new Date(x).toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+  let d = ''; const L = plLog.map(([at, m]) => { const k = day(at), h = k !== d ? `-- ${k}\n` : ''; d = k; return `${h}${t(at)} ${m}`; });
+  return [`White Horse player report, ${day(Date.now())} ${t(Date.now())}`, `Version ${(($('meta[name="ph-version"]') || {}).content) || '?'}, ${/iPhone|iPad/.test(ua) ? 'iOS' : 'browser'} ${v || '?'}, ${isStandalone() ? 'Home Screen' : 'browser tab'}`, `Player: ${sdkFailed ? 'failed' : sdkId ? 'ready, ' + Math.round((Date.now() - sdkAt) / 1000) + 's old' : 'not ready'}, ${sdkOwn ? 'White Horse frame' : 'Spotify frame'}${ownOk() ? ', proven' : ''}${store.get('plainframe') ? ', set aside earlier' : ''}`, `Play On: ${store.get('here') === '1' ? 'White Horse' : 'Spotify app'}, now: ${ps ? `${ps.playing ? 'playing' : 'paused'} on ${plWho(ps.device)}` : 'nothing'}${sdkLoud() ? ', sound here' : ''}`, '', ...L].join('\n');
+}
+function plSheet() {
+  openSheet(`<div class="sh-h">Player Report</div><div class="lfm-b"><p>What the player did lately. If a song sticks or won’t start, copy this right after and paste it to Claude. It has no song, playlist, device or account names.</p><button class="pill lfm-save" data-act="pl-copy">Copy Report</button><pre class="pl-pre" tabindex="0">${esc(plText())}</pre></div><button class="sh-i cancel" data-act="close-sheet">Done</button>`);
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) { plHid = Date.now(); plNote('left the app or locked the phone' + (ps && ps.playing ? ', playing' : '')); } else if (plHid) { plNote(`back after ${Math.round((Date.now() - plHid) / 1000)}s`); plHid = 0; } });
+window.addEventListener('online', () => plNote('back online')); window.addEventListener('offline', () => plNote('went offline'));
+let sdkLog = [], sdkT0 = 0, sdkBad = false, sdkSeen = '', sdkHid = 0; const sdkSay = m => { sdkLog.push(((Date.now() - sdkT0) / 1000).toFixed(1) + 's ' + m); if (sdkLog.length > 40) sdkLog.shift(); plNote('  ' + m); };   // what Spotify answered, shown in Play On when it won't start
 const sdkSound = () => { try { const w = document.querySelector('iframe[data-sdk]').sdkWin(), l = w.whAll ? [...w.whAll] : w.whMedia ? [w.whMedia] : []; return l.length ? { on: l.some(m => !m.paused), moving: l.some(m => !m.paused && m.currentTime > 1), none: l.every(m => !m.currentTime) } : null; } catch { return null; } };   // the real sound in White Horse's frame, when it can be seen
 const sdkLoud = () => { if (!mobileUA || !sdkPlays || !sdkPlayer || !sdkId) return false; const m = sdkSound(); return !m || m.on; };   // White Horse itself is the one making sound
 const hereOn = () => mobileUA && store.get('here') === '1' && !sdkFailed && (sdkLoud() || !(ps && ps.playing && ps.device && ps.device.id !== sdkId));   // you picked White Horse as the player, and nothing else is playing
@@ -13884,7 +14173,7 @@ async function showApp() {
   route();
   startPolling();
   if (mobileUA) { if (djSet.here !== false) setTimeout(initSdk, 2500); } else initSdk();   // ready before you tap Start DJ, because iPhone only wakes it during a tap
-  setTimeout(resumeWake, 300); setTimeout(moveDone, 700); setTimeout(iconHere, 900);
+  setTimeout(() => seenGet('music'), 900); setTimeout(resumeWake, 300); setTimeout(moveDone, 700); setTimeout(iconHere, 900);
 }
 
 /* ---------- events ---------- */
