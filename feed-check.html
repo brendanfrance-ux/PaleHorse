@@ -1,0 +1,14 @@
+<!DOCTYPE html><meta charset="utf-8"><title>Feed check</title><pre id="o" style="white-space:pre-wrap">ready</pre><script>
+// temporary: shows a public hockey feed as plain text. #mode|arg
+const o=document.getElementById('o'),E='https://site.web.api.espn.com/apis/common/v3/sports/hockey/nhl/athletes/',C='https://sports.core.api.espn.com/v2/sports/hockey/leagues/nhl/athletes/',K='https://site.api.espn.com/apis/site/v3/sports/hockey/nhl/leaders?limit=25',W='https://en.wikipedia.org/w/api.php?format=json&origin=*&';
+const J=async u=>{const r=await fetch(u,{credentials:'omit'});return r.json()};
+const M={
+async lead(){const j=await J(K),out=[];for(const c of j.leaders.categories)out.push(c.name+' ('+c.displayName+') '+c.leaders.length+': '+c.leaders.map(x=>x.athlete.id+' '+x.athlete.displayName+' '+((x.team||{}).abbreviation)+' '+x.displayValue).join('; '));return out.join('\n')+'\nsample '+JSON.stringify(j.leaders.categories[0].leaders[0]).slice(0,2500)},
+async stats(a){const [id,t]=a.split(','),j=await J(E+id+'/stats'+(t?'?seasontype='+t:''));return JSON.stringify(j.categories||j).slice(0,7000)+'\nTEAMS '+JSON.stringify((j.teams||[]).map(t=>[t.id,t.abbreviation,t.displayName,(t.logos||[])[0]]))},
+async core(id){const j=await J(C+id);return JSON.stringify(j)},
+async bio(id){const j=await J(E+id+'/bio');return JSON.stringify(j)},
+async wsearch(q){return JSON.stringify(await J(W+'action=query&generator=search&gsrlimit=6&prop=description&gsrsearch='+encodeURIComponent(q)))},
+async wsec(t){return JSON.stringify((await J(W+'action=parse&prop=sections&redirects=1&page='+encodeURIComponent(t))).parse.sections.map(s=>[s.index,s.toclevel,s.line]))},
+async whtml(a){const [t,n]=a.split('~');return (await J(W+'action=parse&prop=text&disableeditsection=1&disablelimitreport=1&redirects=1&page='+encodeURIComponent(t)+'&section='+n)).parse.text['*'].replace(/<style[\s\S]*?<\/style>/g,'').slice(0,9000)}};
+const go=async()=>{const [m,a]=decodeURIComponent(location.hash.slice(1)).split('|');if(!M[m])return;o.textContent='loading';try{o.textContent=m+' '+(a||'')+'\n'+await M[m](a)+'\nDONE'}catch(e){o.textContent='ERR '+e.message+'\nDONE'}};onhashchange=go;go();
+</script>
